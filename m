@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909478;
-	b=IeUcYdngmdoCK6wcWLFlQ3InEOAc+iDDSEkUkdoPmJ1vIjVDq9e+nCCwSPOF0oMOgcgd
-	 mjJBNWDe9rQ4L6u+0HWtukwNd0eDXRIyoYM0wq2lhYpgDHMlD9Nyl+aZHIsX9lC07wEW3
-	 009v8J1+5hZOqgLNQRNqOiNIKSdeb9eZOH8OV/GCGsXJ5TZYQSRYCZ+OGMe3D2gEOBEWa
-	 dn+19UdjrUTn63+4Bn0u3H4uZvdPaxiByG6ASwNGqP0/uHpHdr3EtNFCMjpKnp8QccDEy
-	 tZ4O9ISEduIkGt6TQxhj9GaygZL1XfbppEh3x9JPz5Fzs7822bIyq9qioRcFAyeZ5bg==
+	t=1797909495;
+	b=SdrSRURJg6439mI6FEqV4Y6hwlpGJdnxXDVR18bi/ssiUFcbujGW1KHl+ebguwsOAwG4
+	 v4/rMN9IBgtmQNYmXinwJZgdpLGHX9bbHjtAJBOvqV39rFkh6GsUys87DBe5e/kje6vMX
+	 e2PVcsHFRroNPRhyou2TgcU2UvX+GzTrqvTfm9Ivxr+H5xo5lf7xxE4mor3s0m5jlwMKQ
+	 v5frKQIw9fDZprL5OCsiGHu9obGAEI5k0gyhwwelJk5JeqGC4uCDBOiCZ2jEDhC6etUIA
+	 553eOVkBLeXo2pA0dtNpvZvabTGnBE5h4abiKdc7k9ZJA5Wl6ihcgv+5YkdvvcWO5Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909478;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yTPc4GlFRXKynS4XH9DBHNMbHrJV5cCjDHfLLl7zoz4=;
-	b=R47Fd8xWz2gLISHtMTJartg5lsbxmflE4o4mzoMw5p8zZUnkPFhAlEY3plyrKkP0u4ue
-	 YZhrJWMXAs6IY3oQuCUr+zQcRnWvTv9MLoo077Figf39GzBMf7jxdGna/n/ucmrwJhMeJ
-	 13bnGIbjr/3JGxPzbZkqJusIhr0XxKRKYDM02NVMiVwpJgJ0JSSllFEP694r/7e8k4Da1
-	 vgbGcRHTuR2s5PH5o4kYQJkgsnhsz5EzpH7+LXoYCyIR555APfmqdG9sRAeMeBMWwp5g0
-	 G/2EEvoFviUsGCUfRaPSHKX4+OI8vRWZE2yXnMu5dhnWG6WG1PdEt7zDuX2WpgLJ2uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909495;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=v3m+W0qzAYjQgodbtQe1KIczQvVzTeMGyIhg1+8ry9A=;
+	b=Zlhb/LOnSmcROaL9pcC5vXPETRrNwxp8qZo0oVLntbwRwhRPDWT/4fVCi0kXEGikj0Uu
+	 hBezsXqTIa9d7J2A4OMiKb2F/n7jB2WGKcW8xpU9RA6rDbaxhhrA4+3+RvU934EovYwP6
+	 +KQ6CZCIb18k2X8/7QbaNgJi/i7x5L4lKWScR7k5bmp4MdvTtmx5ErJR4sAlADN+AdhWo
+	 C1bMU2HQKhdSJ72F1tqF16XVHwRf6fi/ZvGjVebrqXrW9K2nv0ekc5MVB9jms3Jl/8xVv
+	 ATSqTdfx0RDx0QelRJR4Uxr8jQS3tCsh/wVUhtxZ+BxQGiaTfl/1Y5MBwKxhCMsDskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VU9x7daS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L2HJbKwp;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E0060A261A;
-	Tue, 22 Dec 2026 03:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76599606A680;
+	Tue, 22 Dec 2026 03:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76599606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VU9x7daS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E5D1F000DA;
-	Tue, 22 Dec 2026 03:17:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797909477;
-	bh=yTPc4GlFRXKynS4XH9DBHNMbHrJV5cCjDHfLLl7zoz4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VU9x7daSLZlAXPoXtJueEXMFnK0xY7RDSxOYj5gZmplZBEe4BH5mGCtfPvhO2lA/o
-	 Uoz1Sf0f9rV/T3Bmn1pMzlzNl40ZS4ZrYs2QjB26Wxnx14380lTGA3OFEgzN0/VKiS
-	 PmEgReVfVzvqs3X+te25ap+ck6vQCNSlFWuCUJ7FsdsmyOlFnDaShOWTcn26GOByMo
-	 l0tDtGUqC8t9tKXRqSQGwWGtEhxuudiVsaCehzJwW7rlbxMvyPFDlhbdlxEnIS52CO
-	 vwfz0Suht/QWduKXlWPbPbeLRsy3vkGgJnHbtGMyXub3L9aHF/AlkOdxqnaD5hh9K+
-	 7rJDUGs9l6LVQ==
-From: Eric Biggers <ebiggers@kernel.org>
-To: stable@vger.kernel.org
-Cc: fsverity@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	Max Kellermann <max.kellermann@ionos.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 6.6 1/2] include/linux/fs.h: add inode_lock_killable()
-Date: Mon, 21 Dec 2026 19:17:50 -0800
-Message-ID: <20261222031751.155245-2-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222031751.155245-1-ebiggers@kernel.org>
-References: <20261222031751.155245-1-ebiggers@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L2HJbKwp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=v3m+W0qzAYjQgodbtQe1KIczQvVzTeMGyIhg1+8ry9A=; b=L2HJbKwp/Z14sgrETMvLyvwgUJ
+	Qan3oZgmA1d4rLQwAdQK70Ox6XyzDVuRbr8b7jJCFTqdp6UJNCkjXnAD7ylQ9upnIlYAouiCcA7rC
+	MzUi/3R1VsiCfsSR5ktxaq13SkbsDSQzQ1pMCCE867B1zdS7k58vCvj9GYL9hGmUVdAZ2gWkxGkYA
+	/leyUwOza+CT0ZwgMTXRQII25DsrhpfsaFK8uFMvzicv5s/HswopKOs+OaG94n502F/LOPmSijsvs
+	HQBMpLLIRK0DVhm77D+XM8WCLK+lcuDl0GEhS6MOtE7XLt0a2JATCQrK7jIMAaE+TNlXg9T0S5Jw1
+	n5XcdC6A==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfqOD-00000009Yl5-2PYa;
+	Tue, 22 Dec 2026 03:18:13 +0000
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: maple-tree@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 37/45] maple_tree: test overflow and underflow single-index boundary resume
+Date: Mon, 21 Dec 2026 22:16:29 -0500
+Message-ID: <20261222031645.121343-38-liam@infradead.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
+References: <20261222031645.121343-1-liam@infradead.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,49 +74,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Max Kellermann <max.kellermann@ionos.com>
+Test resuming forward and reverse iterators after overflow/underflow on
+single-index and range boundary entries.
 
-commit d8c5507cd140d9471472ece673e70250b957c595 upstream.
-
-Prepare for making inode operations killable while they're waiting for
-the lock.
-
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
-Link: https://lore.kernel.org/20250513150327.1373061-1-max.kellermann@ionos.com
-Signed-off-by: Christian Brauner <brauner@kernel.org>
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- include/linux/fs.h | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ tools/testing/radix-tree/maple.c | 71 ++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 6c1628b4aa9ae..47517cedd9988 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -806,6 +806,11 @@ static inline void inode_lock(struct inode *inode)
- 	down_write(&inode->i_rwsem);
+diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
+index 1c9f41bed7eb8..34466c9b8c250 100644
+--- a/tools/testing/radix-tree/maple.c
++++ b/tools/testing/radix-tree/maple.c
+@@ -36629,6 +36629,76 @@ static inline int check_vma_modification(struct maple_tree *mt)
+ 	return 0;
  }
  
-+static inline __must_check int inode_lock_killable(struct inode *inode)
++static noinline void __init
++check_underflow_overflow_single_index(struct maple_tree *mt)
 +{
-+	return down_write_killable(&inode->i_rwsem);
++	static const unsigned int flags[] = {
++		0, MT_FLAGS_ALLOC_RANGE, MT_FLAGS_ALLOC_RANGE | MT_FLAGS_USE_RCU,
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(flags); i++) {
++		MA_STATE(mas, mt, 0, 0);
++		void *v0 = xa_mk_value(0x10);
++		void *v1 = xa_mk_value(0x20);
++		void *v2 = xa_mk_value(0x30);
++
++		mt_init_flags(mt, flags[i]);
++		MT_BUG_ON(mt, mtree_store_range(mt, 0, 0, v0, GFP_KERNEL));
++		MT_BUG_ON(mt, mtree_store_range(mt, 5, 5, v1, GFP_KERNEL));
++		MT_BUG_ON(mt, mtree_store_range(mt, 10, 15, v2, GFP_KERNEL));
++
++		mas_lock(&mas);
++		mas_set(&mas, 0);
++		MT_BUG_ON(mt, mas_walk(&mas) != v0);
++		MT_BUG_ON(mt, mas_prev(&mas, 0) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++		MT_BUG_ON(mt, mas_find(&mas, 0) != v0);
++		MT_BUG_ON(mt, mas_find(&mas, 0) != NULL);
++
++		mas_set(&mas, 0);
++		MT_BUG_ON(mt, mas_walk(&mas) != v0);
++		MT_BUG_ON(mt, mas_prev(&mas, 0) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++		MT_BUG_ON(mt, mas_next(&mas, 0) != v0);
++		MT_BUG_ON(mt, mas_next(&mas, 0) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++
++		mas_set(&mas, 5);
++		MT_BUG_ON(mt, mas_walk(&mas) != v1);
++		MT_BUG_ON(mt, mas_next(&mas, 5) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++		MT_BUG_ON(mt, mas_find_rev(&mas, 5) != v1);
++		MT_BUG_ON(mt, mas_find_rev(&mas, 5) != NULL);
++
++		mas_set(&mas, 5);
++		MT_BUG_ON(mt, mas_walk(&mas) != v1);
++		MT_BUG_ON(mt, mas_next(&mas, 5) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++		MT_BUG_ON(mt, mas_prev(&mas, 5) != v1);
++		MT_BUG_ON(mt, mas_prev(&mas, 5) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++
++		mas_set(&mas, 10);
++		MT_BUG_ON(mt, mas_walk(&mas) != v2);
++		MT_BUG_ON(mt, mas_next(&mas, 12) != NULL);
++		MT_BUG_ON(mt, !mas_is_overflow(&mas));
++		MT_BUG_ON(mt, mas_find_rev(&mas, 12) != v2);
++
++		mas_set(&mas, 10);
++		MT_BUG_ON(mt, mas_walk(&mas) != v2);
++		MT_BUG_ON(mt, mas_prev(&mas, 10) != NULL);
++		MT_BUG_ON(mt, !mas_is_underflow(&mas));
++		MT_BUG_ON(mt, mas_next(&mas, 12) != v2);
++		mas_unlock(&mas);
++
++		mt_validate(mt);
++		if (flags[i] & MT_FLAGS_USE_RCU)
++			rcu_barrier();
++		mtree_destroy(mt);
++	}
 +}
 +
- static inline void inode_unlock(struct inode *inode)
+ void farmer_tests(void)
  {
- 	up_write(&inode->i_rwsem);
-@@ -816,6 +821,11 @@ static inline void inode_lock_shared(struct inode *inode)
- 	down_read(&inode->i_rwsem);
- }
+ 	struct maple_node *node;
+@@ -36708,6 +36778,7 @@ void farmer_tests(void)
+ 	mtree_destroy(&tree);
  
-+static inline __must_check int inode_lock_shared_killable(struct inode *inode)
-+{
-+	return down_read_killable(&inode->i_rwsem);
-+}
-+
- static inline void inode_unlock_shared(struct inode *inode)
- {
- 	up_read(&inode->i_rwsem);
+ 	check_full_root_erase(&tree);
++	check_underflow_overflow_single_index(&tree);
+ 
+ 	if (!MAPLE_32BIT) {
+ 		mt_init_flags(&tree, MT_FLAGS_ALLOC_RANGE);
 -- 
-2.56.1
+2.47.3
 
