@@ -1,62 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957767;
-	b=JeO2wTGC1BcIC+G1JSWEUAT3tia2Kdrgtdks88iCvhDXCM3jYqkwsCFmGpUBvJNLUeUw
-	 TjyD1AOMD+lobqX53iRrywBWMg1E3aa/Js/m7k5tYlGAWTwYbVcCiNgbVPx8ItWjMWmJY
-	 Ob60NxruiLGYlchYAsaFle2/EBa39G4h1SMIBfYjr+YAy6VfFy4/AGzRDHMQRcgrQviCM
-	 DUJZduZjDrFpgHNvYRz+Spg0g9pCv3knoO2QvwLYq4v3Du1bUbUPz2tZNwp5hoktczbgP
-	 9e20nUN4Spj8LHbd8PGQd7hMbOS+uR0orm2Q+n6YtqXoKTFFOoJF0ZgwphfIRrwZrlQ==
+	t=1797959322;
+	b=Q+B8ugi12yq1JrNyRmN64zosb/PD5izTTuz5pSLwSPY/4ti27gLlQK7IJYnVn6Wc2Vfv
+	 j6SkCJyn6/9WfsiAgcclOkT9hjn/Z1Lb26jlNqs5XFEGF4xRa1juEGP6x8YRhzTL4F+5u
+	 NN2nR5MxbWTFBVS73EiWkrgNc599lBDn9MUxiYwziHNqKNUVxuK6jYHUpyrGBmyp7oh5d
+	 1JIC+MHy9l6EeV9HsOKybfJWPVWHTb/UYE6UF5+KKxNBOPyOggKu6AGzqZ04a87zXRvEv
+	 iWNfxRjbOHAkv5/i82/zlLT+xH8dbXJROb22LS/30AG7qnBRRyzky9e6J1xZP3Hvomw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957767;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:To:Cc:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2Ri1x3RL3GUKMtmctXwp3WNmec0JX2nphd8pCK2RkmM=;
-	b=fqB6tU2GHWK0v2t2UU9fWijOA4zi4UvaXITXfEsvzFxzurG6uSr8s9L4ugTqGVwpO9+y
-	 KMhyNA5/GT5Ttf5QHQlfRZmVQjfXDWLSPDRsRnEnSIAhCAlfLwCilhyzxQcm7NM4l23wK
-	 /EKtOKYN/z/+VwczdLDDZKPJ3GpNNhEW97t0M8TWvV/Dg1IUfmsy8fQFGGwf1rVdtGDju
-	 1x4O8KhdlwEcU3DuQe1jvJiEcxcF/CwDdzUhFIlDObooK8mS1rXWTnGpB6Fn7YP8gfsdj
-	 3oTjIEFUXm4ot/Orq8WesTAF4S0nahi5kYFs1ORBsfuLa5JiUZRJXOVYV0Yakv7vFsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=oLBF5dZkvmqdolplLOKhzdy5PqsWk6qUxHQX6DmO4Y4=;
+	b=AkKmKXazVtkxM9OhUEObGSvnwxwf3XviTH+1JYDbB959C/0crvp+wkcfL4vqSyRBeE5e
+	 VlMUPrNBXGYUTH2/k3da/28CdGHVNvFG7jGpa5ziwgaWp1XxGmQTKMeqc3g0rByTnpRig
+	 zlvxq/SBkZBgCX04uHAQEJKkIkJIT2trZswsykl/QL3m+RnSKpayFJIS+yfJ+qwyi43Jt
+	 BsKnV1fX8sPelvp5cQtj0S+pThQ8btWmVrsRGICwiAi40YYiRpUN+hmfnmHcOK/EGMyA5
+	 C3eK4onyANpFlwwf3Q9/46TGh8k3a8McdKEoCoewLjTZzZqP0BnIFOH9jvDrBsTi//w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="DT1Fey/V";
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CEE6F606A6B4;
-	Tue, 22 Dec 2026 16:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE6F606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=cd4lVA35;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F97606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 17:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=DT1Fey/V
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 1A445C92FC; Wed, 23 Dec 2026 01:42:46 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797957766;
-	bh=6pMwgxX0m7agKUdTXsOckdocTQT3g6LkCeda22niZmY=;
-	h=From:Date:Subject:To:Cc:In-Reply-To:References:From;
-	b=DT1Fey/VyDJX2IpslLcSx2XNLa2CumouOm8tQFuMnz5MRkxTCTQwjY4cuIlGaYNtm
-	 X4vND5xzDAUGSd9i63fn5DsYvhGXkYBrmoNl0tTNfi8FEN3yfM/UsQyqjpkgtbO9X9
-	 oUpMdaHFd1mP+Hc2jKyPAngnaID2OQUtmrUpW9HtSb84O/6H5rKENuJXnsGRRvn0in
-	 oEQG6gsYbTc1LTb+1wWzDI0ARJN3TTBC1LfmaAPHmpvkgazZyGv9++soMFYJDcvpvd
-	 a0AcCc7j1hi/RP6yVKL3GzsOVDoJmw12Eg6YSTL6L4gvaCIgrXp44OfkhRzIFcqR8m
-	 t4E3cbjOlL6tw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Wed, 23 Dec 2026 01:32:50 +0900
-Subject: [PATCH v2 5/5] ufs: leave fs_clean of a 44bsd filesystem at 0 after
- an error
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-    Ali Ahmet Memis <ali@iusegentoo.com>,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Message-ID: <20261223-ufs-suj-5-v2@snowrabbit.org>
-In-Reply-To: <20261223-ufs-suj-0-v2@snowrabbit.org>
-References: <20261127-ufs-suj-0-v1@snowrabbit.org>
-    <20261223-ufs-suj-0-v2@snowrabbit.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=cd4lVA35
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598afac7ebso158838166b.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 09:08:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797959320; x=1798564120; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oLBF5dZkvmqdolplLOKhzdy5PqsWk6qUxHQX6DmO4Y4=;
+        b=cd4lVA35UwHgQP60q4iMNd0eMPcUyOnpf21AiryS7XksfSy4Z9lSv7z30cb+VPWQQ7
+         l/SvkEV65SPOp00WYnq24kNsTT+GoosNvQWDlrUFJ3JbRBMNzcZEeLcopC/y7QjuhcRQ
+         waEQN6fHZIvrlnvP5d2vaPv8xd9ihpzPs05C0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797959320; x=1798564120;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oLBF5dZkvmqdolplLOKhzdy5PqsWk6qUxHQX6DmO4Y4=;
+        b=x80SRjfq1TSxwHQ0zumw/G+f7YSt0aEwKJymN3NCtk/OxMXD8o1ooYYs4PqkAISMdA
+         bO7aQ405Dlz+our5QtCp4/9G3UhrRx76JW256vOUY2cgOH5TnE+80vD52a5kjWrKhC/p
+         LcVH+y1cl04rmY2FmqU15APrTGfQZXayMK7umdzCtL8pXXtKQ97OyvP5RJSo5K1YAggG
+         hB6wqmaqXQJfFXcyjQhY6vS9A+Ez66zkaclJgF3OAv91eosKWqnRKiUgN69E7VADy+uV
+         wJSAOAJPfcyKnZjynUCiIJJrsylwXACFfQTTcS+rcspUsYDcUF6LMyDbfWItqGvBKhPC
+         NcVA==
+X-Gm-Message-State: AB4q+uF+Cu21Et5nGBrnAwC0YKgPa8z1aQj6Pia4OiD4jo7/9Nmjm5o0
+	tPd3wZVBSeqahSq8RsLgV0PJC+oZL8yc16+r0Qch/n8GaGkz7BuL+fDA2ODRbAJUmmWZk7B6ee/
+	D5bjBs/g=
+X-Gm-Gg: AZFdTZenhQtSwroirYuQ5oGgIFedBBd0qfl2ZTgQwtookjYxlVQmY/It5Zj6yWOzxf2
+	SMkyEPL0zy285R1xdEifYJZT1p6q17qkS3HvxUBaKC6YxEuM3eiLORN8af2OkDsguTPcDAR27Q2
+	CBbHYDZZDUwrKWdI6j3Enp+jqPCF1nhbVVkZ3q1vjsoU6EiXqphrZgumqnDEoFFgxK9oA5Ts1Dz
+	yLa6itWO6MI3saVwXwTTsQu2XHtGO3rANgX8FodyNWYbOipMHKKp5vO+FS47ykzYDYjn0sGS5B/
+	JvP2nyvLz6+fo66Z2TFuX2YynYDmDrwXpUf1GC1dl4gUEMZhMzUmi+14xEEf/I895Lw/T7Gltrx
+	ANUPpdIOcbYg8Fem/ZidKJTjl7W42M0UGHX+PrzjDhzXZqo8RSE2zcDo6R1UZVGvYvV+cnrMF1d
+	O0J1Vjgj8J21OZjMy2RUzCCr+9HkW0x9o8kaASLVjU4dDxKixskXQKcRCREK+Zmlj8yo2QOj8gQ
+	6OhqSt7tsSOQNuBvVAP7Qjvjp/DjruQHETY3+N/hNHv4GgBmX/VLFeJFTnJw1zW9mc0Lfnwt3Nh
+	Gyxcc3QIjWMN6n5MyB5Yp4iOc94eqp3fZ6YGUdK4edAqnjLkZTKrq+MTEOC8h4zhIU/aGoULhJg
+	3KheAgj7Q/CYhOFvFHYVcWNaX
+X-Received: by 2002:a17:907:3e02:b0:c42:5363:38dc with SMTP id a640c23a62f3a-c59ea8111b4mr184721166b.25.1797959319984;
+        Tue, 22 Dec 2026 09:08:39 -0800 (PST)
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com. [209.85.208.44])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f797sm271040366b.7.2026.12.22.09.08.39
+        for <linux-fsdevel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 09:08:39 -0800 (PST)
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso1007993a12.2
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 09:08:39 -0800 (PST)
+X-Received: by 2002:a05:6402:3710:b0:6c9:202:c124 with SMTP id
+ 4fb4d7f45d1cf-6d30083ae6cmr1731918a12.35.1797959318971; Tue, 22 Dec 2026
+ 09:08:38 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,66 +92,45 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
+ <CAHk-=wh-bfDr-YjE2H1tjEe1y1Z5y5hzL9taowt9N6sxi28oqA@mail.gmail.com>
+ <20261222-uferbereich-unfug-teilgebiet-3b0a6492863d@brauner>
+ <CAHk-=wiEOuTBQX4M4jYmsjbGV11bzbiwyAMK6oDTksWMqPmDMQ@mail.gmail.com>
+ <20261222-branche-moment-murmeltier-325c4c1b084c@brauner> <20261222-damen-elend-holst-8ce5777f632a@brauner>
+In-Reply-To: <20261222-damen-elend-holst-8ce5777f632a@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Tue, 22 Dec 2026 09:08:22 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wizSXisNxHu2qGRdjRPpCDM6kvUG2sxBWpbTXZkZLvJ0w@mail.gmail.com>
+X-Gm-Features: Aa3M54r87xGVEzladPAskl38b07x2it_cnW29SLLDPbhp_qPPX-ZV2Agh0VDauY
+Message-ID: <CAHk-=wizSXisNxHu2qGRdjRPpCDM6kvUG2sxBWpbTXZkZLvJ0w@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/30] dcache: scale the reference count
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-ufs_error() and ufs_panic() set fs_clean to 0xff.  That is a Solaris
-value.  The FreeBSD kernel tests fs_clean for 0, and the NetBSD kernel
-and fsck test its lowest bit, so that they take it for clean.
+On Tue, 22 Dec 2026 at 08:39, Christian Brauner <brauner@kernel.org> wrote:
+>
+> So I know you hate patch bombs so here's a tree:
+>
+> https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=work.dentry.atomic
 
-Leave it at 0.  With an image whose fragments are marked free, removing
-the files gives the error, and fs_clean is 0 then and after the unmount;
-it was 255.
+Yeah, that is easier on me. But I'm in my merge hell right now and am
+trying to get through the bulk of things before family xmas really
+starts for us here, so I'm giving it a quick once-over.
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-v2: unchanged.
+The naming looks fine.
 
- fs/ufs/super.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+But I think d_set_need_lock_if_idle() is odd.
 
-diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index 0a9a1abd5f..50ff1754da 100644
---- a/fs/ufs/super.c
-+++ b/fs/ufs/super.c
-@@ -269,6 +269,19 @@ static void ufs_print_cylinder_stuff(struct super_block *sb,
- 
- static const struct super_operations ufs_super_ops;
- 
-+/*
-+ * FreeBSD and NetBSD have no such value.  Their kernels, and NetBSD's fsck,
-+ * test a bit or compare with 0, and would take UFS_FSBAD for clean.
-+ */
-+static void ufs_set_bad(struct super_block *sb,
-+			struct ufs_super_block_first *usb1)
-+{
-+	if ((UFS_SB(sb)->s_flags & UFS_ST_MASK) == UFS_ST_44BSD)
-+		usb1->fs_clean = UFS_FSACTIVE;
-+	else
-+		usb1->fs_clean = UFS_FSBAD;
-+}
-+
- void ufs_error (struct super_block * sb, const char * function,
- 	const char * fmt, ...)
- {
-@@ -285,7 +298,7 @@ void ufs_error (struct super_block * sb, const char * function,
- 	 * marked bad goes out with the block device.
- 	 */
- 	if (!sb_rdonly(sb) && sb_set_emergency_ro(sb)) {
--		usb1->fs_clean = UFS_FSBAD;
-+		ufs_set_bad(sb, usb1);
- 		ubh_mark_buffer_dirty(USPI_UBH(uspi));
- 	}
- 	va_start(args, fmt);
-@@ -318,7 +331,7 @@ void ufs_panic (struct super_block * sb, const char * function,
- 	
- 	/* See ufs_error(). */
- 	if (!sb_rdonly(sb) && sb_set_emergency_ro(sb)) {
--		usb1->fs_clean = UFS_FSBAD;
-+		ufs_set_bad(sb, usb1);
- 		ubh_mark_buffer_dirty(USPI_UBH(uspi));
- 	}
- 	va_start(args, fmt);
--- 
-2.54.0 (Apple Git-157)
+Isn't that literally just a bad way to write
 
+        return atomic_long_cmpxchg(&count, 0, D_COUNT_NEED_LOCK);
+
+or did I miss something?
+
+Anyway, I only gave this the most rudimentary quick look, but what I
+saw I liked.
+
+              Linus
