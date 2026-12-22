@@ -1,76 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949042;
-	b=EIy46N+DMx62nxQQe9S5URP/6+rBKSARNIGYLlBL6FJyMdRpEkZc4FC4P3AXleBhk4s/
-	 Och2zbcwQKWCZacIxYh+/eohLEcjlG+sMhoFFcTnxRhLkV7+kKirYEns+AokwqEyl6yYy
-	 6zPPKMw+bKh0SEa6dOZ48yK9feCvN8KYrtWtDek6Lsw8ih6rAUmz9Pb9/vzXBoTMs9cP8
-	 SZWldt/3EhSrqk/IAxittl+0Ik3zT3EHcdsNKOFFRQblhDgDF3au4Cs3pS+tg+WU4Tr8J
-	 D7Ugg9XGPIuStPkj8F5AU1xZGP4/5xmZ+0mlngVxrvWO9ZOz1zhwTmMiRF1QPb7KcrA==
+	t=1797950548;
+	b=q1G2hOrhV2vGt7f8s0QXIq3J3P2LhOFV7vq4EKGAAK37rzce2Tsr3A6LjfdT8mXaE7v4
+	 VkvBPbWSizWz2yEPxvHvDgIwLqVYpmKebWo8y8h7rwo1pHUW04ENzfWuJ44IC5GQtpa06
+	 tLIqidEWvb2Eo2cM4hQ4tW3i16mLcMeQiMIPmGbXtgV7ffQw8DY2JxeYLkgQbIgVEaT6f
+	 Q9HrN67V2JmOYF+qGitdQOdPAP5ARxRugMpCNZVo1W7rNs7ha1p2A99e1W/S0IWDL0F3B
+	 GrkWWkc/eG07hKe4mLnkzoMILI9HrJFfByYHUqT17cIRoGzvJag6WTKiI9WZ7tsDbrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949042;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kKkM0XxwqejX+X7g7I/errwG9ZpwEwdsd2CjRU8AyLI=;
-	b=tRLrPqtu77cMNR3TavbziEm4OCxHGW7T+v4KNGh7J8ex7SRE+Q7SZzSdOgXd3EstIQSv
-	 nTePRSZYa6ZEze0XE1UbJyIyoeisxgMqjDXWx8cJsW0vVsBIiSqx6pIyTEQB09efYwYCM
-	 ZfPI9oaNQT9t0QZhqcNC5r3O1xRJc4zZfsil/C3NoI2c2DaIFzaSn8Ni6lfiTJIE27ybD
-	 9YLKlsXW+w83GmnAXTN2xRR9tdcjQCOketI9wzuqmou+A7lCDFsX7zEMIUnbVADak8JPh
-	 h9JRZYDzAvIVGUHLUyq7gAITxpF6pt/Sj33QtmM4NIndB9O64nYOmyDDjLQl3V1s/wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950548;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+	b=LPpAqEIZ/34N5PdodtLl5qryKOz6nigi6ezTm1QOXKDCspcpILuJzwR4Z5iCfVgBQiKg
+	 BLfBMf3GvXEGBJoeQW6GY2Hd3x0bkAzoJfs42wYRQ2w//P0PQDqajHQ3u6Uz32pNYP59K
+	 gEpYvqR78qkcI7B0onxYjwPs3f3aDCgKkootd4eG+JIjaacZTAn88VCB5k1TElNgLWb4O
+	 i27KVzuxE3JWrPaoAPzF6a5m2Kdx8a/4T29Bl7Jn4zSSgX1cY8s7iLMeM4sJHG/Tod1v2
+	 P/ZIW7HPuaVMQEGVJYWnY3jQJGxWV9RHh9RmWEONuhanbanfMLsjMHhiH+O3qQ8VZxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Jfy2un9I;
-	arc=none smtp.remote-ip=203.205.221.210
-Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061DC606A31A;
-	Tue, 22 Dec 2026 14:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DB5606A334
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 14:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DB5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Jfy2un9I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797949036; bh=kKkM0XxwqejX+X7g7I/errwG9ZpwEwdsd2CjRU8AyLI=;
-	h=From:To:Cc:Subject:Date;
-	b=Jfy2un9IUhIpifu2T1isOXSRflgLxQNm7Pg927DS0pOg0aTh23dQTVvOAgi6XS4WC
-	 SKSSUy5JSbvbYzqwLyy8I3ud75JpRWWhBxQEbrGqE0Dsy7c2QdmJ3iMGe6YiMJtnyQ
-	 4TfRqOdv+r5mbS2gd/8dsazILj8jVpomYeX9Oy40=
-Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 44D80CCC; Tue, 22 Dec 2026 22:17:13 +0800
-X-QQ-mid: xmsmtpt1797949033t7ycg0glh
-Message-ID: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoeaOtqbwSIIQPsO/sMOVMXtkvK4X4V3CZAFbvLZArYxk5sESDlkc
-	 t3tIys9/TdZYvhq3S2D8NdJKLY4dzCvjpsDmEN6RfL+OVCz9qXlVsVmMiyX6nBVd1V9A/7h9Yew9
-	 U/ljSKKF87a6rKFrRbekapaz36ZUlDgFPQIGk7s6v/fvxsvm1TKgU/nqVcKqrChPBeu03FpyxNlo
-	 VkibgyEbS9pY8XFsYb7oZR0u1RSzyaWF/I6xcuCTXsWdx/Lxjfhl1sFuOZ/d5A2MjgS5SgeBwx8j
-	 XGRBwYsHUXbLB4hSOmHcQEcEbBDwPFUAn58iSm9JNRbcjNb021C46nGrIdSigR7pni7uPpDJbFBJ
-	 5FI3XrmFXlxMZ0SC0zEhrOEntMZFSgylnVx/SHtJbHJVjAA3EhcyQ5SEp1ZO0Vyup1dOzIaHrTgV
-	 aezwF+aJRR3DUYJUCHmcNVa/wQ+sCWTPW4gBHEatNVKdaxLhdDhb+8C04APg2iFsn79bGJ+9vTfL
-	 S9DQMNdD5LlurCi7bMXpPPHFq8DoKu1RMRpKisjXqTgRo9sHoWKbXfw2i7tefDAP3T9dpKH0oLmW
-	 xwLbhHMHWIaNUxY+/5tM3gu9oFq51OJSxpHmnk2r9gC8ED9qXzCDwqyDkVma7cYywvZvLmA+hAaG
-	 xoh1VMYEA+lghCIGmh95Iumyp6OkZCQNkdNR92hj5HkUZ0QOIAT0Yap9zSwTHgd0bYcPTnykWqHM
-	 zY0tY1XxtqotNpVq5r70sDHvNz1guXqYAOcuWQY0QBbqaDgig4vEg1O76oDNu6XMkyHY08sJFoY+
-	 8xpJMzcuCO4ckRtKVvP+w7o6x34dhfruX/+Y9qftw0G7ugucgS/cGVlM/Jq7nxXZKt1O0XtD386k
-	 1SRWdWvv71sTHy4RKk446mgojFQUnUBtF6YW5angb1CIlNzzgEPa/3sR+F5m61Elh8hiwl2I8qMZ
-	 tUtmh9NTGUnLCqGJJGvmsfvT+JfS4iQu0Ln5FoWhT9JuKaIuS0zSCXJI/XVTY6wgMvaqJ7h7tcLY
-	 +A/c2aJqJqlavYg5H6fMvCFmpNUZhFSVOMEjgnlN3q4R+LG4tmLahS7cRbLqk1+epEXYrAHhLZMs
-	 tzu7efnDTbjnBEQIB0syNVvPLSbA==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Syh-Xiong <1850029304@qq.com>
-To: brauner@kernel.org,
-	ptikhomirov@virtuozzo.com
-Cc: alexander@mihalicyn.com,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so6502745e9.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 06:42:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797950547; x=1798555347; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+        b=y74ZSOhDBV1stJ7h/cEfbUuMuHVKR+yjItPkl9QTVxujg/ZEXSGg9nWd0jc6HBPRCh
+         ZqUeAK75zr2Q7JJ3HlhjKn2YATDizc6xM64g4utvj5W1uL0KazUTeu7gnR5eS6uDsDXl
+         qOvLviv/5DtTR2VPnTe4g0dSSX4wZGWq+fFYbJsOBBH+4b0PmghLYTviycGCrJ18XOsD
+         JQ/BNt+DHaZuK0lXYLhOCcthf0knav68sTT32jDKQITCTlIZ2riiif+r0Rs/mJQfMnEq
+         XU9rdRZ3pQ4fTkCM9sW/JA9WcbvLF5WowyBGSg/fTXu8h6/z5dQYeqk/UMu1qanW5inF
+         pBnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797950547; x=1798555347;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+        b=S9f12Rhl4ACA1IcjP13gFUxQ32MLSPAldk7cD3Y0S8LNaU1U+XalOsZr6ste9oon+P
+         GrEid5A5GFFzZ11pCuyCP36Otlr7VADPHax58cSyO10loQfJQz/u3vHMWqzOZHSzV+75
+         YB8YU2FRnjRfX0IabWnzUMjlMgiK7TQTQbykYhk7l/lE0Bh6JVs2IjYd5g4dk11f7eBh
+         PDs7dhhsutHVa8uc0vBu++R5iW1ZyaHf2zM2mCFLhOWhL8tjrex+a8BNsFxN3YBs2LGH
+         cb8zbC4Qg3zfVYOU3vxe8pv+TsXnSf54YTTpD6BXAP43/2ueZCaV6bzn+KvYlGjSaAoJ
+         RoFw==
+X-Forwarded-Encrypted: i=1; AL+hErFdpcqtCzE6sEfdCWnRYdleOggUaBF3MyJ2vkM1lme7e955MCCnarv1ofEFO8KYmacbYUATp5fhbyGB8r5j@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHUXu7lqFsLbJxAduk7/SF7MK4u6INA7QPIKGhqgyyMEVeZAfX
+	WF+AQib7JPmxcn0KXeV2I+dReWOVUhWzUh9TzGJLy7xzQkPfNjZyFXJxrNBij9g5grM=
+X-Gm-Gg: AZFdTZdl6C8GTRUvX1TMHwNbH7jUGOXTzdOJMFRE1M0QUsDLtdL0QP72D4bRaUty8gc
+	Mu4qUymzyWagRytWbDAylugW+ObM/h20PFCyQAWcxTHzYPZEp279/4+B465lHnNPl+0K0INfMMs
+	owL/UBSAeLrmYtieY8cUOy+CNpmrtjr7LR2Sk8yPKlK4dI+pf89AiL5SEghYGiafg6vFMDrDwyN
+	g55GONRq9NUICzmB5QiEFw0IOwk/1bvCMwLXgXiCRFIcxeThQtdLZaRlBygx/FpylqZ774/mxcd
+	560YGUYFscV+jKA1yvOOFQNvlhabJGGSv+PPp6B+nUSG7l9XSo9/1iTQ/ewFjqAcoa0H8Jply5C
+	NlA/F+b/xlCsP98HDm37MKTVMw8LqTIiH3mRbP/IbIBgwOg43kjAHktk9HZwrR+LSu/Rbh/KahP
+	ck5vFuu/dyNtJlgbKJyoyqlhA3xzoAgJbBpRFWXrZ81qBzqeUInGGfb+ge+dPpDN/cpAaHp6f5v
+	e6i4ra6anxsERVXsS4ghW9MD+R9wJDGvb8AI2UIN0Y/2iMUxL4NYLiBGD+iMWQwpd2SAaEqkdeG
+	BGt9vvVcJ/EVohTYqFkVVQP8KdaOR6kXue7pA4/rWkEoqmBF8dbCRmSU3StnUrJjZcWmWdsxTif
+	jY9t612QRoWiYuW46Qzj204QMEX7lZmFc
+X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr41905475e9.30.1797950546508;
+        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
+Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm273439815e9.14.2026.12.22.06.42.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: linux-kselftest@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH] nsproxy: fix pidfd setns() TOCTOU between access check and snapshot
-Date: Tue, 22 Dec 2026 22:17:11 +0800
-X-OQ-MSGID: <20261222141711.1392721-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] selftests/proc: fix spelling mistakes in comments
+Date: Tue, 22 Dec 2026 15:42:22 +0100
+Message-ID: <20261222144222.63529-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,136 +99,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-validate_nsset() checks access to the target task with
-ptrace_may_access() and then snapshots the target's nsproxy, active pid
-namespace, and credential user namespace. These operations are not
-atomic:
+Fix several spelling typos ('exeuctables', 'resore', 'ioclt',
+'modifyer', and 'priviledges') in comments across the proc selftests.
 
-- ptrace_may_access() only holds task_lock() for the duration of the
-  check. The target task can concurrently exec(), setns(), unshare(),
-  change credentials, or transition its LSM credentials between the
-  check and the snapshot.
-- nsproxy is sampled under task_lock(), while cred->user_ns and the
-  active pid namespace are read afterwards under RCU only. Credentials
-  and nsproxy can change independently, so the resulting namespace set
-  may combine state from different points in time.
-- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
-  thread executes and takes over the thread-group PID in de_thread().
+Found by codespell.
 
-As a result, the permission check may apply to a stale target state and
-the namespaces installed by commit_nsset() may never have belonged to
-the task state that was checked.
-
-Fix this by pinning the target's cred, nsproxy and active pid namespace
-before the access check, using the pinned credentials as the source of
-the user namespace, and verifying after ptrace_may_access() that the
-pinned objects are still the current state of the task. The pinned
-objects are immutable and cannot be recycled while references are held,
-so pointer identity proves that the check and the installation refer to
-the same task state. If a concurrent change is detected, fail with
--EAGAIN so callers can retry against the new state.
-
-Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
 ---
- kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 10 deletions(-)
+ tools/testing/selftests/proc/proc-empty-vm.c  |  2 +-
+ tools/testing/selftests/proc/proc-maps-race.c | 14 +++++++-------
+ tools/testing/selftests/proc/setns-dcache.c   |  2 +-
+ tools/testing/selftests/proc/setns-sysvipc.c  |  2 +-
+ 4 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105e8ee2..2b2746cfd33f 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -14,6 +14,7 @@
- #include <linux/nsproxy.h>
- #include <linux/ns/ns_common_types.h>
- #include <linux/init_task.h>
-+#include <linux/cred.h>
- #include <linux/mnt_namespace.h>
- #include <linux/utsname.h>
- #include <linux/pid_namespace.h>
-@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 	struct pid_namespace *pid_ns = NULL;
- 	struct nsproxy *nsp;
- 	struct task_struct *tsk;
-+	const struct cred *cred;
- 
- 	/* Take a "snapshot" of the target task's namespaces. */
- 	rcu_read_lock();
-@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 		return -ESRCH;
- 	}
- 
--	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
--		rcu_read_unlock();
--		return -EPERM;
--	}
--
- 	task_lock(tsk);
- 	nsp = tsk->nsproxy;
- 	if (nsp)
-@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 		return -ESRCH;
- 	}
- 
-+	cred = get_task_cred(tsk);
-+
- #ifdef CONFIG_PID_NS
- 	if (flags & CLONE_NEWPID) {
- 		pid_ns = task_active_pid_ns(tsk);
- 		if (unlikely(!pid_ns)) {
--			rcu_read_unlock();
- 			ret = -ESRCH;
--			goto out;
-+			goto out_unlock;
- 		}
- 		get_pid_ns(pid_ns);
- 	}
-@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 
- #ifdef CONFIG_USER_NS
- 	if (flags & CLONE_NEWUSER)
--		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
-+		user_ns = get_user_ns(cred->user_ns);
- #endif
-+	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-+		ret = -EPERM;
-+		goto out_unlock;
-+	}
-+#ifdef CONFIG_PID_NS
-+	if ((flags & CLONE_NEWPID) &&
-+	    task_active_pid_ns(tsk) != pid_ns) {
-+		ret = -EAGAIN;
-+		goto out_unlock;
-+	}
-+#endif
-+
-+	if (pid_task(pid, PIDTYPE_PID) != tsk ||
-+	    READ_ONCE(tsk->nsproxy) != nsp ||
-+	    __task_cred(tsk) != cred) {
-+		ret = -EAGAIN;
-+		goto out_unlock;
-+	}
- 	rcu_read_unlock();
- 
- 	/*
-@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- out:
- 	if (pid_ns)
- 		put_pid_ns(pid_ns);
--	if (nsp)
--		put_nsproxy(nsp);
-+	put_nsproxy(nsp);
-+	put_cred(cred);
- 	put_user_ns(user_ns);
- 
- 	return ret;
-+
-+out_unlock:
-+	rcu_read_unlock();
-+	goto out;
- }
+diff --git a/tools/testing/selftests/proc/proc-empty-vm.c b/tools/testing/selftests/proc/proc-empty-vm.c
+index b3f898aab..26687fa76 100644
+--- a/tools/testing/selftests/proc/proc-empty-vm.c
++++ b/tools/testing/selftests/proc/proc-empty-vm.c
+@@ -363,7 +363,7 @@ static const char *parse_u64(const char *p, const char *const end, uint64_t *rv)
  
  /*
+  * There seems to be 2 types of valid output:
+- * "0 A A B 0 0 0\n" for dynamic exeuctables,
++ * "0 A A B 0 0 0\n" for dynamic executables,
+  * "0 0 0 B 0 0 0\n" for static executables.
+  */
+ static int test_proc_pid_statm(pid_t pid)
+diff --git a/tools/testing/selftests/proc/proc-maps-race.c b/tools/testing/selftests/proc/proc-maps-race.c
+index bf4c5073f..7c617c465 100644
+--- a/tools/testing/selftests/proc/proc-maps-race.c
++++ b/tools/testing/selftests/proc/proc-maps-race.c
+@@ -608,7 +608,7 @@ static bool capture_mod_pattern(FIXTURE_DATA(proc_maps_race) *self,
+ 		return false;
+ 
+ 	/*
+-	 * The content of these lines after modify+resore should be the same
++	 * The content of these lines after modify+restore should be the same
+ 	 * as the original.
+ 	 */
+ 	return strcmp(restored_last_line->text, self->last_line.text) == 0 &&
+@@ -942,7 +942,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
+ 		first_line_changed = strcmp(new_first_line.text, self->first_line.text) != 0;
+ 		ASSERT_EQ(last_line_changed, first_line_changed);
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -965,7 +965,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
+ 
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
+ 
+@@ -1033,7 +1033,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
+ 					"Expand result invalid", self));
+ 		}
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -1054,7 +1054,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
+ 
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
+ 
+@@ -1122,7 +1122,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
+ 					"Remap restore result invalid", self));
+ 		}
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -1145,7 +1145,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
+ 
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
+ 
+diff --git a/tools/testing/selftests/proc/setns-dcache.c b/tools/testing/selftests/proc/setns-dcache.c
+index 60ab197a7..70389832d 100644
+--- a/tools/testing/selftests/proc/setns-dcache.c
++++ b/tools/testing/selftests/proc/setns-dcache.c
+@@ -50,7 +50,7 @@ int main(void)
+ 
+ 	atexit(f);
+ 
+-	/* Check for priviledges and syscall availability straight away. */
++	/* Check for privileges and syscall availability straight away. */
+ 	if (unshare(CLONE_NEWNET) == -1) {
+ 		if (errno == ENOSYS || errno == EPERM) {
+ 			return 4;
+diff --git a/tools/testing/selftests/proc/setns-sysvipc.c b/tools/testing/selftests/proc/setns-sysvipc.c
+index 903890c5e..d03aa4838 100644
+--- a/tools/testing/selftests/proc/setns-sysvipc.c
++++ b/tools/testing/selftests/proc/setns-sysvipc.c
+@@ -49,7 +49,7 @@ int main(void)
+ 
+ 	atexit(f);
+ 
+-	/* Check for priviledges and syscall availability straight away. */
++	/* Check for privileges and syscall availability straight away. */
+ 	if (unshare(CLONE_NEWIPC) == -1) {
+ 		if (errno == ENOSYS || errno == EPERM) {
+ 			return 4;
 -- 
-2.34.1
+2.53.0
 
