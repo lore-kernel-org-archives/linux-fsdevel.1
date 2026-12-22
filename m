@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972131;
-	b=MYDvgnxq4yWCi2tUWO4p7ujp7tiFE10YvKr+jpetmcjdTGa4NG/yoTaOG7qGBYUFTqe3
-	 OqryDsVzFaiLcODUofJQI1xzmHaRqePx0RSAJvw0AGPbKNcUPXgOjGEWOMIAk5e1KeDRi
-	 NXRhqyGI7YcCYBvWPR1huFMUYOLwyaP8KIMNMwVnxfRKqpGUOpuYKEXnZJTcBv/iu0xMd
-	 kQL/MJnkHvCMdzTHsKr34AJFm3BSruGCKvN1j5vo0S/H2AzPCQb/Bi34UmHJJ/pZL0NGx
-	 msyHTgHalAuM7/l7rOn3JWwU6bKvjcDlyf9rVjuhxEf3M95xpqBD20B0x/vRfqtReog==
+	t=1797972132;
+	b=mzTNjL25T7lVqIEhSl9uI6rh2DPAhqz6TX01YPau5tvZ8j4HIU+03r8a7/f6vF9VuQM/
+	 ibMsyzHKZdayFKPr7/0KI4jpa1+ZXLfkRNSN7E1Lb9LUevCcKs9PlRR74HUUBWyrOMWEN
+	 WEhiJoriUZ3zLDtbSmvP/xQsMfwg93IPij6LRacezpqXeXgSVkOoIOYHFqQovBoYK5KGB
+	 VilOnUT7FvH9B7hKMR3q9czHM1KAanG9O4SI/Q00rUbdp87hEesxOr6YUMnj/4XzCPdUa
+	 xpdh4/nfYGAL7jdMUetcEl/omcHbkGNFPkzFrDuqhsn9hQQdv/wUZ/CjCB0Iw75/lFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972132;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xMQ7nHzpPCjptCmdF3LCTrn22qKtrJKqtN/WsQIGHLE=;
-	b=biDUSlCGxYLYv94JVxxwwzJowXy8+JA444A5iEGJ6v0E86dZYwfomla8f0AdbayUzHhv
-	 rTQDrtYaz36pty7etQ6oksIZz8YIulKKvqpVWWur2T8e/ZIajMF/lt7pVqbKl6gYCdHBz
-	 aFj2ukhTF4wdn0ZgwS6WzGCPwVcQPUFc7atTeVOzLbfKOiWv76cclmjAO9LAXqxF7aWcN
-	 YPTHX7Jj1GJYqErQT+rMWxnYeCl2VGgAyMt39RfC60ih+0Eot2koCisntaSuo8MSzK7cJ
-	 2BFNkmrhX9NsPXGJwkNqHjF9ChgEEAi4Li+qzwVcGzwoAxi7a6a9XK6Rhzg8th4hTuw==
+	bh=gfI7oO0jy65mMhgjQIWXBcJTzYU491O/RWXFHV2lGtg=;
+	b=x3o56Pewpy5/1UpD/V7dzvJUtox9sQq4vTdQu6m3QSpa4jkawv6FnY6M0jO5AQthk1EQ
+	 LEc04Ms+Qwn7sZXwaAobU0OZ1RQsytiwebkYSCLyu83MEYbFbM4RecVvwzPZve8fy2l3j
+	 bTVFBtX8F4eGy6K3LKV0sCTky1fqRfqsm2hhgm02ZqTKatHA3YSsuaat2fubrUIe4UBFf
+	 H/MsqxTvX375DyEgqNmKIJ7tGjpf8n6fnsQVSnzVHvzns1Un49MxmQAazwRxkuwQBRlBL
+	 4fUT3U2SD0C9H0zWaNarswtOPm9wKlZhNKsiS2nAW+EdXzCTNeHYLaysQDEQKx107uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObZRalu5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE1pFJ89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F97606A333
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 20:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBE3606A684;
+	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObZRalu5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E141F000D9;
-	Tue, 22 Dec 2026 20:42:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE1pFJ89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4774D1F000D9;
+	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972131;
-	bh=xMQ7nHzpPCjptCmdF3LCTrn22qKtrJKqtN/WsQIGHLE=;
+	s=k20260515; t=1797972132;
+	bh=gfI7oO0jy65mMhgjQIWXBcJTzYU491O/RWXFHV2lGtg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ObZRalu5KY0MzeUWM5o8nvTbflvKcqzr1tfu+I99X/ssyEKokbs9txBiQsnqctlrI
-	 QyBU/axcYzaIGJTQMTpW6wAo/xoTtGv/hEonhGGQixYBrfh/yndRwCWAuBT1EdsI6E
-	 AHCBe7OPqGjwO7x6seF24Lsaj+3sIo4Ufz5J/0ZGuqd+Rzu9UHjxBDg0rRQ27leWGh
-	 gYctVhK8p2EeU5WRY3vlDj89gyRPSAuRFkSnw0O8Q7aOW7PNyGa9ExNJfH9IYPaGC5
-	 zatZN2V65tqcduCawU+d9X9br3sqhS5pgqxloApYWaiBgewBFDNLS1mV9UFvXVcCOR
-	 i1h0CtMGGkYzQ==
-Date: Tue, 22 Dec 2026 21:42:06 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Chris Mason <mason@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>
-Subject: Re: [PATCH RFC 00/30] dcache: scale the reference count
-Message-ID: <20261222-optisch-erbrechen-sprung-8b7036856bdf@brauner>
-References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
- <CAHk-=wh-bfDr-YjE2H1tjEe1y1Z5y5hzL9taowt9N6sxi28oqA@mail.gmail.com>
- <20261222-uferbereich-unfug-teilgebiet-3b0a6492863d@brauner>
- <CAHk-=wiEOuTBQX4M4jYmsjbGV11bzbiwyAMK6oDTksWMqPmDMQ@mail.gmail.com>
- <20261222-branche-moment-murmeltier-325c4c1b084c@brauner>
- <20261222-damen-elend-holst-8ce5777f632a@brauner>
- <CAHk-=wizSXisNxHu2qGRdjRPpCDM6kvUG2sxBWpbTXZkZLvJ0w@mail.gmail.com>
+	b=KE1pFJ89XsoqbIQOPQ+J9FqvYt7wPZBpd6VTyyeFhr70HN1r/24QOmpwZt7V/ALvs
+	 E4rFWHBQ23f8bMoDRUS3jrN04HK9KRbx1z2Cy6zbFcRd5/e6PuReo0zhV17DOgfhKC
+	 IPW0U+y8e/z9sH87ZAabzVut5sZFhma0dyznM06mVniIAQe+jlwkqZijeFWPyWjMAC
+	 1xlH3xwzNwxdTR3NujTzo+00LBZT0+G7vgddcKqsDVnGAfPUE90jQHukLbQo27Ez0U
+	 VkaN9eUk0jHMdDesDC9NugBqwuX7865MlugtqmVmMTtdRu3U1/RM3zcBgsD+6KHVEp
+	 b7PTysF1+bTbA==
+Date: Tue, 22 Dec 2026 20:42:10 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: shaos <shawnq1@163.com>
+Cc: linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	fsverity@lists.linux.dev, linux-ext4@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] fs: verify holes in block_read_full_folio
+Message-ID: <20261222204210.GA1103432@google.com>
+References: <20261222111501.216609-1-shawnq1@163.com>
+ <20261222111501.216609-2-shawnq1@163.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,32 +59,62 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAHk-=wizSXisNxHu2qGRdjRPpCDM6kvUG2sxBWpbTXZkZLvJ0w@mail.gmail.com>
+In-Reply-To: <20261222111501.216609-2-shawnq1@163.com>
 
-On Tue, Dec 22, 2026 at 09:08:22AM -0800, Linus Torvalds wrote:
-> On Tue, 22 Dec 2026 at 08:39, Christian Brauner <brauner@kernel.org> wrote:
-> >
-> > So I know you hate patch bombs so here's a tree:
-> >
-> > https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=work.dentry.atomic
-> 
-> Yeah, that is easier on me. But I'm in my merge hell right now and am
-> trying to get through the bulk of things before family xmas really
-> starts for us here, so I'm giving it a quick once-over.
+On Tue, Dec 22, 2026 at 11:15:01AM +0000, shaos wrote:
+> +	if (verify_holes) {
+> +		struct buffer_head *last_hole = NULL;
+> +		unsigned int nr_buffers = folio_size(folio) / blocksize;
+> +		unsigned int i;
+> +
+> +		/*
+> +		 * Hole buffers are marked async above so that mapped buffer I/O
+> +		 * cannot complete and unlock the folio before hole verification.
+> +		 */
+> +		for (i = 0, bh = head; i < nr_buffers;) {
+> +			struct buffer_head *first;
+> +			unsigned int nr_holes = 0, j;
+> +			size_t len = 0;
+> +			bool valid;
+> +
+> +			if (!buffer_async_read(bh) || buffer_mapped(bh)) {
+> +				bh = bh->b_this_page;
+> +				i++;
+> +				continue;
+> +			}
+> +
+> +			first = bh;
+> +			do {
+> +				len += bh->b_size;
+> +				nr_holes++;
+> +				i++;
+> +				bh = bh->b_this_page;
+> +			} while (i < nr_buffers && buffer_async_read(bh) &&
+> +				 !buffer_mapped(bh));
+> +
+> +			valid = fsverity_verify_blocks(vi, folio, len,
+> +						       bh_offset(first));
+> +			for (j = 0; j < nr_holes; j++) {
+> +				last_hole = first;
+> +				if (valid)
+> +					set_buffer_uptodate(first);
+> +				first = first->b_this_page;
+> +			}
+> +		}
+> +
+> +		/* Complete holes only after every run has been verified. */
+> +		for (i = 0, bh = head; i < nr_buffers; i++, bh = bh->b_this_page) {
+> +			if (bh != last_hole && buffer_async_read(bh) &&
+> +			    !buffer_mapped(bh))
+> +				end_buffer_async_read(bh, buffer_uptodate(bh));
+> +		}
+> +		end_buffer_async_read(last_hole, buffer_uptodate(last_hole));
+> +	} else if (!prev) {
+>  		folio_end_read(folio, !page_error);
+> +	}
 
-Right, enjoy the holidays! Thanks for taking a look. I think this is
-good.
+v1 was a lot simpler.  Why did it change?
 
-> The naming looks fine.
-> 
-> But I think d_set_need_lock_if_idle() is odd.
-> 
-> Isn't that literally just a bad way to write
-> 
->         return atomic_long_cmpxchg(&count, 0, D_COUNT_NEED_LOCK);
-
-Yes, totally legitimate point. My thinking was that using _fetch_or()
-would make it obvious that we basically flag the dentry but I think
-yours is clearer. I switched to that. Thanks!
+- Eric
