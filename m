@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922965;
-	b=4RlotX2sFmw1v9htBAz/Bm8n6bizkPgHOAc5ONy8eRgo0+DaNa+84xqAXm6MNvFqsDxg
-	 UZzhlXO9UpU8H4PQ3IeQtizKq2BfEp5BfrFuKPWDMaF51tpOVLXozjhlD02hEXIzEbx10
-	 JFD82LV+18EqLn6J6LBBYliyTtdXrT3ZblVv3b5ow2J3zqenMN3a/E6/+YPlj6EQ9mZg6
-	 hveQj6KQ9yNivihUCwz51UnKep6YfiGD/Gj6SztUQl6F04pgghUBez6hKuQuuj6Y5aiNj
-	 MWUYRJDPas7f/P9jqjm1O41aTxei+lDJYJaKY4oITDTUBwNPr1wxUsm1JcErMz98VGw==
+	t=1797923157;
+	b=DJ75WHQIoAu76Wus4hDlPAI+YABqMLjr9638Spj+n4ZRsb+0rWL6TcXMFHMUcDtyPTeu
+	 aJ1SlWhbJehnQILj9UYPB1e02+3gWQ/7Dv400+O/HwRfHw2HMBrqCe2jNXae8YgQYxt0p
+	 z9Ws8BEEc5Lt+SLC6HtRpgdmw4lW67exuyq+lsH4M0FT1rQFofAlG+UFF4FzhXBifxfJf
+	 gJvT3e0f91Kj7P+AqYexUtBEHkhJVp84RUiiT2Ssa6bGhCzhBoYc16VBC+jNpxQ2XjWkT
+	 7lNq+LUoeFl9myoDlTrYTKMy45pyALfaNDnTQEW9jxc4tVkqXgVzW92OC0b99EChibA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923157;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=tBNqaD6VtkU/ALGC6XcDQ1aR+vif7h6cc2yhdj0Wvqk=;
-	b=HtTZJXeRopU3U+A77HFOmPi3ksxju+F2KF2YnH9t234NEm8pF6TpyK7n/LedGvAAK0ml
-	 ocT2zOPvVKiF0NHsf1gdKLGaS0GGHT+dDxK5cwoR6MV9Xtlc9tdQWURJ/e777YUeY3VtB
-	 aOYfXEQ3nJHe8+NwCozgiD2ExFSnitFxC3FQgaBXyVgW9oBfA/RXyfhBchI/yDV++ApTZ
-	 EvKLNyscyJAjFOw6OqEJcW6CUiE0JWZv/dpMzKYVWFs2fYamdX2pCrZJzqTAh4k5LT7cn
-	 ZSJ5z1wZxBS8Y2OLLw56E6mJjQU8BFTeQ20SpkV0VU1asNX5Rji3YhQcBegNfwFW3Xg==
+	bh=ZXHGgOEUOEyBoNfXCUhLQPml0CVD+lyoX8Jiypmj/yA=;
+	b=inL3d7o6dfVcSnyTN1jV2Dmp08WSt4pH6tU2z67MieLY2+is+0wsuGCavRXoD3R7+sye
+	 zdhakxYyfywODypLZNNV7AMJUrXLkEH85ykd1NdzZ7w9/IsZcCYXZ/RIArERfyd5WElsr
+	 rBzTFD+JRpuart43cqcRYFSu1gd5/NmKntH++fc/YoCycqCIoW3NJPkCjojM6v0bKOjYc
+	 G0HkFpWSBdGI3phf5nWiRsDP9CyflzSdhRKX2Y4b7sfhGvEQXML8Oyb225Eo8HBQZLrGv
+	 fF59HodEcsFaixDH0QGxbiLn5AyNIbsmQIVqdt4tbsYGh3y7rZE3St4QCZnqmjFLzHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,25 +23,29 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F131606A334;
-	Tue, 22 Dec 2026 07:02:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F131606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7618D606A333;
+	Tue, 22 Dec 2026 07:05:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7618D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 1EACF68D7F; Tue, 22 Dec 2026 08:02:34 +0100 (CET)
-Date: Tue, 22 Dec 2026 08:02:33 +0100
+	id 0B54868D1C; Tue, 22 Dec 2026 08:05:54 +0100 (CET)
+Date: Tue, 22 Dec 2026 08:05:53 +0100
 From: Christoph Hellwig <hch@lst.de>
-To: Mike Snitzer <snitzer@kernel.org>
-Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
-	linux-mm@kvack.org, Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	linux-nfs@vger.kernel.org
-Subject: Re: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip
- redundant DONTCACHE kicks
-Message-ID: <20261222070233.GA7845@lst.de>
-References: <20261208040551.94273-1-snitzer@kernel.org> <aybV-VcjXdxKfNNf@kernel.org>
+To: ernest.borowski.git@proton.me
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+	Baolin Liu <liubaolin12138@163.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v13 02/22] iomap: add a helper to mark a range of a
+ folio dirty
+Message-ID: <20261222070553.GC7845@lst.de>
+References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me> <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,12 +57,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aybV-VcjXdxKfNNf@kernel.org>
+In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Sat, Dec 19, 2026 at 02:07:37PM -0500, Mike Snitzer wrote:
-> Can a maintainer please pick these fixes up for the 7.5 merge?
-
-Only 1 and 2 qualify as fixes, the rest is still as controversial
-as ever.
+Sashiko had a comment about PG_reclaim.  This is not my area, but if
+you disagree with it, please get that disagreement confirmed by the
+MM reclaim folks.
 
