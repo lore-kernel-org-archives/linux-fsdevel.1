@@ -1,63 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926233;
-	b=Hd8Hj9uymbYqaeqKCm4dzSUHP+gEWyT24WnYFj53aeOmicvrG1wbHTrJTXhzbe/2i7Fs
-	 K/jLSse1JjIECn6iPdBsfajiyw6ICp4SMbs0PHy2OHpN2UkEAtnCtuywvc3qRYo8dz343
-	 DCMOZPb7H8C0Xa6p6FQzb33/Es9QUTjE8dKGdbh2spfw84/PRirIDsxotsCdJ9TAJFoU2
-	 yUZA1+YRbYExmzl8mMwp41giVbocftO0F5TZIoVVOHY3OdAREp8IxKD8DRS/NhZUjUN1d
-	 +Ee9EFnvkLSN9NiCUsrLO4KHGAZf65zblVeuRsoFIW7K9SRocTc+rgdCvsxuhmDXBVw==
+	t=1797926238;
+	b=EzdWFWKbytG125qTTV3RZf9AihR/araBFKCtRSeJRmjowG31V0ioWwfxMQG1kWSVpXdb
+	 Zd9KTW2MMDaEQlVsPJa1mTrqlAopMGfDw8nS+Aemh+nk/oN5Fg25YZjrbbcohJv3ftnqy
+	 Bo06+khTRh9oQ67k5uqsUligvNFHNfMbo0ko4bMpAgYLS4qBjnz7qgnZM2vree/us5bW2
+	 QZ1TgI97tVNt95TQTNUJhMA24Fb5TcZPER7n42vpA8+7aK2wyKtztOkEyUWdiKIO9Y+UJ
+	 wc1RqtrSEgR0rJPnyH1NQvPl6T+nbrnnAKWTt+u4aI0OVFKE8y3RF6/RaflF1r9/lRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926233;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6h0ezNrTSp3Cy+DdZMJTOvtH8nhlP7NuWw2/vuxgDUg=;
-	b=lJMcx1RCKhfMrQtrbxNy+QyPiTh2qXtiDIbPWfiWAuH+FtThCM+8VE8bV6p+VSq7WYmA
-	 LkVobfLoYgOqxPiMnhH+GC3S+uF2qqRDC5GNFtS0+3ktJ0QTpDi3tpKyc4AMg4RVF6SCn
-	 ehfKCiEXHWh/7hbsa2+aXtZI7CIssy9+Dj9WwGHxs9jpee/wSZHaT6N0TD6cBI+vFMwZc
-	 k/5HnxDKAxmENlIm5F+Ll0Ni4L+YuhSK+uD8lfESc76ZEovoMXSky/iAJHxVzbs5BsMW2
-	 BuEEQroJUo6QDmH5sw2iLLis9/eyKZkrKjaRbZcpuyX69WtHYnzZGNe1ZsSr/YSfuDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926238;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=;
+	b=ikElfD9//bKAjRF8Jf99QbsJZbp9IoNF8z28fMxrWHn+scj2TdIK+/BF+ADsAxGxMdOW
+	 MSkBRYRzJPyfTNdxmv6N0WrNf0/8JcQMRu1pgQohuzYed3CSmlXo5mG3qXgIkjwZ3I6jj
+	 a1u7+tl8MqbhvngJuDrNBhhQFfHvoRgyFpV+tPxYSlSpE+N/xUsBE7BVQkFERPPM97gp2
+	 vIjujK39OYRAYD1BSS8sfMcZhEwx/a1tdoMmj6y327JnxfF9mzUkFFlpDIWbHos7LUP+u
+	 tMCC3HTSw6vhPnN8CPGULMMT4zq9czjNi1PpmJvFYXr5m93iJTqH3h4Dt3VMDdUgJCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=TmYQAk2q;
-	arc=none smtp.remote-ip=93.77.172.66
-Received: from forward102e.mail.yandex.net (forward102e.mail.yandex.net [93.77.172.66])
+	dmarc=pass header.from=JohnEricson.me;
+	spf=pass smtp.mailfrom=JohnEricson.me;
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b="Z8RsIu/M";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB72606A31A
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 07:57:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB72606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906BE606A33E
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 07:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 906BE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=TmYQAk2q
-Received: from mail-nwsmtp-smtp-production-main-59 (mail-nwsmtp-smtp-production-main-59.yp-c.yandex.net)
-	by forward102e.mail.yandex.net (postfix) with ESMTPS id D8CF480170;
-	Tue, 22 Dec 2026 10:57:00 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-59 with ESMTPSA id vuZo60uem4Y0-7Xq9K5qf;
-	Tue, 22 Dec 2026 10:56:59 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797926220; bh=6h0ezNrTSp3Cy+DdZMJTOvtH8nhlP7NuWw2/vuxgDUg=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=TmYQAk2qaA9BtXCypaOcDGsJH1YDRX/ZOiM6dA/2THGERWC+vGq+dpueKgb4WI9pV
-	 QPyr1oh4XU7RP0v8xDJwhi3jzSx9Bwqu1cG44rUN7BF682CMv4lm+/bV3zybfvAFHO
-	 GaHwJ3RjxhLd6kOmz6niJlBnLc2GtrEGjBwyqEVI=
-Authentication-Results: mail-nwsmtp-smtp-production-main-59; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Yi Liu <yi.l.liu@intel.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	lvc-project@linuxtesting.org,
-	Dmitry Antipov <dmantipov@yandex.ru>
-Subject: [PATCH] idr: fix memory leak in ida_alloc_range()
-Date: Tue, 22 Dec 2026 10:56:15 +0300
-Message-ID: <20261222075615.686734-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Z8RsIu/M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 066927A01A2
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 02:57:17 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 02:57:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm3; t=1797926230; x=
+	1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=; b=Z
+	8RsIu/MguyCokXvcROiLxhpXEjiMjo79mxUl+M1eEgFlW0cf9TKbyjV2S47G7Wz1
+	Q/K/K9RclIMVK9X6cB2C5zjCseXyp8SoPymGqdXLA5t/29ErRY53pQXRl+1Ixunk
+	5GBxu8Kk8pG/w3ZUKjtaXnTtOYv3TxLt+1u3wza/iAxZOaBAufIGx1Fkl/2YkqXt
+	GDT4+Ey0DaQER6dtRq2GSogVvF3b5txorsOdBCuWSsgkyzuZR5302vfkKBSRwa6b
+	46E4QLOdwHmeEod36vEpHaIojrghIKBJm7lwM+QZv1TqMPoFkD5J0spns9XLrJ0j
+	U2byh3cEUY/WqJKO1Ln0g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797926230; x=1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4f
+	p2lNk1kKQPW6vfk=; b=Enyzi2t6ZgfR7bEfHSn55luj8etYCG5k/CSfDc1gI6NR
+	bXRp6QLjXLnlKjQL7XQu1nwzGegv7t7yw97HPdPc0+ZJXATo4YIN6WC5cq1rj9Fs
+	LEq62bDyB0Ue7mxwqeJwltY+I61bAl83lB0m7uvkLkj1nGUnrVluERZVSnqJxQmz
+	ZInvlPihKJ/SWQvJv/Ue13dbaFliOrlo6wnVdxEC7hhIkE93IqVsI9W08jyPuInJ
+	2Ecf3rVz3G0KOI0K4hM0Wz01XAa/1aBySAtGoHZtLcCZNzEb/QzbnryNyvj4BoJ1
+	34BnHL635rE2sFqlnXz3gI3hNgM/CAmldSa0AnjU7Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=johnericson.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797926230; d=johnericson.me;
+	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:RC5ol3zORvj2UERhgE/KMn2WjtGXaZZ4kY3LUsoVMIlCTxX
+	WD7N92MVfPVPk5Zfuu3Ehz7TBad2F2T9CeCVd/3vbkM5r/hw10uk/f604BS5ZmOP
+	ypWh5eLQPMRYk0Fgf/Bx/ahC1jSab5LLeiPdmt3hASiirISwD/c1/Xe8Jb0Vmyfe
+	cZA6sbsJIN+83QBr0x5G0FDgam1h+qaUn8gz9rpBT13Lwbt1LPmC/pRmeuCPvZ9W
+	jkXQUbwfx64UOQkaIH7e5YE+nrxLsDHr1q/jwrhH2VTQZXW5JoaQ+O0y0fFB10et
+	7XAJeqIVNvYEMg0G8gmj48aIDHCjLW8r4cunTwA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:z+reiCj3hcDqP2T4jbxVKDleYsCpdLXyYy59xXr5rsA=:4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+X-ME-Sender: <xms:VS0qazS6NfjA7qPHcYhDjXrNYiKCqCNzLxU5m0mwjZsbB5INFthtQQ>
+    <xme:VS0qa7llO1jeZg-ZOB4nAKvSCufVddjPaZHRmjfTbrXwHu3zc5RgKoRwlFu3S_fFC
+    p9O6LeR5uCw10eIl5uVTMyGcX6les4J-OIiK7PN_wG2M-E47pIpGKb2>
+X-ME-Received: <xmr:VS0qaxwcyAAQoIdNmPGBhvH4TVs0r5oyCpiLgeJRgqHNMyi73Sq6rtR1FJzH>
+X-ME-Proxy-Cause: dmFkZTGHRpqnx6HijZ6DswqfX+jaVAvrhlR/Op49GetiNTItU9jt6+M2OZowgBhohYV4Wf
+    wScf3MGQA7BHL/DJPGr23QMJF+VfyQF5Yjg3TpaAnZFCqXYceNpbVVeEQ73/7weu79yY2C
+    VK1Pdsw8NhGIh57oHzz2X4wivy0GPH1d3vN0cOeDEzIzmo05cTeRFj7EpQUqeZiBrI0ghK
+    dWML9HT90uxUvaAwS5zwYdXAktnULmivF4fRaiHll9M/EEzrfaugnohLHkNhIP89USfyfF
+    0vpsi5kcXfF6A1/WLxEmqiY7ioOnNSrzcYquRwrFIXQeaN3jdoutQEAnaHytsZ6wuH32ac
+    yVLwYGY9JPMdHVmjc3aFYIvm+k2YcvXORqRxrKiS1mCkXYUJNYE4VLgHE6p4H9CMA1btRq
+    BxM2Yxl6jPDehcAUtsDKIRyjT44/ZJcgiGeJFx8niRgiBT1zaAcVQcRJ1IbGMRL6o2npiF
+    zUyRnhNOLhSkkt/k+W9m6NC4gfoNk/Vn40iUdTao+MrtX/UclKRd2Ex8TMRJPmLVSfx+EW
+    INe5yZFLtQy0gfDQnSMfyM0Uy8heQrsNt/V+1BC0NfYOj652+VDJOataH/PnzfemQExSpI
+    VTCYAlIfI6e2umEi4jiXsA0lS4aoBeOFj86kAa1cuz+UtblyMfUlY6A7oeiA
+X-ME-Proxy: <xmx:VS0qa13rRmgfkK4f0z_DZE1bYkLGrjOwTcH6GHKGF5ClfJEVHjjdGQ>
+    <xmx:VS0qawxIFN2qj1ibDHJzYNVXuhihBXTHmOqY9OIss26LbTCv1CmkSA>
+    <xmx:VS0qa2LdW5CjEXKZLXFXPoULbeVQj-2fKjIOeGisYjQaKOGVD7kUPg>
+    <xmx:VS0qa2-LGx2cJ1-Kc__oi20QsOi-9ElQ-_aq1jF3nGoBVf5Y72v8Aw>
+    <xmx:Vi0qa4aoIn0rIAXdy5BvBrBTYRc5Abbduawh8fPhHM_Md_ksjMztDV2m>
+Feedback-ID: ieb4144f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 02:57:09 -0500 (EST)
+From: John Ericson <mail@JohnEricson.me>
+Subject: [PATCH RFC 0/4] Null mount namespaces
+Date: Tue, 22 Dec 2026 02:56:48 -0500
+Message-Id: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,61 +119,167 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKziGCvgg/wKh6SdKsr7bZkm
+ 1Io/btRjzMws4FxEjZoqg0SL2IyagF3qCC+vD4ZpS0MVNPJERFq7nscxqwzqh/YJh8Z247CmVw
+ 4esdQ0ilxJ+tve4fb9QKPv7Qc3hzn7xD2/QNhVoLxfQAAAA==
+X-Change-ID: 20261222-null-mount-namespace-df2b921b4a1e
+To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Alexander Aring <alex.aring@gmail.com>
+Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
+ "H. Peter Anvin" <hpa@zytor.com>, 
+ David Laight <david.laight.linux@gmail.com>, Li Chen <me@linux.beauty>, 
+ Farid Zakaria <farid.m.zakaria@gmail.com>, 
+ Sergei Zimmerman <sergei@zimmerman.foo>, Alejandro Colomar <alx@kernel.org>, 
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
+ John Ericson <mail@JohnEricson.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=6464;
+ i=mail@JohnEricson.me; h=from:subject:message-id;
+ bh=4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
+ cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QKUQnU9FHJseecQuctBGpk8dEWkrXAlN29XMtGMajonJMfRNYu8x26gFJJHqhqQH2imu0inoLyW
+ CWc1b/oYvQQI=
+X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
+ fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-Local fuzzing of 6.12.120 has reported the following memory leak:
+In [1] I proposed the general idea of "null namespaces", including some
+preliminary code. The feedback was that I should start with one
+namespace at a time. Now I am returning with the first such null
+namespace.
 
-unreferenced object 0xffff888110631400 (size 128):
-  comm "syz.0.17", pid 10383, jiffies 4294958067
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc f1da05aa):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:43 [inline]
-    slab_post_alloc_hook mm/slub.c:4186 [inline]
-    slab_alloc_node mm/slub.c:4231 [inline]
-    __kmalloc_cache_noprof+0x16a/0x2d0 mm/slub.c:4392
-    kmalloc_noprof include/linux/slab.h:916 [inline]
-    kzalloc_noprof include/linux/slab.h:1151 [inline]
-    ida_alloc_range+0x576/0x700 lib/idr.c:447
-    hci_conn_hash_alloc_unset net/bluetooth/hci_conn.c:939 [inline]
-    hci_conn_add_unset net/bluetooth/hci_conn.c:1089 [inline]
-    hci_connect_acl+0x1ef/0x480 net/bluetooth/hci_conn.c:1679
-    hci_connect_sco+0x43/0xc10 net/bluetooth/hci_conn.c:1741
-    sco_connect net/bluetooth/sco.c:279 [inline]
-    sco_sock_connect+0x308/0xfe0 net/bluetooth/sco.c:640
-    __sys_connect_file net/socket.c:2054 [inline]
-    __sys_connect+0x254/0x320 net/socket.c:2073
-    __do_sys_connect net/socket.c:2079 [inline]
-    __se_sys_connect net/socket.c:2076 [inline]
-    __x64_sys_connect+0x7a/0x90 net/socket.c:2076
-    do_syscall_x64 arch/x86/entry/common.c:47 [inline]
-    do_syscall_64+0xbe/0x1a0 arch/x86/entry/common.c:78
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Also in that thread, I realized that before we should land any null
+mount namespace change, there would need to be some notion of null root
+and current working directories. I initially had something different in
+mind, but where that ended up was failfs [2], which is now landed.
+That's great; it suffices for this task, so now we can get back to null
+mount namespaces themselves.
 
-This leak occurs when kmem_cache_alloc_lru() called from xas_alloc()
-returns NULL. Propagating this error to ida_alloc_range(), call to
-'xas_nomem(&xas, gfp)' returns true and retrying causes an allocation
-of a new bitmap, blindly overwriting an existing one. Fix this leak
-by just reusing the latter during retry.
+The code changes are pretty simple, and I will also immediately reply (b4
+I guess cannot send them together) with a man page change. The man page
+change might even be best to review first, as it lays out a "spec" for
+the code changes to implement.
 
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Usage is like this:
+
+    prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); /* if lacking CAP_SYS_CHROOT */
+    setns(FD_NULL_NS, CLONE_NEWNS);
+    /* root and current working directories are now failfs */
+    /* no mount commands work, there is no ambient mount tree */
+    /* any other command authorized with the current mount namespace
+    also fails, because there is none */
+
+The original email gives a much fuller description of the null namespace
+idea, but to briefly recap:
+
+To me the purpose of a regular, non-null namespace is not just to
+isolate a process, but to convince it that everything is "normal" ---
+this is most clear perhaps with user namespaces where one process gets
+"root". That is a fine feature, but sometimes there is no need to
+virtualize anything for the process, and only increased isolation is
+needed.
+
+Null namespaces are meant to be for that case. The process is just as
+isolated as being in a namespace --- in some cases more isolated as we
+liberally make operations fail --- but there is no attempt to virtualize
+anything. The process will be quite aware it is in an "abnormal"
+environment where many things do not work.
+
+It is conceptually a lot closer to FreeBSD's Capsicum "capability mode",
+but instead of being a single toggle, it is implemented on a
+per-namespace-type basis and in a somewhat "deeper" way (we don't really
+need to worry about individual syscalls so much, the namespace
+mechanisms already handle that for us).
+
+Concretely, null mount namespaces can be compared to the recently-added
+CLONE_EMPTY_MNTNS. The initial state is somewhat similar, since
+CLONE_EMPTY_MNTNS starts out with nothing but nullfs. But whereas every
+empty mount namespace is its own separate namespace, and usually
+intended to be initialized into something richer, there are not multiple
+null mount namespaces, and there is nothing to mutate into anything
+else. The only way to mount anything from a null mount namespace is to
+leave and enter some other (non-null) mount namespace.
+
+This is a very much reworked version of what I originally linked in [1]
+for null mount namespaces before. The coding was done with an LLM. The
+actual kernel changes are quite small, and so it was easy for me to
+review them though. (The tests however, I have not yet looked at as
+closely. I am happy to review them more, but didn't want to block on
+getting broad feedback on the change itself for that.) All the new tests
+were run booting the kernel with QEMU. The first draft of the man page
+changes was done by the LLM, essentially to document what it thought I
+had done. I then heavily rewrote it, hopefully bringing the man pages
+change back in compliance with that repo's AI policy, and also made sure
+to keep the implementation and man page in sync.
+
+----
+
+A small note for context. I had mentioned in the original thread that I
+want this change for a new process spawning interface. It is far from
+ready to submit, but I have a draft of that in [3], and garbled LLM
+notes in [4] linking to a branch of Nix where process spawning is done
+using the new API. (I am a Nix developer. Our process spawning code is
+quite complex, so it is a good test case for the flexibility of such a
+feature.)
+
+None of that needs to be read by anyone or discussed in this thread (if
+and when I get those commits into a more polished shape, I will submit
+patch series for them), but I am referencing it here anyways just in
+case anyone is curious and wants a sneak peek.
+
+[1]: https://lore.kernel.org/all/a49ce818-f38d-41b0-bbf7-80b8aad998b1@app.fastmail.com/
+[2]: Documentation/filesystems/failfs.rst
+[3]: https://github.com/Ericson2314/linux/commits/spawn-exec-split
+[4]: https://github.com/Ericson2314/linux/blob/meta/PLAN.md
+
+Signed-off-by: John Ericson <mail@JohnEricson.me>
 ---
- lib/idr.c | 1 +
- 1 file changed, 1 insertion(+)
+John Ericson (4):
+      fs/namespace: tolerate tasks with a NULL mount namespace
+      lsm,landlock: add a hook for leaving a namespace without joining another
+      nsproxy: let setns() enter the null mount namespace
+      selftests: add null mount namespace tests
 
-diff --git a/lib/idr.c b/lib/idr.c
-index 69bee5369670..e0af0d4dfd4a 100644
---- a/lib/idr.c
-+++ b/lib/idr.c
-@@ -456,6 +456,7 @@ int ida_alloc_range(struct ida *ida, unsigned int min, unsigned int max,
- 	if (xas_nomem(&xas, gfp)) {
- 		xas.xa_index = min / IDA_BITMAP_BITS;
- 		bit = min % IDA_BITMAP_BITS;
-+		alloc = bitmap;
- 		goto retry;
- 	}
- 	if (bitmap != alloc)
--- 
-2.56.1
+ Documentation/admin-guide/LSM/landlock.rst         |   3 +-
+ Documentation/filesystems/failfs.rst               |  28 +-
+ Documentation/userspace-api/landlock.rst           |   3 +-
+ fs/autofs/dev-ioctl.c                              |   8 +
+ fs/fsopen.c                                        |  14 +
+ fs/namei.c                                         |   7 +
+ fs/namespace.c                                     | 117 +++-
+ fs/pidfs.c                                         |   3 +
+ include/linux/lsm_hook_defs.h                      |   1 +
+ include/linux/mnt_namespace.h                      |   2 +
+ include/linux/security.h                           |   7 +
+ include/uapi/linux/fcntl.h                         |   1 +
+ kernel/nsproxy.c                                   |  51 +-
+ security/landlock/ns.c                             |  34 +-
+ security/security.c                                |  16 +
+ tools/testing/selftests/Makefile                   |   1 +
+ .../selftests/filesystems/null_mntns/.gitignore    |   2 +
+ .../selftests/filesystems/null_mntns/Makefile      |   5 +
+ .../filesystems/null_mntns/null_mntns_test.c       | 719 +++++++++++++++++++++
+ tools/testing/selftests/landlock/ns_test.c         |  73 +++
+ 20 files changed, 1075 insertions(+), 20 deletions(-)
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-null-mount-namespace-df2b921b4a1e
+
+Best regards,
+--  
+John Ericson <John.Ericson@Obsidian.Systems>
 
