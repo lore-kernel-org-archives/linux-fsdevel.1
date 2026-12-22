@@ -1,67 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919520;
-	b=TTdd9Oo4O1iYZgxh23grgGIUSckFQVXF1u412HKJudw2iX//EQz2qKpAdzBOdeAjz8h1
-	 PxsO5LSdyHy5NZVrxB6Yg9ShgAG66OcI7oLWLBFZFlqqJduFMPIRRDCCJ/4WiUvsGbVL7
-	 Uk9IHWcuIKzc3GR0kUjtzxk0J8DjrIBFjnq3HM9CTZbDqr9jjtIWhnXH/nfJ1GDfgABLk
-	 jAzzwPfHe/ssIybnj1Em3MHTGY553fgDEXA4ZnJg1PoDKZz2w+xrQNY/RmKX5zs6sbyhV
-	 4ySgQnqtbB9kv0DS49/Ao6A7Lahw1Sc1Ihm4U88Ccj94S4cf44yIaNgYE3hFFxZXj5g==
+	t=1797920826;
+	b=FBgaA71DE4gIkjt2agEXe1BmuLQLS/PLv2cSwhtryjhq+18D1aJZ0HxiHzO8KnanrZan
+	 KhAU5V1xCFcKqmaWkBJPRUEidzaIFHz0Q9Mh7GqT5UUV6/D2RZAl4HE8kvP+/gi7XrLPs
+	 hQcEJXUhxe8tVtzqF3SUXOZl93Qk/JmVCUER+hzlWeokZwFJQ1Gah4/iu6Mhcb6ELvIwv
+	 7+2ogrqohRqczkrcvKzVnkqAvIAJdoNuYyDhaHO90t1Kg6G4XZW8HxM+18Mwyj0VWZRPU
+	 LBnVv3AhMvZOjg6MYA5Ij9eV3oowogGa2ipW7n6Pz5kvt/55CqO3MJox0B8404icRnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919520;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GWSAWf5+wBwwQs1Nq5ivMxey0pRU4n8i04u93YIyg+U=;
-	b=ncIxYOPAfZg9GQZWjUZuToxqrOpUb7TmuAkClapC6IuqdoOXsoG+qLGr5BPNWyYMZUJk
-	 xdv04ZaRNinVpkiyUpN9nm8p74Kvp6LKqkMzDO4t4WXDBJZQ0FO2bVlavITCnksP55Fa1
-	 uV8l8FdcJVBzmjqgBfylrSbXCjTqIP7zRV9S0c88P7pOhSdPaAqt++ExX8vkDPEU0ubY6
-	 0T8B4HJ4O29MQzj0RQ+r9VMgNIN3FXnmv7frdjk3vq0PqOmuLi87++TJa5t6A6447uomA
-	 +XcTWyWXGNb8MeH/1nDRxyW+P4IDBOKiYzDLgjrZoyviBDaI48DkdA/Q1xpjyYSMD1Q==
+	bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
+	b=E1sc+M35y4MekW8jXa7HbQxYl4s2MUNjV8Y4nW9Z6IJXIOonJ3hhwdwC1uB1onZ/dor4
+	 7Jz1wTX68lDoWXRiTjiVPoTvwECF0hG4Fgqekqr10ku+P6gEqiPtG96eEGtKbfC92pqSW
+	 6+Yvx0JfX0nIXca4cDDutHAJb0sc97y1o9/Irowr9DEsyiiqlp/ffsorjhkPaYv4BPL39
+	 D7AVAM7/YH7BDwtllDngAZMZMO47fhLD8bKEBb8J2pn+EYpKGcc0zKaHweBfzyKbWP83n
+	 v+DZJUX9qTo+tfgaP//C1foYdctoEz3L8oaXAkIjAw0GMMXMkHlu2ZzMeDFMHvVrmRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4ibNR4k;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827DD606A334
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 06:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827DD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: a4849262fdcd11f19a56ed5b684f684d-20261222
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:2eb75eaf-b1cd-4f81-bc48-e0658eec5ab3,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:db978aeb6d82f0504a6fee7b18999934,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
-	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
-	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a4849262fdcd11f19a56ed5b684f684d-20261222
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1946765214; Tue, 22 Dec 2026 14:05:09 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH v13 0/6] ntfs: synchronize the in-memory size handling
-Date: Tue, 22 Dec 2026 14:04:58 +0800
-Message-Id: <20261222060504.1385651-1-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE0E606A333
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 06:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE0E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4ibNR4k
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso3514605ad.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:27:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797920826; x=1798525626; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
+        b=D4ibNR4k9Ut011dAhpkAhZZXDqCwV2U+3ya2uPg5nNCBmRLOoKA2xbiQVnH6excFLG
+         azx3OSxDoLsIiS8aoNc7HRI6YWGMWhH3BIAoQbHvj6L1LongzoW9Svgj8BXRpj6MwPdW
+         eL3iyVSJei4x78h4soWh1hEnGzc03oAMMtAYtTvifx7bM51uHHx81i5vTa49R77UXDiO
+         xLWLeKoL/XgXP7D8YtawW2RKldvomUr9VgK8qX+V+alCXYMKtgQpF5e+RjPSoRo8Y8sa
+         XIW2dVZJSp0WWOxrp4sSute8PeJOZK7dWmI+ZWXr/1hOkiEr8Ii62kqLQdJvuGvFlrmx
+         gFrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797920826; x=1798525626;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
+        b=tS6nxfP53rmFcCA+lXeUaQKZxNqbb5r1LQg3sT5pB+hlzcniWDmZcEKZCQK2GeY17x
+         GSKCr/KHW2Oe3+dNhTBJPxe0YJgywUsyZaTktPE8PuXXuRBWm2V78+srO/SYy+90Dwz8
+         H/r0jDFl1IReXJS8b2r5HYjOtuXObHpNLjIlZ5Nqm4o18CHzLnA+AFbDb7ForKQTiHf3
+         qsxX9EcfKqBlY5uaFwEWX4kTY+vkCSYOp+4KlJAWLltGvWpRo54u13ZhLq9vGqCD9o5Q
+         xSdbBTQnHEltpDoD7YKRoNQw4extFyCmIow9L0wFU4D/QOJu3YJPDtgt5oWy2CKX5n01
+         IbWA==
+X-Gm-Message-State: AB4q+uFxhrc4jzAOzhXq8spxSFIjItvoRSGQdQ2jVhX1nW6Hh4DzHeH0
+	hePhtzJjLqSdH+MtYMy8WrmfDpcpjSu1NvTBm0JCkev8faBsYSldm+yldKGRXn2W
+X-Gm-Gg: AZFdTZe+kfZPVr7hk0dzrfEZvTg/7wtdCyYlgek7/psgYpob2iWkMoHMc6Q0Dvdg1ks
+	isErNYEnVduixFmYfIJkVeiRf1tkIJZzCDKmXjCt9ztDViNLYQPsVVJCoIhoT9t8/ECZh9bLjkX
+	CKxHf1GZLO1ApeIWvO5YakPN9F7BoxjT/l+zdrELBf9JngVCVUrXUj3BmPwAVscY0bCEkQxN54c
+	vFzipTWZU1uzopdrghAujYj4LgE0EYRe/RZcwr0tLFN6kTamov+buE7br+m/FXbyDZrBdAF3m3F
+	8kH2dRtZlYwTHiUVNLDaUT3yFnXk+cWvN0Qdi3UXRRruGIQmBbDZpGWlq+bZnduPUkklWKUjlzv
+	7REifMnkmxUfvf+1qt76niEVGcUp/v5MH2jTFFjooVnFMm0GhNuHh0SH2UlCM5nq80R/zxuUFMr
+	PlyF2xeyZpAPWedqXp0gTn7/5ULrsLPAtAF1sHdH7Lf7esjfHkBL7Z38b6bUdeIG5sUm3JGte+7
+	PVvCFi0QPtaz8gzZ1TXRKtUPfwEYqQWCzK2ZsiLdODnPXs9yV9CxCV3O2m08WJB7bKnhrrRdO9Y
+	/eo5armojUZSCMDzvcfEMjF8UNuiK9Z0QWMRo5jZln46S/XXb7go9UD14OE1YZNxMbfrtJHaEXu
+	jcUqV4TGClwn5o5Nc5+1lFI5jPXmQSQ9pv4/t
+X-Received: by 2002:a17:902:dacd:b0:2ef:fcd8:df75 with SMTP id d9443c01a7336-2f772328222mr10037645ad.36.1797920825742;
+        Mon, 21 Dec 2026 22:27:05 -0800 (PST)
+Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246287a43sm7388861b3a.43.2026.12.21.22.27.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 22:27:05 -0800 (PST)
+From: Ng Tian Xun <luckilystar08@gmail.com>
+To: linux-fsdevel@vger.kernel.org
+Cc: brauner@kernel.org,
+	axboe@kernel.dk,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Ng Tian Xun <tianxun.ng@bytedance.com>
+Subject: Re: [PATCH] eventfd: Preserve batched vectored writes
+Date: Tue, 22 Dec 2026 14:26:54 +0800
+Message-ID: <20261222062654.30408-1-luckilystar08@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222033709.28786-1-luckilystar08@gmail.com>
+References: <20261222033709.28786-1-luckilystar08@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -73,104 +104,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The in-memory size fields of an ntfs inode - data_size,
-initialized_size, allocated_size and the compressed size - are meant to
-be protected by size_lock, but the iomap readers and the runtime
-writers reach them without the lock in several paths, and the mmap
-write fault path extends initialized_size without the MFT record lock
-every other caller of ntfs_attr_set_initialized_size() holds.
+I retested v1 on x86-64 KVM and arm64 HVF with CONFIG_IO_URING enabled.
+I compared stock 64d0b2eb8742, the same tree with only the eventfd
+write_iter conversion reverted, and that stock tree with v1 applied.
 
-The first patch fixes a bug found while auditing those paths: a failed
-write leaves the attribute extended. The next four close the races: the
-iomap paths take a coherent snapshot of initialized_size, the writers
-publish the sizes under size_lock, the fault path is serialized with the
-MFT record lock, and the mmap prepare path reads initialized_size under
-the size lock. The last patch extracts the size trim that the two
-write-path rollbacks share, without changing behaviour.
+For two 8-byte values (2 and 3), both architectures gave the same
+result. Each pair below is (bytes written or error, counter):
 
-This series is based on ntfs-next.
+                          Stock        Revert       v1
+  writev()                (-EINVAL, 0) (16, 5)      (16, 5)
+  IORING_OP_WRITEV        (-EINVAL, 0) (16, 5)      (16, 5)
+  IORING_OP_WRITEV_FIXED  (-EINVAL, 0) (-EINVAL, 0) (-EINVAL, 0)
 
-Tested on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs: no
-lockdep or BUG reports, and no data lost on re-read after dropping the
-page cache, with and without fault injection. The rollback was also
-driven with the attribute lookup failed on purpose, and gives up on the
-trim when the page cache of the attribute is still busy. Compile-tested
-on x86_64 and um with W=1.
+So v1 restores the old batching behavior for ordinary writes. The
+registered-vector batch rejection is unchanged. A single 8-byte
+value split across iovecs or crossing a 4 KiB page boundary still
+works with WRITEV_FIXED on stock and v1. An empty registered iovec
+returns -EFAULT during import on all three kernels.
 
-Changes in v13:
+All 148 expected outcomes matched on each of 10 boots: one stock,
+one revert, and three v1 boots per architecture. All six v1 boots
+also passed 11/11 eventfd kselftests and 13/13 supplemental syscall
+checks. The matrix covered short and malformed tails, empty and
+split segments, reserved values, counter saturation, RWF_NOWAIT on
+a blocking fd, and both normal and forced-async ring submissions.
 
-- 1/6: drop the page cache at or past the size to keep before freeing the
-  clusters, so a folio filled before the shrink is not read back once its
-  clusters have been handed to someone else, and let i_size follow
-  data_size when the rollback gives up on a named stream.
+io_vec_fill_bvec() can split a user iovec at a page boundary, so
+applying the same segment-length rule to ITER_BVEC would make the
+result depend on buffer placement. I'd keep this fix scoped to
+restoring the old behavior and leave registered-buffer batching
+unchanged. Does that scope make sense?
 
-Changes in v12:
-
-- 1/6: gate the trim on the page cache.  Writeback maps a range under
-  mrec_lock but submits the bio after releasing it, so a cluster the trim
-  frees can be under I/O when the drain returns.  Take the record lock
-  first, and skip the trim when filemap_range_has_writeback() finds a
-  dirty, locked or writeback folio at or past the size to keep.  Shorten
-  the comment to match.  (sashiko)
-
-- 2/6: init the two initialized_size snapshots to zero.  Both are
-  assigned on every path that reads them, but gcc cannot see it through
-  container_of() and warns under W=2.  (sashiko)
-
-- 3/6 to 6/6: no change, patch-id verified against v11.
-
-Changes in v11:
-
-- 1/6: no code change.  Correct the locking rationale: the rollback is
-  entered with the attribute inode's mrec_lock released, and callers such
-  as ntfs_setxattr() do hold the base inode's record lock across the
-  write, which writeback of an internal attribute does not take, while
-  the resident read and write paths, which do take it with a folio
-  locked, cannot be on this attribute while it stays non-resident under
-  that lock.
-
-- 3/6: ntfs_enlarge_attribute() dropped the second read of
-  initialized_size and the test on it.  The grow in between moves
-  allocated_size and data_size only, and the record lock the caller
-  holds across the call excludes the other writers, so the test could
-  not have been false.  (Baolin Liu)
-
-- Rebased onto the current ntfs-next tip, three commits in, one of them
-  rewriting the synchronous attribute write next to the code added here.
-  No other change.
-
-Changes in v10:
-
-- 1/6: fix the reason given in the locking comment.  It is the writeback
-  path that locks a folio before ni->mrec_lock; the resident readers are
-  not an example on a path already limited to non-resident attributes.
-
-- 2/6: take the snapshot of initialized_size only when the head-cluster
-  condition reads it, so that an aligned write, which is the common case,
-  does not take size_lock twice back to back.  Both write paths had the
-  same redundant acquisition.
-
-
-Hongling Zeng (6):
-  ntfs: roll back the size update when the attribute lookup fails
-  ntfs: read initialized_size under size_lock in the iomap paths
-  ntfs: update the in-memory sizes under the size lock
-  ntfs: serialize the mmap write fault initialized size update
-  ntfs: read initialized_size under size_lock in the mmap prepare path
-  ntfs: share the size trim between the write path rollbacks
-
- fs/ntfs/aops.c   |  13 +++-
- fs/ntfs/attrib.c | 108 +++++++++++++++++++++++++++------
- fs/ntfs/attrib.h |   3 +-
- fs/ntfs/ea.c     |   3 +
- fs/ntfs/file.c   |  32 +++++-----
- fs/ntfs/index.c  |   5 ++
- fs/ntfs/inode.c  | 154 +++++++++++++++++++++++++++++++++++++++++------
- fs/ntfs/iomap.c  | 118 +++++++++++++++++++++++++++---------
- 8 files changed, 351 insertions(+), 85 deletions(-)
-
-
-base-commit: 2b1076d090983d56320f6054f2b6c2141997429a
--- 
-2.25.1
-
+Thanks,
+Tian Xun
