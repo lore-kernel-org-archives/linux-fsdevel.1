@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957764;
-	b=X+veTefNh7yTS064f7tYOW7pAjQxNEhg8/ZueDZ4Aw9XxnZwFp0nUmdFQnAK41R6EJiE
-	 oBS/mV89RXBX6Y76MEz1k16zRxLEz7HbmPLqJl0FHT/T3awACEJ5AKtajYT6sQvk5p4ih
-	 SEA6fuYF86kDHfH1kOhAWZ1mu2uXNC8kYtQCgggas3dc5X80nE8buTs+95Xq+hdMJc2Ld
-	 y0lpCVfk+6NaU6slvFEi498Gz00QTI8Q6YP+8XTC0mx4e9OfLaCznZO9sE509qd5D4Usb
-	 aw+wG+jcjzb86zvJwym/TkYoA7PiVkNy/0+zQCXtYKlP/Ods0/T7QQoQopbfGQK2eDg==
+	t=1797957765;
+	b=vqAvSBHCFW8xILY9Mb96JdMaHOPaWrHXpIW2QaA8T5wALvrBHR/rcJJGKshySy/PQ5iU
+	 32y9+TSA0RXKNazKOcP12VtUDS27HVDswMcrUJMMNww9ED8YFyN1PyAOFGCMctKyi6LJx
+	 +qR6ohVL7r7WdwywZYaSJJ1I3AOLl2ngzeEq871EEW1ny0AS7dd/0egnn4pONwNvWJGIb
+	 /namlIjMFwJ8uy/w+NQFuzYpdBRP76s6y1DPMIB0ssqlCAcUZ6QDyDhd+DJ7+RA+IPo21
+	 IecCnqcq2sfnNZwUkLfQNErHo3Fjtl6CDci5ncAAFc4BvWhp/Jg5ySaAR8FO34fDh8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957765;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:To:Cc:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Oj42x3NNfkCsf0vkeuBakZOzm7z8Lw5m4GbHLb49NoU=;
-	b=bORtK3rX1DEu0UL1FT2gYT1dFNt48MLRAnQRAvHR+zyRtcG3CRBNSeTYjIwBKylM1NWF
-	 S0pP0xQ/DFCf3F4ts/Y/lyJwK2Ej3kN+rQeOSPhIXNg3CZkwoawUbwL2kVK6VtuTGY12V
-	 wLTRpUDuOUQx+tHa5eGOZxIGgTa94XuTpBXUzKTtccsNIlMTX5mb+Cm/Ae+0jTAL8IkrP
-	 iJ7ztTS8GpuByeQjwL9YbWtkrNbn1TxscWLfljIMLnsD87TTaRnMdsmJVg/sY6gVstnNZ
-	 4X11EKF18hmXioKD5l7bVLwnP5e/OCrR40ibkBWc66l0EDTJeeD48UnVEzNRo/Hrecw==
+	bh=RXc/zqeVT0MYBDmJs+EFAlCXuguEOgmLjl8/Q+GxFMM=;
+	b=W0KL2XuxDIazJ/W7V6STEdPTPda4e5Fgh+W2/VhdJT+OtGy4fznqJumQNH4dKBVDj8iO
+	 xzA0jPF3zSx5lIox5RkSurjPbztESx3Qei1lFBd0tqoyI0AVHj9KLJ/J5lbJRB9bArT0Z
+	 ACS14FUacpebepgk/rqU2TcTAvGXIR8gQzKOCP3YXwjTyJ5EyJaTP1xcyW9pemiLHUrZN
+	 0WE4vnVZaK/iITVN1dwx4/lJOOZBOcOuBrPnjk4oem3kTUWqU7hahR6+KnnPe2kosuE1y
+	 Xs9yrtfl9rpzWJy+AX6bVvJgG5eRSen22RcO+9ZCLqiQqTM/N6xYPGi05niTA7mCIaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=XavMBCDQ;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=jqqSkUX1;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12321606A31A;
-	Tue, 22 Dec 2026 16:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12321606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B284606A33E;
+	Tue, 22 Dec 2026 16:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B284606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=XavMBCDQ
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=jqqSkUX1
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id E2799C935A; Wed, 23 Dec 2026 01:42:41 +0900 (JST)
+	id B6AE6C9341; Wed, 23 Dec 2026 01:42:37 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797957761;
-	bh=ak6fu+5LkfHdHzSqwx24O3HqadOcrOFmdngZ7gbd9Po=;
+	s=bambi; t=1797957757;
+	bh=vdRtKcGbTNM98lSqZaQTIkQnaf7tWlAUYtgQ1wZCr4k=;
 	h=From:Date:Subject:To:Cc:In-Reply-To:References:From;
-	b=XavMBCDQ7i8oupHrGT2KhzEaVJKf8bB47E4s4IVuOj2NpsIw/wuQrwyEiEwDsQ8hu
-	 Pu0Ty0hN/7sG2noaN/AWtMvG34RbQOfILroR6ocGTKITsAlrYQ/W/M1lk3eoCM/zxd
-	 dEhNXvpX2pjbA71ti9WBYvJOr1jGy7AmSfN+nzEC9zQghFBxYY7n94p1oDfT+lw4WE
-	 DNM1VnelR3N6RrO72yZ4dbTx1tfMFRnL8gLEYfciAxowRdlt9YfQ04nR8i9jtZlmpb
-	 ZQzthTtWKx5KAx+uQWoqYL0hc7E41LwMfFJFA0XtRy1l3PEisUfo+dzWCINxhoWroH
-	 jUuql98oMPABA==
+	b=jqqSkUX1JM5ARoSYLDN3MwbdJRFocar9VEvt9eEJDNQ+NzmhR6t1fkRnY5E39CLFe
+	 GllXASqqau3nWp6rcT2trRy7zUdg+te58w0dv6UJ0sNAO5C+Yl5JmKIJEvo/QDyk8C
+	 KUqC3hyOTkLL1SUMsjpjBaUjg+fAtzXCayXwjUT6D8722baGeO9CJVrpBLnOm4YF6Q
+	 tpi926532uErJ1Mno6C81ezp+1elAN0PJJ3tnvqAoB7ESBtvwnP0fnGhNtRSZxU6/Z
+	 5uGziEwlm/asNs1ax56lP/aGRtLS6lS/k9Eh1B34/2Z8paNNazPEI7QxHRm2WeJJ6V
+	 xY+rxaar1hixg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Wed, 23 Dec 2026 01:32:48 +0900
-Subject: [PATCH v2 3/5] ufs: do not take a filesystem NetBSD has mounted for
- clean
+Date: Wed, 23 Dec 2026 01:32:46 +0900
+Subject: [PATCH v2 1/5] ufs: do not leave the superblock work running at
+ unmount and remount
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
     Christian Brauner <brauner@kernel.org>
 Cc: Jan Kara <jack@suse.cz>,
@@ -53,7 +53,7 @@ Cc: Jan Kara <jack@suse.cz>,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Message-ID: <20261223-ufs-suj-3-v2@snowrabbit.org>
+Message-ID: <20261223-ufs-suj-1-v2@snowrabbit.org>
 In-Reply-To: <20261223-ufs-suj-0-v2@snowrabbit.org>
 References: <20261127-ufs-suj-0-v1@snowrabbit.org>
     <20261223-ufs-suj-0-v2@snowrabbit.org>
@@ -69,35 +69,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NetBSD has fs_clean at 2, FS_WASCLEAN, while a filesystem that was clean
-is mounted read-write, so it is what is left after a crash.  ufs reads
-it as Solaris' "stable" and mounts the filesystem read-write.  Mount it
-read-only, as one with 0.
+ufs_mark_sb_dirty() queues sync_work, which writes fs_time and the
+summary totals to the superblock some seconds later.  ufs_put_super()
+cancels it only after ufs_put_super_internal() has written the
+summaries, without s_lock, so the work can run in the middle of that.
+A remount to read-only does not stop it at all, and the work then
+writes the superblock of a read-only filesystem.
+
+Cancel the work before anything is written at unmount, and run it
+before a remount, as affs does.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: unchanged.
+v2: new.  sashiko pointed out that the work can write the superblock
+after the next patch has written it clean, at unmount and after a remount
+to read-only.
 
- fs/ufs/super.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/ufs/super.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index c79b5e8e8f..fc4e462488 100644
+index ecf422e418..cfc30345a0 100644
 --- a/fs/ufs/super.c
 +++ b/fs/ufs/super.c
-@@ -1140,6 +1140,12 @@ magic_found:
- 			UFSD("fs is clean\n");
- 			break;
- 		case UFS_FSSTABLE:
-+			/* NetBSD's FS_WASCLEAN: mounted, or not unmounted */
-+			if ((flags & UFS_ST_MASK) == UFS_ST_44BSD) {
-+				pr_err("%s(): fs is active\n", __func__);
-+				sb->s_flags |= SB_RDONLY;
-+				break;
-+			}
- 			UFSD("fs is stable\n");
- 			break;
- 		case UFS_FSLOG:
+@@ -711,10 +711,15 @@ static void ufs_put_super(struct super_block *sb)
+ 
+ 	UFSD("ENTER\n");
+ 
++	/*
++	 * The work can still be queued, by evict_inodes() among others.  It
++	 * takes s_lock, which is not held here, and would write the
++	 * superblock under ufs_put_super_internal().
++	 */
++	cancel_delayed_work_sync(&sbi->sync_work);
+ 	/* NULL if a remount to read-only freed the cylinder groups */
+ 	if (sbi->s_ucg)
+ 		ufs_put_super_internal(sb);
+-	cancel_delayed_work_sync(&sbi->sync_work);
+ 
+ 	ubh_brelse_uspi (sbi->s_uspi);
+ 	kfree (sbi->s_uspi);
+@@ -1277,6 +1282,8 @@ static int ufs_reconfigure(struct fs_context *fc)
+ 	unsigned int flags;
+ 
+ 	sync_filesystem(sb);
++	/* Left queued, it would write the superblock after a remount to ro. */
++	flush_delayed_work(&UFS_SB(sb)->sync_work);
+ 	mutex_lock(&UFS_SB(sb)->s_lock);
+ 	uspi = UFS_SB(sb)->s_uspi;
+ 	flags = UFS_SB(sb)->s_flags;
 -- 
 2.54.0 (Apple Git-157)
 
