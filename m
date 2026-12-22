@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912633;
-	b=pVP0QbQLoIZilUwJW1xwR9KnA9wy68PUqbduttSrEVajF2HEsf4s2VpO45dJDtfCvJ7n
-	 h/zdGKav+NFHAcsMHKGAD3p2CDlZJL/ahk/C7VqToz+zBtgkM6z/gNXjtaOUVa4udsFRf
-	 uqo11S957M/B216evLxBucH4PFnaKoEEvModS2JtNOTyY3DT9+HxbYFhYnK2JKJynrMUV
-	 XCzdEXVXL3RALZbR8/aKuG6BLdTzVAINFWPAOKHxHETVC3Tz4I58HXCwOsMMooM1d2P6a
-	 IjQ6ZkaBTFLwa8z6DV2kguiZyZkixKTompnr6MOBmlt/RpHeCnf0MbwEuLQFu8hwCpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=O9bqicNxq91/rI8HPSpyx/t2asy1kb/EduuA36ib4kc=;
-	b=DZRKvcE2rSgRiTBG7Tp9brjUfQlnBVvC+9CGlEIpLnu9EqORFx4v+7hol4mwBUl5Wpgk
-	 McS6dMf22p1WTp0aYKMIVGfq9p2i+jfxMlOZEyvjhJS+Uf2PK9Ia0voJjfKMfwQEs1lRG
-	 zUN8ca8zzgTc2B/xq4j5YFB0/gIqKKGYr3aD9Dlnj7q7zBzzxGnQlTHOV/RvV1Q87sH7G
-	 WASs02I11oHkLwnX6ddVyGwzPXOL8CfjoL44jqKyPOzIcSTHabBWCGz3fDMY27BFldR/t
-	 B5A4h2HcSZaTth9oQMmDBJHeZR+Oq2rYeaUkhTIeZAM0ALHhk70jytm7EyBEUveDODA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=QhDazme1;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797914135;
+	b=dfLyX4eo5/oMTCR5+4zpGdQooV19Yx6Rm1uu1QmSk3pDfb85fzvtGqy08AaPZUYZ8K00
+	 gayxJPu1nMg56356WMegknEbYGeV0GXrWq4igFrjxh72LTmYm7g9TfhbthHX/gijFNaDo
+	 oVm/J9wzEkhBTtllgEPRyvZlAAotfFTNQsEq5Dp6syTn/zDlDNyE35DnDzViHXxbcNlhB
+	 ZsxGCSGvXunOb9ZLxy3usEzmziSSWwItI6Uf7niephFglLuMTJA24RfiL18KXGaVl3KPn
+	 Z6vjWGfRmap3dK6AZ20IMAy+jpOphOd+lVzs8VBfn/OurjR+bPJbsxWyAu3v92jTBBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914135;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:To:Cc:References:Subject:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MFXjn70dtynrUtL2PAdTz4v1QmuF84kcPU3KYMGCei4=;
+	b=GvAXljUrmnBbOpIhmMhNXeitU/YMHx0KgFc6tY3LMPhzjKnhKp675KgFOUbUjO1dnVhn
+	 dx1hKPDWN8EZRzeNkpDGvBQ1zJlfOhavfNY0CktkYkFgwVgSiYXY0vIGAUSj8ax/OJreb
+	 FWWnXFf4OqVxw9NGXkFu10msFBPnlxmVY4FbLKV3Iksxig/eOgkonD9MY8GEX6+jNflFu
+	 ADl1P+xhrKB47OAm5qs3QVdEU80zgmhymjm9551xSu8LFzvW6TsQvqYT51NaJDNrbGuUj
+	 7t3VIttqVzu63eywMEociO66MY5v/CZlupE8UPFJ0Qez6QkdqlPtQ8LfzSnOyA0c+/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HfInnJ1Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.58
+Received: from SY2PR01CU004.outbound.protection.outlook.com (mail-australiaeastazolkn19011058.outbound.protection.outlook.com [52.103.72.58])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82779606A69F
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 04:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82779606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D37606A31A;
+	Tue, 22 Dec 2026 04:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D37606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=QhDazme1
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59f770a06so2574025ad.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 20:10:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797912632; x=1798517432; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=O9bqicNxq91/rI8HPSpyx/t2asy1kb/EduuA36ib4kc=;
-        b=QhDazme1Fxd5dbvi3Nf95tjhZsgdXiPRaJQvTKhWjQEcuzVQTzaoz5zKQBfqFJ8T8r
-         WgttAKN45LsUKsVWQfH4/itEx9DFtPRHdUCKSKrZrmUSQysQOKbfnQjRVerl9aDD5S/+
-         nRYBS8Brk6+gJq0WPg9903xtJE1JuepkF7WLAwZHw9lt4srcPocsFRQW+6NP6hoEMrhp
-         MUWW54k4jANCdJmouC5tyrRYWGr1JD45RIbCKpx/3nZGSz5zm0XvaKzngmezLmYz9vgU
-         PEvQymdVEhHB2G/r1a2vh301R++U/euTo3kiI8Cj6HASWs62wlTbGPSJS7t2K0ieUF66
-         2CBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797912632; x=1798517432;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O9bqicNxq91/rI8HPSpyx/t2asy1kb/EduuA36ib4kc=;
-        b=pj60xR+vM3rDrLHADRakigeDpm6QvUfA5hE7ufdJcS0I3KJec/ZNQyGAZp7QoKCD4C
-         89XaUkslJ6QrwqMKEGlVlQ5YjCXFPHqdM6x2AZBzJVbVmoWQ4GY4E0gdCopf/I/tXVUL
-         UOpB6D/w9qvNag096qaoGBpZ9uWg9P9SeAt7Bw0mq7ChaaApikguUNz7oeV26Vuiv1vx
-         KkK9dx1hoMzss61FbTlQa3ZNY0A4bCsxRaX/xYApBU5ShN0ZMFNGqlJxDWZzXPdjaC0o
-         hV8ilxfkiwkwcBZ/8FyREOKf3QwwhYpfv/ELkunvYKbvep56sfnotTc2tCg9VXJQkG6z
-         HMVA==
-X-Forwarded-Encrypted: i=1; AL+hErGWMcIZ73G4he6gtQHbYdoOv7ayx21SB1BIGTnH6a+WmL9JG3z4+P+O6XlBERZhWh9i8A7IMiYZOtOIBZDc@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnXO9QotHEjqBwXJJMMA+7ZpnABqOFrPUejun9ZTNqtR2fDpU0
-	ObAdS8mO9aq8ElkYBmhC1ZApW4CNIucN/VEFU4Ts3hFGm77IfggsGWH7f7W+wySU6vU=
-X-Gm-Gg: AZFdTZe6kuQL339rvIu6XUShEB91egHfXVsoIvBg+hJx3FZWsf3gIDytWpx4JlQynWu
-	opi/y/dzLpc5kRYutPJMRh02amYtgBuBdpBegRWtjkVA94y2jJH2zTnOnewFPuv3vFnExheTEGK
-	DGPN8CW+SS9n4VeX0YXcG/KjTCiMeS0qjs+8mr3jLDdnWsZXRk4HjYzvNQKaZnPRCsDIOGSGSeB
-	2gBPJL4bibuWDeGrAh7WlaqDGdLwq1OekW/n80AgnzZiyVJUn/z6oeaW7BAkXDaDKkipnHad3RH
-	qXc426Cs4BKLJx7in8gNz7D7DFo4rQ+RQnA0LsNtyjFz3uNxawRIq4fiLPujN1aNu7q4FboPztM
-	lS2HDKPIOQEDOUgwff9JqkE3CLzrK2XKG+ez+x1wHLItmNNItxanfSnVRWZlEyHgAlLsdhHtE55
-	aHmPubWh0C6pa9CB198HgvPb7r3aHPMnEzuNYe69ijefHKUazJfLKvN7/1bIA6VuE1MuxuE9Iax
-	UAT0FWTIUD3MjWMRS4GxsnqIenavc71zcxa7LBYCUiePe5yXh4YC9fOeF9XDKif9zL0Mb1lYwH9
-	3vGAKT1WtNLtcxNmlC/FFmqKw/ZQHdT7OD2H/tDj50FzgVqBK6Lb4cKPHyylvE7EONhxxuiRSoC
-	bJFJ3bdY3xI51WdYxyw==
-X-Received: by 2002:a17:902:fc8e:b0:2f3:fd5a:8d3 with SMTP id d9443c01a7336-2f77227065bmr5875075ad.67.1797912631640;
-        Mon, 21 Dec 2026 20:10:31 -0800 (PST)
-Received: from [100.81.23.93] ([61.213.176.59])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a072dd7sm58449435ad.0.2026.12.21.20.10.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 20:10:31 -0800 (PST)
-Message-ID: <8d4111f7-06eb-4132-ad05-e0b7a52c288f@bytedance.com>
-Date: Tue, 22 Dec 2026 12:10:26 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HfInnJ1Y
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZRnEZ5BsXb5BH8/pAaE1PUy0r0c5B+BPw21ZVClTmeIEMgYgdm6trYVs2hNXBS66+NLBGHaQ5BMJjuQQjDQpeCIZ5BAlb8MzZvXGc1NhN9Hvw2rvHWLhknbRko49g/q2GJcYD7mlYTiUNb2ffYCRGdr0hrC/j5IsJj+BmPfN9htMHLDbeQ/Ho7Lcr58l4kD9NkVo0JDrwDccuYujJ3D9F6Ai5btk4agftaJDAU/YfxPxZylWQCXku/1goeomYiyqFMH1At6rEQLVlJnVaquT7F8c/aPYe+vUe2l8ilmo7eTzDVod/XAIo0joFht4zcExIvIXBXZxaYcOHAvrwoNrsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MFXjn70dtynrUtL2PAdTz4v1QmuF84kcPU3KYMGCei4=;
+ b=urR1t4yUpetzl5GCb3Z8rq7W+6KBdHXxHrwt62f4aGK2OLOd5+EhGtklGdSN62S7nfT8RFexom8iggkDLdxZKMMEYkaLRT2Itq/tDBX5Qqr7BsTTGvbjJ+FwD+QK89SV2+9Yn9h5KKRDtdajg8vz/GiE1HvRiTMN3n6dxvqEFmmEm9NEoDcPBZICABsGzqQ9VB/5i4zGA87peIuGTGU2XRslhquf+sCfTDYIZujwUVMUvaqxJM+x2MUqu5yO5PrX7EktDQIwtzXCf0xjV+5QWGTi0FXJsRsv/t2wG6tTrU8koZ6g2bcqukh4+bKBkhJw06doF3KzKgGJ8Akub/HRvw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MFXjn70dtynrUtL2PAdTz4v1QmuF84kcPU3KYMGCei4=;
+ b=HfInnJ1YrI08zirK6AG35AGgxJd5o82DT7S4DIcwuVCTLnTCAgxNqlDa/OGQpXvyVwHvphUU64StvbnrxbyXp49H2mh8f7fvvz8mF6mO/SCeQKTdhpej2qkTNVJ06eKUqQO52NEnuEqQrxBGQxz5BSSZsoKl6I5FLPl0WD1AiXds6g5gRaEC8T+B57arPZleCPfBM9gCflOAIPBeQIq6GFSJXnYGqK7B3knWqEyUIsTjixeIKHGl9TTaHfVv4oQRH5jR7CnKp6hnLXVI4iHPewt5Q7Lycg2HZi73jdjH2Jhyofbup39vNMDjGK4w3MWgdvj21slNkyr/RaAU9ptrvw==
+Received: from SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:235::14)
+ by SY7P300MB049345.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:375::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 04:35:27 +0000
+Received: from SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM
+ ([fe80::6687:6015:33c:1d3]) by SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM
+ ([fe80::6687:6015:33c:1d3%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 04:35:27 +0000
+Message-ID:
+ <SY7P300MB019881A0702F3C98A2D86084C158A@SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM>
+Date: Tue, 22 Dec 2026 15:35:24 +1100
+User-Agent: Mozilla Thunderbird
+To: m@maowtm.org
+Cc: amir73il@gmail.com, brauner@kernel.org, gnoack3000@gmail.com,
+ jack@suse.cz, jannh@google.com, kimjuhi96@gmail.com,
+ linux-api@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-security-module@vger.kernel.org, maxime.belair@canonical.com,
+ mic@digikod.net, penguin-kernel@I-love.SAKURA.ne.jp, song@kernel.org,
+ stoianstelian33@gmail.com, utilityemal77@gmail.com
+References: <20261221145202.843816-1-m@maowtm.org>
+Subject: Re: [RFC PATCH v1 00/19] Landlock: mutable domains
+Content-Language: en-GB
+From: Heath Luke Sims <sims39@hotmail.com>
+In-Reply-To: <20261221145202.843816-1-m@maowtm.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SY5P282CA0052.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:20a::11) To SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:235::14)
+X-Microsoft-Original-Message-ID:
+ <ead31cb6-0651-472c-b820-ea14ccbf4394@hotmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,130 +102,106 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
- rw_semaphore
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>,
- Jan Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>,
- Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
- <20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
- <e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
- <20261221130534.5d259c40dee0122287bbc72f@linux-foundation.org>
-From: Julian Sun <sunjunchao@bytedance.com>
-In-Reply-To: <20261221130534.5d259c40dee0122287bbc72f@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SY7P300MB0198:EE_|SY7P300MB049345:EE_
+X-MS-Office365-Filtering-Correlation-Id: d94451cb-6f35-4597-65ee-08df5fe500bb
+X-MS-Exchange-SLBlob-MailProps:
+	30ekHghIwFoGqEgxaY/OAvK55SjXyV7lRSpaMN5lpB5YMvH25ea8iWhaWmcR8/Uvu+C+tEQOvPED+VZ5DxVkQxN8zwhU6os7GaaSZxV0OCG7BPOYgRKcJ038T2UXDcgQRKChjLgXN8xGtklRBCqn/IazPSRh+QjHScDhA/3fYBlB1g5O6chWLd2nKk5daIPcam9XPyPyxkR4j5w4zivMEzVbhXHzPyt1QunlaNxqSXWv6EwvIX0d5OCWgERC0jUrVw/DrCqct9jK4Zx9bCDASFv/mao2BAX+TE5du5CADmAwZfUCVY/PN/kfX36IT7mvFsBSIgpUsPFepBt/QFF0pye63WCsbkCRYxKhj7NGTUwuz82bTqq78V1nre1tceek1Scf8YOQ5m7Xxw3bxy/rBOaree6sgb8Sc4qWejFkckRFRvAJX49qrXhv5/7GQgTg0s+4oTPfRe58DJkif8kp+i+nVAdovwao0SECKMeg4Bse1qQMLDAsXH0AkF9sLbkLCY0hoe2UMMplahOSHlgJnjLkX4oRedKhAi5s9r1t0uTJmkeS3Tfx6Mjs4paV5vh6VDnodB3J0oaKerlKgDtLYu1b9vXcoMpHVL1j/YxzaYaBb2tIPl2gz2yIc/VfNR0R/l/oyrYlauvN6aioYmGgfdfHqXy9TgyWNSYi3djPsBDgBzRf75NV4DeLspdewcN3NGvVOUd+ceUS0gWL1I02VcgWAi3Gdw/AFkvLdSgjNF+m3vIjgYj0qdlXbcTvxRa6
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|51005399006|19110799012|8060799015|41001999006|5072599009|23021999003|25010399006|55001999006|6090799003|37011999003|24021099003|15080799012|40105399003|440099028|26104999009|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?cG9EdzFaZ25CWGdjWnVESEhSa0RpV2lnK00zZ3A2VDBVcWRBdVlTaDFKTmdZ?=
+ =?utf-8?B?Y2NBQW5mV2NvUHdlcFoycTNqUDJjdFMxeDVqQUZ2M253ajFqTTBORkY4VjhE?=
+ =?utf-8?B?OGJ1c0I1cEsySGxma0Y3cXRnWi9ZNXZuVnpkbzVaZkUzWTVESjRSaDBYR0dN?=
+ =?utf-8?B?dHdPZjBvUFpsMXYwT1J0THdydUdtOWUyemxZRm5peE5NT2JsNFZqODcvVGV0?=
+ =?utf-8?B?YzZpNjhVakpyVlJhOVV0eTIxdzFsSTdkZHNCTXhncmNwNm9IenpqT2xacHNH?=
+ =?utf-8?B?MkxkRVNidG9qMUtKMjZqWmR2Y1hNcDF0ajhFanM3VlB4bEl5bUVyOFJSdU1p?=
+ =?utf-8?B?RWpMR0xBZ00xWkJSa05RMmV6dTNYRkpURVdNOWorUzkwY3hQSVBucDBEckt4?=
+ =?utf-8?B?VE1YMHZrOVd3QUJyOUJhdi9LdzR3bm5ybjhUZW1SWVF4YVhCYXNnNFlGZHFQ?=
+ =?utf-8?B?NHJNLy8zZkJ3Y3c2UWpwZDRVNlNIK1NGZGJJbXFjckcrMHBsQ3NzaGhnV3kv?=
+ =?utf-8?B?OEFJQUovRlJOK1h1MGgveEJWRkFnZHpIMjdxcXpxR01oZTk0cUdUWnAvbGdN?=
+ =?utf-8?B?RHpDeE1tTE0wYXRNdFZ5dHpINlRmeHkxdlFXbFplQnI4M2VBQ1ZsRWZnRzda?=
+ =?utf-8?B?R1dObHRvNGFrVkpSZ1lXYkF0VkljclFMcHZHTXllVUlxWENpV3hnc0JHOStr?=
+ =?utf-8?B?ME9ZeGtySHd1V1Z3UjB6MjFyUlROcWJ0K09Rb1NjZmdPZFcyRnhJaWE4eEsv?=
+ =?utf-8?B?NXN0Wll6SlVzMmJQNldlUXgrenNwOXlIUTRtVTdDMTMwK3dFSmpoRGlwRkhF?=
+ =?utf-8?B?Y2NyaHI1ZlJKQzB0bmtXOTU1SDFpdzJCV1JCT2NxOUdDQmlNTy9uMXNIejdH?=
+ =?utf-8?B?aG11L0QyblBkWEs1OEE1bldhbDJZNFduVWxBbzkwODZmV0RJb3dzRVNoTGV0?=
+ =?utf-8?B?TDMyL3FrNTM1dnBtN1YwS0U5ZVgvakJQUEZKMWxqcUVRdGNJR0RKOE5pWHo4?=
+ =?utf-8?B?SGEyMmJRTHlCSnRhZUZ4RUZmUEljdWF1blh5UTEybnlFbnFEZ0duZ1Zab0J5?=
+ =?utf-8?B?TEFMa3FISFNJcERhL0g4eG5FVFJ0Zmo3WHZ5WlNvV3RRdlpESzlSWWhpTWxt?=
+ =?utf-8?B?eklaZHBnenJiK1B6NGJMbVNsQ3h0S3BKdk9MMDlZK0JpZ05ta1VyQzdEL3BM?=
+ =?utf-8?B?YTFMejlXWTVabDFrNlFhMHVIWGRhcUVoNlo4REpkME9KZlk1SDZoaUdFU3BL?=
+ =?utf-8?B?ZFQ5Z2RqdjZWcnkyV1drTlhGOTRzV1YwTElnb0dsb3d1cUdpUGhrZE5DTmRS?=
+ =?utf-8?B?U0tYY2FYZ21qaUdqdzZwTjkwcSs2Vi9QQmJlRVJuOWZwallXMFRWWlVyaHRj?=
+ =?utf-8?B?ZW5WK1M0QWJCL2RmUVNZaTlXSzFkcThydVRoNDM0N1FZN01NTjRqSngvVXZt?=
+ =?utf-8?Q?E6+blQJS?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WHRJenBIcmhNbldmczNuWEpESlhYZm5kL1crUC9xME9qRlpyWUFkNGR6cmVL?=
+ =?utf-8?B?aUhpUzNnNUQvOWRIWUtJR1JqZDFPWmNva3RtUFkwRHA4QUNLeEVuRWE4Ti9S?=
+ =?utf-8?B?SXI4ZmxMTzdyWThqdEd3dHZVMFRxbUJiNFl5cFcrOHpCV2VsMzJGTXNqSDc5?=
+ =?utf-8?B?b2RlZ2JWZ09pQ1FLZERmZTlYMWtmWFB2K295VzNVdnpRMExQQjAxZzdsSmww?=
+ =?utf-8?B?MUxjK0tPU0hldGJadXV5N2h6Q1o3aThqMmJ2LzY3cllRdi9GWDcxZW0vL1ht?=
+ =?utf-8?B?R2lqS0ZYZG9mSWZUY1VxZ2hsd0tyaFhKaGk2L1A5ZEg5V2poMHdhdUwxdlQw?=
+ =?utf-8?B?S0JxQkd1L2MzNVVabHBrNzhSQkxvelJud0ROL2xYTkRKcTAwSS9uVC9CWkR6?=
+ =?utf-8?B?Yi90WElyeVRzcDdTYkZBT0Z2dkxNRlZ4RmFSeFVWUGFlLzNrbGFIbHdMbWQw?=
+ =?utf-8?B?YlFnWXgrenFQVHNZQ1JWc1hpdmxTZ0t6aUVYcVlkamtVVVJ4djc1ajdodlU2?=
+ =?utf-8?B?T2ZDSTJqSUwwN2hidndtK2RWdjBmSERhMVdVcmhzdlROSHZRK2FFbVF5YnpD?=
+ =?utf-8?B?ZHdsaTJMdUNxL01abmZWbkJFRm0rK2dnbUhZNGQ1dkg3RG40QzM1N3JDTDNX?=
+ =?utf-8?B?Y2pHdVJ6V0YySUYzZDh0dS9CaldiN1N1cnplbC9mN0JpOWt5Ui82UTY3VDR1?=
+ =?utf-8?B?bkRuelg2RDE2d0QzcnpjSnVNd2dpOUc4TFRLek40RmhzQ1FuMGJuYWJjZEtk?=
+ =?utf-8?B?VVJIZC9JTUE4cXEza1lvMzUxeW9ZNGs3N2RIeUlSZEV5TkE0OVNnUWlpV0N1?=
+ =?utf-8?B?aHdlTWlOV21QcVl3OCtxMkZ1aDFoUkU1ME1wQ2lvNFdpZ3dmK25xQmp5Mjht?=
+ =?utf-8?B?eHFNSlJndzJrK2FMTjhteWwwMDRSRlo1bGxuT0pyeDAwbzJoTHJXMmFPWXFz?=
+ =?utf-8?B?aGppS0t3c3E5RFlNSitIeXhtT3ZXY2RrMmZLaXdWdkNXazJsV0JZVDhmUmR5?=
+ =?utf-8?B?Wk9MQmNzR1Z2ekFPTm9yVGNjRUdVR21jbGl3cGFNUVUwNEdzMno1cDc4KzJK?=
+ =?utf-8?B?TnU3VjIrTXJUZ2E0R2dEK1RHMldrQS9EU3VySC9zOER0cFBFRi9jcmpQMnRU?=
+ =?utf-8?B?eXcwa1dBYkJYSndteUlYTzljbFZVdUMySGxaZkEwdlJ5Y0o4YTQ4aTVYOXdK?=
+ =?utf-8?B?K0xaWXp3WEFiOUhYS0hZY1Y1UG02YUNqOGdVWjYwT1pnd3hDR3M0U0x3akR4?=
+ =?utf-8?B?ZjJRNXk0QngzTm9XcnAydThOZHppOFkwQyt2bmNiR1pQS2xPRkZid1FubmFN?=
+ =?utf-8?B?UHBTSlk0QTVzZ1ZzbDNNcWR4S2hselFtQlVJUGFWNkNqdjFnUXBmTEk1NEZM?=
+ =?utf-8?B?cHZ6TmtidEE1TU9jbVJzQnlpcUoyNDZnSEVMTE1BbVhwbjllZE9VWThmRFVp?=
+ =?utf-8?B?SVZwOVZKaEpWbFJiTEFHOXk2T0FlQ2hwSHVpTVNzY1RwOWw1Wkx0K1ZCQVpj?=
+ =?utf-8?B?STNrR1FuQXc2bmExNVZSSmJPU0Y4TzRIV3ZiNllrVVNpMnFTMEF6c1VvRGxQ?=
+ =?utf-8?B?OXlDNVhWNlZ4c3dGV0J3TnE4SGk0c25iOSsxWXpWbDdKTDRBU1pDaUtOd2NI?=
+ =?utf-8?B?K3hJbStNRWtkZGZ6VjVtV01pRUhWTFBLUE9HZTk2R1QreEV4MUVwSGVPWE9w?=
+ =?utf-8?B?S0NBM2Q1enZyczdOcTVQNFFkSEcrMThHYVJkWlBONXFZcXU2L2lvK2JZSWtK?=
+ =?utf-8?B?RHVrMjBDTDVHRUZLMHZHUm1wT2RuNmJhUTZFbjFOSWRFKzRqN01JYWFIOW1j?=
+ =?utf-8?B?bm53Tk44MGhSZHE0bVJtWFRFZDh2V0d5WGQrdzlVRDZDMFEyaVlrZmpBUXRF?=
+ =?utf-8?Q?XEN4KTcCbsxqC?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4606f.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: d94451cb-6f35-4597-65ee-08df5fe500bb
+X-MS-Exchange-CrossTenant-AuthSource: SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 04:35:27.8218
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY7P300MB049345
 
-On 12/22/26 5:05 AM, Andrew Morton wrote:
-> On Mon, 21 Dec 2026 14:12:27 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
-> 
->> On 12/21/26 1:44 PM, Andrew Morton wrote:
->>> On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
->>>
->>>> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
->>>> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
->>>> concurrent cgwb_release_workfn() executions.
->>>>
->>>> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
->>>> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
->>>> writeback structures on the same bdi can execute concurrently across
->>>> CPUs.  Using a mutex serializes all of them: if one worker stalls in
->>>> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
->>>> cgwb_release_workfn() workers on that bdi block behind it, delaying
->>>> memcg/blkcg teardown across the host.  We have observed this in
->>>> production, with multiple cgwb_release_workfn() workers blocked in
->>>> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
->>>>
->>>> All operations performed by cgwb_release_workfn() under the lock act on
->>>> per-wb state or are already synchronized internally (wb->work_lock is
->>>> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
->>>> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
->>>> exclusive synchronization against in-flight cgwb_release_workfn()
->>>> workers.
->>>
->>> Looks like a decent change just for more-concurrency reasons, but what
->>> is causing workers to get stuck like this?
->>
->> Inside cgwb_release_workfn(), wb_shutdown(wb) calls 
->> flush_delayed_work(&wb->dwork), waiting for any in-flight wb_workfn()
->> on that dying cgroup to finish.  On multi-tenant hosts, a single dying
->> cgroup can stall in wb_workfn() for minutes (e.g. draining a large dirty
->> backlog under tight blk-throttle/iocost limits or slow/degraded storage).
->>
-> 
-> I have a reliable repro for this stall.
-> 
-> tl;dr: your diagnosis is close but not fully accurate.  This patch
-> doesn't help.  This problem and your colleague Jia's
-> (https://lore.kernel.org/20261221144045.20429-1-zhujia.zj@bytedance.com)
-> have almost the same root cause.  A workaround is to increase
-> /sys/devices/virtual/workqueue/writeback/max_active.
-> 
-> - The stall is not a cgroup draining a large dirty backlog:
->   cgwb_release_workfn() runs only after the last reference to the
->   struct bdi_writeback is dropped, every attached inode holds one, so
->   there is nothing left to write.  The release waits because its final
->   wb_workfn() run, requested by wb_shutdown(), cannot start: all
->   max_active work items of the workqueue bdi_wq are other cgroups'
->   wb_workfn() instances asleep in blk_mq_get_tag().
-> 
-> - The stall lasts until IO completion lets one of the sleeping
->   wb_workfn() callers free up a bdi_wq slot.
-> 
-> - This rw_semaphore patch does not shorten the stall.  It moves the
->   wait from bdi->cgwb_release_mutex into wb_shutdown().
-> 
-> - Your stall and Jia's have the same root cause: code waits for a
->   wb_workfn() run and the device makes it slow.  They differ in where
->   the waiter is queued.
-> 
-> 
-> A way to attack this might be to prevent exiting cgroups from getting
-> stuck waiting for a bdi_wq slot when possible.  The common case is for
-> this path to finally obtain that slot then to do nothing useful with it
-> - there's no dirty memory, no writeback is in flight, wb->work_list is
-> empty.
-> 
-> This won't help Jia's stall - there a waiter sits on one wb's
-> work_list, not on a bdi_wq slot.  Fixing this looks...  more involved.
-> 
-> 
-> 
-> So I dunno.  Maintainers call, but my vote is "do nothing".  I don't
-> many people are hitting this and you can work around it by increasing
-> max_active.  Mainline defaults max_active to 1024 and your 5.15 kernel
-> defaults to 256 so maybe the mainline default is enough.
-> 
-> 
+Hi Tingmao,
 
-Hi Andrew, Tejun, and Jan,
+Thanks for posting the RFC and directing me to it from issue #26.
 
-Thank you for digging into this, and especially to Andrew for putting
-together the reproducer and pointing out what is actually happening.
+It would be useful to document the relationship between domain identity 
+and policy changes across LANDLOCK_IOCTL_COMMIT.
 
-You are right -- my earlier diagnosis was inaccurate, and converting
-cgwb_release_mutex to a rw_semaphore only moves the wait into
-wb_shutdown() without fixing the stall. Please drop this patch.
+I would also suggest exposing a revision or generation number for 
+committed supervisor rulesets. This could help auditing tools detect 
+policy changes and associate access decisions with the relevant policy 
+snapshot.
 
-I checked our 5.15 production hosts: on our 2-NUMA machines, bdi_wq
-currently allows 256 active items per node (512 total), whereas on
-mainline it is 1024 total across nodes (512 per node on 2-NUMA, or
-256 per node on 4-NUMA).
+As Mickaël explained in issue #26, trust must reside in the domain 
+creator. My suggestion is primarily for auditing and observability.
 
-I will confirm the exact root cause on our production hosts first. If
-a kernel fix (such as avoiding unnecessary bdi_wq scheduling in
-wb_shutdown()) is still needed, I will test it against your reproducer
-and follow up after the holidays.
+I'm investigating these requirements as part of a new Linux package 
+format, with AI-assisted research and review. I have not yet tested this 
+patch series on Linux.
 
-Thanks again for the review and feedback, and happy holidays!
+Thank you,
 
-Best regards,
--- 
-Julian Sun <sunjunchao@bytedance.com>
+Heath Sims
+
