@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972800;
-	b=QqJJHdcpOgEOnImXOPgm/hX4JJsDox3LToIB9k6pUyLkNxnwu6L9uQFHqz+MQXAmE7nZ
-	 BpDXaygdg8lhqxeRwbXUxoah3g7LR/gzEh6GyGwyMgngqdFcKIFRUP1FmRvTe7tAvzdHG
-	 zprIucuQXANy9mURY05LxpYchYc6UAEwYFr2e2qjK+BrDTXKf+uKL70uNZuo/kBUZmHrD
-	 cwi/cWSBjv9AJlL3zxTbnuaOgXdqhodRpnVyy4ZY7aAOQgUqsoQGgFOJCbvPxt/aLnfF/
-	 i3F0dwJTridV2S/MZD0RrnM1wB8mLKKX6YM3zwJRi6Qvi7k3bTeZBlZaMXpJcDczdIg==
+	t=1797972805;
+	b=jmatQLqgnvqkM/BiDXHJuI/glZWBbAXf6YLQMiC7u0ci2pbafM6ovEkNKq98h56GAKGo
+	 UGU8uYUXkTV6PgXWxAY0Nl8G0bKSxfskgrY77VoccEJdxKJATKKVEOzHwSMfv2z7V4750
+	 vVUY9pQ/ATWt1whPnavCiDx0ns4wBFls1TpoQ7MHvhmRjBcbtR3kHm4CJrPWqyxFY00rs
+	 8M7Wk3sb1fd+vh6vZMg4U5sGb9vi0vGmm0uxSn1vFZXjKSkTWwqFqp6N6T6gT7Qq1JMm5
+	 LUDb+x1cMgYZzYhUMeevGAmALBnBsgsBoxi8lQk3pT4ZVoE7aUfpM9CiA4+7+fEIyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972805;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vNxmH5yGyf0W3NEWU0B+htWVP8xIVCASCMTS6CUjgt8=;
-	b=oi4AcQTTlJOa9opsjD1rNvIVvX3O7YmTtBjubX1A+bPnP+LNgYlMNO0F2wQXBnvzeD0U
-	 DruCAHdpPsIodqJPRo8pprvH0Qud3Nqm8t2bOyebXS4Oyb1fMgAUxfYM/lQk4dFdj5ytt
-	 Lzpp/H+5BWwZioWc6Rt43vEv0kFBqNx8gwRiEcNGqq5h7PqthLEWXkLDDA9IliAwLoMJh
-	 26XsnR5nJijTYpthXedHTGu56uF2IPxGu01cEbP6kgbuiuGuBhn0narxoF3hlB0AEaDaQ
-	 MiaVnfnEeyIlpjQEMZ0zDiqA2W0P/U/DnucL6WZPYxB33q3LCjgb86ZXE6XuCYCZ2XQ==
+	bh=n8BMckxoBZPKOJ+s+lrABEmzs7kqWP1x3V6WpxtBVU8=;
+	b=y3mYMOMtnMug9zv1MyjIEVayNd3euZcqzO83zNrcnmebP6cf2M07JAbM/5wkBL0Lxsto
+	 yqEFFW2u20K2DPNqc/f3nnQfCMw4dc9SZfjBmSush1XZHX9Em9nctRx6kJZ5ZXJX94fz9
+	 CPucoP0NAjgCt6Qz4K+q9W0b0+2EuiL2AMA0FJYmdmIccjA9bFZroDcoXvLe2bFmwjRvF
+	 hdnVIMVBU7DmrMATjaE0SKNgHXtIeDRO29hg282UtbfC8mJSvcfQk89yUVSWaPsyRNPLq
+	 j2+/idHGB85rwohAa2ZKiekRohWVKTU4UYFangfTGwxlLaE1TO4wc9dFvfNlPbj+U6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="VR/gNUHk";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BVFsyyNf;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA176606A6BF
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 20:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA176606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9E360A2611
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 20:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B9E360A2611
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VR/gNUHk
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2775862eec.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 12:53:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BVFsyyNf
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1728259c88.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 12:53:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797972799; x=1798577599; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797972804; x=1798577604; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vNxmH5yGyf0W3NEWU0B+htWVP8xIVCASCMTS6CUjgt8=;
-        b=VR/gNUHkb9UzMGgluLmzDwXN8ZQV0YEkyNcPFV4pKJJ/lRIKcK+fAXU0ih3rgu7XJr
-         7D3Z8gXWctilINbhpN5Z/TI3LFvzxQxvTC4OYTvs81MyiF428t9mqe5v/hYk87lWR6j6
-         bvblhq6lk5Wl9E+6svrAIp8z17gLFqHzrYvTiYQs53AmtLwHtaDsQH2ERaLi49/w1QbK
-         O0lOClCswMgJyRGilu3S2b2f3S7IivBblHxVDhDjBeZTQgaQLQKetzEy5COdldRYO5Rf
-         EiNKoA8kbSh6z8WDsk8vVaYCxSiX2BeDOs5GkJIKyEBrzoaiu85zXw7A1OYGF+dGQ+hD
-         hzwQ==
+        bh=n8BMckxoBZPKOJ+s+lrABEmzs7kqWP1x3V6WpxtBVU8=;
+        b=BVFsyyNfxC2ZxrRu68WmY6xIaaJ34NCP0eDs3ktRzflDGah5776VLd7hzceEmLUROt
+         ikaeGK+kPQQDf++fjkph+cATkkZwIceYOkwHvV122eCpTom6do4eTDg/Q1ylQgA6H4oB
+         +9x00ov49dSADoKACjTTVWriDAJ3bosjjph7snjXau97yQpTMFvAY0scUQ2V2BMEWsea
+         2+WNGEJ+yU1kyaanyjtQZCwr8m1qxcz9FrcGAjW5AxpKdIF3p1lcyY1LHGfag8V9uxM4
+         +vzJQLVPvB2Uz7AFy3TG4agB3N5ZFPKwNfIPF3PeiNj0x7TJtGnYwYHomSaThEKfPHUH
+         px8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972799; x=1798577599;
+        d=1e100.net; s=20260707; t=1797972804; x=1798577604;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vNxmH5yGyf0W3NEWU0B+htWVP8xIVCASCMTS6CUjgt8=;
-        b=w6o50J4tZorxZf84B5MDl47mrQ1ikVS+jTRt0rYFC4/O0gjIvFpqpEuJw5dLI7nZlN
-         aVj9h6aYKV6K/YD8SG2PqQeKoDOxG1JbtBnQUcy6mZcfUun1pBsgfpDNvQNFEo4pdmYa
-         6A6eaxH+/a5EcttQ/MJNZaXhalf88jMdd5+k1mh52YKhNJm4M8PIv7noImxp39iw42sa
-         dtO5QvTl+dDre21FDrT4DKBwdkpEK4CCWkclC0jveTuss6RMKKE4Xg0YfCQXkZYf2Gu0
-         NBGx4e52bA1W5CGQuPnjcp7AfZZfzq7wdruQhnSy0gklqbFzFjUZUQIoNK8FGhbPkxXb
-         X3aQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWQoFaC/mSeasPrtVxRp/FEBPQyCKowSO8SxftSJpPYpc1VeaH2roaq8cy0A3KZNIAY643i+yn0htnbG7Q@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCVFGCGfV0D6g/8OPdauNwtBbaUZXTsb5T5leH+za4ZDcbkrGD
-	LTBvAJOMCbXb8zLggPtue3q/RLVdxDYsUXbFxFrshsGDzWJWP+0JrM2GfGGtCNaFaCA=
-X-Gm-Gg: AZFdTZem1bgjGrnwWn1KoIRu05xsTP5YJ4+PH9O8wj8MoBAbpIcSvwuHJ/uSTqI3sNU
-	lT+tRY5iT3i5WauxzqtvmS+V9REPkeyWBerBRFB0pQ8itgfY24uNrdHRVOfaJzUtCDJteDYWwgU
-	VrS9XkdgYqgGCjNGE0wd+QpxIv2Pp93TYhUT4+yE/rdIsRRfQ+3iYtN9LY+RSlG8Sg7AtBWKKBQ
-	6Sa342QI9rHP2hBzybIBYP384shlQxdriC4gmCAlqx+n7Sw04MWtpptPiraqPzIMTgaPUDBap1+
-	HArBlDHiyQF+XtFz1VJvRZPqknmeo4PSMiOptGH1F5wVynpHYxGuouaBey7t0pyT9YfH0ty82pC
-	lLis7dwgqzSmhx+cNuFAps/Rcq55yIEvVm/cuI36Zl39F7U50dEVs8OHT+9Lw7ivncdO+jRfF1z
-	AzxhAj1IpswQznPjBVsNvjyKd7q7RwzJmRGLSqZjhOkquZmvHYeDhbOLJRHM6tUYbddBR92JD52
-	usxGGLAQ+PZvYepV93x+x2q1mmNFkSwhOwjyUuseWrtnUhesU/0XaDv93BspVup606t+rLzuoBH
-	DvSwsyouLDa+wPutLhbBSnrpy5qT2/pSo6cGA2JPHi3gUrmoJJEu/HtJVcMfUz9tBE5K64hMj+b
-	ZsBEXcELzXIR3H8aPMx/qOBGkhGDtPYZEG1Ex4uPyiioR38fhY+AxTy5wYCOaaftNLXBSvT0fRy
-	KtXizCkh00+NIyBmMHdCwV88HtLWOjHtFTu3hfa77B
-X-Received: by 2002:a05:693c:2d91:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38b2795c505mr4463545eec.31.1797972799085;
-        Tue, 22 Dec 2026 12:53:19 -0800 (PST)
+        bh=n8BMckxoBZPKOJ+s+lrABEmzs7kqWP1x3V6WpxtBVU8=;
+        b=Z7nv3iYrrVPlymfJ4ZQSKTau21ivRFoJcBpI44l2otxG/Bdu22/QSX+OEyPPItAnKa
+         4k4HzyzTXVLcE9n0sstMXGJIAdDRo9P1AlUw4MExoAWFiYs7DE37BSDechPMfRFA+D17
+         48LvIu3kptxgoy7gBnKvjNWKpxEPRAhEEOQ2OiFyoE6KjdWi5jehZu0Gsy4Uv8KC0Qb5
+         95o2clqUunckZzEXf8cyrXpybVd9oVOXSquwh1FwPd5DOkMJ9WWiVgXFxmNlx91Vb2dX
+         EmuW0YSrst0ArS9mqja6884ezS+xl9j3JloJNn6ySEelamTXKkaIxQ+uPVq6XccjOqzv
+         qjfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSfrQBkYgu7gxQ/Kvj1rbBewRpCHiEU12gnYDZARknB4RKfoMXbMOszL4PLcHksY4XMUeYE5JPbZrp6d64@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoHE1gnjUas26TVl2TyAS07sbkoGT/OuL3PaRROa1zp32QENrF
+	c3Wt0sJv33sYWXOWcwHOqq6BhD/ErS5j4Rbl+Jz2g67jAy/4n/KD3F9s4SUGw6PYPY0=
+X-Gm-Gg: AZFdTZcgqyB78coxnjCP4OjBUekQpKpYKs/4O+TrgPmmgK7W3Lxoaq7V/S4LT6RtRKr
+	tnMnwaknl0X8M3AFM6HWjYTwpk6g0i7uEJ/kXfLKHVzaSV6zPG68LxzDWVGtNpyu92qoG48so90
+	lH/9ff3W9rKqGfJN9MIfky62uG5bP5BkTocGlwvBFsJW7jz+yDlu8JPKWArgvZRf0EFw5LACWlv
+	S9RsPzhSGs144pSaFDR7LtKCtqohhjeIYEDbHfHxJMYym566oDhF1GRVDK8x5FIUPynAbFQduUQ
+	ed5t1A5wW+VJpjads612r5nspVXpIkm+WG9YJRhIysee3WQ5N4c6+jb3OWg0eX2VVlRmpTRss/V
+	MREByyUTAMQYpwG93kunfLyNfnmNwXSR0z+IG1XOvFFQu4isfMN9pYemDZC1QfSqPJ5hRGWYWth
+	vPZ49yZSQVS5oU2PW1fLRcfmKXR1Ls4VaHzDln9axY8Yr19eVzbeu6cZB57ZhaMUoylwFuOp2jd
+	H/VxfdctKvjCgZqq4R8lrE+ZOfT2FAUmjgA5JsAd/zwjP1eSevVWcCY4S8G6Apxc3/VpgKYa7L/
+	kUHnoexvIGUsn1LDaPBr/EQA5Kg3lrr604qMZNZQMju96DiV4NYuG9HmCbBms/J1e+9MmoHp/Bl
+	XyopebOwOS3Lt9AO9qFvhhCE9jcXxvQAq50QWzXxMFFpj8vLHNjAy3KTqbVULTw7XLerVdyx1sy
+	FLYARIC3Rpzy/bw517rT8=
+X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr4153785eec.6.1797972804444;
+        Tue, 22 Dec 2026 12:53:24 -0800 (PST)
 Received: from m5pro.uguest.utah.edu ([155.98.132.6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm36153896eec.1.2026.12.22.12.53.17
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm36153896eec.1.2026.12.22.12.53.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:53:18 -0800 (PST)
+        Tue, 22 Dec 2026 12:53:24 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: brauner@kernel.org,
 	oleg@redhat.com
@@ -89,9 +89,9 @@ Cc: kees@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 06/13] exit: take ->wait_lock to hand a zombie back to its parent
-Date: Tue, 22 Dec 2026 13:44:47 -0700
-Message-ID: <20261222205311.269442-7-axboe@kernel.dk>
+Subject: [PATCH 11/13] pidfs: allow pidfs_exit() with interrupts off
+Date: Tue, 22 Dec 2026 13:44:52 -0700
+Message-ID: <20261222205311.269442-12-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222205311.269442-1-axboe@kernel.dk>
 References: <20261222205311.269442-1-axboe@kernel.dk>
@@ -106,38 +106,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A tracer that isn't the parent only reports a zombie, it's the parent
-that reaps it. wait_task_zombie() unlinks the tracee and notifies the
-parent for that, take ->wait_lock of both.
+pidfs_exit() doesn't sleep, but it asserts that it might and it enables
+interrupts when it drops the pid lock. Drop the assert and save the
+interrupt state, so that it can be called with tasklist_lock held.
 
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- kernel/exit.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/pidfs.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/kernel/exit.c b/kernel/exit.c
-index a4542f482968..79181f09e61c 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -1302,7 +1302,10 @@ static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
- 	wo->wo_stat = status;
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index 8cede01a1bf8..460faaf713c2 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -860,10 +860,8 @@ void pidfs_exit(struct task_struct *tsk)
+ 	struct cgroup *cgrp;
+ #endif
  
- 	if (state == EXIT_TRACE) {
-+		struct wait_locks wl = { };
-+
- 		write_lock_irq(&tasklist_lock);
-+		wait_lock_task(&wl, p);
- 		/* We dropped tasklist, ptracer could die and untrace */
- 		ptrace_unlink(p);
- 
-@@ -1311,6 +1314,7 @@ static int wait_task_zombie(struct wait_opts *wo, struct task_struct *p)
- 		if (do_notify_parent(p, p->exit_signal))
- 			state = EXIT_DEAD;
- 		p->exit_state = state;
-+		wait_unlock(&wl);
- 		write_unlock_irq(&tasklist_lock);
- 	}
- 	if (state == EXIT_DEAD)
+-	might_sleep();
+-
+ 	/* Synchronize with pidfs_register_pid(). */
+-	scoped_guard(spinlock_irq, &pid->wait_pidfd.lock) {
++	scoped_guard(spinlock_irqsave, &pid->wait_pidfd.lock) {
+ 		attr = pid->attr;
+ 		if (!attr) {
+ 			/*
 -- 
 2.55.0
 
