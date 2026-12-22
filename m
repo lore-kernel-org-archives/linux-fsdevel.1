@@ -1,68 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909471;
-	b=X+yiqm8U3z50IycF691xEJQEANiR0hZuGrPwGLrFjtIkCWJoE/WfOHZk8R7wjwUrqG9Z
-	 0F8eGkjUHxlSHUgx5ZHtAd0rao5KOB3ZD/oj/ItQytTVX8vzQtNfpFO6AXv2495WSOl/n
-	 heDfhcEjfxB+lbi7O1H6mXSWIr3kHTU1fXKxNesaEhecwPu0J+IojGAXGbWkirwfVZbjZ
-	 3Coe2G/W5ZOAqNYksQ4BGiP+Q+82ktnF5Moq8UiO3/Zx1UjgQe13MeTQRVmBDpPsf5fH4
-	 7ypeKA1z5EVe5EZkuaBr8diQjp04u4MO8l4JU7Op4hGSFQOgpIYRqfK3S+XmpriT6CQ==
+	t=1797909477;
+	b=jvbwzG0dEveoWm49hEMud+PUUn5f/uPJPsN4YfQPj/ZBZKB67zQYo/EkwKGzMHMt0zQ9
+	 Oc2us0+OyRh6sqr/EGJ1icaF6jEXotWCizjQB4U/wDv2fWHUz0qC6dJIsonXVyYcA70uu
+	 TMeyOU5dUPgPSxphxy+Qp27NOQu5c7OAI98dVC9HovzP4LbpDf0nQi5egLvMbHggZOvjk
+	 MOBxnuaRRyPfipA/D4HCrwQi+s4APgcbrINmyUgbZFJzIFjHjKUievmwXRLWlw9Htw8sQ
+	 MU4RRqH7KD2+IEKLxZeNdWNHceQ9Cp9wcj6aGmdBKpATnNlsnfr5y33KjM9ctUTFpGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909471;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eLjysP5QicOKGjOdsigGQ9KZhFYi8MPaAStjJOSEoHY=;
-	b=i5MqF9AO5Gv297ALMlt8PSNIdFcH/K/rPUX1j81BcahtG4epLanCwklfCiBctxmANk6V
-	 lEEbvACCg4uw3DKFo4M/ns3LSJubY9B8SaBTKHzRit8EvbJo0NzpjUWa+Mue0UxCcqMl6
-	 SfML5kIoFW6AqfgUsvkPF+pq4RpizKGG3LTR+6GSoa5GCtDQbx/ldP62A9LuUQBqeJYLA
-	 kKGIiuqgZ6S4C0oJD92rAWvEQxs7T/6WFXy9WCsc5Pr2JVQPWYCYqwe84DI3g1Jb1fjpL
-	 TZVlE+l1wXNsLK8tLi+QdEh449/9SAPYttJrx0WgdtORxLzkEAEu8rIMBp2bG4nX3Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909477;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IfY+dLgTKv+8pwUrW3ouEwOnfNmFF/g+Z9+287D3stw=;
+	b=0WUonRsypIjfKjvgbXHesM467pHpcN8S356FsxxXN8SZu/aFNP2KTrqxyi+YMd/MiRj3
+	 /loBjqlW0nv4baq4H/BYplJf3eVi2dxdnC+/SA89NOIaSkt0MzOUNH/Z+38OB8IMGYG3H
+	 0Prk1l9eG77pYNI929EvUVwBG6XQ6HvayoLKaFGXTst+Jper+3GpO80S4U/Fcx+8SwJGC
+	 j3Q0B/Y+dDRwKlLVF+R/NgnoY2/nOCBaRJeN4aVh8vmocCUlYv+GGI4JzfLeeQQALfaKK
+	 W8FqpTfbPTt9RjWgok/TR+SKiEHTGIS6cH09l581ZJ+f7+Y07+UtJURbiv+xc1okV6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j+eyjn2v;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vuq6av0Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E31EB606A33F;
-	Tue, 22 Dec 2026 03:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E31EB606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66C9606A6B3;
+	Tue, 22 Dec 2026 03:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j+eyjn2v
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=eLjysP5QicOKGjOdsigGQ9KZhFYi8MPaAStjJOSEoHY=; b=j+eyjn2vcmjILCIYNZOhReG5Jv
-	8BuDpCeVAnpj5qm37uH58KqvPRks4ZDXgi7STBynI/a+k7Az4YfJJiKrTVfS5tFgoBiLc/AR+tVIs
-	hiZmHzUZFz7AAf+vtIp7MrBbN806eSF+Vb8Zn+4ffuLJJFvobDF5x6vAumqtg3YCs/6wnlWM+hBqb
-	NAETBKCI5yRfBfsieu/BV70sIuIHZ/AJwY/M0/V64zhAZChLwAn94Vd/s/mL9X3LRfrrFID2zIRPW
-	0rO5o7hRkVDUIkbZRf3Wgbf4KmUwbCc72Y+h9f9WsCoRjoT6o/s7wYqfEYypn9XQxXF6k6O4XDzYX
-	gsrqLl8g==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqNq-00000009YbK-1ZRf;
-	Tue, 22 Dec 2026 03:17:50 +0000
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: maple-tree@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 26/45] maple_tree: test sheaf refill failure in check_nomem()
-Date: Mon, 21 Dec 2026 22:16:18 -0500
-Message-ID: <20261222031645.121343-27-liam@infradead.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261222031645.121343-1-liam@infradead.org>
-References: <20261222031645.121343-1-liam@infradead.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vuq6av0Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484A81F000DB;
+	Tue, 22 Dec 2026 03:17:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797909477;
+	bh=IfY+dLgTKv+8pwUrW3ouEwOnfNmFF/g+Z9+287D3stw=;
+	h=From:To:Cc:Subject:Date;
+	b=Vuq6av0Ytey81hWDYgfZtqXe8rAIOfSeXKJobeLjjO9Ro9XUOx8LjgHUqloCU1iwH
+	 oeFYQkXFyPUr9Uogjk09V0IvisAS3eZg+efN/lx8pHVt42DKnCoMN1jc8UXjZ5bSkN
+	 i6HXiggD6k6tt0RVrQwOyeVj//4R1Ha3qmckz7lXOOoRyh//qZYn13W+7KY5Z0VgtW
+	 GNO8tvRO2shL5OKr0noruyOtBkbnTZUfB/RPuO/Ga3Om1VoXAq0ZmbfUgwt9STyOUr
+	 urf2dq96KxgshnRD4TjVypDa3RCFY/wkE0ODXqVWtL4/JM/R7uqMCfwsrhX6KYvkZz
+	 p0hhTyQDB8GXg==
+From: Eric Biggers <ebiggers@kernel.org>
+To: stable@vger.kernel.org
+Cc: fsverity@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 6.6 0/2] Backport "fsverity: Hold inode lock while building the Merkle tree"
+Date: Mon, 21 Dec 2026 19:17:49 -0800
+Message-ID: <20261222031751.155245-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -74,75 +59,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Verify that mas_alloc_nodes() clears mas->node_request on reuse and that
-mas_store_gfp(..., GFP_NOWAIT) returns -ENOMEM when refilling a smaller
-sheaf fails.
+This series backports "fsverity: Hold inode lock while building the
+Merkle tree" to 6.6.  To do so a bit more easily, it first cleanly
+cherry-picks "include/linux/fs.h: add inode_lock_killable()".
 
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
----
- tools/testing/radix-tree/maple.c | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+Eric Biggers (1):
+  fsverity: Hold inode lock while building the Merkle tree
 
-diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index 9183243480a24..e0b06f739cfb1 100644
---- a/tools/testing/radix-tree/maple.c
-+++ b/tools/testing/radix-tree/maple.c
-@@ -35813,6 +35813,33 @@ static noinline void __init check_nomem_heights(void)
- 	mt_set_private(NULL);
- }
- 
-+static noinline void __init check_nomem_sheaf_refill(struct maple_tree *mt)
-+{
-+	MA_STATE(ms, mt, 10, 500);
-+	int i;
-+
-+	mt_init_flags(mt, MT_FLAGS_ALLOC_RANGE);
-+	for (i = 0; i < 60; i++)
-+		MT_BUG_ON(mt, mtree_store_range(mt, i * 10, i * 10 + 4,
-+						xa_mk_value(i + 1),
-+						GFP_KERNEL));
-+	mtree_lock(mt);
-+	MT_BUG_ON(mt, mas_preallocate(&ms, xa_mk_value(999), GFP_KERNEL));
-+	mtree_unlock(mt);
-+
-+	for (i = 60; i < 6000; i++)
-+		MT_BUG_ON(mt, mtree_store_range(mt, i * 10, i * 10 + 4,
-+						xa_mk_value(i + 1),
-+						GFP_KERNEL));
-+	mtree_lock(mt);
-+	mas_set_range(&ms, 10, 50000);
-+	MT_BUG_ON(mt, mas_store_gfp(&ms, xa_mk_value(777),
-+				    GFP_NOWAIT) != -ENOMEM);
-+	mas_destroy(&ms);
-+	mtree_unlock(mt);
-+	mtree_destroy(mt);
-+}
-+
- /* Checking for no memory is best done outside the kernel */
- static noinline void __init check_nomem(struct maple_tree *mt)
- {
-@@ -35850,6 +35877,21 @@ static noinline void __init check_nomem(struct maple_tree *mt)
- 	mtree_unlock(mt);
- 	mas_destroy(&ms);
- 	mtree_destroy(mt);
-+
-+	mt_init_flags(mt, 0);
-+	MT_BUG_ON(mt, mtree_insert(mt, 0, xa_mk_value(1), GFP_KERNEL));
-+	mtree_lock(mt);
-+	mas_set_range(&ms, 5, 5);
-+	MT_BUG_ON(mt, mas_preallocate(&ms, xa_mk_value(2), GFP_KERNEL));
-+	MT_BUG_ON(mt, ms.node_request != 0 || !ms.alloc);
-+	ms.node_request = 1;
-+	mas_alloc_nodes(&ms, GFP_KERNEL);
-+	MT_BUG_ON(mt, ms.node_request != 0);
-+	mas_destroy(&ms);
-+	mtree_unlock(mt);
-+	mtree_destroy(mt);
-+
-+	check_nomem_sheaf_refill(mt);
- }
- 
- static noinline void __init check_locky(struct maple_tree *mt)
+Max Kellermann (1):
+  include/linux/fs.h: add inode_lock_killable()
+
+ Documentation/filesystems/fsverity.rst |  8 ++-
+ fs/verity/enable.c                     | 80 ++++++++++++++++----------
+ include/linux/fs.h                     | 10 ++++
+ include/linux/fsverity.h               |  9 ++-
+ 4 files changed, 69 insertions(+), 38 deletions(-)
+
+
+base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
 -- 
-2.47.3
+2.56.1
 
