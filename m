@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946058;
-	b=HVSnkWnXHQGFsykXJpJyJyYXjJ0TWv6xvAdnkZoZ5d+Ai8vWkOAlXtAZn852hN7S7DHR
-	 djt5PShiH+If+lajT/rqKaPxsaopeHRFzUAjRzNAZ8yRaoqVjcN8QYX+6BeNaA0pGZPNi
-	 Lp6H7K//pmVScbGSNEn26JT79Y8T63TSXxI/5aAB32bEwQmf9Dy5gI8yEIMDsb8WPRu5W
-	 9OhBU32QSq/kzRL1SKNCMWbhe869qK0fOk77zamVvRSJo+RbqAd0sJ660t7ra5jXLq4If
-	 eOvjKZO4WCR9WlX/1hO9dUy88rYNI3AZiRSZAIXraJtPfZrXueugSxXuUvgzu1BNwlg==
+	t=1797947406;
+	b=njoaANz8rJLf34FLmUC8H4KDAvEZUpa4mIKvvv3qicd7/ON/OE2Gyvb/WeU3CUgrPQcT
+	 V6NEgwAIAp9UiFcx1dxk9LPWfqTKCmUGJuyuhBFyC5yLxJrKt1DkOtw1nnGhDKJJJrVHG
+	 IkRm0vn3urREZeETkXlAhod0NnB3x1HEtyXJYWx6p4Fztz3iY/SBV1VctGQi8o995s3yG
+	 poaQc6yAJuQIyQNmLaGrtsin31jotJgAYRGDIWADwKpY3M9aQ4jvpNKzV7bTs62os1NPu
+	 LSANwMOVFgg2l9HCtBvsx7QvCyg0ZdywllPY0tEPKLeQbcuoGe3GXyTbro0iYMW7iVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946058;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
-	b=BbNsl96gWrVemHQwDdIZqxAJ3g8oLiQj/Tnf2cg+K4xQlgAYFyAxNU5SBTPPMg3omwkh
-	 pSVm+qSk2kdE4sML6Fd4ksmlDPuFy8mv3IenEfUmtxQsgubHSx2y9UERHJYDKA7EzvwgI
-	 /U3aLxvQWRSACDVXf3mhvZWyZZaFc6DmFomQOQfX3jeqNpN8NH4Q41/K8lmeT0w+k0FDE
-	 SX1onFjBlWgFN3OEgydGuTntBbvKbUNX03O5sPVE6eFQykvp+1PYW0o/2ZtSpeEdSk8Ug
-	 799Uy/8tBoV6fcmlg6cOhZngR7g5yw3G12y1MWg+mmdly9pEU5BOI4Iu494kMUsKvNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797947406;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xgwBEbylDOwfR7ceCYipB+ruqoSTVwGs19PJY3XmHAI=;
+	b=S4mB+HGpd4TiP/NeCvTuYGzEVDg6hpG4gfOtaePoKn81b4GXp5QJmYQLLBjOTChgsvV4
+	 Z50us/zacpJvRq+Qfg7ZLWLgaxxie32grZniPAF6uTk8vcAkjFMFKVzkODghpJ4jPJP/z
+	 GxFUs+ukGMnd/Il2/sWzEnoJ9b7lamd1DgnbK5bpeqtwPUvvCdIOFQ/LqVgksHgvvmGKq
+	 bIV8ehsX1/tPZVt9EvN1/5mU+ef7kGAqqMS8viBRU16eyWxHtbPFITFv7NCK9KuuOwQJF
+	 gYfRxIg7nL4Ap0/MvQQ/VBxYV66y7UC4ROT1s47tWcBHCPwUhviivNa+TAUdT6j1VVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vy7SclWB;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D13606A31A;
-	Tue, 22 Dec 2026 13:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8CD606A333
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 13:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8CD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CE11F000D9;
-	Tue, 22 Dec 2026 13:27:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946058;
-	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IwHi5MAHoY/i4RIgdxZ9igO37Cugf3ZQqanIRzGyPF9wG7sp+Ip3PIJv7zFKiB24U
-	 c3Ln71t+2z6aQie8JDkAH0qEMcaHarr2YK2XI6ipB1q1/QzxN42nhfSzhU935L+WLU
-	 5ZsHlEbcooxTOzEX0MSrNduCyPYaiWdE8cKWa8PnAEGuKUMGyv5ODPymgHGNQS0MFc
-	 SjqhDKq5HbfGs6Hym/iIhwlA7DQiF2ItzoivsMVXiDEBuBf1u7dE0fJGAbB1JVUnH6
-	 IfQiS95u3a2KAfqMRiqIgZGg4XTEM3w3r8RQoYeeo4xQM3I4sGdgMkV+KH4BpcaQbZ
-	 HpU6DYcOvI4TA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vy7SclWB
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso7857285e9.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 05:50:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797947405; x=1798552205; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xgwBEbylDOwfR7ceCYipB+ruqoSTVwGs19PJY3XmHAI=;
+        b=Vy7SclWByx96b4Haynmq3NfCStwQFYIFxblV69s3Pk69NXG+sF/8ZyCUPA8Naat55+
+         LZ7UMggPGY0apnCPx8QzrY9vHAbSsNOuWLE5yPdcYsQCIutV8it021BQ4EyeQdcagSkP
+         DSYhUAvj3PNdY5pT7KvKYD25/QPIv5c042F9SBCIscwGyFaVFUMPhOcoMs4XKKf7tKI9
+         11M2BO68Is2qLNnSnGMSXakiCZJUuMAxq9wV2nlX2Yal1yajj8vK9xvNbDAwvQILLYjo
+         PRSWGbobepKVFe6hIU2cSuX/1RrYzWRzX6tQbK0YJwiChMSmR+8ddrGKo7KaiaMaioHy
+         f1IA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797947405; x=1798552205;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xgwBEbylDOwfR7ceCYipB+ruqoSTVwGs19PJY3XmHAI=;
+        b=B9TFSps3TmOY2j4St5L6W7R8olyKCyLYH9S47Sl0510ZKIBiLPWZhDYLNrx5ez/gWZ
+         8TdZG26KSCz2YcY2RhiwzwIrhP/8AOfvcZv2P8PnCA4Yl3avq2Ilig/KsIes3Waf5k49
+         2x4uKxGheqMHLJeFu1/tSwaxJrN2sXLedhrkOCcWVNqGzMXFHQ3jtszfOSIlgAXgESbY
+         OCCPB3+hgJYMm0+A2/NO+h5/w3E+DSiQiSmxuODCpxBoaVvEmHQW+UQ3NTYxJOoGSmyG
+         QQyElS0hZnwM/l6L2wI4Kyg+jq2oFcSir7iAPoDgWPkXSJr8mWq/OsKqZaCtv1J8yIZC
+         J1bA==
+X-Forwarded-Encrypted: i=1; AL+hErHGPvxudWsQuNfnFcDRZyN9pWG5Wrq207xh2I2SNjaLXngJldyTgPfhZFyFk1Cgp/DVarR4MHXIcOBTmyBl@vger.kernel.org
+X-Gm-Message-State: AB4q+uFb9nQ+r7nYcBJimyntgEH8J6sex2dq2Bi1mRwFycT0Idzuon0B
+	uLY/GsjCGDHsG8s3vRGfcYKkHhctQ9nofFj301pB2K8iDIAYYfqr0m8GMgEmizHY
+X-Gm-Gg: AZFdTZcnJI9nHkD6Dvi8sihQvFgMZ02WunIMUn7jg59HR8e+LqHyc2DJDq+zyfmyNuQ
+	XBXuJFDOrE6wVzI3wKv6WWZHbxwZksH6kGhKXMwPeBNDVEqu7UAB81ENqW+k3pWQ4O4qulvaENH
+	+cyZNxz2xx7+h2+Z1r3gjb3mjXIrE5xdYbKabdm4eZxcy1sMbV626x0mypCv905p1s9mpme+q/z
+	rIoLVhEDOPF3lto48aLK27rBK/mA1qIutDZV+pFPmgd8HXyuDdCIyj8Vxhcv/aY+168LczPJ2xt
+	mfl1TSF3kv40AimLJy+mQ8Bls75L7FJXH0tiZavXCVVzUWfYc8aJ82bnfNZBNzP+k20kWdLGBn0
+	QSI9cPhieWNnQA+MzrBmPoV6jYj7fMRJqSqzVyMzJLC5daT/TVP/DDJTjCKHo/HFlQ6K4geGDrE
+	tNlLjYEphJvSpboWXBY1O0AaPyc/ZsYD6AjZ17Uc29K+QZfrChGUIMGz8FUPTfJv7LGR2nnpBCf
+	2qKo/ckbiCrmBlA+62Fe7BUSUoJxLWj45QO7/TblkpJf0VsKMFccP1UohTcmIJeBI+T5NjYAZdg
+	OOwOqv4LzJ6Q90Z3Movrm3UknykR5soz3pu5pZ7lFzkmii9ObyvBlHdX6A==
+X-Received: by 2002:a05:600c:3ba3:b0:4bd:af3c:990e with SMTP id 5b1f17b1804b1-4bdcf85ebc3mr39609595e9.4.1797947404659;
+        Tue, 22 Dec 2026 05:50:04 -0800 (PST)
+Received: from ubuntu-thinkpad-x1-carbon-6th.. ([105.235.133.119])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm24657762f8f.16.2026.12.22.05.50.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:50:03 -0800 (PST)
+From: Mohamed Lamine Karaoui <moharaka@gmail.com>
+To: jack@suse.cz,
+	brauner@kernel.org
+Cc: andriy.shevchenko@linux.intel.com,
+	W_Armin@gmx.de,
 	linux-fsdevel@vger.kernel.org,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-unionfs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jens Axboe <axboe@kernel.dk>,
-	stable@vger.kernel.org,
-	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
-	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
-	Kir Kolyshkin <kolyshkin@gmail.com>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-Date: Tue, 22 Dec 2026 14:27:01 +0100
-Message-ID: <20261222-mundtot-schippen-besoffen-56b61d1756c6@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayo6Ae6-AHGdb2pY@infradead.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <ayo6Ae6-AHGdb2pY@infradead.org>
+	Mohamed Lamine Karaoui <moharaka@gmail.com>
+Subject: [PATCH] fs/nls: annotate wchar_t stores in put_utf16()
+Date: Tue, 22 Dec 2026 14:49:59 +0100
+Message-Id: <20261222134959.2148853-1-moharaka@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -85,36 +98,43 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1188; i=brauner@kernel.org; h=from:subject:message-id; bh=ZK9/XBK8pJVzdIQSCW5xjzDIPWNC1gbZwAbg/DWn3Bk=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKnqmOn253tdP9xO38HFdFAIE5m9oU2cGreHmR jRXXYWjohuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayp6pgAKCRCOsFbVPuyx La8pD/0T/ya1wWdIuyPHruzWtIOKf9mynUU0KZEhziyHR2aEzhb5GvkPOoYq7tcugGxZeY+u2mX 0e6ckbqRdAVLU2V7VuYVZniPd2cw7MUicKVwSEJhL7b9dIy8ho/4R2R06LG1JKf1XRbmKQLf4Qp PiLkcsj4JhR8km4EfnBtLq1vR6DYpMze6sQ3m8PC15+Y0k4A8g117n5ua2SPS5yEJTJO25SNIMO 9ioVQ5It9nC4OcKJp+FG9ydU7BWu8ECTCXYPXvJ2LCzUxlXHge4CUG9Muj1MOcC24ojyJv+aory ZZFU9p3cky4ul9uOj0Hc6QFkANJHBROkQPNbHyXxJCrpLcriUzVoQQM7KnvR+AVTeILP4vTcOFP BAOGGpec7bwH8Cau4vIMuCjc7xRbzLrjo2yri97WDDp4RDQQKpI0BqSpyL9BsbIZqXv57p7hL0m 9alqnbVvJcT09eAT2hwoqExAFIB9foh1BFppg3VFs26pDhPWQpp9Oo6idS3/6k6y6eDvNnFtwLn WrBATJ0Jaip3+NNikZqnzfxG+LfnwB3RlvrHUZldBco3dusvT00tFuNUs6Tuqz5KujsqgGmLo2N 1HyrXmXtQgqGMhYkJvKRkG3Q2gEOuHgeA1+eu4rCx1UrwOzvmhr7K2UbpxlyKIekWHcfLsZSmML KoW2qGZeu7
- 82ujg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 12:51:13AM -0800, Christoph Hellwig wrote:
-> One thing that springs to mind is that the historic reason we require
-> a ->splice_write because the pipe_lock contraints were considered a
-> blocker due to lock ordering issues with file systems locks, and this
-> series fortunately removes this.
+put_utf16() stores the result of __cpu_to_le16()/__cpu_to_be16()
+into a wchar_t, which is a plain integer type, so sparse reports:
 
-Yes.
+  fs/nls/nls_base.c:127:20: warning: incorrect type in assignment (different base types)
+  fs/nls/nls_base.c:130:20: warning: incorrect type in assignment (different base types)
 
-> So with this it might be a good time to finally make
-> iter_file_splice_write the default fallback and drop all the
-> boilerplate.
+Add __force casts to document that the wire-endian value is
+intentionally stored in a wchar_t. No functional change.
 
-Yes, I already started on this work. It needs care. If we just let
-iter_file_splice_write() be the default fallback then every
-->write_iter() suddently becomes splice-able. That would include a bunch
-of random devices, procfs, kernfs etc. So we need an FOP_* flag to
-opt-in to this.
+Signed-off-by: Mohamed Lamine Karaoui <moharaka@gmail.com>
+---
 
-The one remaining problem will likely be fuse_dev_splice_write(). A
-reply has to go through fuse_dev_do_write() in one go and
-iter_file_splice_write() writes it out in chunks. I really don't like
-that fuse has splice support.
+This complements the get_utf16() annotation sent earlier:
+https://lore.kernel.org/r/20251112083324.60209-1-HsuehBo@126.com
 
-But fuse_splice_write() and ovl_splice_write() do the same thing as
-their ->write_iter() so we can get rid of them as well.
+ fs/nls/nls_base.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I deliberately didn't do it on top of this series right away (length and
-all).
+diff --git a/fs/nls/nls_base.c b/fs/nls/nls_base.c
+index a5c3a9f1b8dc..29e3abaec0fc 100644
+--- a/fs/nls/nls_base.c
++++ b/fs/nls/nls_base.c
+@@ -124,10 +124,10 @@ static inline void put_utf16(wchar_t *s, unsigned c, enum utf16_endian endian)
+ 		*s = (wchar_t) c;
+ 		break;
+ 	case UTF16_LITTLE_ENDIAN:
+-		*s = __cpu_to_le16(c);
++		*s = (__force wchar_t)__cpu_to_le16(c);
+ 		break;
+ 	case UTF16_BIG_ENDIAN:
+-		*s = __cpu_to_be16(c);
++		*s = (__force wchar_t)__cpu_to_be16(c);
+ 		break;
+ 	}
+ }
+-- 
+2.34.1
+
