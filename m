@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932561;
-	b=Nz1p3WZQ5uleAvbUIh7PT22d8SiXQ3A3y2oHvuTBTJqunqeuAqp9MU3w8e3H4aw4wSoo
-	 s4A8X1MpaoRUGQVr5ibmFJRuU2s9OGxamqShLh9N1EPC8wQGLDUAYvRf9/Y+e95IjqL6g
-	 MxN7GhC9/Llu3yV/41h4OnmR8pxqwnkcGlzSGoqzzEyEGxqzVHaorXiQ5ZPXoQmzjgZYG
-	 Ehis/391Ku8SiCidlaisD3m0HDkgq6D8E5xvZi+XP9s4QRyRBSSCacf4tdl9MzcZR0Tur
-	 yiCDjcnCZEeK2VAQ4xVHhIqzL/9G9Vv//GLM0ISmr1YzLkAms6FwvHA1ue0JZNbHG8Q==
+	t=1797932837;
+	b=4qcHYxeNVD7aYJrLYp6CSDfHBQKlfevBfyftRwBWo4Vwdeig9hkQ2FbvITQZGiVWsFzO
+	 Vc4i9dgAoaY/6AMbNahKYV8/t9aSjT72qDZqLdjEMSXNtlECkSXYW/o3H+muHi4omKyRu
+	 Jnrn/oATlP1oQHY7/Ji3U5fIwR6qQIC9LnfGMBlqc9G4sMLEDpibcXp+tMtWYlsJEyHI6
+	 jqMF8DX7gmdGmzP/bCfwRxsqqm3zT/MJTQx0bf80LPPn5+vrA7TDmNX/jZGbFgLvzu+Ag
+	 cF02Fsi8mbRTaPdQ44MOnL+q/u1FXb3MpUd0qs0WzmvXIJ7Xmq7loFxahqvpd3RcmBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932561;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uYcSwMTI7aBiDDHf95HmFB36WXRF4q40ri0FXrPCifk=;
-	b=1rj7yHHF4ulJwfDT9YA3+WPba83lUfB4/SuyB/jV2NhPy20oeg9MlIKIxWbmnSr+ilr8
-	 nO2MSjtLdyRtDQgakEfG1kd7gOivbW6ubU9f3YVerki42zHULmuNkyFp5ogha5daNxg7z
-	 BTTlRJxXZO30/V9IH3IHuw1JZe3tpWkt6swweDej/ym2kF3AniZkb8yw3a9SguWzmsUx2
-	 QMx6HS/xGle7G98m+bHx7EsluqpA/8ZSEyksy9HKVOEhRJZoXNvJ7RtoMUuTwoLxqx4To
-	 rklx7fDyUwbyvN41i3JCNs8+8XmsWCRp59m5HeExAb5nsMxiSbmKJnAWE4szhTY2Hjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932837;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ta1rc8Etu5rqHGZ7PA6qvY5qN7SAaVSAoEC5/yJjSuE=;
+	b=EYSf9GTPL0CEbgY3anRPfOntyZvoOoKmvEduVsQ4nCojBdd/+YyPqxxAUWhHgwpzbgfy
+	 EzT2Bbaqf1YhGA1C1TTufPHKxnp52pc3q3VzyOIL32McBMM2zgcFoeCH261BVmWSesVAQ
+	 TdIA5qSkJ9IcuRZ0ofYsAyU+7zNw8rVggFzBMqI/KCYnaYOE3vDgVpA5LV6SkDrv95Lpi
+	 9NeQXldrEG2vV6Elbax83LoB3rzqaj9Tp3kXOAh39mnSLF68+BfpXJJIq+3zS1YEv3xbN
+	 9VIMHKrhqNKyWbV4XS6vWYz8Rp34NQhQSXQYeEE3XCoRiSt5WCH6k/3nkjwXfVgzqtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqLy6Xzz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mK23YLUP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B73606A333;
-	Tue, 22 Dec 2026 09:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B19F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 09:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqLy6Xzz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BDDE1F000D9;
-	Tue, 22 Dec 2026 09:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mK23YLUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7771F000D9;
+	Tue, 22 Dec 2026 09:47:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797932561;
-	bh=uYcSwMTI7aBiDDHf95HmFB36WXRF4q40ri0FXrPCifk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dqLy6XzzX1Q00LDrbR5HuIHGVBEut2K1dhEnSH4cntGBEgh1fIsNym9laQXgcIcdT
-	 /8SjH2ARbcHfJer9Jmr/R5HozFECKUn3hASrXkxolfs5cn0jNnI7a2q0WebM8nibrC
-	 DOF+9xBEyhLzLZFh+sEyFSw0jQIHeWXCh8Wc70pVnisTa1AgvOge2ur0/JvUGiRJ/Y
-	 sRU8AlrmCbwMsR6EaVCOyLVoGyMQNUtpMCW2wydq0AmCpotq5VhP2S8jLyVekjHYcj
-	 b4yU1WAn0N6lnkkXs/EWX4IMMh7g4solpu52WxXISQrNbEGuusfOYDTuTM710848zS
-	 He4FTcNpfOAVA==
-Date: Tue, 22 Dec 2026 10:42:35 +0100
+	s=k20260515; t=1797932837;
+	bh=ta1rc8Etu5rqHGZ7PA6qvY5qN7SAaVSAoEC5/yJjSuE=;
+	h=From:To:Cc:Subject:Date;
+	b=mK23YLUP7L8B0IUPShPwRhNhsfdQoEyK71pRDbuJ2hMzgvv9IV76Mw3Xe38Kk2EeM
+	 Yx6ecgWoY9VrPZfRNpqrRTWbIy+l+JLTwu+Tr45HhVHfP4de4ovlQZnu0NDUzprsgY
+	 MXEUyMayoaEy6y5yXf3QrUBlf72ZQtUC5jeHvMPh+xw0KXOF3CW/CnQoRvQI4LclmY
+	 azxcpD99u4uf+bvXwGSJWu/74N40YSlMUdpzrNwP6dRi7Mz403qK0MnMLr/i7DPI5M
+	 e10rYAN9dG12cO8AZu9k/ikAzXsz5D9mgxQ7bWXMbNXZOHgqpQp78ohAHOQmqBEIp7
+	 ebw97tCV4m9Xw==
 From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Eric Biggers <ebiggers@kernel.org>, 
-	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
-	linux-xfs <linux-xfs@vger.kernel.org>, Christian Brauner <brauner@kernel.org>, david@fromorbit.com, 
-	Boris Burkov <boris@bur.io>, David Sterba <dsterba@suse.com>
-Subject: Re: [PATCH v23 02/27] fs: strip FS_VERITY_FL from FS_IOC_SETFLAGS
-Message-ID: <aypFzs-LWBGn_Agl@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261221174645.47242-1-aalbersh@kernel.org>
- <20261221174645.47242-3-aalbersh@kernel.org>
- <20261222081958.GB12315@lst.de>
+To: "Christoph Hellwig" <hch@lst.de>,
+	"Christian Brauner" <brauner@kernel.org>,
+	"fsdevel" <linux-fsdevel@vger.kernel.org>
+Cc: jack@suse.cz,
+	Andrey Albershteyn <aalbersh@kernel.org>
+Subject: [PATCH] fs: constify inode argument of inode_state_read_once()
+Date: Tue, 22 Dec 2026 10:46:37 +0100
+Message-ID: <20261222094639.461719-2-aalbersh@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,38 +58,31 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222081958.GB12315@lst.de>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-22 09:19:58, Christoph Hellwig wrote:
-> On Mon, Dec 21, 2026 at 06:46:20PM +0100, Andrey Albershteyn wrote:
-> > The common use of FS_IOC_GETFLAGS/SETFLAGS is get-modify-set loop.
-> > Filesystems could return verity status with GETFLAGS, attempting to then
-> > pass FS_VERITY_FL to SETFLAGS is not allowed.
-> > 
-> > The ext4 and f2fs already treat FS_VERITY_FL in the set path as no-op,
-> > however, BTRFS returns -EOPNOTSUPP. So, the modification of other flags
-> > doesn't work on BTRFS for fsverity inodes.
-> > 
-> > Make FS_VERITY_FL be silently ignored if it's attempted to be set on a
-> > file that didn't have it before. This fixes get-modify-set loop for
-> > BTRFS and anyone else, the ext4 and f2fs masking becomes no-op. The
-> > file_get/setattr() path is fine here as this flag is cleared right
-> > before fileattr_set_prepare(). The future fsverity support in XFS would
-> > also need it.
-> > 
-> > Cc: Boris Burkov <boris@bur.io>
-> > Cc: David Sterba <dsterba@suse.com>
-> > Fixes: 146054090b08 ("btrfs: initial fsverity support")
-> 
-> What's the plan for this?  Should we get this and the constification
-> to Linus ASAP through the VFS tree?
-> 
+Constify inode parameter so that callers can pass const inode. Callers
+do not need a change.
 
-I can send it separately
+Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+---
+ include/linux/fs.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-(and the xfs fix too)
-
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 016eeea5da5b..75626802bae9 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -880,7 +880,7 @@ struct inode {
+  *
+  * We hide all of it behind helpers so that we can validate consumers.
+  */
+-static inline enum inode_state_flags_enum inode_state_read_once(struct inode *inode)
++static inline enum inode_state_flags_enum inode_state_read_once(const struct inode *inode)
+ {
+ 	return READ_ONCE(inode->i_state.__state);
+ }
 -- 
-- Andrey
+2.54.0
+
