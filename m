@@ -1,86 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797981445;
-	b=HoUklUL6Vihnpdiv11g/7OxjOKHeWTUQYRw9rc6bFHyOiPvKFCLRaA70+Z4zceG7nHa5
-	 ZNn0FwhJS4/+131ujatMNpkCZZ4WWGQuHqoxfg6OgMMv47Io2Sjshzlc/HQpSA3ekeMb3
-	 4M5aNDyXcYcE1dRArWasNqo0fO9YozKoGEcKKvN9jQU6pQbzUyljWwLIwCJMy9yVCFCwd
-	 G3hhVw/dPNzBv2fyb/DRns/S4aqhhUi5xAWzzu1SIQvW3n40zuzweeSkbihQ4keiddVnt
-	 +KL+qpAy3EcrK8dmiXIE3/6NJjWGDMGgJ0JxslYWY/SY/md47hplKmGpv94wdj+giAA==
+	t=1797981447;
+	b=Rf6A/mjK+uaOgnHYiufI/5vNprYQbmVgMxaap9v7R66yTeQZaoWq0GXvT36KxJoGJ7tv
+	 dltUGGLtfnXj6Mqy7tTclnHVe+ScN2inkbuXKmqUNTw2Pi3rz+PmFmg6QEs+4vOQPO8ZP
+	 VE0QmgAUprlDPcYV8hfdFiyH/HblF3KFze23gIWWHiaA+w6t5fL+kwx7GW9diLBBymvwx
+	 mDw/La2+s1ipggq9PJFyByzsxjo5vHSFabX1Ff+jDIwxb9CgLguO4QQOiGGoC9N+NfS6f
+	 vCtrjQ5H2r6g5KMnsHmJ85jhywbupzMaF8Ivq9nQx+lbzedUAHTIRkafUGieCugzDBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797981445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797981447;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SP01Jk28NsEINILVLtjZ65rByloJyBk5qg3YXSIcl1s=;
-	b=bxlx/kd3+Hv9dqkMp5sNC86hT9wM0MXt+TiaDzWIJ5v84sgab9EtOm3gTJd0nhPL6sU6
-	 vaEaZTHLjOM3XVjGHe8BuoUK5bZXrfZryAd+03sBvDZwlriEx94rDpEb0dBnv3FNGCuki
-	 sn08wJvO7W1e5gUjash054Ih7BLFvpR3TahyrbIrxydJqGMX9OZ5hQ5pYRDFx2ChV/OhS
-	 myOUfakGFw3P4Zn5xZOw+mPOWz7DUKzDA+mOQyFhBVeE+FfrVuYwFVNDdtTGPnVlFmuET
-	 cHN9JpQ1OGu3S9PStElvF93Gmbd3ziteMY56Rp4zqhRy89olEmcQFqQS+Ac4Fm+YPzg==
+	bh=EPj9SqJZU9vJSh59cfoWcHaDtxJUOttKTo7/l7eJ8xs=;
+	b=xtWclhphQrVEwiNN2XROtHhO5aeH2SlV75WTNqEc1UixqkUqeNmy8KhZEPIcF1zyGKov
+	 7WQGzNwB9v3QzOGR9VgRKN19Dxj3FzfgaEp89m8MN/kKYTCjet3uIRtNogCMU/E2ELsiT
+	 HGamyACJ/RB/Tx5/rTfmCg2y5a5siupjevhBtVShwLKiYlmcj3ARgndQylVwMgTJg9jQO
+	 mVyITaCxY30H35YMHv48hbLOSJ09E5JrRTQnT4f5nxpNHKi7DwTpDYvRV5xDQoKiuOuPC
+	 xbpgQRmsM9FIw9icy9bFxAEJXXFBfIu31vBsC7FwoN8L5/oyyOeS+H54pz5F9oIr4cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCwNfXdo;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4c9npq4;
 	arc=none smtp.remote-ip=209.85.221.50
 Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AC9606A334
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 23:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AC9606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365AF606A688
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 23:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365AF606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCwNfXdo
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so770766f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 15:17:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4c9npq4
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso674707f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 15:17:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797981443; x=1798586243; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797981445; x=1798586245; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SP01Jk28NsEINILVLtjZ65rByloJyBk5qg3YXSIcl1s=;
-        b=HCwNfXdoZ6bhArIgVY/9AHmA4noPeWxj4P5/5ECC+WZkNy5eh8tiPmDP2mu01q+sbi
-         WqbFBOBwFJKpJ4MZxWi9Efmkix6PJLp2R7M+IlZK4Pkm2M0jRzRDqNN8O/5uDZExujzd
-         A8/mWIygUcc163a4O5GHEaxx8oJ6UUCqco7m0Wsc7jX5pOnQtNZXMWUhN+5hjZOnC3QW
-         8mE3KNNNPr4GJ2eDOkRxLO/PLbPQIYsVOX+weDzkcEDQcsCX9vT95697xiCh4wN2v6Co
-         Zu+K+ridYPWaLMHAnufhi359z9gZoIdMAiuzLPwbFy4ajGxXo3VVVQtjurkdTYej2j2r
-         6ykQ==
+        bh=EPj9SqJZU9vJSh59cfoWcHaDtxJUOttKTo7/l7eJ8xs=;
+        b=C4c9npq4dV62ikFp0svroMVasM3QnBK8sba484zDnYVQutN/1f0VOBVYV48WvnmY2l
+         Ib9YZ4IzLfVgdUAfWjSTLaqIUR/C2+urf2Gf9pGqtYR6MrfMAseC3jff6NpsXj9G2i9D
+         DNpmG1gq5GnMGLBsxD7AOVLhBXbrt/TS1wKdWSj/ZKwsZJoOA5plFawIXtBl+qQko9fl
+         OoVKKagJMPQXZBHj0g1zefdB5BkP5bQFw9rNeoZhSe7WIxLB5Y0Oc1nrndkrq3kZvXMc
+         gBrTJPJHP5yDvsPRbDFuSLVTk4dvwqQ6SeX5aMSMZtkGTT01jxcPxRVvmL89HE9ePCHP
+         xxZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797981443; x=1798586243;
+        d=1e100.net; s=20260707; t=1797981445; x=1798586245;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SP01Jk28NsEINILVLtjZ65rByloJyBk5qg3YXSIcl1s=;
-        b=clIFILOClhJVyOCj8ZIryUCIZwdRAbCkpuONLBoGXz+vFcrrl7Qca9Bdb4l2NdKvCQ
-         5omUF0gh4l6Wy4OKXSHZ9PgZqSHsvLDm4La4xa7C4qKn8WWNq2QvwDdtiJfXr6Z7/Rsl
-         vWqdDEe/C9vf94Xkdne04FZ2ibQnoFoc3LwZL5rS6c7G81NSPozr3zVaZhoSzl/dhSgG
-         ecwvBA9mEXfrqVwicNVsPukVaWn/WsyV6dFt2OUtcaGYlavVb0/t4HA/ekELO/iOTphh
-         uc5OXc7E3JVRSzw9iMfVtN8KtEJWnOToud8aFYYaHZlnCwzXKho9lYXx+f1vHcQOVje3
-         rwmA==
-X-Forwarded-Encrypted: i=1; AL+hErFRqXES2MOx84BwMbtwlFSQ4Io5/XCM1+SzNKX5mf7AwmtypHUDgkDz6GJJbA56CIUNLj+x5+rITGMEmdjr@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxxGzSaRRwh7ZmSxaw/F18pLHGZPJ+TSrZ6X9NCNLknQjhopwG
-	JD1TrT4VBosl5OkraQ2x3SInjhEk3a/iC5nXUYqi2K9n4srGp7yrQ1b9
-X-Gm-Gg: AZFdTZeA6PD+TLr801KJZv60qjLyl1b1vX6K9z3XQzN2hgGUuwIvkzrDKLyDFICK7+F
-	WV0wii7YqmxZJwWH4G8ELaAzWSEMDm/dVBJkLk8SElTbZPq5c+1VZOJP9KEVQIYawkZda0hxmmB
-	YZ+kr49y13OyxhiaXXePovcfiLSoGNSaNCSfuPxJf15G5tERhFmo2HaAy8bgh762TBUTqYeWDhA
-	kCfiv469VFGIpKE6/3ytk4JXJ5EuudoqhAc3EJb/lMVcXAcqvJHBeMCfcGeWNY0GTRjMLTcsxMb
-	jx8KPkj5QS/yA2tNM3XjiAoM327qxJxWx6vAFEurqHdH6QNn3i70mf+r3bzA48iaCsjjX2aAokc
-	1QH13C2Zu1c1NSdZ7OaGkh/aTlVfqLHfs5NkyR2/pjJDsBUdw1pPyRkZGJR0leAFxADphhFfQ1Q
-	Ubz03JxkEwd8L/MpigXZ0OPlKTEQF4MNlhWvvVIGvXNGDb2ahIJq9mxVDgGQM0DUEDsYZ8TPNdc
-	oBo1uSj/DiClLizYFTHY6AhA9Axov9jd+dgelhbKbKWSY4qK9HOrUzSZR+aNEH58P7dZokyYjPY
-	8wGN7Ri+ilx900gr+CjfrVQM1/7zYnX/21GNQG7//uoWCdZgarT2FXxCHBGf43y8nt2BFthK32I
-	dUhFxobEa1qNtXNeFzr0BYMIJRXdYs7ybwXqdvagtrQ4D1q6pSi/Sqi0vzTG4XtFz7Acwbm65lE
-	3XfHhQzRg13id1P8hG4E6J/tD/14KcERBljna7IYCTMzKAxpNtyq6QZTAMDR39gA==
-X-Received: by 2002:a05:6000:1a8c:b0:4ee:ea59:1d49 with SMTP id ffacd0b85a97d-4effbcc8debmr6579772f8f.32.1797981443188;
-        Tue, 22 Dec 2026 15:17:23 -0800 (PST)
+        bh=EPj9SqJZU9vJSh59cfoWcHaDtxJUOttKTo7/l7eJ8xs=;
+        b=2jjvYgyp5rqtC48hi05hszqqU7OAL/ThiNJmlEm3XLYhr9tvynSOqBbUXL8VXnsCXJ
+         udKEgYtP2OrFuM5NKjkVVQJ6xZyK1hJkm5r+Qg2FAv5RsDscK5J8LoYbxnWiONROOGGy
+         smwrMDt0CFEzyg4lpTjDiRaX+JguwRRgDhHyzC7wIVWBYMhA0CtAcTZa6arp2N05zJKM
+         lVWnsFFY71/J24gWhrg6VM1+7gwbJwJIXkymy3SnVt0HcBdWrtpLCg6ecZRfFxaMai+W
+         TS+s+w1uxGqNlAjZezNm+7AW7aVrLQkcKL3nuiSPI6nKJu3gguSmFmpon+tJk16WL0pD
+         7s3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEZyEoFD6Y2naC/ShUMckiR0qYEIfA4O7pbCiPG16SXt6ZR+fVDlcciAwS/XKhj8rHfEG6q2NOy0JztuHb8@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZ9WzdyIZcfALop9WOpjqQNDYyhSfbuYzd7TdlDMZCc9MTgOoz
+	k/NNZCLPtyinOjic0T44Qtk6rFxcr/aPpCKW8DOwE0Lgdn5OuS3TFIIv0jyWLr4g
+X-Gm-Gg: AZFdTZfQzBl6sRi6RXknHH0DvGEI0BJ+zMV9gkzPF9bchLQaJ5YPb3CL/ZZnB30GbwR
+	mQ65gj24MnAO8iclii8Dl+WniPYZY90uxSSxdGxVse3m4uXHsC/SybJgzWO7LeCQBYzQMX4N4sU
+	eC3extLxZXlFpyPwUXckIrd/xnxMW57/XSQ+g3Xz3jOKXW1rMokk9L3T+9qwXhX2+VXd+/XtSJp
+	KBGT+aWEPgYOaYEbRl7TUr9VOYXh67qZJNJ4BLZRMCDQRh/MdXccysYbyn6bbaZYSYvVbmIhY+M
+	ufFazfYFZTVnHWOOyowBsI5VMSAORq1YGYM0sf8I5Vrx79IKmrPoczOM8Ighxz/0FcifqNbleYR
+	gAxVFJ+8jFBx6TRfNlzrLtdH7QNIPcjxwHJR67cFLwyvQKfEYbt0fyP9+ISCUxunYKDE2KBymAc
+	ki27T78UUwBQ86VbFdIapssi8R73Atb3Q+Pkyf/0SZzPqCpIe/4p9PUcVn7jufHDReERKyhIrpw
+	jcC0IAB3PpO9iRrlL+ZyjdTaVbsWhwSHANmQGBKTHIUoJoSAim2LHP16Q9ABXVgr6Kqn47ZY4KX
+	sBPXxBRnjfakAAPikiSl1dsjoGO5v+tpo7GIiGihVIF1cNW7mTnNPyrfGhgUgSjLLq6DaPyqlbe
+	gne4pvUfKl4yIXDDt/2ZSxPdiISp2upXeZLRs9qhYIHyrCf6kHrEQJzsmmuwFPESBK32plHie3H
+	zsoI5cLJvEYdwk9Pv2ENi3XRmOTN0r4zlqLTBOnXbh6dG9nr7ZoeW/kv2NI198kbPJjBRehMIO6
+	qQLe7CpiCk=
+X-Received: by 2002:adf:f00f:0:b0:4ef:debc:4030 with SMTP id ffacd0b85a97d-4effb7a5b2bmr5243816f8f.7.1797981445469;
+        Tue, 22 Dec 2026 15:17:25 -0800 (PST)
 Received: from fedora.fritz.box (p200300c58f494d002acd6003b0229372.dip0.t-ipconnect.de. [2003:c5:8f49:4d00:2acd:6003:b022:9372])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm18771863f8f.37.2026.12.22.15.17.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm18771863f8f.37.2026.12.22.15.17.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 15:17:22 -0800 (PST)
+        Tue, 22 Dec 2026 15:17:24 -0800 (PST)
 From: =?UTF-8?q?Colin=20Sch=C3=A4fer?= <colinwsnm@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>,
@@ -92,9 +93,9 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
 	linux-mm@kvack.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] fs/proc/task_mmu: skip non-CoW VM_PFNMAP VMAs in smaps
-Date: Wed, 23 Dec 2026 00:17:08 +0100
-Message-ID: <20261222231710.319374-2-colinwsnm@gmail.com>
+Subject: [PATCH 2/3] fs/proc/task_mmu: split smaps_account() into PTE and PMD paths
+Date: Wed, 23 Dec 2026 00:17:09 +0100
+Message-ID: <20261222231710.319374-3-colinwsnm@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222231710.319374-1-colinwsnm@gmail.com>
 References: <20261222231710.319374-1-colinwsnm@gmail.com>
@@ -110,86 +111,244 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike walk_page_range() (which skips VM_PFNMAP VMAs in
-walk_page_test()), clear_refs_test_walk(), and pagemap_scan_test_walk(),
-smap_gather_stats_range() calls walk_page_range_vma() directly and walks
-every PTE of VM_PFNMAP mappings.
+smaps_account() serves both smaps_pte_entry() (single PTE,
+compound == false) and smaps_pmd_entry() (PMD THP, compound == true).
+Because the shared function carries the compound-page loop and multiple
+smaps_page_accumulate() call sites, GCC emits both smaps_account() and
+smaps_page_accumulate() out-of-line.
 
-Core mm treats non-CoW VM_PFNMAP VMAs (without VM_MIXEDMAP or
-vm_ops->find_normal_page()) as special PFN mappings with no normal
-struct pages, swap entries, or hugetlb folios. Walking them (for
-example, large GPU/DRI /dev/dri/renderD* VRAM mappings) drops and
-reacquires the RCU read lock, takes the page table lock for every PMD,
-and inspects hundreds of thousands of PTEs only to account zero bytes.
+Every present 4K PTE in /proc/<pid>/smaps and /proc/<pid>/smaps_rollup
+therefore pays two out-of-line call/return round-trips (each hitting
+return-thunk mitigations such as AMD SRSO on x86_64), passes
+smaps_page_accumulate()'s 7th argument on the stack, re-tests
+folio_test_anon(folio) across the call boundary, and executes the
+compound-page loop boilerplate for nr == 1.
 
-Skip non-CoW VM_PFNMAP VMAs before drop_rcu() (while still walking CoW,
-VM_MIXEDMAP, and find_normal_page() VMAs, making this more conservative
-than walk_page_test(), clear_refs, and pagemap_scan). show_smap() still
-emits all VMA header, Size, and VmFlags lines unchanged.
+Split smaps_account() into:
+- smaps_account_common(): shared size-dependent accounting.
+- smaps_account_pte(): loop-free single-PTE path with a single
+  smaps_page_accumulate() exit, marked static inline alongside
+  smaps_page_accumulate().
+- smaps_account_pmd(): THP path under CONFIG_TRANSPARENT_HUGEPAGE.
 
-Note on drivers/infiniband/core/uverbs_main.c: after device
-disassociation, rdma_umap_fault() installs a normal disassociate_page
-into a shared VM_PFNMAP VMA without clearing VM_PFNMAP (an existing
-quirk that already breaks !CONFIG_ARCH_HAS_PTE_SPECIAL and is skipped by
-walk_page_test(), clear_refs, and pagemap_scan). With this change,
-smaps/smaps_rollup will also skip such disassociated RDMA VMAs.
+This lets GCC 16.2.1 on x86_64 (defconfig with XEN_PV,
+STACKPROTECTOR_STRONG, MITIGATION_SRSO, THP=madvise) inline the PTE
+accounting path into smaps_pte_range() without __always_inline
+(fs/proc/task_mmu.o .text: 27843 -> 28195 bytes, +352 bytes / +1.3%).
 
-Benchmarking /proc/<pid>/smaps_rollup on a 512 MiB MAP_SHARED /dev/mem
-VM_PFNMAP process (CONFIG_STRICT_DEVMEM=n, CONFIG_XEN_PV=y, GCC 16.2.1)
-in QEMU/KVM (-cpu host, 2 vCPUs, AMD Ryzen 5 7600, median of 40 runs):
-  mitigations=on:  2.047 ms -> 0.012 ms (down to baseline process floor)
-  mitigations=off: 0.497 ms -> 0.004 ms
+Benchmarking /proc/<pid>/smaps_rollup in QEMU/KVM (-cpu host, 2 vCPUs,
+AMD Ryzen 5 7600, median of 40 runs, on top of the preceding patch):
 
-Google Antigravity (Gemini) assisted with profiling analysis, patch
-drafting, changelog writing, and the QEMU/KVM test harness.
+  workload             before      after    delta   (mitigations=off)
+  anon_4k_priv_128M   0.859 ms   0.568 ms  -33.9%   0.235 -> 0.171 ms
+  anon_4k_sh4_128M    0.892 ms   0.599 ms  -32.8%   0.252 -> 0.200 ms
+  sparse_4k_256M_50p  0.891 ms   0.598 ms  -32.9%   0.244 -> 0.216 ms
+  shmem_sh4_64M       0.452 ms   0.297 ms  -34.3%   0.124 -> 0.098 ms
+  pmd_thp_sh2_256M    0.396 ms   0.123 ms  -68.9%   0.149 -> 0.110 ms
+
+Google Antigravity (Gemini) assisted with profiling analysis, code
+refactoring, changelog drafting, and the QEMU/KVM test harness.
 
 Signed-off-by: Colin Schäfer <colinwsnm@gmail.com>
 ---
- fs/proc/task_mmu.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ fs/proc/task_mmu.c | 140 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 90 insertions(+), 50 deletions(-)
 
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 1a3e04c4fd78..876fddc7afcc 100644
+index 876fddc7afcc..1c58b6864228 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -1270,6 +1270,21 @@ get_smaps_shmem_walk_ops(struct proc_maps_private *priv)
- 	return &smaps_shmem_walk_vma_lock_ops;
+@@ -834,9 +834,10 @@ struct mem_size_stats {
+ 	u64 swap_pss;
+ };
+ 
+-static void smaps_page_accumulate(struct mem_size_stats *mss,
+-		struct folio *folio, unsigned long size, unsigned long pss,
+-		bool dirty, bool locked, bool private)
++static inline void
++smaps_page_accumulate(struct mem_size_stats *mss, struct folio *folio,
++		      unsigned long size, unsigned long pss, bool dirty,
++		      bool locked, bool private)
+ {
+ 	mss->pss += pss;
+ 
+@@ -864,19 +865,13 @@ static void smaps_page_accumulate(struct mem_size_stats *mss,
+ 	}
  }
  
-+static bool smap_should_skip_pfnmap_vma(const struct vm_area_struct *vma)
-+{
-+	if (!vma_test(vma, VMA_PFNMAP_BIT))
-+		return false;
-+	if (vma_test(vma, VMA_MIXEDMAP_BIT))
-+		return false;
-+	if (vma_is_cow_mapping(vma))
-+		return false;
-+#ifdef CONFIG_FIND_NORMAL_PAGE
-+	if (vma->vm_ops && vma->vm_ops->find_normal_page)
-+		return false;
-+#endif /* CONFIG_FIND_NORMAL_PAGE */
-+	return true;
+-static void smaps_account(struct mem_size_stats *mss, struct page *page,
+-		bool compound, bool young, bool dirty, bool locked,
+-		bool present)
++static inline void smaps_account_common(struct mem_size_stats *mss,
++					struct folio *folio, unsigned long size,
++					bool young, bool dirty)
+ {
+-	struct folio *folio = page_folio(page);
+-	int i, nr = compound ? compound_nr(page) : 1;
+-	unsigned long size = nr * PAGE_SIZE;
+-	bool exclusive;
+-	int mapcount;
+-
+ 	/*
+-	 * First accumulate quantities that depend only on |size| and the type
+-	 * of the compound page.
++	 * Accumulate quantities that depend only on |size| and the type
++	 * of the folio.
+ 	 */
+ 	if (folio_test_anon(folio)) {
+ 		mss->anonymous += size;
+@@ -892,51 +887,54 @@ static void smaps_account(struct mem_size_stats *mss, struct page *page,
+ 	/* Accumulate the size in pages that have been accessed. */
+ 	if (young || folio_test_lru_refs(folio))
+ 		mss->referenced += size;
 +}
+ 
+-	/*
+-	 * Then accumulate quantities that may depend on sharing, or that may
+-	 * differ page-by-page.
+-	 *
+-	 * refcount == 1 for present entries guarantees that the folio is mapped
+-	 * exactly once. For large folios this implies that exactly one
+-	 * PTE/PMD/... maps (a part of) this folio.
+-	 *
+-	 * Treat all non-present entries (where relying on the mapcount and
+-	 * refcount doesn't make sense) as "maybe shared, but not sure how
+-	 * often". We treat device private entries as being fake-present.
+-	 *
+-	 * Note that it would not be safe to read the mapcount especially for
+-	 * pages referenced by migration entries, even with the PTL held.
+-	 */
+-	if (folio_ref_count(folio) == 1 || !present) {
+-		smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT,
+-				      dirty, locked, present);
+-		return;
+-	}
++/*
++ * Accumulate stats for a single PTE-mapped page.
++ *
++ * refcount == 1 for present entries guarantees that the folio is mapped
++ * exactly once. For large folios this implies that exactly one PTE maps
++ * (a part of) this folio.
++ *
++ * Treat all non-present entries (where relying on the mapcount and refcount
++ * doesn't make sense) as "maybe shared, but not sure how often". We treat
++ * device private entries as being fake-present.
++ *
++ * Note that it would not be safe to read the mapcount especially for pages
++ * referenced by migration entries, even with the PTL held.
++ */
++static inline void smaps_account_pte(struct mem_size_stats *mss,
++				     struct page *page, bool young, bool dirty,
++				     bool locked, bool present)
++{
++	struct folio *folio = page_folio(page);
++	unsigned long pss = PAGE_SIZE << PSS_SHIFT;
++	bool exclusive = present;
+ 
+-	if (IS_ENABLED(CONFIG_NO_PAGE_MAPCOUNT)) {
+-		mapcount = folio_average_page_mapcount(folio);
+-		exclusive = !folio_maybe_mapped_shared(folio);
+-	}
++	smaps_account_common(mss, folio, PAGE_SIZE, young, dirty);
+ 
+-	/*
+-	 * We obtain a snapshot of the mapcount. Without holding the folio lock
+-	 * this snapshot can be slightly wrong as we cannot always read the
+-	 * mapcount atomically.
+-	 */
+-	for (i = 0; i < nr; i++, page++) {
+-		unsigned long pss = PAGE_SIZE << PSS_SHIFT;
++	if (folio_ref_count(folio) != 1 && present) {
++		int mapcount;
+ 
+-		if (IS_ENABLED(CONFIG_PAGE_MAPCOUNT)) {
++		/*
++		 * We obtain a snapshot of the mapcount. Without holding the
++		 * folio lock this snapshot can be slightly wrong as we cannot
++		 * always read the mapcount atomically.
++		 */
++		if (IS_ENABLED(CONFIG_NO_PAGE_MAPCOUNT)) {
++			mapcount = folio_average_page_mapcount(folio);
++			exclusive = !folio_maybe_mapped_shared(folio);
++		} else {
+ 			mapcount = folio_precise_page_mapcount(folio, page);
+ 			exclusive = mapcount < 2;
+ 		}
+ 
+ 		if (mapcount >= 2)
+ 			pss /= mapcount;
+-		smaps_page_accumulate(mss, folio, PAGE_SIZE, pss,
+-				dirty, locked, exclusive);
+ 	}
 +
- /**
-  * smap_gather_stats_range() - Gather mem stats from a portion of the @vma.
-  * @priv: proc maps private state.
-@@ -1295,6 +1310,15 @@ static void smap_gather_stats_range(struct proc_maps_private *priv,
- 	if (vma == get_gate_vma(priv->lock_ctx.mm))
++	smaps_page_accumulate(mss, folio, PAGE_SIZE, pss, dirty, locked,
++			      exclusive);
+ }
+ 
+ #ifdef CONFIG_SHMEM
+@@ -1009,10 +1007,52 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+ 	if (!page)
  		return;
  
-+	/*
-+	 * Non-CoW VM_PFNMAP mappings without find_normal_page() are treated by
-+	 * core mm as special PFN mappings with no normal struct pages, swap
-+	 * entries, or hugetlb folios; skip walking their page tables (e.g.,
-+	 * large GPU/DRI VRAM mappings) and avoid dropping RCU for them.
-+	 */
-+	if (smap_should_skip_pfnmap_vma(vma))
-+		return;
-+
- 	/* Might sleep. Drop RCU read lock but keep the VMA locked. */
- 	drop_rcu(priv);
+-	smaps_account(mss, page, false, young, dirty, locked, present);
++	smaps_account_pte(mss, page, young, dirty, locked, present);
+ }
  
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
++static void smaps_account_pmd(struct mem_size_stats *mss, struct page *page,
++			      bool young, bool dirty, bool locked, bool present)
++{
++	struct folio *folio = page_folio(page);
++	int i, nr = compound_nr(page);
++	unsigned long size = nr * PAGE_SIZE;
++	bool exclusive;
++	int mapcount;
++
++	smaps_account_common(mss, folio, size, young, dirty);
++
++	if (folio_ref_count(folio) == 1 || !present) {
++		smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT,
++				      dirty, locked, present);
++		return;
++	}
++
++	if (IS_ENABLED(CONFIG_NO_PAGE_MAPCOUNT)) {
++		mapcount = folio_average_page_mapcount(folio);
++		exclusive = !folio_maybe_mapped_shared(folio);
++	}
++
++	/*
++	 * We obtain a snapshot of the mapcount. Without holding the folio lock
++	 * this snapshot can be slightly wrong as we cannot always read the
++	 * mapcount atomically.
++	 */
++	for (i = 0; i < nr; i++, page++) {
++		unsigned long pss = PAGE_SIZE << PSS_SHIFT;
++
++		if (IS_ENABLED(CONFIG_PAGE_MAPCOUNT)) {
++			mapcount = folio_precise_page_mapcount(folio, page);
++			exclusive = mapcount < 2;
++		}
++
++		if (mapcount >= 2)
++			pss /= mapcount;
++		smaps_page_accumulate(mss, folio, PAGE_SIZE, pss,
++				      dirty, locked, exclusive);
++	}
++}
++
+ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		struct mm_walk *walk)
+ {
+@@ -1052,7 +1092,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 	else
+ 		mss->file_thp += HPAGE_PMD_SIZE;
+ 
+-	smaps_account(mss, page, true, young, dirty, locked, present);
++	smaps_account_pmd(mss, page, young, dirty, locked, present);
+ }
+ #else
+ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
 -- 
 2.56.1
 
