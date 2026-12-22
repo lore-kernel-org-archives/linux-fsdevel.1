@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920826;
-	b=FBgaA71DE4gIkjt2agEXe1BmuLQLS/PLv2cSwhtryjhq+18D1aJZ0HxiHzO8KnanrZan
-	 KhAU5V1xCFcKqmaWkBJPRUEidzaIFHz0Q9Mh7GqT5UUV6/D2RZAl4HE8kvP+/gi7XrLPs
-	 hQcEJXUhxe8tVtzqF3SUXOZl93Qk/JmVCUER+hzlWeokZwFJQ1Gah4/iu6Mhcb6ELvIwv
-	 7+2ogrqohRqczkrcvKzVnkqAvIAJdoNuYyDhaHO90t1Kg6G4XZW8HxM+18Mwyj0VWZRPU
-	 LBnVv3AhMvZOjg6MYA5Ij9eV3oowogGa2ipW7n6Pz5kvt/55CqO3MJox0B8404icRnQ==
+	t=1797920996;
+	b=l3aW9Wvy4lrPSPFG7WFGgpbtJHMJ6NFGPJy+WErDjkt3Ow2ImVb+gAwGy0Yn5wpLC3PO
+	 Lsh9LIugxXfW7VmlU6gVoZ6GE8x7xVxXQ59t8jhpJFhUmShP7DJ5HQXnC8pPIbEDYUzma
+	 S3I/G9QkcFsY7X3DkbxfbFpzuNwcYXVtB/jldowXsFqnsmC/L+7ePG82pORXargbjJq/s
+	 nzTBe3AkNkr9fc6leO0ApZkD+Jl0NTlrodUa5oI5UM8wOTFvDntRbgUH9ATLq2K0IWLmV
+	 l0vHsMZzrKG+CRiJucmIHTbm3mimYZsY6jv56ussxpw4bwF0+jS6RGRfmmcnHFVyxoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
-	b=E1sc+M35y4MekW8jXa7HbQxYl4s2MUNjV8Y4nW9Z6IJXIOonJ3hhwdwC1uB1onZ/dor4
-	 7Jz1wTX68lDoWXRiTjiVPoTvwECF0hG4Fgqekqr10ku+P6gEqiPtG96eEGtKbfC92pqSW
-	 6+Yvx0JfX0nIXca4cDDutHAJb0sc97y1o9/Irowr9DEsyiiqlp/ffsorjhkPaYv4BPL39
-	 D7AVAM7/YH7BDwtllDngAZMZMO47fhLD8bKEBb8J2pn+EYpKGcc0zKaHweBfzyKbWP83n
-	 v+DZJUX9qTo+tfgaP//C1foYdctoEz3L8oaXAkIjAw0GMMXMkHlu2ZzMeDFMHvVrmRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920996;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iM7TRyEjEoNg7mSluptCJXf+Nyv3LxNwOiQ4/d0rqXs=;
+	b=ckBP8wymxAa5qAK9g1NQ3SA9FwIw1tOqmQDAM7jQTmknNx/qJ6WTnt+FO+GiNg4Sh9pm
+	 p6oNZQ1e28tRLdXsZbd6R5USb3kSuuLu1ZR6506DAuMtPU4o3xWbwq39OOKGGlE8KDrr4
+	 OYrdp8uOEvOVPLDyz4KvKLMIwxM7H8kn73BX2bVLTuKkMLyBu+OTg/AXkd8KcIMXaiwgU
+	 pdumr/4BLUPCkntDanoyB4fQzLWXwyF+jVcwHa1U4v5BUsA7xKOIxzsWc/RChbUDSGb6J
+	 u0StVhOMibLW9YUBJby9cVLPDHE7pAtW4lE7HeqVRELulYTe5NNNzgDUcGq8dxuQSpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4ibNR4k;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=moXZBHu4;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE0E606A333
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 06:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE0E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE3F606A31A;
+	Tue, 22 Dec 2026 06:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE3F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4ibNR4k
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso3514605ad.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:27:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797920826; x=1798525626; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
-        b=D4ibNR4k9Ut011dAhpkAhZZXDqCwV2U+3ya2uPg5nNCBmRLOoKA2xbiQVnH6excFLG
-         azx3OSxDoLsIiS8aoNc7HRI6YWGMWhH3BIAoQbHvj6L1LongzoW9Svgj8BXRpj6MwPdW
-         eL3iyVSJei4x78h4soWh1hEnGzc03oAMMtAYtTvifx7bM51uHHx81i5vTa49R77UXDiO
-         xLWLeKoL/XgXP7D8YtawW2RKldvomUr9VgK8qX+V+alCXYMKtgQpF5e+RjPSoRo8Y8sa
-         XIW2dVZJSp0WWOxrp4sSute8PeJOZK7dWmI+ZWXr/1hOkiEr8Ii62kqLQdJvuGvFlrmx
-         gFrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797920826; x=1798525626;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
-        b=tS6nxfP53rmFcCA+lXeUaQKZxNqbb5r1LQg3sT5pB+hlzcniWDmZcEKZCQK2GeY17x
-         GSKCr/KHW2Oe3+dNhTBJPxe0YJgywUsyZaTktPE8PuXXuRBWm2V78+srO/SYy+90Dwz8
-         H/r0jDFl1IReXJS8b2r5HYjOtuXObHpNLjIlZ5Nqm4o18CHzLnA+AFbDb7ForKQTiHf3
-         qsxX9EcfKqBlY5uaFwEWX4kTY+vkCSYOp+4KlJAWLltGvWpRo54u13ZhLq9vGqCD9o5Q
-         xSdbBTQnHEltpDoD7YKRoNQw4extFyCmIow9L0wFU4D/QOJu3YJPDtgt5oWy2CKX5n01
-         IbWA==
-X-Gm-Message-State: AB4q+uFxhrc4jzAOzhXq8spxSFIjItvoRSGQdQ2jVhX1nW6Hh4DzHeH0
-	hePhtzJjLqSdH+MtYMy8WrmfDpcpjSu1NvTBm0JCkev8faBsYSldm+yldKGRXn2W
-X-Gm-Gg: AZFdTZe+kfZPVr7hk0dzrfEZvTg/7wtdCyYlgek7/psgYpob2iWkMoHMc6Q0Dvdg1ks
-	isErNYEnVduixFmYfIJkVeiRf1tkIJZzCDKmXjCt9ztDViNLYQPsVVJCoIhoT9t8/ECZh9bLjkX
-	CKxHf1GZLO1ApeIWvO5YakPN9F7BoxjT/l+zdrELBf9JngVCVUrXUj3BmPwAVscY0bCEkQxN54c
-	vFzipTWZU1uzopdrghAujYj4LgE0EYRe/RZcwr0tLFN6kTamov+buE7br+m/FXbyDZrBdAF3m3F
-	8kH2dRtZlYwTHiUVNLDaUT3yFnXk+cWvN0Qdi3UXRRruGIQmBbDZpGWlq+bZnduPUkklWKUjlzv
-	7REifMnkmxUfvf+1qt76niEVGcUp/v5MH2jTFFjooVnFMm0GhNuHh0SH2UlCM5nq80R/zxuUFMr
-	PlyF2xeyZpAPWedqXp0gTn7/5ULrsLPAtAF1sHdH7Lf7esjfHkBL7Z38b6bUdeIG5sUm3JGte+7
-	PVvCFi0QPtaz8gzZ1TXRKtUPfwEYqQWCzK2ZsiLdODnPXs9yV9CxCV3O2m08WJB7bKnhrrRdO9Y
-	/eo5armojUZSCMDzvcfEMjF8UNuiK9Z0QWMRo5jZln46S/XXb7go9UD14OE1YZNxMbfrtJHaEXu
-	jcUqV4TGClwn5o5Nc5+1lFI5jPXmQSQ9pv4/t
-X-Received: by 2002:a17:902:dacd:b0:2ef:fcd8:df75 with SMTP id d9443c01a7336-2f772328222mr10037645ad.36.1797920825742;
-        Mon, 21 Dec 2026 22:27:05 -0800 (PST)
-Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246287a43sm7388861b3a.43.2026.12.21.22.27.01
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 22:27:05 -0800 (PST)
-From: Ng Tian Xun <luckilystar08@gmail.com>
-To: linux-fsdevel@vger.kernel.org
-Cc: brauner@kernel.org,
-	axboe@kernel.dk,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Ng Tian Xun <tianxun.ng@bytedance.com>
-Subject: Re: [PATCH] eventfd: Preserve batched vectored writes
-Date: Tue, 22 Dec 2026 14:26:54 +0800
-Message-ID: <20261222062654.30408-1-luckilystar08@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222033709.28786-1-luckilystar08@gmail.com>
-References: <20261222033709.28786-1-luckilystar08@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=moXZBHu4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797920991; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=iM7TRyEjEoNg7mSluptCJXf+Nyv3LxNwOiQ4/d0rqXs=;
+	b=moXZBHu4ZDxAW5ruo9XCkR8fklILQ6wFJIH7npJ9ZFC4A+wSv//drYN314acB0Q+hdFdQTw8INuIo7zx9/eqb3x8pS4vjUO3h8L69q1VcQWBE24ANj+ydLxTrfMZAndWUKChU7KLsB09Zt/N9GsORDV87BsnBD6d9HNQefErcY0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R731e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=62;SR=0;TI=SMTPD_---0XI2PCSu_1797920982;
+Received: from 30.74.144.130(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XI2PCSu_1797920982 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 14:29:47 +0800
+Message-ID: <5a03f36d-ae2d-4db7-bbe9-33f6be7c1444@linux.alibaba.com>
+Date: Tue, 22 Dec 2026 14:29:41 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,38 +53,89 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
+ without __GFP_FS
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
+ <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-I retested v1 on x86-64 KVM and arm64 HVF with CONFIG_IO_URING enabled.
-I compared stock 64d0b2eb8742, the same tree with only the eventfd
-write_iter conversion reverted, and that stock tree with v1 applied.
 
-For two 8-byte values (2 and 3), both architectures gave the same
-result. Each pair below is (bytes written or error, counter):
 
-                          Stock        Revert       v1
-  writev()                (-EINVAL, 0) (16, 5)      (16, 5)
-  IORING_OP_WRITEV        (-EINVAL, 0) (16, 5)      (16, 5)
-  IORING_OP_WRITEV_FIXED  (-EINVAL, 0) (-EINVAL, 0) (-EINVAL, 0)
+On 12/17/26 4:03 AM, David Hildenbrand (Arm) wrote:
+> shmem_alloc_and_add_folio() unconditionally calls
+> shmem_unused_huge_shrink() when running out of space to split large folios
+> beyond i_size.
+> 
+> However, as it doesn't check for __GFP_FS, shmem_unused_huge_shrink() might
+> drop the last reference to an inode. Eviction then waits for swapoff (or,
+> since commit 8f59173b5ca3 ("mm/shmem: hold off eviction in
+> shmem_writeout()"), writeout) of that inode, which might in turn wait for
+> us.
+> 
+> For example, the loop worker of a tmpfs-backed loop device used for swap
+> can trigger this.
+> 
+> Let's fix it by not grabbing temporary inode references without
+> __GFP_FS, like we already do when eviction is disallowed. To have that
+> check next to where we grab the reference, forward the gfp mask to
+> shmem_unused_huge_shrink().
+> 
+> Without __GFP_FS, we therefore no longer split large folios beyond i_size
+> when running out of space. That only affects unusual setups, such as
+> tmpfs-backed loop devices or NFS localio, or writers in NOFS/NOIO
+> contexts.
+> 
+> Maybe in the future we can just avoid the temporary inode reference?
+> That would clean all that up.
+> 
+> This has low urgency, as it requires an unusual setup, and we were not
+> able to reproduce it. Still, CC stable.
+> 
+> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-So v1 restores the old batching behavior for ordinary writes. The
-registered-vector batch rejection is unchanged. A single 8-byte
-value split across iovecs or crossing a 4 KiB page boundary still
-works with WRITEV_FIXED on stock and v1. An empty registered iovec
-returns -EFAULT during import on all three kernels.
-
-All 148 expected outcomes matched on each of 10 boots: one stock,
-one revert, and three v1 boots per architecture. All six v1 boots
-also passed 11/11 eventfd kselftests and 13/13 supplemental syscall
-checks. The matrix covered short and malformed tails, empty and
-split segments, reserved values, counter saturation, RWF_NOWAIT on
-a blocking fd, and both normal and forced-async ring submissions.
-
-io_vec_fill_bvec() can split a user iovec at a page boundary, so
-applying the same segment-length rule to ITER_BVEC would make the
-result depend on buffer placement. I'd keep this fix scoped to
-restoring the old behavior and leave registered-buffer batching
-unchanged. Does that scope make sense?
-
-Thanks,
-Tian Xun
+Make sense to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
