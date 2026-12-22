@@ -1,152 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926499;
-	b=lv1V/Rzh+gGan+xjxa51EFU/OBeTlFRAUJKfE9dB5KQIBrLPrWFms4kSQ7dT0QZaNmtt
-	 +GPUXbDZK66eOzGhtwAJx2wGeYexuwRmnU75ZPkp+Hss1A3O5j2LtcSZTt2Sw8rz9RTFa
-	 qmK8J7XzZXkOSB4g+8swOLdw+2KnhZMO0eDs40giOE5+v9riUORfmtO16goqPCb7B2qCB
-	 eqzNfr7eY+sf3Y8d8s4ick3iLJ75uAhj9Dl3LkvilVEtvqi/6Aqt4ttBrs0+qCXf5dXp/
-	 n81fRTDi0jLGlC/O0l9tmlBWi0EtkvbUJ+JgFNZ4rXhrFem42y/DAgKks+HvRFnKoLA==
+	t=1797927380;
+	b=Jpi8lhJ/g6FYL4BX6qbJLVkaROMF0UlEmOJ5ZykTkeK2ZAtYVtevl9djjeABSh2AVE2G
+	 xPneCQ0eTFt81VK6uSW6imMYJFO2KuBJtkD6SWLKxHUnAB8X9PgKCW5mYSOm1lH22Mq7V
+	 /PBvHmxfGDRJ4GTAnPuJRfgxImCa6+GShhwQCqFIxloPGP4Pf+zJBIqSVXvTBUEOW49xG
+	 XTMKO166BEHLreHsxcQXfrTBY2L9X5M6cBbUmCk15Yoc11fClMw3ADzLtyLukkqJ/xP/h
+	 2uFIxd9Jax6EDfGNWKD8w/xk9tbZXL/4aM/en6wO4+nvSwD4YlyzsY+VlcHU5adEjPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926499;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=lfdcg38uZmLeOM8rwBp3ZVQOBXWh/qUlKSUastnIFD0=;
-	b=nI5ydu052ItzMRWc2SVbhsXs2AlPXy8g+AC/61sBCknIFowbVugl+Qa/T736PNjTd8zR
-	 53bfCafdQ45g/TIV32dh+Nye5yx4COU7UtOEsFnWrtqnqEF3H/0fSOlRmVZEkjFOCPt45
-	 yr/6u/JSX4ZPas6A53Kc6p1mjWwgunZUpJzuvEXWY9/OGkhSgEyhOmgOesevyD314Z/7x
-	 9RxwENqWXuTw3Y5xYLMe36kKMcybPBv1q7VB3mix9/PyqMEU1gM8ERzK/oNvnSzyWq9DK
-	 i9RvO0TMRjaG4VsOLj6qApoXey/Jf1dSaq452SXVp/gLRSrynJjPAViZxGexKwA0NMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=oPMFTCvX67BTyh4o/nsqTWZSh+7tJO3Z+ix7CA7dCWc=;
+	b=YVC5GibuZsTEEQrodhG9f0Esgxqj2vCYTzSeLkTpGC/aBudATpYcmr6k9vCUra2uPnCH
+	 5t/W4upDiG78JRQXwXIJ9dBhUu8Hc4QYpOuoHZAJAzoAfwHd5jTpDW5NKasWmulvWJWLI
+	 AgFBeJ1SnB1GJHu8ZiU0Sv1Zi/oL1Z3CDLJtSR8Y8NEYALIxbNVYqaDadVsmfhoWiN+EG
+	 9LzEZxtIMB0xprw+NLKgJiJ/EQmfM0sZh3cCKFUrbXt5up3eqXU3XN4Cu2qZuY0U1vrGk
+	 dNoUotW3VO6W95cH3a983UWf4vljrKZQ+p6Wjd4tsu7YLhnojvYlvaFa5UXxMnrPIZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=JohnEricson.me;
-	spf=pass smtp.mailfrom=JohnEricson.me;
-	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=KBhxdCFm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DGLg8Yhb;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZZRMHqu4;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0234606A334
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 08:01:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0234606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3869E606A68B
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 08:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3869E606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=KBhxdCFm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DGLg8Yhb
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 3B4881D0010B
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 03:01:38 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 03:01:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797926494; x=
-	1798012894; bh=lfdcg38uZmLeOM8rwBp3ZVQOBXWh/qUlKSUastnIFD0=; b=K
-	BhxdCFmUY6oUqQxxcMbdmgwoqD8s50dZSRQ7wT7BrMOJxRW47QbJv6DW1iawS5+a
-	pnFNnGWGCoBwYZ4csfAmzsHZdckijWEa3WQobYV4xadCnsYqOjCWS2+4QdnJrT7R
-	Qk7slz4/KobnOh8EMNoMXl4u8PEo6HbR6TTFujoRzFaNPusdcM9Dvm+pbUpSnRQD
-	MHopeA/5Ync/6j95ZIa9JyIYcslSU64unnugbRJ76pytWYE9GzmecO0zQeT66lk9
-	NgmYYNx0dOTVfr1dUZR07BC4INrLxsK64KorCqKVqow6Edgze6pSdEGxKQK9Fa31
-	pwirnSz72xLLCYJXx3Skw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797926494; x=1798012894; bh=l
-	fdcg38uZmLeOM8rwBp3ZVQOBXWh/qUlKSUastnIFD0=; b=DGLg8YhbRZiTDaNtb
-	TkhV2cX/jzSTDUrOHE2Qs56IbeyuYSfoUEeGrKIJFvVIulgtoRgrDmwkCz/EFR/f
-	JKH0mPuDGOL6PFN0KwEm3/O3+W96f/psYAEPkQS/xYT10Mm8ExpgVqCj4E9RjL4r
-	RWUokfWne9Ar+B5QSgbRm17SJoktYt/99WiIbsTtircwSBEW/OSVA6Oerrqqx2wB
-	tlMsmTbJc+pFtu3wlrqdSGK3CQMLa+0VJ1nHGTtYlwZQXSps3J4hWEto1Ujdy+Rk
-	RJbMFeI64WlMQAEaUYFhdC413ORgXHTDrMpErNdXpsOxRR2VmmQ+NaY35e7+REaV
-	twU2g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=johnericson.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797926494; d=johnericson.me;
-	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:Huoca/D9K/Mi8wOlg+LDKf9juGFfLVEElpKUBeX16PdWv5d
-	f+BfiUhexKQj6QqOfPZCDcbbUz41ExN1OsdeEBuSx9tImIu0FEmz7VtE1e0Et9xJ
-	tgsdYTAWGLUaq3Z/lavcXaOKSaYJw9ObbJL8qy+uoeVhgz2d/WTTJVU0uP2qnxug
-	8yafLReVk0pNYaYj8bO/l7h37dfSN7GF0cQg/oq7/XCIoFfbRilLbIaOATCWrah4
-	Kb0EB997dgUKBJJadq6RZo9Jwb7H1px0+dafTU4V7jjj6MviwyLIRx0gWnh3AWYY
-	vUO2OsAUULMGV1CUs2SJu6eLEHigy/fwi0SRbgg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:bTR4MbwTJfduLHnl2rMtTh/0K5JylEFKzrQslbweqC8=:BTnX/p7n2cuiddHTFOZikVReWqysGG0z7PNMALeku8Q=;
-X-ME-Sender: <xms:Xi4qawtigt-QikeO6Qi7UYJhFsZD5B4HUNTzVAiVXlL9HKNGKez5qw>
-    <xme:Xi4qa0QG3t4LRx9fNi6bGCazaPLXvpeNQNFnBF4DS1cdOvcv8FJVjHALnS-bQqtLT
-    ItfaLuApbyh9zRl7nd7Ye-iLm2MeXCtVqCO6Bo-C7JHrkxrcNgbdM-_>
-X-ME-Received: <xmr:Xi4qa0tZZ_pJIN74-i9zUZcDbzUWvBoRfGj6d-dFO7GCwOwtkIL0dtU7X87j1OetW6qyGPRicNyyBQbe7XS9LNwLqu1_6siXlqX5gg>
-X-ME-Proxy-Cause: dmFkZTFD1qY1If6p/6aCI8IIDx33ObVUXCiU5FWw/MySnElomqGixKUeQzfQSGyq0UkEbH
-    Vqncgfx2BSHvrxeqRi+h8SifkKxhbfon7TaIMSns8Zv/bne5hD8zRLLQKlhFJA9vteqixB
-    7VHeyYqgZSxkT15b4Ay8bLZAUX4D+5fhexFENlw2o/JIeF4N5BkNPjvjXKHgjhZBRNzU4e
-    M+K6R0na36ExM6rDoigHVIKtzlKkfTRJ6UDUMIq6BxgVJKO0vPkk0gzORvktzW8CDD5Ddf
-    PdXsgpeBt7D44jpvk6HohlYNOjSWCF/jcuP7wPyh5pE6x3ozfZni+w78sdj9aoCVRNUnLD
-    zcgy68Kw/ahm3LNQgS6GBXBzrtrEUI8M72nUHG3QBcnX+he9lYWHSWxrg/B/s5AP37tZst
-    kbxSq1azQxNJFb8+IIpVldwFaKxg7/ZVPwaAk4om/26vaJ1Ygk6iW50GiVQLk5dvfRrL/Y
-    Gm2lDFZyntnZX1IUDye7ZVZ5UhVTn1X6xy70E+CRAKRjfZt5jNuY66TTabodb7pvxxDBq9
-    iIA1+ZPT3CYBleIBzq48VN+BH2IMrakN9VL2nWtAI4Dqv1P3xjdn5QwgwDCGr2Ycl2Cm15
-    bgsyM/NEAJ44v76MjiyAyU63GaxfeKlrYdWXVIVUV12kyvy5svOfCWReJ5dA
-X-ME-Proxy: <xmx:Xi4qa2AyYOvEaWKrk1hZe25x3fLpBJnAAcH7FOZLI2lQSzaKOsKUqg>
-    <xmx:Xi4qa1M2aHWscuAztmov-FtHEmT3C1ZqJB0ijM9jS196G_I4G5467A>
-    <xmx:Xi4qa50boA8mVaCloRALBpy7AOU829cUS2YC1hmAKap_PCo1LEm4wQ>
-    <xmx:Xi4qa44MdyV5pDZrOCJyG2BurytCjd5XrdXuH_AFn38oMkv0HnkeQg>
-    <xmx:Xi4qaw3CGBwtaILW2ZovmeDmMCWYcUe6QrBy88TvWlXk4cfIy3hxZEKa>
-Feedback-ID: ieb4144f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 03:01:33 -0500 (EST)
-From: John Ericson <mail@JohnEricson.me>
-To: Alejandro Colomar <alx@kernel.org>,
-	linux-man@vger.kernel.org
-Cc: Ian Kent <raven@themaw.net>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	autofs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Andy Lutomirski <luto@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	Li Chen <me@linux.beauty>,
-	Farid Zakaria <farid.m.zakaria@gmail.com>,
-	Sergei Zimmerman <sergei@zimmerman.foo>,
-	linux-api@vger.kernel.org,
-	John Ericson <mail@JohnEricson.me>
-Subject: [RFC PATCH] man/man2/setns.2: Document FD_NULL_NS
-Date: Tue, 22 Dec 2026 03:00:27 -0500
-Message-ID: <20261222080027.3214231-1-mail@JohnEricson.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
-References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZZRMHqu4
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c56c8410f28so125971966b.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 00:16:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797927377; x=1798532177; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oPMFTCvX67BTyh4o/nsqTWZSh+7tJO3Z+ix7CA7dCWc=;
+        b=ZZRMHqu443032HthdPGGHTaaHXOingblvtBv1nbegjXa09ceJa95ZVR677bDBsJTXH
+         R7dGqpKzRSBssFlUBrPiDuoiUv6l+uLZFSdKW2YWejr3L0miWfv0ebQTRpkouJ4mFi+B
+         XhAPRDZLPKbS/I4GRGwGDNg8lpwgiZ2BNYfME=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797927377; x=1798532177;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oPMFTCvX67BTyh4o/nsqTWZSh+7tJO3Z+ix7CA7dCWc=;
+        b=kheAywL1KCwDDTTZt4JyoS4cdq9l2Bkcn6Kho9Kyvb5E0u+DOgqTTg/xoKWX1xEYAm
+         Qv5oTVqqrbqATNmCvokfmzxKByRFcHA55vr0kwm9qsBrb671PG2n+MvbcKx3ysmXQSYN
+         rFOEoy5WzjGCLp0g6QbbIl+JcvDYcGg2TScF1JzYoTY6hmzzY0zRXGG5j3J4xBt0V+Dr
+         6Rhydv+MKVktO0+1sphAfIQdX8NrOuPAaM5ph/WgGa16ll2we4rHidf34SF8QPdlW9X9
+         0MF9ZRItUqqnquQE/shFQemQYjWyWKzxQCeZiqwYXMZ32ZR16mSl1WpIdEtGBZvxA2Sc
+         9s+w==
+X-Gm-Message-State: AB4q+uFHJkPw6tpLQKVMpTlEKv4ebOjqZ0TIlbqwQdneB3yfTw+XQB57
+	EL8uYUV4So/udAAbvCq0729fPGrOzg+h1guo1X6rNU260uNfhCJRlvc3Nj4QCudHTltOoZuC2kX
+	LOQsU/eE=
+X-Gm-Gg: AZFdTZejhjFTxxG3ZCO2qcJns7EPdclpovVWXxUmSq1GZaDt76Tj/aSwysPl3Ov+wor
+	TKXOwYYnYLFqAcfAcarV9KbpfilILO4kY5uJtF2n+dfYrgdDqW33hX0ZqHOYxHWq0+RvEoXhtBW
+	AKiF2mc+0nutpgoOBgbMeZOAHHMOtVkEcMPEN3DnjOpPe6ygAwbjstlxcSjd4YjEhFTnMb5VeAq
+	pX7rLj6ELvEIy9ZWy37MaC5Y4yJ4c2q+kvzWBngw0FFLfHwN+T6jRvqTtdz8dcuhQ1kJ/7J8Hbm
+	26w2moh5INGVgSBKJyAVXHc15njRpJMMzAlilPUiJ5NhSBnjSEpOsRmlKBP/hwN3GO4CEqU0IgI
+	z0hb96/4Czm0eGqjALlCI+0N5nE8t44Z24AK3eBxud/tXUXp05rLJ8A7YoUIrVIE4MD6Ajsxiia
+	RpbgKGV4AlmPuGNZzf+oLQDppoF5yRVQ83xWq0l24Jm5bN/4z9DMjF95WYx0FB8zpxs5jt3xajA
+	TWb1dD4uIDHClMNHsbYuYZAhzYj4cI8BRT1cmnGaG/kg8D3S0Ksr9uG16AawivZ2PXKPzSlCmlb
+	5s6iNUdSPCVKrHzRFdgGaUM7Bxg4h1TSulYXwqBAaIZ8kx5uRcuQeHWhMmnRvNUwBeJlDY/hNnA
+	3MvCPczGH4MC9ZOmhHQzvg/3I
+X-Received: by 2002:a17:907:a287:b0:c51:3b7a:f0b6 with SMTP id a640c23a62f3a-c59ea5d5928mr79698866b.3.1797927377481;
+        Tue, 22 Dec 2026 00:16:17 -0800 (PST)
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com. [209.85.208.46])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm227156466b.62.2026.12.22.00.16.16
+        for <linux-fsdevel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 00:16:17 -0800 (PST)
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso1482682a12.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 00:16:16 -0800 (PST)
+X-Received: by 2002:a05:6402:2815:b0:6c5:d2a1:8a86 with SMTP id
+ 4fb4d7f45d1cf-6d2fed37bb1mr756787a12.4.1797927376523; Tue, 22 Dec 2026
+ 00:16:16 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -156,252 +92,121 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
+ <CAHk-=wh-bfDr-YjE2H1tjEe1y1Z5y5hzL9taowt9N6sxi28oqA@mail.gmail.com> <20261222-uferbereich-unfug-teilgebiet-3b0a6492863d@brauner>
+In-Reply-To: <20261222-uferbereich-unfug-teilgebiet-3b0a6492863d@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Tue, 22 Dec 2026 00:15:59 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wiEOuTBQX4M4jYmsjbGV11bzbiwyAMK6oDTksWMqPmDMQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qIgk4bqObQZmMy7qsOCsu4a6RgSrwMBwiO1If7Lo0h3JZUaWjtxnHyyZY
+Message-ID: <CAHk-=wiEOuTBQX4M4jYmsjbGV11bzbiwyAMK6oDTksWMqPmDMQ@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/30] dcache: scale the reference count
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-setns(FD_NULL_NS, CLONE_NEWNS) moves the caller into the null mount
-namespace, with root and cwd on failfs. This exact command, and the
-concept of "not being in a mount namespace" are both described within.
+On Mon, 21 Dec 2026 at 21:35, Christian Brauner <brauner@kernel.org> wrote:
+>
+> >
+> > And it really does no such thing. People still update the count
+> > normally, it's just that they will then pause and wait for the lock to
+> > be released.
+>
+> Agreed. The whole point of my idea is that the number isn't frozen at
+> all so this is cheap af
 
-The intent is that there will be more types of namespaces for which a
-process doesn't need to be in a namespace of that type, in the future. The
-docs are structured with this intent in mind.
+Exactly. I like the shape of the code, but I really really think the
+naming and the documentation is not even misleading - it's actively
+lying.
 
-Signed-off-by: John Ericson <mail@JohnEricson.me>
----
- man/man2/setns.2 | 181 ++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 180 insertions(+), 1 deletion(-)
+The docs there literally talk about "freezing the count".
 
-diff --git a/man/man2/setns.2 b/man/man2/setns.2
-index 9e9315b38..81162217d 100644
---- a/man/man2/setns.2
-+++ b/man/man2/setns.2
-@@ -34,6 +34,10 @@ directory (or a bind mount to such a link);
- .IP \[bu]
- a PID file descriptor (see
- .BR pidfd_open (2)).
-+.IP \[bu]
-+the special value
-+.B FD_NULL_NS
-+(since Linux 7.6).
- .P
- The
- .I nstype
-@@ -149,6 +153,72 @@ setns(fd, CLONE_NEWUSER | CLONE_NEWNET | CLONE_NEWUTS);
- .EE
- .in
- .\"
-+.SS fd is FD_NULL_NS
-+Since Linux 7.6,
-+.\" commit: nsproxy: let setns() enter the null mount namespace
-+.I fd
-+may be the special value
-+.BR FD_NULL_NS ,
-+which refers to the absence of a namespace.
-+In this usage,
-+.BR setns ()
-+.I unsets
-+the calling thread's
-+.I nstype
-+namespace,
-+removing the thread from the namespace of that type it was in before,
-+if it was in one.
-+Threads not in any namespace of a given type
-+are as isolated from each other
-+as they are from threads in some namespace of that type.
-+For such a thread,
-+the corresponding
-+.B CLONE_NEW*
-+flag of
-+.BR clone (2)
-+and
-+.BR unshare (2)
-+has its usual requirements and side effects, but no main effect.
-+It leaves the thread (or the new child)
-+not in any namespace of that type,
-+because there is no namespace to either clone or share in that case.
-+.P
-+.B FD_NULL_NS
-+must be paired with an
-+.I nstype
-+that explicitly names the type of namespace to be unset.
-+An argument of 0 is rejected,
-+because
-+.B FD_NULL_NS
-+does not refer to any type of namespace in particular,
-+so there is no type to infer.
-+Currently, only
-+.B CLONE_NEWNS
-+is supported,
-+but the intent is to support more types in the future.
-+.P
-+As an example of
-+.B FD_NULL_NS
-+usage,
-+the following unsets the mount namespace of the calling thread,
-+without needing
-+.B CAP_SYS_CHROOT
-+(see
-+.I "Not in any mount namespace"
-+below):
-+.P
-+.in +4n
-+.EX
-+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
-+setns(FD_NULL_NS, CLONE_NEWNS);
-+.EE
-+.in
-+.P
-+The meaning of not being in any namespace varies per type.
-+It is therefore described under
-+.I "Details for specific namespace types"
-+below for each namespace type that supports it.
-+.\"
- .SS Details for specific namespace types
- Note the following details and restrictions when reassociating with
- specific namespace types:
-@@ -195,18 +265,99 @@ and
- capabilities in its own user namespace and
- .B CAP_SYS_ADMIN
- in the user namespace that owns the target mount namespace.
-+If the caller also joins a user namespace in the same call
-+(by specifying both
-+.B CLONE_NEWUSER
-+and
-+.B CLONE_NEWNS
-+with a PID file descriptor),
-+.\" See kernel/nsproxy.c:validate_nsset()
-+the caller's own user namespace
-+(and not the one that owns the target mount namespace)
-+is the one joined.
- .IP
--A process can't join a new mount namespace if it is sharing
-+A process can't join a new mount namespace,
-+or leave its mount namespace,
-+if it is sharing
- filesystem-related attributes
- (the attributes whose sharing is controlled by the
- .BR clone (2)
- .B CLONE_FS
- flag) with another process.
- .\" Above check is in fs/namespace.c:mntns_install() [3.8 source]
-+.\" and, for leaving it, fs/namespace.c:mntns_install_null()
-+.IP
-+.\" See fs/namespace.c:mntns_install()
-+Joining a mount namespace resets the caller's root directory
-+and current working directory to the root of that namespace.
-+This is only where they start:
-+as usual, they may later be changed with
-+.BR chroot (2)
-+or
-+.BR fchroot (),
-+and
-+.BR chdir (2)
-+or
-+.BR fchdir (2).
- .IP
- See
- .BR user_namespaces (7)
- for details on the interaction of user namespaces and mount namespaces.
-+.RS
-+.TP
-+Not in any mount namespace
-+A thread not in any mount namespace has no mount tree
-+and can never change mount state, regardless of its capabilities.
-+.IP
-+When a thread leaves its mount namespace,
-+its root directory and current working directory are reset
-+to the root of
-+.IR failfs ,
-+on which every lookup fails,
-+even if the thread was already not in any mount namespace.
-+Without
-+.BR CAP_SYS_CHROOT ,
-+this is allowed under
-+.I no_new_privs
-+(see
-+.BR PR_SET_NO_NEW_PRIVS (2const))
-+when not in a
-+.BR chroot (2).
-+A root directory that is already
-+.I failfs
-+does not count as being in a
-+.BR chroot (2)
-+for this purpose.
-+.IP
-+.\" See fs/namespace.c:mntns_install_null()
-+.B CAP_SYS_CHROOT
-+is checked in the same user namespace
-+as when joining a mount namespace.
-+.IP
-+When a thread not in any mount namespace calls
-+.BR execve (2),
-+set-user-ID and set-group-ID mode bits and file capabilities are ignored.
-+This is actually not a special case,
-+but follows from the general rule that they are ignored
-+for any file on a mount
-+outside the mount namespace of the caller.
-+.IP
-+.\" See fs/namespace.c:copy_mnt_ns()
-+Such a thread can't create an empty mount namespace either,
-+since that contains a copy of the root mount
-+of the current mount namespace
-+(an empty, immutable directory),
-+and there is no current root mount in this case.
-+Concretely,
-+.B CLONE_EMPTY_MNTNS
-+and
-+.B UNSHARE_EMPTY_MNTNS
-+fail with the error
-+.BR EPERM .
-+.IP
-+Joining, via a PID file descriptor, the mount namespace of a thread
-+not in any instead removes the caller from its own to match.
-+.RE
- .TP
- PID namespaces
- In order to reassociate itself with a new PID namespace,
-@@ -305,6 +456,23 @@ is a PID file descriptor and
- .I nstype
- is invalid (e.g., it is 0).
- .TP
-+.B EINVAL
-+.I fd
-+is
-+.B FD_NULL_NS
-+and
-+.I nstype
-+is not
-+.BR CLONE_NEWNS .
-+.TP
-+.B EINVAL
-+.I fd
-+is
-+.B FD_NULL_NS
-+and the caller shares filesystem
-+.RB ( CLONE_FS )
-+state with other processes.
-+.TP
- .B ENOMEM
- Cannot allocate sufficient memory to change the specified namespace.
- .TP
-@@ -312,6 +480,17 @@ Cannot allocate sufficient memory to change the specified namespace.
- The calling thread did not have the required capability
- for this operation.
- .TP
-+.B EPERM
-+.I fd
-+is
-+.BR FD_NULL_NS ,
-+the caller lacks
-+.BR CAP_SYS_CHROOT ,
-+and either it has not set
-+.I no_new_privs
-+or its root directory is neither the root of its mount namespace nor on
-+.IR failfs .
-+.TP
- .B ESRCH
- .I fd
- is a PID file descriptor but the process it refers to no longer exists
--- 
-2.56.1
+That's what lockref does. It literally freezes the count. It's what
+makes it so expensive.
 
+These patches explicitly do *not* freeze the count. Not at all.  The
+count stays entirely unfrozen and can - and will - change with normal
+atomic operations.
+
+Which is the whole point and the reason it can be clearly cheaper.
+
+But that means that the naming and the documentation has to be really
+really clear.
+
+The count is *not* frozen. It's *not* locked in any way.
+
+So calling it "d_count_freeze()" is LYING. It's not "slightly
+misleading". It's actively wrong and complete garbage, and makes a
+statement about what it does that is simply fundamentally not true.
+
+And that really happened all over: the naming of the bit, the naming
+of the helper functions, and the documentation itself.
+
+All of it was talking about the count being frozen.
+
+When the documentation explicitly says (and I quote) "A count can be
+frozen", I react very strongly to it. That's not a "small mistake".
+That's just plain BS when it clearly isn't what the code does.
+
+And no, it isn't any better to call it "D_COUNT_HOLD". It's still the
+same fundamental mistake. The _count_ is never frozen. It's never held
+at all.
+
+It's only the actual dentry itself that is protected. A "dput()" will
+still decrement the count. There's no freezing, there's no holding,
+there's nothing AT ALL affecting the count itself. The count was
+decremented. Full stop. Don't make it sound like it wasn't.
+
+IOW, the bit doesn't affect the count itself in any way.
+
+It affects how the dentry is then *treated* when the count is
+decremented. And I think that needs to be made very clear.
+
+I also *think* that the only situation that actually matters is not
+just "the count is decremented", but literally just 'the count is
+decremented to zero".
+
+Now, I didn't think it entirely though, but I think that's the real
+basic notion.
+
+And if that's the case, I think that should be documented too, and
+that should be the rule that is enforced at dput() time. IOW, I have
+this feelign that fast_dput() should be doing
+
+        count = atomic_long_dec_return_release(&dentry->__d_count);
+
+and basically then not go into slow mode just because the 'dentry
+hold' bit is set, but only go into slow mode if the dentry hold bit is
+set *and* the low bits went down to 0.
+
+So the next test should probably be "are the lot bits still nonzero?
+Then the decrement did nothing special and we never take the lock and
+we just return and it was all still the fast path"
+
+IOW, a 'dput()' that decrements from 0x800...2 to 0x800..1 is still a fast dput.
+
+But a 'dput()' that decrements from 0x800..1 to 0x800..0 is the point
+where the code goes "Oh, I decremented to a zero refcount, but the
+HOLD bit was set, so *now* I need to take the dentry lock and look
+again - it might become dead, or it might have become live again with
+a different count or something".
+
+So I do actually like the concept. I think it works. But I think it
+needs to be properly documented both in naming and in actual
+documentation, and the HOLD bit - or whatever it is called - needs to
+make it clear *what* it holds and exactly *when* it holds things.
+
+Because it's clearly not holding the count. And it's not even
+affecting most normal operations. Regular get/put operations that
+don't hit any corner case shouldn't even care.
+
+No?
+
+So I think this does look very promising, and I think your performance
+numbers are very interesting and probably real, but this just needs to
+be done right and not in a way that I feel is actively misleading to
+the point of being basically a lie.
+
+            Linus
