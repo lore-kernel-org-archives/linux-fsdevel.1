@@ -1,70 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797977542;
-	b=b1bHliG+BNtmJkO7/22u24phklWAadKTp0As3ZfWqSuL9EZ3f7PBQsq/8NaaawSlzged
-	 4PSyitgbKVNZCLAryxRyDATXoNu5gzySOWWE2k3JLyurkPaJAcZJe/xxBtPp7UZ8NZc+6
-	 IvkNuRk9aAVl2V8IUeyb5H5fnWHmGsRqRVEgM5aQVtYKg4wcMBQnRlUlYuSMp5Xds+XC9
-	 eZv/twBk+iw6EBgNNKnbJgFRZ2SqtPB9Pd3+1ygz3IPHmmRPuXrpU2F0VkhwFrnEoJLta
-	 0AEbL2NOAL03libgYPwImGjXb59m5ZFXFW25LbH3H8w0jUOqHs64a+uZqHDVwWbyTsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977542;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=;
-	b=ai6uzkK9fEubt5auqRGqW5lsGe9Lj4ldbS8hISED7gW8Ef84/5NKD03AZYID7UBB4kPj
-	 Ma+CdsGjKRcNWvHYGNy+QrbNLy/grpYqEFp0mKpzpno36tWhTVPg+xSanxxVQwb0IjcxC
-	 B/kluoNtzXvd6+u1Psjtndm9qldCzRBpffRcKo646YGmYH3Esav+ZN5Va2p3kxYUzQQ7D
-	 M8SlOptzdENMcdxW3iiX8u8SVaI82eDLfZW0lAbKfddvwiOYTfEJTYpyCKEWDL7E3gidd
-	 MKAbkk06fq6/LOCO59x0e1C8G+CUWOu0sEwtDAA2U+ZI541rtzxMVR+9opLqsg0i3vQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NkkqQi27;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797979265;
+	b=3hUH26E1qholxQnfluZoXjGAmlbSL/25kGpyfx5W+dL46/VgsoGCwwJSEhn246gZ4euZ
+	 MAwc1IkHTHE9w5O59uL94fc5ZuzqqzPNQ46eImQlruJ1D8v5fJlwdKmTvrHFzWomhVKPu
+	 papMP12JGM4vzEssVpc97NoS1QxGxJZ9OPxC8deqMZN9zKYdNgVBlHExCuwIjT9Y+mAG0
+	 J1uUxcX9pBhuXP/jDhlgMg6fYm2PnMSPjyDXiUVS6nOWMh/SFiybpWqbFUg6lIDowG/Pq
+	 oUduKlRA+QiFNFmzri4rXN42p7vyLnwMNJiTIYCw9Cvj0AljeyjzxOmeRLoo/WbjgcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TIdU7pAiwGQ1QYObudwyPmMsU/o1JhCEh3FcI6IWq08=;
+	b=r17jEkfEFW5DWsA+VYhi2Hnriw1/qo3U6GUVPhvziPlR1jyTSnao0IuBllwVBqZfRk04
+	 7yiixfCKVqtbfux5bLXSXgfdkQTD90UEWuJmiXF2qabcUq9VEkOJuEKYQi4dwaAiZJ8Za
+	 eo3WJzFhBnhERtidYIIS+F/Ziyh1s3YG+m/cBl40QLDMJvZHtXZHgNkMjPjoMMLrqUW2D
+	 p8OhvYZxCg3Q5YlqmKJTB11pK3k9WyISv8CBgAif4ZgdJlHOgUaOFX/TvYRlpYxjMY9eD
+	 gPmzFQ0sUjfitelCj/anwxzoDG695Jv473hAMGguzECjcm8FIY3jiCpY1bMRxjVvVPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jZPLGGb;
+	arc=none smtp.remote-ip=209.85.222.54
+Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127CD606A31A;
-	Tue, 22 Dec 2026 22:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127CD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84735606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 22:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84735606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NkkqQi27
-ARC-Seal: i=1; a=rsa-sha256; t=1797977486; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=PvH9Sqlrc7EuVMCm1VnN51Q8jASJF/jBwsawVWOAfHZuG9H6cO3ZanAgjBcoX5WQteHxakuGlhq8vWQyrqYWtaVKIzdTfA8/0MH2kJVACM0N1weelh68ylLigs5Q+2V5QKEukzFQcrgG5csHIryH3kROeVEC8+YvKa1LtuUiqFk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797977486; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; 
-	b=M06q5AmBgm6ZOZWS9V+IZjC/gDHX+VGazNhR4tTYR3Grv9RfIRZTvFvCzChk/U336NJQIw+K6zuJOCo+Co0S6NH+hrN6Du/4el8+3UgRYqHU1QpH41qHzUzdItE6BP2lXfq5kuUUn60Z7Xp2YHqXdMcfKWMPHax+l+MerEymsMg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=NkkqQi27MPN7LOfSpnyk/cFT12P4ZSvd1bQeJFrUiY4FrwE50NGxClEdf0/hYE8Yr6lEzXSgfioo3cwCC3T8rgfDlJcrCjdY+kxSxT4+B2q21oAONmo7wB84iXRmB3D93qcxNwZrVVI+eKEmxOGMb9mSq470z61+Cf7pAlb3NWg=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797977485044579.1093844996008;
-	Tue, 22 Dec 2026 14:11:25 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Kees Cook <kees@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	Max Filippov <jcmvbkbc@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jZPLGGb
+Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9a36679832cso541523241.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 14:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797979263; x=1798584063; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TIdU7pAiwGQ1QYObudwyPmMsU/o1JhCEh3FcI6IWq08=;
+        b=0jZPLGGb7ioLj8rNHqUTFpfXT5imfb80aKy6413TJOZ27haq+EzT7PCKGJ737hWrLT
+         VvBnhbJGDK5eHimgWCtlVDF/QTTtuPQi5UyuE3O6QEEm5BH3kGnfpnB2qgQg5CdkS/2n
+         t8jqti0Sbv+0W0ODO3eYIfPrNMO0fb83gjyEItMhnAV3S+i34cuHS/8gVB3zSJti5I6G
+         FqTH8+o5F/YYOra+nokD26LYKHPCzVMnABIFg4UfI15KwTwQsBtf+KyNx2JozLnI2Cuj
+         iIydfe8jB8N2OEHfUk4yPXeAl5RuF7wrXW0O59CrYfgzeC0ab8JGcjG/4Mis3epceX7/
+         XyKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797979263; x=1798584063;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TIdU7pAiwGQ1QYObudwyPmMsU/o1JhCEh3FcI6IWq08=;
+        b=uXVzC5x4PGfk+Z15R34I6poebmkWYM20Jiv9vdMKKxLY42dRkrbNAT29LooLc3mEhQ
+         OlhBm4eaVsMJPvlC/S2V0lJMnS65jsRj40VPW+EWz4l1n8a08m2HnDBdfh4AGVy8A95k
+         IeJc6swgx5mk3ZSZ/H05uBMrw5fZBNThDxnDt38zSr4Z0sMP2tbTcFFjaSr2/MLR5vv+
+         OOmjiZpJKIcEebSfqU05CA4Ny5yEZil4nZ86sySGZRfOiM1uWvcj7RntQn78aSssc3Hv
+         QLLTd48xm6HcUI/ZgZGOjcDq2LOtcni9yQKfDQDXHUomccQu6QbZPAx9PTKFY3pQXPbe
+         k38A==
+X-Forwarded-Encrypted: i=1; AL+hErEf8IuRCDZV1M+4thHIQjZPCpAivjblTmn6jd7kRDieE8UBzqZ9vOl95w2y1+Da68WAGZySn3LZKAEP5rHD@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwvnIiQzsKJtlLaq0HhM/mGpgrxWIQSByb1otVz3j1pr30jL7F
+	+d2DugTuWLsTAmX0MSj0Ike5A0YT+7MECJi7aH4K/Yjb5M+babUHv9dx
+X-Gm-Gg: AZFdTZdX7GmnPQ5QOE23d5YtNfxsqywTTyncGXk0+jkujpdQdlvRAsIocituQN+wosu
+	93XfIwX4qllqEk3GmGKhAOprPscyw157ICUGF6m+ver8tt+/Siugt/pCeNsVle2cbToPTADiqP6
+	kCMnhF6LBPximCyfibauyNDGcOJuCC+Q+mB6aJAQcLO3T+8sb4h9v5xQN2h68ddpnhGzis5xQy1
+	oW8t+jllY4B3P1CHuHbQA3ginkisI7BXJQ/2nb+zCwzj9r2Pcl3A0uWbF39KfQ3edjGhC1Ll+5g
+	jdVshr86+KAtJeGC0mXW/o+h5urd0vU38LdpHdN9oStC4YRaj+4o1aD11Cj14SN7eFtb5bhvgE0
+	PTcVVobEB1aaAs9cesGgjIQcItVhDZLXTjCJr+HCHm/z/DgZ8qnVnlDIrKJcI3T/DztQDHwr0+i
+	Vh0xL6oLpx9ravt850q+s+iCPB2wlLRjm+Vw3SICH7VDYkks7p0fTLR6oAQ98YGLhP+KAx4hlt3
+	SievbtQmTUuoz8nNqebUNoopCD2aqCeyvhRCafmL3lt6bPUvZzmFw1p3xMb5gCy/Er+oOKjzDRc
+	fBzpGM2ecXq+ap0d9xgU6lAgllGHpK2OOK50n+oRzKZa+yko6WoZqR4EXT4UuBQsf7fJ393/Hcr
+	9iZFBWtulRzHKR1Soqkjf7r8a+6V38K4Lv2zafRFfggAsunO4XMQ+K21HR0QQ4sSsG4jI/BjomR
+	A=
+X-Received: by 2002:a05:6102:5049:b0:7da:c675:10cc with SMTP id ada2fe7eead31-7ddc005af7bmr1600313137.21.1797979263475;
+        Tue, 22 Dec 2026 14:41:03 -0800 (PST)
+Received: from kernel-test.us-east1-b.c.kerneles-bugger-518311.internal (83.151.23.34.bc.googleusercontent.com. [34.23.151.83])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd901cf7e3sm3957486137.0.2026.12.22.14.41.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 14:41:03 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
 	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Brian Mak <brian@bmak.me>,
-	stable@vger.kernel.org
-Subject: [PATCH] binfmt_elf_fdpic: Size the stack from the filled auxv
-Date: Tue, 22 Dec 2026 14:10:42 -0800
-Message-ID: <20261222221042.660336-1-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2] hfs: propagate errors from B-tree parent updates
+Date: Tue, 22 Dec 2026 22:40:40 +0000
+Message-ID: <20261222224040.15289-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -75,101 +99,172 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-On 32-bit ARM with an MMU, CONFIG_VDSO=y, and CONFIG_BINFMT_ELF_FDPIC=y,
-executing any FDPIC program hits BUG_ON(csp != sp) in
-create_elf_fdpic_tables(). Any user who can run a program can trigger it.
+hfs_brec_insert() ignores the return value of hfs_brec_update_parent(),
+reporting success even if updating an index key fails.
+hfs_brec_update_parent() also ignores failures from __hfs_brec_find(),
+leaks a bnode reference when no predecessor record is found or when
+hfs_bnode_split() fails, and ignores failures from the recursive
+hfs_brec_insert() call.
 
-The stack is sized from a count of the auxv entries that is made before
-they are written. The count includes AT_VECTOR_SIZE_ARCH for ARCH_DLINFO,
-but ARM doesn't define it, so AT_SYSINFO_EHDR isn't counted.
+In addition, when ascending to the parent node in
+hfs_brec_update_parent(), fd->bnode is left pointing at the child node
+that was already released with hfs_bnode_put(). If a subsequent
+iteration fails and returns early, the caller releases that same node a
+second time in hfs_find_exit(), triggering a kernel BUG at
+fs/hfs/bnode.c:540 (hfs_bnode_put()).
 
-Commit c6a09e342f8e ("binfmt_elf_fdpic: fix AUXV size calculation when
-ELF_HWCAP2 is defined") fixed a similar bug for another uncounted entry.
-Instead of fixing the count again, fill saved_auxv first and take the
-size from it. The layout of the stack doesn't change where the count was
-right.
+Similarly, when a node becomes empty in hfs_brec_remove() and the code
+ascends to the parent, the return value of __hfs_brec_find() is ignored.
 
-The entry has been missing from the count since commit 382e67aec6a7 ("ARM:
-enable elf_fdpic on systems with an MMU"). At first, AT_SYSINFO_EHDR only
-overwrote AT_HWCAP. It became a crash when the loader started to copy
-saved_auxv.
+Fix these paths:
+- Propagate hfs_brec_update_parent() errors from hfs_brec_insert() and
+  release any pending split node reference.
+- In hfs_brec_update_parent(), check __hfs_brec_find() (accepting
+  -ENOENT only when a valid predecessor exists), release the parent
+  reference on error paths, keep fd->bnode updated to the held node when
+  ascending or returning from a failed split, and propagate errors from
+  the recursive hfs_brec_insert() after dropping temporary references.
+- In hfs_brec_remove(), check __hfs_brec_find() and fd->record < 0 when
+  ascending after unlinking an empty node. Leave the trailing
+  hfs_brec_update_parent() call ignoring errors with a comment
+  explaining why: the record is already removed and the old parent key
+  remains smaller than all remaining keys in the node.
 
-Fixes: 10e29251be0e ("binfmt_elf_fdpic: fix /proc/<pid>/auxv")
-Cc: stable@vger.kernel.org
-Signed-off-by: Brian Mak <brian@bmak.me>
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
- fs/binfmt_elf_fdpic.c | 40 ++++++++++++----------------------------
- 1 file changed, 12 insertions(+), 28 deletions(-)
+This follow-up applies on top of the reviewed HFS v2
+("hfs: check parent lookup and __hfs_brec_find() after split")
+rebased on vdubeyko/hfs for-next (2c73838e66db).
 
-diff --git a/fs/binfmt_elf_fdpic.c b/fs/binfmt_elf_fdpic.c
-index d3872169f55e..3254ec4f1977 100644
---- a/fs/binfmt_elf_fdpic.c
-+++ b/fs/binfmt_elf_fdpic.c
-@@ -507,7 +507,7 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
- 				   struct elf_fdpic_params *interp_params)
- {
- 	const struct cred *cred = current_cred();
--	unsigned long sp, csp, nitems;
-+	unsigned long sp, csp;
- 	elf_caddr_t __user *argv, *envp;
- 	size_t platform_len = 0, len;
- 	char *k_platform, *k_base_platform;
-@@ -591,33 +591,6 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
- 		current->mm->context.interp_fdpic_loadmap = (unsigned long) sp;
+Changes in v2:
+- Dropped error propagation from hfs_brec_update_parent() in
+  hfs_brec_remove() and added a comment explaining why ignoring it is
+  safe, per Viacheslav's review and test results.
+- Checked __hfs_brec_find() and fd->record < 0 in hfs_brec_remove()
+  when ascending to the parent after unlinking an empty node.
+- Documented the kernel BUG at fs/hfs/bnode.c:540 (double
+  hfs_bnode_put() via hfs_find_exit()) in the commit message.
+- Split multiple assignment (fd->bnode = parent; node = parent;) for
+  checkpatch.pl --strict.
+
+Validation: scripts/checkpatch.pl --strict reported 0 errors,
+0 warnings, 0 checks. All fs/hfs/*.o objects compiled and linked into
+fs/hfs/hfs.o with W=1 and zero warnings on vdubeyko/hfs for-next.
+Runtime xfstests, KASAN, and lockdep were not run for v2.
+ fs/hfs/brec.c | 44 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 37 insertions(+), 7 deletions(-)
+
+diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+index 8ef270fa3..a218db64b 100644
+--- a/fs/hfs/brec.c
++++ b/fs/hfs/brec.c
+@@ -146,7 +146,11 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 			hfs_bnode_put(new_node);
+ 			return res;
+ 		}
+-		hfs_brec_update_parent(fd);
++		res = hfs_brec_update_parent(fd);
++		if (res) {
++			hfs_bnode_put(new_node);
++			return res;
++		}
  	}
  
--	/* force 16 byte _final_ alignment here for generality */
--#define DLINFO_ITEMS 15
--
--	nitems = 1 + DLINFO_ITEMS + (k_platform ? 1 : 0) +
--		(k_base_platform ? 1 : 0) + AT_VECTOR_SIZE_ARCH;
--
--	if (bprm->have_execfd)
--		nitems++;
--#ifdef ELF_HWCAP2
--	nitems++;
--#endif
--#ifdef ELF_HWCAP3
--	nitems++;
--#endif
--#ifdef ELF_HWCAP4
--	nitems++;
--#endif
--
--	csp = sp;
--	sp -= nitems * 2 * sizeof(unsigned long);
--	sp -= (bprm->envc + 1) * sizeof(char *);	/* envv[] */
--	sp -= (bprm->argc + 1) * sizeof(char *);	/* argv[] */
--	sp -= 1 * sizeof(unsigned long);		/* argc */
--
--	csp -= sp & 15UL;
--	sp -= sp & 15UL;
--
- 	/* Create the ELF interpreter info */
- 	elf_info = (elf_addr_t *)mm->saved_auxv;
- 	/* update AT_VECTOR_SIZE_BASE if the number of NEW_AUX_ENT() changes */
-@@ -677,6 +650,17 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
- 	elf_info += 2;
+ 	if (new_node) {
+@@ -205,6 +209,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 	struct hfs_bnode *node, *parent;
+ 	int end_off, rec_off, data_off, size;
+ 	int src, dst, len;
++	int res;
  
- 	ei_index = elf_info - (elf_addr_t *)mm->saved_auxv;
-+
-+	csp = sp;
-+	sp -= ei_index * sizeof(elf_addr_t);
-+	sp -= (bprm->envc + 1) * sizeof(char *);	/* envv[] */
-+	sp -= (bprm->argc + 1) * sizeof(char *);	/* argv[] */
-+	sp -= 1 * sizeof(unsigned long);		/* argc */
-+
-+	/* force 16 byte _final_ alignment here for generality */
-+	csp -= sp & 15UL;
-+	sp -= sp & 15UL;
-+
- 	csp -= ei_index * sizeof(elf_addr_t);
+ 	tree = fd->tree;
+ 	node = fd->bnode;
+@@ -229,7 +234,11 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 		hfs_bnode_put(node);
+ 		node = fd->bnode = parent;
  
- 	/* Put the elf_info on the stack in the right place.  */
-
-base-commit: 36a892d0dc65d9e8720dba821643dd267079a54e
+-		__hfs_brec_find(node, fd);
++		res = __hfs_brec_find(node, fd);
++		if (res && res != -ENOENT)
++			return res;
++		if (fd->record < 0)
++			return -ENOENT;
+ 		goto again;
+ 	}
+ 	hfs_bnode_write_u16(node, offsetof(struct hfs_bnode_desc, num_recs), node->num_recs);
+@@ -267,8 +276,16 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 	hfs_bnode_write_u16(node, end_off, 0);
+ 
+ 	hfs_bnode_dump(node);
+-	if (!fd->record)
++	if (!fd->record) {
++		/*
++		 * The record is already removed; propagating an error here
++		 * would make callers skip cleanup (e.g. updating dir->i_size
++		 * or removing the thread record). Leaving the old parent key
++		 * is safe because it remains smaller than all keys left in
++		 * this node, so lookups still reach it.
++		 */
+ 		hfs_brec_update_parent(fd);
++	}
+ 	return 0;
+ }
+ 
+@@ -419,9 +436,15 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 	parent = hfs_bnode_find(tree, node->parent);
+ 	if (IS_ERR(parent))
+ 		return PTR_ERR(parent);
+-	__hfs_brec_find(parent, fd);
+-	if (fd->record < 0)
++	res = __hfs_brec_find(parent, fd);
++	if (res && res != -ENOENT) {
++		hfs_bnode_put(parent);
++		return res;
++	}
++	if (fd->record < 0) {
++		hfs_bnode_put(parent);
+ 		return -ENOENT;
++	}
+ 	hfs_bnode_dump(parent);
+ 	rec = fd->record;
+ 
+@@ -446,8 +469,11 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			printk(KERN_DEBUG "splitting index node...\n");
+ 			fd->bnode = parent;
+ 			new_node = hfs_bnode_split(fd);
+-			if (IS_ERR(new_node))
++			if (IS_ERR(new_node)) {
++				hfs_bnode_put(parent);
++				fd->bnode = node;
+ 				return PTR_ERR(new_node);
++			}
+ 			parent = fd->bnode;
+ 			rec = fd->record;
+ 			rec_off = tree->node_size - (rec + 2) * 2;
+@@ -474,6 +500,7 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 	hfs_bnode_dump(parent);
+ 
+ 	hfs_bnode_put(node);
++	fd->bnode = parent;
+ 	node = parent;
+ 
+ 	if (new_node) {
+@@ -508,9 +535,12 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			fd->bnode = node;
+ 			return res;
+ 		}
+-		hfs_brec_insert(fd, &cnid, sizeof(cnid));
++		res = hfs_brec_insert(fd, &cnid, sizeof(cnid));
+ 		hfs_bnode_put(fd->bnode);
+ 		hfs_bnode_put(new_node);
++		fd->bnode = node;
++		if (res)
++			return res;
+ 
+ 		if (!rec) {
+ 			if (new_node == node)
 -- 
-2.56.1
+2.43.0
 
