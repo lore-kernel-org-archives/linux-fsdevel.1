@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797919520;
-	b=yndCqmgYAmWf3pKE85zbcSXkOfGgG8KJqnl9QHG4Rpc8DKTTZy5vP9IG0hIBMtoYDLsH
-	 AXd+S2VcCIEYbMhTxHTL+k4Cdc6AOcH0Y2gojyZ/5oQTej0jLamUbRwmBKxnIZq++Uq7M
-	 cPkyDOkE5nPT2Uz9uDieR5jAZY7eCaujPY5fv9yDrcsSaFHvkHhmFUXUSDFTK7BqdfUX2
-	 krK+6MCCAzI9Wnc450CgRdhGksanv8M/Ra4L3u/UW9c0NjRZ+ikOgiGyaP1EQT6lkXBzc
-	 b9FtYNDNZzlgdNJPXc7ApsVabygQpCJyHkwytW7gW3uDJqGpdqSXBu2xDCLBBbanTHA==
+	b=M/HAMLKD1b0G5HGNvcKcIL0xNPs5e854o5hrlaZs7mMeVbwvSf/mdr+s9Csk5YJufcX2
+	 mg2PNe/wJPTbrjL2a4bzAnQD11VHdfAbJ7LCPFLb87ZDy1Z+6+sNXJVrskbRVRmGwbeJk
+	 DA/XQlK/jh9749oB+7BeLHA8Npy+PMOCmOu7lHOzhphSdbeuOXu/1LPYw2E3OnWQhARyF
+	 KL2PWhtpEhBuN4wRccawRAPWYcfOlE52ecHSaj/3FqkjFto9Y2NXg0ir1pkG7Npt1j4JM
+	 th/EeV1ztBNQIqXhnWr3kh/CClof+SeQetJuZs00PNL4Y2N0Ecr+vOPsTCgkISqnszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797919520;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4ZehWbE3pthRScX/XKWuAgtqZQxIP+sqDsx57G1hEWo=;
-	b=T3hoftsYmNS4/Ik6ptY05PuWoPoUhUC9FIQQhhFUVDGhDcIr3y1q8wc1Jc1a7N0QJ4S1
-	 avNt27gJWOq8Dlt0aQD5wzekr5YN+e3Hsr3xoQjnvBe+AN743FERJEB0cI1siz/E0y4Ud
-	 84CrxrtMKkiCbu9kY8G8tgIJb9Oc1cIBQSZk2TFu/TbtoN61VD0Xg5FaWeAmwlOcX2OTB
-	 mJKPE4Zs5lkgtBuEpfpfn+mRp1EYAx2wmZWQKsDGsdkmJTwvt9KbmsC4/jfvA1wgcjYRN
-	 3yylQXiEs2UEeomU1kB6oNR/dRUqQJaGYmtqTyOTAoL5xZF6dD/6TZNRb7sqpPuE/qw==
+	bh=zmyhs6vX8DynjL/61nwugo/888PF2vDFNlUmmB3nWkA=;
+	b=u3o4mkj2K4oQCK4WmrxZk/+/ZVbCv+fohU584JGizY06va4Uax/dP9VIe4HNczOc+7LL
+	 Dkyujkja9TJMlgqBS4mzzxiH4gUQ62qHFplgmhIIG5u5oTi9HJKr/NlO9iHQ7lEppzrwf
+	 IZjXZgNHxf894lwY496Ni41uq/i6bpj5ixrAR9kT1/mFvaabOoVuTAzDtairCj1DZ9N/u
+	 30g4jE18FVPptaAwZYW6iIZ3DQ63Tp8zUfi7t9QdsP4V1rkomRqYoLOJH73R2Y7Im7axe
+	 wcOc2IpWh3nFreAdECmVDIgZvpl5FXSVntWAXw4Q490E9xILT4+nQAedR3FGXXYVO5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,30 +26,30 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A30606A337;
-	Tue, 22 Dec 2026 06:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A30606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B500606A333;
+	Tue, 22 Dec 2026 06:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B500606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: a62f3b12fdcd11f19a56ed5b684f684d-20261222
+X-UUID: a5d6c162fdcd11f19a56ed5b684f684d-20261222
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:3b1714f2-8d87-419a-b74b-f38720353c62,IP:0,U
+X-CID-O-INFO: VERSION:1.3.19,REQID:de349954-9ba0-4723-9fb0-39785d5dea46,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:2d0afb1275d6681dbfcc837ca707e329,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:ae233fe8ef8d46b4d691da09df9462ef,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
+	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
+	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a62f3b12fdcd11f19a56ed5b684f684d-20261222
+X-UUID: a5d6c162fdcd11f19a56ed5b684f684d-20261222
 X-User: zenghongling@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <zenghongling@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 931714760; Tue, 22 Dec 2026 14:05:12 +0800
+	with ESMTP id 1638100692; Tue, 22 Dec 2026 14:05:11 +0800
 From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
@@ -59,9 +59,9 @@ Cc: ntfs@lists.linux.dev,
 	zhongling0719@126.com,
 	Hongling Zeng <zenghongling@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v13 5/6] ntfs: read initialized_size under size_lock in the mmap prepare path
-Date: Tue, 22 Dec 2026 14:05:03 +0800
-Message-Id: <20261222060504.1385651-6-zenghongling@kylinos.cn>
+Subject: [PATCH v13 4/6] ntfs: serialize the mmap write fault initialized size update
+Date: Tue, 22 Dec 2026 14:05:02 +0800
+Message-Id: <20261222060504.1385651-5-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261222060504.1385651-1-zenghongling@kylinos.cn>
 References: <20261222060504.1385651-1-zenghongling@kylinos.cn>
@@ -76,52 +76,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntfs_file_mmap_prepare() reads ni->initialized_size without the
-size lock when deciding whether a shared writable mapping needs
-its initialized size extended before the faults start. The field
-is published under size_lock, so the read is a data race on the
-protocol the other readers follow: a stale low value causes a
-redundant call that __ntfs_extend_initialized_size() re-checks
-under the lock, and a stale high value skips the extension and
-leaves it to the write faults.
+The mmap write fault path checks whether the faulting range extends
+past ni->initialized_size with an unlocked read and then calls
+ntfs_attr_set_initialized_size(), which rewrites the field and the
+MFT record with its argument unconditionally. The call is made
+without the MFT record lock that every other caller of the function
+holds, and a buffered write or a second fault extending the
+initialized size between the read and the rewrite can make the
+rewrite shrink the field again, which exposes initialized data as
+uninitialized.
 
-Take the snapshot under size_lock like the other readers.
+Take the snapshot under size_lock, and hold the MFT record lock across
+the check and the update, so the decision is made on the value that is
+current for the record and the field can no longer regress through the
+fault path.  A fault holds the mapping invalidate lock shared, which
+shrinking takes exclusively, so the field can only move forward here: a
+snapshot that already covers the fault can skip the record lock, which is
+the steady state once ntfs_file_mmap_prepare() has extended the
+initialized size.  Skipping is the only use of that outer snapshot, since
+the update itself is decided again under the record lock.
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
- fs/ntfs/file.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ fs/ntfs/attrib.c |  1 +
+ fs/ntfs/iomap.c  | 27 +++++++++++++++++++++++----
+ 2 files changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 8b948b946f61..b5b851b35364 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1266,14 +1266,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index d0318d67b2a0..b5a0f4114ab7 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -2431,6 +2431,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
+ 	return ret;
+ }
  
- 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
- 		struct inode *inode = file_inode(file);
-+		struct ntfs_inode *ni = NTFS_I(inode);
- 		loff_t from, to;
++/* The caller must hold the base inode's mft record lock. */
+ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+ {
+ 	struct ntfs_attr_search_ctx *ctx;
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 3b89f0ba87f9..0afebcb2c54a 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -694,10 +694,29 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 			return err;
+ 	}
+ 
+-	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
+-	    iomap->offset + iomap->length > ni->initialized_size) {
+-		err = ntfs_attr_set_initialized_size(ni,
+-				iomap->offset + iomap->length);
++	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
++		loff_t end = iomap->offset + iomap->length;
 +		loff_t initialized_size;
-+		unsigned long flags;
- 		int err;
- 
- 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
-+		read_lock_irqsave(&ni->size_lock, flags);
++
++		/*
++		 * A fault holds the invalidate lock shared, which shrinking
++		 * takes exclusively, so the field can only move forward: a
++		 * snapshot covering the fault needs no update.  Decide under
++		 * mrec_lock, as the store is unconditional.
++		 */
++		read_lock_irqsave(&ni->size_lock, irqflags);
 +		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		if (initialized_size < to) {
- 			err = ntfs_extend_initialized_size(inode, to, to);
- 			if (err)
- 				return err;
++		read_unlock_irqrestore(&ni->size_lock, irqflags);
++
++		if (end > initialized_size) {
++			mutex_lock(&mrec_ni->mrec_lock);
++			read_lock_irqsave(&ni->size_lock, irqflags);
++			initialized_size = ni->initialized_size;
++			read_unlock_irqrestore(&ni->size_lock, irqflags);
++			if (end > initialized_size)
++				err = ntfs_attr_set_initialized_size(ni, end);
++			mutex_unlock(&mrec_ni->mrec_lock);
++		}
+ 	}
+ 
+ 	return err;
 -- 
 2.25.1
 
