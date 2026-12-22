@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957754;
-	b=j0qOwocSvCgBAwqYzi9gpM9yNi9nLaQygIGKmT3NzvSLOU/A2X24T25B0zgsBzlTr63S
-	 m1JKebQG8WlT58rMjhMoBLEPkQLRCVpAewB01Tzl/ZrCfKraum5tU47TrEVqV5uxQhh1F
-	 WGizZ0ESMjzxq2xRAqNIZ4+S2g+vgxWi72PlD9RQBm1r6dGzged8i4bkJjDBdbKDGP53/
-	 FYlKtfi8ddPLSX4n0L1HF9KYijm9b2JGqdc55Zfx9Is+FWDTx9394bGnVfdiigPUGwy7Z
-	 aIYwiQLTkWxZeQm5C2MfaxdloPz63Atr10mwKclE+P5TtodGX1Floy65WpdQ//QJ/tw==
+	t=1797957764;
+	b=X+veTefNh7yTS064f7tYOW7pAjQxNEhg8/ZueDZ4Aw9XxnZwFp0nUmdFQnAK41R6EJiE
+	 oBS/mV89RXBX6Y76MEz1k16zRxLEz7HbmPLqJl0FHT/T3awACEJ5AKtajYT6sQvk5p4ih
+	 SEA6fuYF86kDHfH1kOhAWZ1mu2uXNC8kYtQCgggas3dc5X80nE8buTs+95Xq+hdMJc2Ld
+	 y0lpCVfk+6NaU6slvFEi498Gz00QTI8Q6YP+8XTC0mx4e9OfLaCznZO9sE509qd5D4Usb
+	 aw+wG+jcjzb86zvJwym/TkYoA7PiVkNy/0+zQCXtYKlP/Ods0/T7QQoQopbfGQK2eDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957754;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rclZvzN6+fdKovnjjI7Bcj6NptwuZCfmpa33K7XN0eA=;
-	b=yXGy1NzROo4wxxRu4nB6o3RpQajrcRicKHB7wW/NVH6TIpEXzJDqPRn5gr3nmsZP/odr
-	 5xyhOt+s/EklFeEOOg+hoHcelFe8BC+kTC7ciobcT5H1B4cgUW3B7+I5+5+7iSmfG8Ca8
-	 GgeG4nZmuSXrmMaQqTlIC8medlNG/dcw6Zr3UHHuS2IxhORTxe0c4gv/aOWTqQnE434+q
-	 OYWEh7bvExUaDj1cG+19ucoXDQYtRWXq50IwYUl3gXCdbS4ifcmma9fzoXYHfEFSxwTRr
-	 mr4/u2RV5ssbwSmLC2HEmg7j5coLbEQck9/7BRyAjJuGwEzGSc4jiEZ+56OGxYE7y5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957764;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:To:Cc:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Oj42x3NNfkCsf0vkeuBakZOzm7z8Lw5m4GbHLb49NoU=;
+	b=bORtK3rX1DEu0UL1FT2gYT1dFNt48MLRAnQRAvHR+zyRtcG3CRBNSeTYjIwBKylM1NWF
+	 S0pP0xQ/DFCf3F4ts/Y/lyJwK2Ej3kN+rQeOSPhIXNg3CZkwoawUbwL2kVK6VtuTGY12V
+	 wLTRpUDuOUQx+tHa5eGOZxIGgTa94XuTpBXUzKTtccsNIlMTX5mb+Cm/Ae+0jTAL8IkrP
+	 iJ7ztTS8GpuByeQjwL9YbWtkrNbn1TxscWLfljIMLnsD87TTaRnMdsmJVg/sY6gVstnNZ
+	 4X11EKF18hmXioKD5l7bVLwnP5e/OCrR40ibkBWc66l0EDTJeeD48UnVEzNRo/Hrecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Nc6jP5s2;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74273606A31A;
-	Tue, 22 Dec 2026 16:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74273606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=XavMBCDQ;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12321606A31A;
+	Tue, 22 Dec 2026 16:42:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12321606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Nc6jP5s2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797957740; x=1798216940;
-	bh=rclZvzN6+fdKovnjjI7Bcj6NptwuZCfmpa33K7XN0eA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Nc6jP5s2odiqeplQBhOdVPnFf6E+A6VpcWw17FvseZDBaL+n2GZpsg+D1ITi2Ina/
-	 nBoWlXOSKLVw2AJx6/hu25+sH1QsdtHa/ls2XdD3/fKKk6qYDflOE+aGn1ZxGVImgp
-	 eN2fRBDNesKr6iWcBjebFATgtJDwKgQWmdM8usSHUXDOxpakZjIE/FyFQirARkSKqX
-	 BdqrT2nXEgORlatGjqG6BN4kBe3lcTya7I4sEciovXLoH18iQxHRFnNm471DUD/Uin
-	 Uzf1UMBZXqLyPdY+atHnoUq5IaSVuYMQG1Nz2Cr9vQHj3dfGMomO3NchuwI/L/AMwU
-	 cCmp9IDWWv80w==
-Date: Tue, 22 Dec 2026 16:42:08 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v13 02/22] iomap: add a helper to mark a range of a folio dirty
-Message-ID: <179795771568.3184828.10878426103791585631.b4-reply@b4>
-In-Reply-To: <20261222070553.GC7845@lst.de>
-References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me> <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me> <20261222070553.GC7845@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: a34d04d6ff02b04c1258aba4e639462fda22c81a
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=XavMBCDQ
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id E2799C935A; Wed, 23 Dec 2026 01:42:41 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1797957761;
+	bh=ak6fu+5LkfHdHzSqwx24O3HqadOcrOFmdngZ7gbd9Po=;
+	h=From:Date:Subject:To:Cc:In-Reply-To:References:From;
+	b=XavMBCDQ7i8oupHrGT2KhzEaVJKf8bB47E4s4IVuOj2NpsIw/wuQrwyEiEwDsQ8hu
+	 Pu0Ty0hN/7sG2noaN/AWtMvG34RbQOfILroR6ocGTKITsAlrYQ/W/M1lk3eoCM/zxd
+	 dEhNXvpX2pjbA71ti9WBYvJOr1jGy7AmSfN+nzEC9zQghFBxYY7n94p1oDfT+lw4WE
+	 DNM1VnelR3N6RrO72yZ4dbTx1tfMFRnL8gLEYfciAxowRdlt9YfQ04nR8i9jtZlmpb
+	 ZQzthTtWKx5KAx+uQWoqYL0hc7E41LwMfFJFA0XtRy1l3PEisUfo+dzWCINxhoWroH
+	 jUuql98oMPABA==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+Date: Wed, 23 Dec 2026 01:32:48 +0900
+Subject: [PATCH v2 3/5] ufs: do not take a filesystem NetBSD has mounted for
+ clean
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+    Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+    Ali Ahmet Memis <ali@iusegentoo.com>,
+    linux-fsdevel@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Showta Ishizaki <zakinko@snowrabbit.org>
+Message-ID: <20261223-ufs-suj-3-v2@snowrabbit.org>
+In-Reply-To: <20261223-ufs-suj-0-v2@snowrabbit.org>
+References: <20261127-ufs-suj-0-v1@snowrabbit.org>
+    <20261223-ufs-suj-0-v2@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,25 +66,38 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 08:05:53AM +0100, Christoph Hellwig wrote:
-> Sashiko had a comment about PG_reclaim.  This is not my area, but if
-> you disagree with it, please get that disagreement confirmed by the
-> MM reclaim folks.
+NetBSD has fs_clean at 2, FS_WASCLEAN, while a filesystem that was clean
+is mounted read-write, so it is what is left after a crash.  ufs reads
+it as Solaris' "stable" and mounts the filesystem read-write.  Mount it
+read-only, as one with 0.
 
-I agree with it. v14 will clear the flag in iomap_dirty_folio_range(),
-as folio_mark_dirty() does:
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+v2: unchanged.
 
-=09if (folio_test_reclaim(folio))
-=09=09folio_clear_reclaim(folio);
+ fs/ufs/super.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-__iomap_write_end() also calls filemap_dirty_folio() directly and leaves
-the flag set, so from reading the code, every buffered write through
-iomap has the same problem. I can send a separate patch for that if you
-want it.
-
-Thanks,
-Ernest
+diff --git a/fs/ufs/super.c b/fs/ufs/super.c
+index c79b5e8e8f..fc4e462488 100644
+--- a/fs/ufs/super.c
++++ b/fs/ufs/super.c
+@@ -1140,6 +1140,12 @@ magic_found:
+ 			UFSD("fs is clean\n");
+ 			break;
+ 		case UFS_FSSTABLE:
++			/* NetBSD's FS_WASCLEAN: mounted, or not unmounted */
++			if ((flags & UFS_ST_MASK) == UFS_ST_44BSD) {
++				pr_err("%s(): fs is active\n", __func__);
++				sb->s_flags |= SB_RDONLY;
++				break;
++			}
+ 			UFSD("fs is stable\n");
+ 			break;
+ 		case UFS_FSLOG:
+-- 
+2.54.0 (Apple Git-157)
 
