@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951205;
-	b=p7dPYrAn4KIML9AF159Z/umjn4IjPpQU4P1K7SDtfZqoTEHd3dQLQD7XpPEhADfmeux+
-	 x3DIFmyb6XTjuqFOm0IpUd4TvRmSxi5q0Z8sL30gL+KMJ3YnrcpwTBeK7fPBJrN82RNdn
-	 MNWG4CA0Bv/HXDtIprrrbCi/Eab41oIwjf6ZIJKj4FU9OBoWbf3rFDpf5v4tO7fqkcW51
-	 9gEU/6SDL4CSx6lXEv2r2WAtSoEGjrn3K3Flvk7Jijtvn66RLKHdwXeiI4aeF25GUgef0
-	 w+Jw+Dv3yfMEAvZRfLKAaTEJmgJGHHBAXHa6YsN4KBKTalmUnFXKN1NBLtX531sqq/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951205;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797951451;
+	b=DzMiOYNVPQczk9u16m6GM9WWU3vawJoZOT0VbgwKOmrF+MjnEyCiNjVPq3um4FsHWT95
+	 U0TXyeR0lHYLHz9hYpu6kZENYdetE/Kqv1w1tCGxbQgbxZDuUK6qWjnrn8qU/z3b8Qzwt
+	 EbRiHOZLnzxWgU19y3c5xixmf3FxqHKfe8x7whVXHNFwpU2j3N9K01Dc2mpPmbEKuhBAc
+	 /I7PCLuil0fiBm5CKJcCuT1cyvnnWKC6IDGsNl1IpSYgstFnI7v07FpQ64usJ+TTH1AdT
+	 t+o2OyqvVNi8S5tl3/736x1vnyJya1wkAcilaTDe1nHGDM0BBbLYNZ1zNxH1j7MFNPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951451;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NjEoBeloeO7qgk/gtYIgYF/bNzt9ReDHx8QvcoSTuJU=;
-	b=UUFhIxMvlwPTYUiTqdh+bhpQfBvWG3UaQFGr9X2n8g8fq/8PaeE4uNXXQDMLDd+kM3WT
-	 4lUKtjdNfiPaZWz3s9W1cx0nrf8oFc32fgTDYqKGZlfd1HnHEa//PZGNIm66Ccct7B5V7
-	 rfk8e8I2FFeQJchN5HLoSWwDThLlpqRmT2MsILbz/fMJrZVhFxfdhGuguPS4EiZobPQOk
-	 VoQXRvKDX4KMrtPV9kuBXy5wK18dvLOz58Uh7uRnhKLklgz29EGXlslGQSEN6l76jk9aI
-	 YhZDyTn0fwCJNvEC+7IbC8WlqrXsrEKtVueY/l96QFxvjemYWSMsDx39PafRaUuCcvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGaVCKTQ;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DgGcv1DFEC2ZSM968nWxDiwMhaY4FVpnxBXdSR3xI8M=;
+	b=gSFpvQVmdFx5ohJeAtM1buie3qmjbYyWklEJuGJxqJZiMRRiTkcKfa/NPJ7w8srBpKtc
+	 3fPpeyEPAq8zflECOXl0rQ6GxK6aGhqzMcmrhFIzbu3lsHBcXFZnR/IRzVbg0w5oPjOVo
+	 Qnx7xmTxyUcM1nAnrko26++DbW9wpllWPLxnUdDuctmDkB5tc6ulk6Tp3TKKDxy0n4oZF
+	 +HSK9+s+xLrD1FacOUdwG5uFLQwvXPkXz9PokvSQ4IdNB9zRNQAZIWmmzTRiOPl3Y0kGr
+	 +BMW2nizNDLHygTuo6X33Aoh/v6xthLoOjGxeaqnnWahaiJX5NF1bfAkhuxnlBbxmAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=FC+uWFkp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.48
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013048.outbound.protection.outlook.com [52.101.72.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE68F606A684
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 14:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE68F606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C488606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 14:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C488606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGaVCKTQ
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38abd922fc3so1418832eec.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 06:53:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951204; x=1798556004; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NjEoBeloeO7qgk/gtYIgYF/bNzt9ReDHx8QvcoSTuJU=;
-        b=dGaVCKTQ5uOZ5/2hdmlF6lcCqZjemEezBnYLWPzMW4sj1w75HxiiHlx+xwXENMADi9
-         Bbd9kjdVj7N+h0HSgMtq8V6dIYEsRe2jZa5nnpsW5pc+D/0ZYK26NHnkzdgVyNz18vjY
-         W2mHAVYoFgYShj7bcCx6j+5CGN1cyrNSpSDL/sSfO1l0Xya74fXsiJ4WLlyLZO1YJMVo
-         MXqBV4GW33BvM9fECA/20vThMeH7msRc/xRv1cxC/a3DozBuv+TUEjM009lQz2d+XGXb
-         67D89LltzimSPmTdFBRaktfcdF+VxFPBqLX1ADEfyTtONcV1EHBkZK8neutCdabKMXHD
-         1ebQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951204; x=1798556004;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NjEoBeloeO7qgk/gtYIgYF/bNzt9ReDHx8QvcoSTuJU=;
-        b=Its3wEhqUwY65Gs8hWO1uR1X4ZI3NPz0CDVUug/mKP7lL7eIA32XFcNSokCsV0FFJx
-         yrnGt0pkre0LmMV4E5BfCHpP96CQEahhPMiAGyXxIcLYqNotNOuwI6GCw3Q2raRSWwzQ
-         UZj4D9nztqUU3Ir3kowQKNg0ydvitQ66g8x7lEVdTCxRx84m17ShvyvGH8U+aob5kcYD
-         4EuWvf3QhiRgsGrzpAEnnuvGxmAkugKABC/ozJNtN1RBQYtfnKatwZIxdaR5Us1fNQFU
-         LTSG8i+5gHujhkRMRQ+ISdEZcKAyF2P7PQYVOnxtPZbSRIrgZ8pOm5R6GVZ4y1pXE9oz
-         W41A==
-X-Forwarded-Encrypted: i=1; AL+hErHp6iWB1HNArlXLKK0UxJkxcfv9E4MOrjIDsiPUYDeTxjYWmmhl9h9cRsuSxUacVQgrrF87ai6m6ySXFuj+@vger.kernel.org
-X-Gm-Message-State: AB4q+uE477debYrJImzZliC3GQnJ40JuHi2Gbs0oA/rp+wlfIH3OuXPq
-	2A5sDZQwqBEsPKbHk7+DhoK8HUURsLUL2H588cR2IjNBCBbvZiWXC0Ej
-X-Gm-Gg: AZFdTZcGNo4u9IErJ1HneK9WfrqmTbzHyhQIxYOk0pR2zF5wTvQgaFjK+LSJ27/lI4u
-	qJKq1iiGugrTYVFOC7Vagboz99LfnnoS9qbPKsIawwsU4PbjfozhVwnmXO/NZ1Wzop3IIU89Quq
-	Yc1POFhMJwCsaNSvlIMz3TWZRQi6DG012HPlU+0g+gDDwKGDGBB0UwsAYKQT+lnHnOdpOLYPgxj
-	g9um/IIWcLN5RtdKpYmsA0k3Ha3RT9gCABUPguAfNK1ps4eul8i4NgywM3JloaMahdu/k+crghY
-	JT47IC6ValgFaPJ8A5aIMswV5iXsD5N1EqSx9hyDSV9nHLLKEkTGXrzLHnU/65dKwVPrHbpbl8e
-	JkwkS+PVa07FiMEwswJx9pbJ4+SSNi2pE/2lDPgP8Kv/Lsp0bcAeYHpG2kFNBGO7xOq8qb+uDar
-	vDsHaCitw/9A51Nlub8xaAWOlh4har7V2vEzyAYNKTjjsBK8NjSKv2AwxPsixdH0Pqcal6WvYNK
-	ZUL5u28Suu7TspwLHgD/MrhbW6c7ijlBd/fobmyKj56+zNd/Lv5yHLg9FAUbPgLfqNDxZ6D4tbj
-	ke77cIlLVndi7rYOtiM9ypSQuQJ9H/kCEBTuWIBZ7Iz0nr0clMxT6SCF99jhftt2sFZFEk3KWPt
-	XL9ZvV82nFEkiHgVRHL1Wr9MUafhJsqA+fn67lwhWpsJV
-X-Received: by 2002:a05:7301:1691:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38b278ff3camr2885136eec.27.1797951203794;
-        Tue, 22 Dec 2026 06:53:23 -0800 (PST)
-Received: from DESKTOP-TQQQPP3 ([211.226.111.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm33932584eec.27.2026.12.22.06.53.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:53:23 -0800 (PST)
-From: soovwv <soovwv@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	soovwv <soovwv@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
-Date: Tue, 22 Dec 2026 23:53:12 +0900
-Message-ID: <20261222145312.54636-1-soovwv@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.2
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=FC+uWFkp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F9Z1fVZerHsPTDaeSNHOEmIgjzFye5SMYRhi2dvHQ+Q8mUfRkvenpvb5pOOnDaHZruKmtlYdLoar37LteZ6ciaUkx5Qh30dflEzhzaddyEKPU53XSCKyVS42EfdECMUWODhNhhdywPrbv7Z8dUaTI5ca3EPA5p92u6nRAPBX0mE8+v9TjDbeiHe9sMCJwd+xOLWQgGI34lOJC2CWcDdbWLjyQY+EgtFzfROnCkoS+Zei4jFpiqftt5BlC/3lm3nyVeaf8sGNuh2BWA91U/LohVZa6N6G+2uH0ILZdFFVHXlwWxhOsLVvh92gac2Ozi3RnDTbXz0v9wlIECbAiXhpSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DgGcv1DFEC2ZSM968nWxDiwMhaY4FVpnxBXdSR3xI8M=;
+ b=EO5x5oqazPuvNAtCzXwjaP1M1nUabHOa4rQ9cftoLBUqdEY0M5GLiuPc/EcdfaFU9nrIBUF98/ze67k+f5C5A6Biul1v28lZkEDQ3CgIqRUA7WjUxz0WtfWBgW0OFnvUrzQssnOPADJIOlRTv9RkFiJFSl6UEwppdLYTrjxlmdaZGBnHA8mMO5uaG+A4R3Mg/1dKEUXBegwC7yiFq0jcHQrjtnBbiBj8V4txD0FZamCI7M8UXNFzByrtzaalKLV/TV47KvxleNNoB5U/6QFhQQLpeT26Xf2pRNN54yUqWTOkziX+63iwMY99iVSMA2/jFtF5jlgBCBD1dhuasVRgMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 131.228.2.26) smtp.rcpttodomain=kernel.org smtp.mailfrom=nokia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nokia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DgGcv1DFEC2ZSM968nWxDiwMhaY4FVpnxBXdSR3xI8M=;
+ b=FC+uWFkpmR6JA5c2OFpsPsgIWCASv/rnuUHcjONT8hirfL8WCQkJ/+MuEtYJsi28nKcdno76Z+l9QyX7s3d9Xbw1BGF7r5xMzF+i0uzZXRz4vmcjIzgrJM8KcvcOe39iOkkydm5YfMtk0I0sUe7bBA3oDRP8d3+rz1Iu9vB1hneiyliSqu0SnQW1e4kKDVzNaO22gqblQnupCvgtiTkToYz0Q+Ns2RMKcUyN7k+xDhnN9b9QJjaI5r0QitpGqo7tV78nNUooskRtWuOga/9h1OdXCmq89cB5oxcUH81eqS1fHaTF0WuzUjFqp4nPMV5Q1yxedFoIOiw8L98o6exH1Q==
+Received: from GVZP280CA0062.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:270::14)
+ by PAXPR07MB8031.eurprd07.prod.outlook.com (2603:10a6:102:15e::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 14:57:24 +0000
+Received: from WA1PEPF00009B3D.eurprd05.prod.outlook.com
+ (2603:10a6:150:270:cafe::3c) by GVZP280CA0062.outlook.office365.com
+ (2603:10a6:150:270::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 14:57:24 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 131.228.2.26) smtp.mailfrom=nokia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nokia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nokia.com designates
+ 131.228.2.26 as permitted sender) receiver=protection.outlook.com;
+ client-ip=131.228.2.26; helo=fr712usmtp1.zeu.alcatel-lucent.com; pr=C
+Received: from fr712usmtp1.zeu.alcatel-lucent.com (131.228.2.26) by
+ WA1PEPF00009B3D.mail.protection.outlook.com (10.167.242.43) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13
+ via Frontend Transport; Tue, 22 Dec 2026 14:57:23 +0000
+Received: from uleclfsdev02.linsee.dyn.nesc.nokia.net.net (uleclfsdev02.linsee.dyn.nesc.nokia.net [10.47.240.2])
+	by fr712usmtp1.zeu.alcatel-lucent.com (Postfix) with ESMTP id 382911C008D;
+	Tue, 22 Dec 2026 16:57:23 +0200 (EET)
+From: Stefan Wiehler <stefan.wiehler@nokia.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>
+Cc: linux-fsdevel@vger.kernel.org,
+	Stefan Wiehler <stefan.wiehler@nokia.com>
+Subject: [RFC PATCH] init/initramfs: panic when unpacking an external initramfs fails
+Date: Tue, 22 Dec 2026 15:56:20 +0100
+Message-ID: <20261222145706.3217125-1-stefan.wiehler@nokia.com>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,83 +107,107 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: WA1PEPF00009B3D:EE_|PAXPR07MB8031:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 2a775252-980a-45bb-9f4d-08df603be32f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|82310400026|376014|36860700016|23010399003|56012099006|11063799006|18002099003|6133799003|10067099003|261009223327099003|261022075727099003|261022105027099003|261009220027099003|261021123027099003|261009221727099003|261009223027099003|261021135927099003|261009221227099003|261022115727099003|261021121427099003|261028144727099003|261026121527099003|261102123227099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	2eNj73oGRIE09++a1R2ATcIoAv9h5QGFtC4OoyB6oh3SW1SxxE1OruG7r5je/B4nAliNYyv/hJ6rydBA8zKJcF+MTpJOLLUUrfYlXVFh+LPnQvWX7Q/zQpfm7WPNUVg12eDUyGbbXKB1pEz8U2Wbl92y/kl7VSgPO2/CR9aWeQEYRctMH70kv6Frd96wrcIfEDScDbSq8yr5+xV23z7skZSiA1WgAbyNqMHp7Wv2uOw/FcwXIUmYD3Z1uIz3clmkn4oTrGj88JmTBZJoOczW3wQhWRD9xA76Vgqrq8upmvR5McpF3UNmNC0u27eddLX8EjjabKtOSE7/+NEm/ekvtmtAQ1Zg50ji2PRJM9wkdU65YHGKh9Y+OSptBO1WzGOLqfFBK8WT+eL2vn/EpurWQ0dJaRnCJlKCsCBCadyGL/rxrfWSewCh2CYj9vasRBthKAmm8RQBFppDwozIKFqb1xC7uwuaMjFvfXg3E4v4Ex0KfK5sl0L9IHgpuwrn7f5Qh2uuPu+RMK3grfScEikxJslRfHcDn7DlgxUbYP+tpV1b13zajaC2b5xsNaBY7AVuHZ094CDuhLJkUvVon0pTLbaqbWIo7joDQPM7j3IyyUw34ozL3iWh4DO+hsZ+5QyV6t8nm2pvsj1PO58BVD10enejyp4rHTJ5J6x7rvE+2l4=
+X-Forefront-Antispam-Report:
+	CIP:131.228.2.26;CTRY:FI;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:fr712usmtp1.zeu.alcatel-lucent.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(376014)(36860700016)(23010399003)(56012099006)(11063799006)(18002099003)(6133799003)(10067099003)(261009223327099003)(261022075727099003)(261022105027099003)(261009220027099003)(261021123027099003)(261009221727099003)(261009223027099003)(261021135927099003)(261009221227099003)(261022115727099003)(261021121427099003)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	2o2++yBRgBDrN63g+KRWhYVc9aN52OB40VcopTkWfUSiEGJkRK0pG1+U3SCA5XdF1gfAZ7BrRfmpC+0T+q+/6uhDukGV0YsAU1RUWjVug3K1Xd26AgNjHmW5i2RlYjIl2YC0gvv59jiVb9wqenIDEM+updGK10OtYCDCzfNUTuio19vD4BaRI289LVZsIm8gK1S1qKD9oxXDBHC1RKpoceXQE/q7UCKLmsUJJOPJq3pfAubbfJ2mjUHOw9ug3pFEIu71HJM7taGnHRN3stBeLNzlE76BRC64o1nxX9ETvD9uK0WFlqcnJ618FFqMH7cPP0fmcRDTmMSkZTA9vbJ0beuVrM2OUpQDRDkqqm0iMa0QfFZ97a7Jb63zB7LUMrvdRMSK5cNL4uWUf7Vy6OE7Tyt3jO/cn/6YnVNpuQ336q3tpJSdTAPFloHfaCjCTSuS
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:57:23.9685
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a775252-980a-45bb-9f4d-08df603be32f
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=5d471751-9675-428d-917b-70f44f9630b0;Ip=[131.228.2.26];Helo=[fr712usmtp1.zeu.alcatel-lucent.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-WA1PEPF00009B3D.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR07MB8031
 
-pidfds can cross pid namespace boundaries: a task can obtain one for a
-process outside of its own pid namespace hierarchy through SO_PASSPIDFD
-or SO_PEERPIDFD, via SCM_RIGHTS, or through file descriptor
-inheritance.
+If unpacking an external initramfs fails after extraction has begun,
+the rootfs may already be partially populated, including /init.
+Currently the kernel only logs a KERN_EMERG message and continues
+booting, which can execute /init or load firmware/helpers from a
+corrupt rootfs.
 
-Commit ee8323fdc827 ("pidfd: restrict task access ioctls to the caller's
-pid namespace") made the pidfs namespace ioctls fail with -EREMOTE
-unless the target is visible in the caller's active pid namespace, and
-commit 0a5864ad213c ("pidfd: restrict pidfd_getfd() to the caller's pid
-namespace") did the same for pidfd_getfd(), following the rule that
-operations which hand out resources of the target require this [1].
+We have experienced such a case in field, where the initramfs was
+corrupted either by a bit flip (no ECC) or memory corruption in-flight
+between bootloader and kernel extraction.
 
-setns() with a pidfd attaches the caller to the target's namespaces.
-validate_nsset() only performs the ptrace access check, which does not
-take the pid namespace relationship between the caller and the target
-into account. For a pidfd whose target is not visible to the caller,
-PIDFD_GET_USER_NAMESPACE, PIDFD_GET_MNT_NAMESPACE and
-PIDFD_GET_NET_NAMESPACE fail with -EREMOTE, while setns() on the same
-pidfd with CLONE_NEWUSER | CLONE_NEWNS | CLONE_NEWNET succeeds.
+External initramfs errors used to panic with CONFIG_BLK_DEV_RAM=n
+(commit 340e48e662dc), until commit 73310a169aeb ("init: make
+initrd/initramfs decompression failure a KERN_EMERG event") changed
+them to a log message after the January 2009 LKML discussion ("The
+policy on initramfs decompression failure"):
+  https://lore.kernel.org/lkml/20090114103727.GA2913@elte.hu/t/
+In that thread, Ingo Molnar objected to panicking when the kernel
+simply lacked a decompressor for an auxiliary initrd, while H. Peter
+Anvin and Theodore Ts'o noted that partial extraction into a
+booted-but-dysfunctional system is often worse than a panic.
 
-The pidfd_getfd() submission noted that setns() accepts such pidfds and
-left it alone because it requires CAP_SYS_ADMIN over the namespaces
-being joined [2]. That requirement is met without any capability in the
-caller's own user namespace when the target is in a user namespace
-that is owned by the caller's uid and is a child of the caller's user
-namespace: CLONE_NEWUSER is installed first and the remaining
-namespaces are checked against the new credentials.
+A later attempt to clean up the rootfs on any unpack error
+(commit ff1522bb7d98) was reverted in commit a841c673f135 because
+bootloaders such as U-Boot may pass an oversized initramfs length,
+leaving non-zero trailing garbage after a complete archive.
 
-Apply the same rule to setns() and fail with -EREMOTE unless the target
-is visible in the caller's active pid namespace. Callers in ancestor pid
-namespaces are unaffected. As the check is done before the task lookup,
-a reaped target outside of the caller's hierarchy answers -EREMOTE
-instead of -ESRCH.
+Panic on external initramfs unpack failure when CONFIG_BLK_DEV_RAM=n
+instead of continuing with a potentially corrupt rootfs.
 
-I led this work and used an AI coding assistant as a tool, including for
-the patch and this changelog.
-
-The problem was reproduced in a QEMU guest on c912c0c963de, and the fix
-was tested there. Of the 39 pidfd, namespaces, pid_namespace and
-filesystems/empty_mntns selftests, 38 pass both with and without this
-change. clone3_empty_mntns_test fails the same subtest on both kernels.
-
-Link: https://lore.kernel.org/all/20260925-gewischt-auftrag-tierzucht-c153cb3f9f74@brauner/ [1]
-Link: https://lore.kernel.org/all/20261117152332.1221-1-arpe1618@gmail.com/ [2]
-Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
-Cc: stable@vger.kernel.org
-Signed-off-by: soovwv <soovwv@gmail.com>
+Signed-off-by: Stefan Wiehler <stefan.wiehler@nokia.com>
 ---
-
-Notes:
-    -EREMOTE is a new error for setns(). The check is done before the task
-    lookup and before the ptrace access check.
+This is primarily an RFC to be augmented by one of the following two
+policies:
     
-    On whether this should rather follow procfs: in the test the caller has
-    its own procfs instance for its pid namespace, so /proc/<pid>/ns/ of the
-    target is not reachable for it either.
+1. Add a boot parameter, like initramfs_error=continue|panic, or
+Theodore Ts'o's 2009 failed-initramfs-decode=panic|partial|allow: Avoids
+changing the default for existing setups if panicking by default is
+still considered too intrusive, at the cost of keeping the unsafe
+default and maintaining another permanent boot option.
     
-    A reproducer goes to the maintainers separately.
+2. Replace the rootfs instead of panicking, which preserves recovery via
+built-in initramfs or root=: Inside do_populate_rootfs() (before
+wait_for_initramfs() unblocks), mount a fresh tmpfs/ramfs on /root,
+pivot to it and MNT_DETACH the tainted rootfs (rootfs sits on nullfs, so
+init_pivot_root(".", ".") works as in prepare_namespace()), then
+re-unpack the built-in initramfs. Requires no guards in umh or
+firmware_loader, and allows fallback to a built-in /init or root=.
+Downsides: mount manipulation from an async worker while initcalls run,
+and root= with rootwait can still hang if the initramfs was needed to
+set up the root device.
+    
+Detection and error classification improvements (distinguishing an
+incomplete archive from trailing garbage after TRAILER!!! or an
+unsupported compression format, plus detecting truncated uncompressed
+cpio and closing leaked file descriptors) are intentionally left out of
+this RFC and will be posted separately once the desired policy is agreed
+on.
+---
+ init/initramfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- kernel/nsproxy.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105..0c17b87 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -410,6 +410,9 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 	struct nsproxy *nsp;
- 	struct task_struct *tsk;
- 
-+	if (!pid_in_current_pidns(pid))
-+		return -EREMOTE;
-+
- 	/* Take a "snapshot" of the target task's namespaces. */
- 	rcu_read_lock();
- 	tsk = pid_task(pid, PIDTYPE_PID);
+diff --git a/init/initramfs.c b/init/initramfs.c
+index 11030cc1f35d..5ef68e2b071c 100644
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -739,7 +739,7 @@ static void __init unpack_initramfs(async_cookie_t cookie)
+ #ifdef CONFIG_BLK_DEV_RAM
+ 		populate_initrd_image(err);
+ #else
+-		printk(KERN_EMERG "Initramfs unpacking failed: %s\n", err);
++		panic("Initramfs unpacking failed: %s", err);
+ #endif
+ 	}
+ }
 -- 
-2.55.0.windows.2
+2.42.0
 
