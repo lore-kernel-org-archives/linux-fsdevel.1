@@ -1,95 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934004;
-	b=t9XBld3bR3rXsGV6PNHIZZtB1R0IhyFjwINKSvcRm6wz9P9wiUxuMjWEs35m76yBBOGi
-	 aMF58K2hb9SAxKQWH1rRQiR3s21LStsXZAmQMjF5Oz3KbxroEsK4w1G2Y0sRkX9Xc5GpR
-	 0tzbdkE0tXpXuXUVbHsErjFwAoKCqQ3/zhc+LXAH5seRYxT7H22mQiEOkwqo5t/PaS2+G
-	 rdzuEVANj1FmBIxoM2oIcBbw506L12TrzCJXumuA1ufjIgZ1zvys3cVU3XlqImx3Qg0Yb
-	 sPyWGEhTAW5WcnYDxHb2sxbbyPzpf3LjHYnXDmqAXMvgD7R3l1tp4O6kE4CyN0LizOw==
+	t=1797934110;
+	b=vrIm5cRv3kh0NEJIZ/8VxTQifUy/2t+xOax83f5GNbCZiZJoHd7zZe/B9YS/q+LnGR3I
+	 h6Mp4D8FI7Px6huB829Iq0I6RfNYUVYu6mtLhv5t/m1bSEvRtRPPrhFrhy+/q9s3eL014
+	 WFaoVpZ/QVFjkg0LbL/a9XbxxfRXXlb6RfOThrPRbwlEmme4+IbesEPvnpVImqzq+H6jt
+	 3BqaSPvAOg6oOusEYDSqKqNMoZCIWTFbAAJ1UelC5gulYlnPuB00pQce3EveqEmF8Wnfx
+	 CEs1BPlTPVrkRHSkSxSU6T6epZehAfL6dknLfxFYC7bkdaA6zeSxPA5VG77a5on3Vkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9ENFqNOHRpvLCn2HH+zUQrDVR430bMTZkPn3CGD9MMA=;
-	b=lUAnFnc2ciFW5WR6b3iPt07nNav0tzihpxzS3uwjGlhnfeb8ZyFMw8P93CLsxRVQm+FF
-	 lxKbngg51m4c+UJFnxIcmQ7ZkOcwHNqwsH79BliBimj4RMqJfpDfM4AjwJCNfrSC+xmM/
-	 J98PEcj02ey/HiOzgz6hKIZS45wWcmFflrA89Q82FV1qYh7e02aMrdpEPnWBE1mGMqot4
-	 YkQ2A4f87WSlG2NYsjOp0vY9kcGBRaBov7zIXs3kTBVj9iOOGvKKg7aJcZFdXI1b0qyFG
-	 fqwR4lQwJzMlGFfUOohUENOoBiZgDKCsjpZ7Z7dgRXqjdVJilr8rrBdmLo9UJ4iuxKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934110;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=ApKVTf34uBm2nTwbsAHYLAxH336V5TwNQjGjXLE3Tt0=;
+	b=tCZe2+hAjic2fiq9D+6uF2t5wQLM4aosB8pfi0dI4mHQK5isl1y7FTHHPdbtLI14l0ZY
+	 mxG3JMslCitp6TEjimnSuvZtiOSVKTG5m4+GxIdmpftXrRQa9Qyb9rM8DQfNh1MD+rLsL
+	 Mht+Th605V6TlKq6//nYvg8cJ0vD9KmrGf2OWRFQlQZEAjk/vbibFckxn/me9sGvI3nvb
+	 KUQ+CdY3ypmxeb3lXerBNIuC2kg0JydsagiiFriyd+IjUR6Csz2BIU3SFTD4W0RdZJ0xA
+	 Kguyh5RqnW+C2kAnzJrKw0i86z4+85OgGPkzqr4UvdYTv67oP2QdxfHx5qYGhNxaLYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wG5WakJW;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Cl1fR4Ul;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IANB2A2F;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Cl1fR4Ul;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IANB2A2F;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525CA606A337
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 10:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525CA606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A9D606A31A;
+	Tue, 22 Dec 2026 10:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A9D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wG5WakJW
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso326219f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 02:06:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797934003; x=1798538803; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ENFqNOHRpvLCn2HH+zUQrDVR430bMTZkPn3CGD9MMA=;
-        b=wG5WakJWFE3Fvc7IXN0wrma9Uoh5kGc1cir+xN9ofT3onMsrmKme6cZk8YLAmgZNPo
-         aQzwZPtOWenbmWHinXpGoX/SdS1TOq6a3hzns0mKdf2LOU34hDDVRfPbhPTiirmaSv1w
-         5nFfJX4/yc2dGBw593E7+CrUHHEiTMnTHZoBKeXkvKwBoLuWuaTiN5llH/ToJVyujcI+
-         TSNjA38RDSge+l78OaApqQH6+I1EPblKiwLXpbk1HZa0Z60cy3Z+jCJu7VJR+x2gAOwu
-         0KAovTtaYmwqp+71HVh8poF6kTYcFPdSOF+Vx8Gnd9zA0nEBRDtenJ1vNEkVq0E19z9Y
-         UkRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934003; x=1798538803;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9ENFqNOHRpvLCn2HH+zUQrDVR430bMTZkPn3CGD9MMA=;
-        b=nOHy0LZdoabaqfK0QAXuVH3Ic3fCt4Sx8FNAIj9SEBsuGfeyhrcPqIECRKDtDApCuZ
-         SnUc9EKAxrRdEvQH63Xo+Fz5eEdJ4dEjkyZS5sKurXGt7YNZOnjbzGp8MMC+DZOrEMWK
-         ZrsVW9nokEoE5j26Lz0boW79WW2iAUiTUwaFDB5fyMFqcIROMYQAlurkUzFwceCPAMN3
-         kzpnqzK3tpbb9a59cuby1pn/Hne+BEjhXlbZlD1AOg8xHkopcMytunTxNc9ebUDjOKrX
-         KPrfk8nOzmXIOVSbwl+9k80L4gNMNqOCGEC+45AO8cfAO/BpX1z/bEubhz3pHGdV+m6N
-         JxJw==
-X-Forwarded-Encrypted: i=1; AL+hErGv0VW9CGSMIHd9VP+ROhcDCT/VFjegDRrLWb/GXHkXzGjeGuVWo2cQbMksHBoeV8S2jgwBAjB6lIBaVScF@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN91DwKm/wn4l6XwwjuQaXYfzUFXUHIbS4v5CGnp1KEaXntlaT
-	m3TX28QFB2o9gDtw+POO8VQNwK5LXmv4B7sWFc0SMyaV9qADuGQghyBv
-X-Gm-Gg: AZFdTZfkh8dKwcW0b0rtpUqVFNKZw7QNuqlL+0rlRqCTQfuZ9D4gRqnja/J0myvf6Jy
-	Ud0eQfVSfVSBLklW5FZP/UVWKXjt7KQ/oT7QIe6ml/wx1zZiD3HeW40iMoufc6zN4idCjxrAYZQ
-	PQJB0zZn/5Q1VJgJ1yfRgzz3OURKK6oKKcvBTHdgnbfHdsqDKITV9YGBTQVgO5QTIWpwsJFXbiw
-	2YKDYpVmMk4A4feKKqJp5PnbrstI2PFSKHrGpMvYn7L128x2sAphrv/wEjbg03BLOE0cpkpyW9Z
-	hghRFPL30ajPbRoLN6fjy2Jhd0Qb6gphJ5CFEjS9++hTZzEkdwIr4kUqTbAZRCBTbGDQ3FcDMRX
-	MZ/sm3wZ77Bt9Ib/GTA7kIrhGenscHB7tMnoFquNaHjSM3JI2rRUG+NQlxVVTI2fxThKYafEZ5y
-	LIfvyw0HP/ItN6SGV1BLoD0fnpJOE1YuiNOnvA9vHSpVrGx1qdjl5H6MQ05yoRr7tvciA+aMlO1
-	ArcTsf4zgm3nED+MZ+miTnv38XapVO8ts2jEZwOYHgnLQB0/e2eara0Wg+aEFZuwGZdioIKn/n+
-	bpmiMMgE4yMu7/HeSC6zjKRaNNmRk2CEiPPnQFlto6/KVvtNt5jKjXXLGRk2J5pEeKO8FWT8wWT
-	KV/U=
-X-Received: by 2002:a05:600c:6287:b0:4bb:e7b4:31e8 with SMTP id 5b1f17b1804b1-4bdcf80a2f5mr29464085e9.0.1797934002575;
-        Tue, 22 Dec 2026 02:06:42 -0800 (PST)
-Received: from DESKTOP-V28CTA4.localdomain ([37.111.138.171])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm288139995e9.5.2026.12.22.02.06.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:06:42 -0800 (PST)
-From: Arbab Haider <arbabhaider649@gmail.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	brauner@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Arbab Haider <arbabhaider649@gmail.com>
-Subject: [PATCH 6.1] qnx6: fix divide-by-zero and silent magic check in qnx6_mmi_fill_super()
-Date: Tue, 22 Dec 2026 15:06:00 +0500
-Message-ID: <20261222100558.87636-5-arbabhaider649@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Cl1fR4Ul;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IANB2A2F;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Cl1fR4Ul;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IANB2A2F
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9782621E13;
+	Tue, 22 Dec 2026 10:08:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797934101; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ApKVTf34uBm2nTwbsAHYLAxH336V5TwNQjGjXLE3Tt0=;
+	b=Cl1fR4Ul0pXIauCf2ou7PMvu/hhf/t+QAm3b0FkQhPyO6ZkAnTTY7wGgbGV/wke9x4K7Oh
+	LhAx8aLUokRurvqf7JX797kgejVOKUNPF5NQd5/pSCZAgebJk01TK0IgQWuXtcmR0ORQLV
+	eeHlaLiv2CFXrWpdHBWgH9QLXvUZq2o=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797934101;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ApKVTf34uBm2nTwbsAHYLAxH336V5TwNQjGjXLE3Tt0=;
+	b=IANB2A2FfCZ8TpHMx9YItq3PWpyR04g4Klm29rxruvlLRrQ9WfSyatOhoMhyNQxS4NWe/f
+	h53mNSj4EtmM3KAQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=Cl1fR4Ul;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=IANB2A2F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797934101; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ApKVTf34uBm2nTwbsAHYLAxH336V5TwNQjGjXLE3Tt0=;
+	b=Cl1fR4Ul0pXIauCf2ou7PMvu/hhf/t+QAm3b0FkQhPyO6ZkAnTTY7wGgbGV/wke9x4K7Oh
+	LhAx8aLUokRurvqf7JX797kgejVOKUNPF5NQd5/pSCZAgebJk01TK0IgQWuXtcmR0ORQLV
+	eeHlaLiv2CFXrWpdHBWgH9QLXvUZq2o=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797934101;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ApKVTf34uBm2nTwbsAHYLAxH336V5TwNQjGjXLE3Tt0=;
+	b=IANB2A2FfCZ8TpHMx9YItq3PWpyR04g4Klm29rxruvlLRrQ9WfSyatOhoMhyNQxS4NWe/f
+	h53mNSj4EtmM3KAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 61E2E1339F;
+	Tue, 22 Dec 2026 10:08:21 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id UaUIFRVMKmuEQAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 22 Dec 2026 10:08:21 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id ECAEB1C0EEF; Tue, 22 Dec 2026 11:08:20 +0100 (CET)
+Date: Tue, 22 Dec 2026 11:08:20 +0100
+From: Jan Kara <jack@suse.cz>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>, 
+	Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, 
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	rcu@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH 1/2] rcu/sync: Add rcu_sync_enter_nowait()
+Message-ID: <g4gogt7jjpv4s6c6alhpcyk35yqye4y4zeqwilkzpsza2l7vqp@twjrbwubd7wj>
+References: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
+ <20261214-feat-freeze-gp-v1-1-8d918c36ad7f@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,88 +118,92 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-feat-freeze-gp-v1-1-8d918c36ad7f@linux.dev>
+X-Rspamd-Queue-Id: 9782621E13
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,nvidia.com,joshtriplett.org,gmail.com,goodmis.org,efficios.com,linux.dev,zeniv.linux.org.uk,suse.cz,vger.kernel.org];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from]
+X-Spam-Level: 
+X-Spam-Score: -13.01
 
-commit c882cfcb917c5e203207821297cd920a83bd39bd upstream.
+On Mon 14-12-26 07:40:43, Qiliang Yuan wrote:
+> rcu_sync_enter() forces readers onto their slow path and waits for a
+> grace period with synchronize_rcu(), so that every reader has observed
+> the change by the time it returns. freeze_super() enters the rcu_sync of
+> each of the three sb_writers levels this way, one after another.
+> 
+> These grace periods are independent, but there is no way to start one
+> without waiting for it, so a caller that needs several rcu_sync
+> structures entered waits for their grace periods back to back.
+> 
+> Add rcu_sync_enter_nowait(), which makes the same state transition as
+> rcu_sync_enter() but queues the grace period with call_rcu_hurry() and
+> returns. A later rcu_sync_enter() on the same structure waits for that
+> grace period, or returns at once if it has already elapsed. The caller
+> drops the extra reference with rcu_sync_exit().
+> 
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-syzbot reported a divide error in qnx6_mmi_fill_super() when mounting an
-all-zero block device with MS_SILENT and the "mmi_fs" mount option:
+This needs some review from RCU guys. The idea looks fine to me but I don't
+dare to judge all the subtleties :).
 
-  Oops: divide error: 0000 [#1] SMP KASAN PTI
-  RIP: 0010:qnx6_mmi_fill_super+0x228/0x870 fs/qnx6/super_mmi.c:68
+								Honza
 
-Two issues combine to trigger this crash:
-
-1. When sb1->sb_magic does not match QNX6_SUPER_MAGIC, "goto out;" is
-   nested inside "if (!silent)", so mounting with MS_SILENT falls
-   through instead of aborting. An all-zero superblock then passes the
-   crc32_be() check because crc32_be(0, zeros, 504) == 0.
-
-2. The second superblock offset divides QNX6_SUPERBLOCK_AREA by
-   fs32_to_cpu(sbi, sb1->sb_blocksize) before sb_set_blocksize()
-   validates the blocksize, causing a divide-by-zero when
-   sb_blocksize is 0.
-
-Fix both by moving "goto out;" outside "if (!silent)" (matching the sb2
-magic check) and validating sb1->sb_blocksize against
-QNX6_SUPERBLOCK_AREA and sb_set_blocksize() before computing the second
-superblock offset using a 64-bit addition and s->s_blocksize_bits,
-matching qnx6_fill_super().
-
-Reported-by: syzbot+6a0633f11d3fb88860bf@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=6a0633f11d3fb88860bf
-Fixes: 5d026c724220 ("fs: initial qnx6fs addition")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arbab Haider <arbabhaider649@gmail.com>
-Link: https://patch.msgid.link/20261120220355.137600-1-arbabhaider649@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/qnx6/super_mmi.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/fs/qnx6/super_mmi.c b/fs/qnx6/super_mmi.c
-index d282c2c734..cab02d61c7 100644
---- a/fs/qnx6/super_mmi.c
-+++ b/fs/qnx6/super_mmi.c
-@@ -51,10 +51,9 @@ struct qnx6_super_block *qnx6_mmi_fill_super(struct super_block *s, int silent)
- 	sb1 = (struct qnx6_mmi_super_block *)bh1->b_data;
- 	sbi = QNX6_SB(s);
- 	if (fs32_to_cpu(sbi, sb1->sb_magic) != QNX6_SUPER_MAGIC) {
--		if (!silent) {
-+		if (!silent)
- 			pr_err("wrong signature (magic) in superblock #1.\n");
--			goto out;
--		}
-+		goto out;
- 	}
- 
- 	/* checksum check - start at byte 8 and end at byte 512 */
-@@ -64,12 +63,9 @@ struct qnx6_super_block *qnx6_mmi_fill_super(struct super_block *s, int silent)
- 		goto out;
- 	}
- 
--	/* calculate second superblock blocknumber */
--	offset = fs32_to_cpu(sbi, sb1->sb_num_blocks) + QNX6_SUPERBLOCK_AREA /
--					fs32_to_cpu(sbi, sb1->sb_blocksize);
--
- 	/* set new blocksize */
--	if (!sb_set_blocksize(s, fs32_to_cpu(sbi, sb1->sb_blocksize))) {
-+	if (fs32_to_cpu(sbi, sb1->sb_blocksize) > QNX6_SUPERBLOCK_AREA ||
-+	    !sb_set_blocksize(s, fs32_to_cpu(sbi, sb1->sb_blocksize))) {
- 		pr_err("unable to set blocksize\n");
- 		goto out;
- 	}
-@@ -80,6 +76,10 @@ struct qnx6_super_block *qnx6_mmi_fill_super(struct super_block *s, int silent)
- 		goto out;
- 	sb1 = (struct qnx6_mmi_super_block *)bh1->b_data;
- 
-+	/* calculate second superblock blocknumber */
-+	offset = (u64)fs32_to_cpu(sbi, sb1->sb_num_blocks) +
-+		(QNX6_SUPERBLOCK_AREA >> s->s_blocksize_bits);
-+
- 	/* read second superblock */
- 	bh2 = sb_bread(s, offset);
- 	if (!bh2) {
+> +/**
+> + * rcu_sync_enter_nowait() - Start forcing readers onto slowpath
+> + * @rsp: Pointer to rcu_sync structure to use for synchronization
+> + *
+> + * Like rcu_sync_enter(), but start the grace period in the background
+> + * instead of waiting for it, so that a later rcu_sync_enter() finds it
+> + * already elapsed or in flight. Pair with rcu_sync_exit().
+> + */
+> +void rcu_sync_enter_nowait(struct rcu_sync *rsp)
+> +{
+> +	spin_lock_irq(&rsp->rss_lock);
+> +	if (rsp->gp_state == GP_IDLE) {
+> +		WRITE_ONCE(rsp->gp_state, GP_ENTER);
+> +		WARN_ON_ONCE(rsp->gp_count);
+> +		rcu_sync_call(rsp);
+> +	}
+> +	rsp->gp_count++;
+> +	spin_unlock_irq(&rsp->rss_lock);
+> +}
+> +
+>  /**
+>   * rcu_sync_enter() - Force readers onto slowpath
+>   * @rsp: Pointer to rcu_sync structure to use for synchronization
+> 
+> -- 
+> 2.43.0
+> 
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
