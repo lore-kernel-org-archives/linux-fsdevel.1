@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991427;
-	b=0EmkklWEl1sUTqTvW2ZFnBRaA539wu7yYcKielb1Hefb78rj5iMJQUUu+Lb2IN9D5uOy
-	 Vk2bDOvpg0tkYvDzDDv2SbceNYGdG3Yk178hBTuntx5FbFNrU2sv+qin4w6MtWYGeOGSp
-	 xBgXbmaA1HX9h+w3eZut8pchROuVAoHuRkO170dOhJGj4qDOG/FyI5RzIx6UXZBZFFi13
-	 09hjWrzG5Y2NiQaAWtBP+kibpw2GUsi3dbpEGLUtD1JJzg50AlNK14zvq/dfdNyrNQOGW
-	 lxmYbBxZn1RmXhxit8yXgaytCe5jkm4GVWaOaP4xP3pEPVqztf9Msm9woqZc8TOSAHA==
+	t=1797991429;
+	b=NYO3R/YfyN6f1IZ3EZuFtfbWNvdyNZDOTxZJALXBNJ0vyr9VYWsk/P3bSybTHthdSoED
+	 nlGK8Dn5mKmCXxwiv+GVtKhFPpUoxTKt1t59subHysRWbMFvMhW8yf8lw4kGVJtmoSBrs
+	 5dqHJSGgmE1Y5ic3057GrleswIcqFD+OqSpGHHSC2oxw1sEQyPBjPx/Dms07DB2vIcuwx
+	 QKGlpAnnx6ffsMz3EXTpAEpAYWRBb+C1fPG6y5zYM7g2ZkvWa+uUdjgAB87Xu+NU/Hlv+
+	 HAHjYzDQjGrDZ5m3RLZHqRO3bG/CnBfL6UfHsfs9FDVOtN8R/H/XGZyFYZavKhy5dIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991429;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Date;
-	bh=1N48aqasvoo3qF9Q2oW9ZYjIphiYxvq16MFqyXjUaBg=;
-	b=DzjdBz6V4TQiPDEg7gDo1dJMl9qIzA/ttHQYm0nA6Z/4FZUm9wE1q0dEreSqR0v5KxOb
-	 ezNWd1wtF2vbKIvX3mkPlIwFwvmq97BEXoUSdLJqE9e0vz4mxlld/zA7YMiobEfwG1RBf
-	 lx2vmVDbGTwN/M5wDDJaCPVP3RbGa1S1DBO00POsuNPFv8Pw0l6zh9BJ+UuQMQEOgXTaX
-	 /8R/Q3Ex3MDZEaN5W78nRSTHYsCVNbn7Z65cQv8Yl2g/oZUi+zK+f5+7bT5/laer3SzJc
-	 esfQuAq0pg8p/qxXSJFeDKvDUy6ktL5DwYkeHk2qJFotCsobwE514Lv15ic8Tp9Mc2g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ahtX4RiXkL2tIjMENa50EFjLigpg/er89cKtAlR43dY=;
+	b=mOGjMiXOYd9oqlXI2hR6IJ7x4lO7JhFreIr3m+muM/DekezcVySVuPC17HQFBqobdsyr
+	 kiKhvmqPn3rtmQQxB8+tbiSXQ7fW94AclSCll1b7QTxt+BPYdpoKkWxeO2MOQUWGOokOQ
+	 kWmpbsy6kRCeytsjj9im2PZ9TpnU6P2GQtBx7mLvnQwyIvTP8RxWm70Lz67YzimD6FYc4
+	 zH2YmZhF4R1mY12mMKDfUWNcMz+snWX8XP85plwFEVVtLfqoEnNRPDekzzBkhOVkQptsW
+	 yIQS30g/kx6uDKMrYpFT9B+akZ6TFQGVDW3xFOyg1l1+z2lapZxMI0Vf9+Gd5eI7rAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGQZxE7O;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=VsBP9Zy4;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 319DA606A334;
-	Wed, 23 Dec 2026 02:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319DA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B23A606A681;
+	Wed, 23 Dec 2026 02:03:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B23A606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGQZxE7O
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=VsBP9Zy4
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 65569C92F3; Wed, 23 Dec 2026 11:03:44 +0900 (JST)
+	id 820ECC9341; Wed, 23 Dec 2026 11:03:47 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797991424;
-	bh=f3HT6QUs+AaeqFkOTwJnE66Cd4wFzjZ+QuJQEhdVEss=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=xGQZxE7OXR2cEdcLaQLeL8Re/0cXSvC7R4WmTN/PAh0EW6wyez/hPkjBPApeONkJF
-	 FjLwoOoLdOK8iVR4aURvmDv2WKVywLfIZ9rh+x4M5VyoJ56ZA3iC8ftI09YVEaBcZy
-	 mgAzszuLkGS0VULYlqWxQR1D/t1kXAktu2jBclUpb+RmFKlhtAAkBy6oIYNmuMVofW
-	 zuCmfVOVLy7OWqauTlfLFruJoX3Gl6mwT3CuWopB5ed72uh2f6HxIpkdSjmqF1bmU0
-	 lkmkw6i40W26xl9Cphzd5TVAX1NzEZW8ObwKUNrM6qHyPyUkDkgZXwRZ1PN+a5EHst
-	 VA7keHtl7gcjQ==
+	s=bambi; t=1797991427;
+	bh=x8K2FlLyMMT84x3P6ZhRl98/97jaAAlk/xW6MjtR4P8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=VsBP9Zy4zRfwBEkWC63eXsbI9N7QC4k75ZuKbCcnLsR/raAJrOA5ExrrlNIIqfcWe
+	 JE2ghVHcEgnrPLSaRDcLneHHz6jEabwiMV6Foe09F/8JKkkowodQV5RxAiv6Joir72
+	 gkb3rr9Y5Z4CpEKtccU0LE5XmGN7wJ6A7uEt1QfZEObBu2dZNpD9vG5y5AgdgMem+6
+	 zl6KaOMEcnQ5xzfPJpVCAvcF7TPOB3qHak5h6av8rSLeyr60TauQkLN/kvxLhBJf14
+	 ke/hCzZqBpNd1O5WiBRpbDwEdBpKHPkiWO1XE4Zs2yNq91e8ohAkyoX+T9UkC/0n49
+	 5S2PSrWnINsyg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Richard Varone <rich.varone271@gmail.com>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Richard Varone <rich.varone271@gmail.com>,
     ntfs3@lists.linux.dev,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
-Message-ID: <20261223-ntfs3-03-re-varone@snowrabbit.org>
-In-Reply-To: <20261222233159.761986-1-rich.varone271@gmail.com>
-References: <20261125-ntfs3-03-v1@snowrabbit.org> <20261222233159.761986-1-rich.varone271@gmail.com>
-Date: Wed, 23 Dec 2026 11:03:44 +0900 (JST)
+Subject: [PATCH v2 0/2] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
+Message-ID: <20261223-ntfs3-03-0-v2@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,24 +58,37 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 11:03:47 +0900 (JST)
 
-On Tue, 22 Dec 2026, Richard Varone wrote:
-> on Windows 11 (26300.10251) a program that opens such a file hangs
-> in the open.
+v1 cut a non-resident attribute down to the mapping pairs at run_off
+without looking at where run_off points.  Thanks to the sashiko review
+for asking about a run_off inside the header.  On a crafted volume
+whose $DATA has run_off 0x0e, truncating the file to zero cut the
+attribute to 16 bytes, and the file could not be opened afterwards.
 
-Thank you for testing this so widely.  I did not know about the hang.
+1/2 is new and makes mi_enum_attr() refuse such an attribute, which
+also covers the older paths that pack runs at run_off.
 
-> Because of the hang, I think this should have a Cc: stable.
+The code of 2/2 is the same as in v1.  Its message now mentions the
+hang on Windows 11 that Richard Varone found, and has his Tested-by,
+which was given for v1.  He suggested Cc: stable because of the hang.
+I added it to 1/2 as well, so that the two stay together.
 
-I agree, and I will add it in v2, with a line about the hang and your
-Tested-by.  v2 also gets a new first patch, which rejects a run_off
-that points inside the attribute header.  The code you tested stays
-the same.
+v1: https://lore.kernel.org/r/20261125-ntfs3-03-v1@snowrabbit.org
 
-> Otherwise ntfs3 does not write the change to disk, which is a
-> separate bug.
+Showta Ishizaki (2):
+  fs/ntfs3: reject mapping pairs that start inside the attribute header
+  fs/ntfs3: drop the mapping pairs when a file loses all its clusters
 
-Thank you for pointing this out too.  Are you planning to send a fix
-for it?  If not, I would like to look into it.
+ fs/ntfs3/attrib.c | 15 +++++++++++++++
+ fs/ntfs3/record.c |  8 ++++++++
+ 2 files changed, 23 insertions(+)
 
-Showta
+
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+-- 
+2.54.0 (Apple Git-157)
+
