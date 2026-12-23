@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027008;
-	b=0tcVQ8zthR1m2IXxVBGdWA2wpqbbDTxm2Q2xVphfc3F4DVY228X671ouPg1YdKN3FK6o
-	 EwMnpiFYGbGHcu8WKBu32LHA4OO65l1SpJnvPx41W+whBAAP4vaWNjlL0dcZ6f9YUH3Hw
-	 p+HO8qJ6o9e1bx/atvEsHIVrdAuo9+NMRMt3AYrF7SnJ310uUn99Hv24/YJgHB6AGcsXS
-	 ZnC0xX5FB6yZPjeUtPqVHqMiij0X4YmkpRTWW16tBfcPFa5E/BeQwc43I9S+v8SIeUiYS
-	 gexZsT4J0RXHtdbTpZjtk9LRDGXcX0V6TQJrygCt8waeu1HuFk1Hb2T9ksPHfV5umMg==
+	t=1798027009;
+	b=H7pYBoQVk9mNULGztVaN64hRjtq4BLtLvYajQZKBm4RG04J2/eE9XahdXI11r6iBl+bK
+	 viubmhLkbpBS0qIeUUeKv530RSsU8gVDNmpCc7nXj7dL/JqQAQ9oFPpfAKhotYqez2O0Q
+	 0+qIN/R/6+GDD3ZipAf3sV3rz2YoCSed5Slf62O6wnj4YylAh5OE9X1s6+alPrzCHy8fe
+	 hFFp+14IipxEjeWwIfpZtOaYFouauKXS4EiBrmlztAMSJhtdw/2QGb0vIGnqkaRKAWQBm
+	 qTrAOYwr9Zm2gv18rlVYQWIgr+pq/MIk/jUkH1fWYtJj5ErIV+r3E58aESAymK7eH1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027009;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=hKkYL/MwSuuMWNWLnE46MpYQ5/u+FOWJCw5ef2hFbEg=;
-	b=JXIg0E9fZsSMnSp+1GmIsMSbYBLiPN0Av0qqJX2cB7ny/N2u8ImQKY+0Ci/2aS8aEO9B
-	 PvfnTYF7y9gP4NgMWb/0e9NanWXe6UiFH9R3cR83+G+HmFNFlLceluebkvRtlandpIHfy
-	 ZpNvb6uugad+B5swp01MO3bY10H50OFjMSbyEyu7VnbCGQk4Ch3JmLpAYIZr70Z9xJd3a
-	 s+WO08sgQUgp0l0JHFg5hL0XNcwwbu1d5U0AOxBbEmGJ+NklD+ydgHuBsQMPuF6G3yDYE
-	 aHtcfogDJlx9cLykY5wfKGgraLST4ZeFXbDGFejpl4q6HDjuBrxqpggsdH8B6RQnI1w==
+	bh=KPKC7t6C4xmQeg1vo8+dPa8jekv31Gqjdavm6+BFcuQ=;
+	b=boMiHtjZKy0xaMFqI9ZnBB2BSIPZ2nB+J9c2I6DMzHuGI/P8VGioteH60scL9is5osgP
+	 xMfZYh00E65IH1Vr+5oBaONPLSB6lplMWzT/vA/NPY9oUyYU0xx7705tda97MHDnIZPQg
+	 tfi00f82Tnv8ct9C4PyeZIqpMAy2mQduMz+JZGBNpflWNi3UeOQvOyn8V7KFs8YYJZtO4
+	 /1p6Y3Sa0OsW7bvHo65YmwftC5gqKiq7Z7LC++kdQcu/AHBCUwQ0I7WdX6a5sw1440tVR
+	 KDoU9qUxtRtLmFrTWtG+kUDFIE2Ilol9HCcr7aNPX4zBjuyMrRLY2f0Z3FsvAl2ljtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A408606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E46606A33C;
 	Wed, 23 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A408606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E46606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF3vKgz20cC;
-	Wed, 23 Dec 2026 19:55:45 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnC4l1Sz1c1pG;
+	Wed, 23 Dec 2026 19:55:43 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 9ADF84056B;
+	by mail.maildlp.com (Postfix) with ESMTP id 40B3C40574;
 	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S12;
-	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S9;
+	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
 	Theodore Ts'o <tytso@mit.edu>,
@@ -65,9 +65,9 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 08/12] jfs: protect dquot acquisition against freezing
-Date: Wed, 23 Dec 2026 19:56:32 +0800
-Message-Id: <20261223115636.275396-9-yebin@huaweicloud.com>
+Subject: [PATCH v4 05/12] f2fs: protect dquot acquisition against freezing
+Date: Wed, 23 Dec 2026 19:56:29 +0800
+Message-Id: <20261223115636.275396-6-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
@@ -81,10 +81,10 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S12
-X-Coremail-Antispam: 1UD129KBjvJXoWxGry7tFykAFyfXw4rJFy8Grg_yoW5tr1xpF
-	sru3Z5tF4UGF17uws3Ja1kA34F934kZ3y2yr4Iq34Sq3WYqw18tF1Ut34YvryfCrZ3Jrn8
-	XF40gry2grW7CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S9
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kw43Cry5Aw4xGw18Zry7Wrg_yoW8Cr17pr
+	Z3Ca98KFWDGrW8uws3Kan5A3s5trW8W3Z8Gr4S9F1jqw1UXF1rta1ft34Fvry8Cr9Ivrn0
+	qF4jkrWrGFW7A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
 	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
 	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
@@ -103,90 +103,51 @@ X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
 From: Ye Bin <yebin10@huawei.com>
 
-Writable quota acquisition may need to extend the quota file.
-jfs_quota_write() calls jfs_get_block(..., create=1), which for a new
-quota entry enters extAlloc() -> txBeginAnon().  txBeginAnon() sleeps on
-log->syncwait while log_QUIESCE is set by jfs_freeze() until
-jfs_unfreeze() clears it, and the acquisition path already holds
-dquot->dq_lock and dqio_sem at that point.
+Writable open reaches dquot_initialize() through dquot_file_open() without
+holding any superblock write (freeze) protection.  Quota acquisition may
+write the quota file through f2fs_quota_write(), which can dirty quota
+file pages after the filesystem reached SB_FREEZE_COMPLETE and violate
+the freeze snapshot.
 
-A read-only quota query on a frozen filesystem holds s_umount for reading
-and waits for dq_lock/dqio_sem, while thaw_super() needs s_umount for
-writing, so the blocked quota acquisition and thaw_super() deadlock.
-
-Protect non-read-only quota acquisition with sb_start_intwrite() before
-dquot_acquire() takes dq_lock, matching the freeze protection added to
-ext4.  If the filesystem is already frozen, the task now blocks before
-taking any quota locks; otherwise freeze_super() waits for the acquisition
-to finish before calling jfs_freeze() and setting log_QUIESCE.  Read-only
-lookups skip the protection as they do not write the quota file.
+Take sb_start_intwrite() around the writable acquisition in
+f2fs_dquot_acquire() before taking quota_sem and dquot->dq_lock, matching
+the freeze protection used by other write operations.  Read-only lookups
+do not write the quota file and skip the protection.  Also do not mark the
+quota file as needing repair when a read-only lookup fails, since such a
+lookup cannot modify the quota file.
 
 Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility into the filesystem")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/jfs/super.c | 35 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ fs/f2fs/super.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/fs/jfs/super.c b/fs/jfs/super.c
-index e7b43c2860a3..176b32ed66a0 100644
---- a/fs/jfs/super.c
-+++ b/fs/jfs/super.c
-@@ -42,6 +42,9 @@ static struct kmem_cache *jfs_inode_cachep;
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index f3e2088d8e17..d6b94ecc2daf 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -3729,11 +3729,20 @@ static int f2fs_dquot_acquire(struct dquot *dquot, bool readonly)
+ 	struct f2fs_sb_info *sbi = F2FS_SB(dquot->dq_sb);
+ 	int ret;
  
- static const struct super_operations jfs_super_operations;
- static const struct export_operations jfs_export_operations;
-+#ifdef CONFIG_QUOTA
-+static const struct dquot_operations jfs_dquot_operations;
-+#endif
- static struct file_system_type jfs_fs_type;
- 
- #define MAX_COMMIT_THREADS 64
-@@ -510,7 +513,7 @@ static int jfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	sb->s_export_op = &jfs_export_operations;
- 	sb->s_xattr = jfs_xattr_handlers;
- #ifdef CONFIG_QUOTA
--	sb->dq_op = &dquot_operations;
-+	sb->dq_op = &jfs_dquot_operations;
- 	sb->s_qcop = &jfs_quotactl_ops;
- 	sb->s_quota_types = QTYPE_MASK_USR | QTYPE_MASK_GRP;
- #endif
-@@ -821,6 +824,36 @@ static struct dquot __rcu **jfs_get_dquots(struct inode *inode)
- 	return JFS_IP(inode)->i_dquot;
++	/*
++	 * Writable open can reach quota acquisition without freeze
++	 * protection.  Take it before quota_sem and dq_lock so writing the
++	 * quota file cannot race with freezing.
++	 */
++	if (!readonly)
++		sb_start_intwrite(dquot->dq_sb);
+ 	f2fs_down_read(&sbi->quota_sem);
+ 	ret = dquot_acquire(dquot, readonly);
+-	if (ret < 0)
++	if (ret < 0 && !readonly)
+ 		set_sbi_flag(sbi, SBI_QUOTA_NEED_REPAIR);
+ 	f2fs_up_read(&sbi->quota_sem);
++	if (!readonly)
++		sb_end_intwrite(dquot->dq_sb);
+ 	return ret;
  }
  
-+static int jfs_acquire_dquot(struct dquot *dquot, bool readonly)
-+{
-+	int ret;
-+
-+	if (readonly)
-+		return dquot_acquire(dquot, true);
-+
-+	/*
-+	 * Quota acquisition may extend the quota file and start a JFS
-+	 * anonymous transaction in extAlloc().  Take freeze protection
-+	 * before dq_lock so we either finish before jfs_freeze() sets
-+	 * log_QUIESCE or block before holding any quota locks.
-+	 */
-+	sb_start_intwrite(dquot->dq_sb);
-+	ret = dquot_acquire(dquot, false);
-+	sb_end_intwrite(dquot->dq_sb);
-+	return ret;
-+}
-+
-+static const struct dquot_operations jfs_dquot_operations = {
-+	.write_dquot	= dquot_commit,
-+	.alloc_dquot	= dquot_alloc,
-+	.destroy_dquot	= dquot_destroy,
-+	.acquire_dquot	= jfs_acquire_dquot,
-+	.release_dquot	= dquot_release,
-+	.mark_dirty	= dquot_mark_dquot_dirty,
-+	.write_info	= dquot_commit_info,
-+	.get_next_id	= dquot_get_next_id,
-+};
-+
- static int jfs_quota_on(struct super_block *sb, int type, int format_id,
- 			const struct path *path)
- {
 -- 
 2.34.1
 
