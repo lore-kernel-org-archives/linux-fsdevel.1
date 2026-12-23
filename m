@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040776;
-	b=UmLHM98viD/OWYNw5UaRG5MGxF47ulNPDjQ6W6/EDN5COf3hdhsEFKv92M3klOZVQEt1
-	 UkWoO2kSfJuJi87myK2yqw/55fRqCmjAee5J53X1svRxEqm0mvSVfrtgJAZbZdkRpK6GJ
-	 MS8En1shXxOqexRgY2+0DwhJFP+X8edaGwphUWbmmCYP8LxZHZUVDRTpPK2JZUvkxFjVC
-	 l6WIaFP0XPtXR0EgcyOZG37FhM0HuaZOA1yNJ+vFztqkuFA5B2KoGaY+vMxWdNSPOo8ez
-	 Xjr6I1LphmfKgHXPxNSn7tBdAPv3NoXs5W3hCN6teMyIU1kCoy2x5DCQ4xxj9xySJqA==
+	t=1798042753;
+	b=ZSiLic7JXnlbwRA6Klel+xt7dllIIE0zI5r1sb4BCDMMT9QP9/yRAG/Ms8Ly9/SYDCNJ
+	 P+0XZSmZgoqrizODkvnXgOmA/qf0gIsNYuTWguulHJG1zx8Wv/Rvq10F7mBgMyapAvwNX
+	 PRxtMiJDylxsMQoGy5S/2O0njSOeaBp0U0DW45th+hmL7hJvn+g/xaqScjeZoMNfLHC88
+	 9H6pA/o+u/18QtvOtxUxtn3Nd97x5qOK8S71NYl0BTu93l8ESS5+RmhDzAx831IHhG3nG
+	 qoyqTRG1dkj64H1bvpSE1Q6g7ZyXtOCYGrIp62DubC3J+0tbnptML1pPqkGxb5hZwTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
-	b=5bR4Yg3aFUJTEB3JofiEv6luAK+d6/77at7ripJSN1FRM0jnqaP1sVjujfFB4h/DyQNs
-	 99Z6G4JxGIKOFkuCVI53KkMc1/NwS6Kvhh4oqMmXzC6aifD3CKDrHdQ4mhrRr0pZpFESi
-	 5QtUP1ZpRQrUBqpLFs5+sRGgSDWI3GgTy+L3StNNmjJk9rp1brSCdf+ffcqgNaBw4BOIN
-	 ByBDNLA40DyagglE2TenvMINUGSPAWSJgLHxncakuvsZfgXaNTWxS8XO6htgkDvbJpyYM
-	 Ris3TPSkObd22f/HfXnqpAfXKr18BlSP6SR4gWV9eGZuwoz+/Ewj4PNLuLxXFe04P1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042753;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 To:CC:Message-ID:From:Date:Subject:MIME-Version:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=TV4ffMZka2XXpfJ+AzC4o8ftEHB+cnPQJTmXInVdgME=;
+	b=nOvb/3SQHKbMEMmZArJNVxCT9mJzoSbDslByKvdlfsmKe4UVBgOjCfHUDIkhvO+qrVLy
+	 5DpKrmRz0fC1zQTx+NCBc4FuB5po0RHDCaw2U92bE5uos9Q89jOkpn5c8WMlyRXpukvsm
+	 oSXdva5u3LneVy+AKwxg75RWucVwH1Hpx0d/Z8M3eO6c0YeXxxNOfWwxBxN+CdiigHGwS
+	 d5cPnQ9ONQyECH+mqeg4THhr1x03/OH6o84D1NWdPne9wpWY6wscWxYta+oVYzP1NuYlL
+	 5Qb0/p86TPN6zqn9DLB/IcnIGBNRbWNzEJMp/HkubQ/RhXSVt4pYYhuW2seKwOHrRIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qlddmppr;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p5aQWEGF;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5929E606A31F
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 15:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5929E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4ED8606A31A
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 16:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4ED8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qlddmppr
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd84544573so14895645e9.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 07:46:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p5aQWEGF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1798040775; x=1798645575; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
-        b=Qlddmppre5pWbQOtdMoKVlNt/zySUG2vKpBOojiiZipFHAuaCR9dP6p6EkaUE5XvBD
-         uZdbUBQK5iCmEa2VHrFxk7K5/Q2r8Vfsz9o4iWK4pSpopDOPEu91H4aY5jUWSc0z0fqX
-         hm+3HJmfhfBD2lBopPb6a+n3rQC6nsYlBpO/g+8FehUuYYRXvWu+GMIeW4taMETM3KiH
-         Gj1/vLZC22c7cf2c/3ETdZbLDqn31ywF1FjUFYrunH65RFHSeoxpQu719MwiBJfCyDe/
-         p9aGEXM5tu412dXB9Ul+mllA7/gDyUQcRTTw0MkjA3K37tHi2eBJ1DqRmY8xKkncxT2b
-         3w8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798040775; x=1798645575;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
-        b=HVPoepGUWbiRfAZStdhm+uT4OlWnFNf/ZhCPU9Orwhyz/BA+JKUD8u9MARlvXyqxEa
-         Hd4O4fJq1h/f4i4mAAgtZbi1sNhOjIP+GK0hv+WIMZsTfV6PLfHW63BvRHHL3k2BtZkL
-         XX6eMctoSUAvGmhTPObeeBj0oG1P0Gm0azr40h6XwfsU+xK1KuVq/acfTlkMspsC1IiP
-         R6O6RxpMxi9W2DSXjRA8O1emCS/EfmNpGMI7+Eh7FXG30NlIG7o6ayebOroJWrKqfoO/
-         2586ZqriMA8HAjxMrTPdM7qxUWZ1jzz55M2TWccNE7c7rNuUysrcdHrbdAZU+qTdHH7P
-         5ngw==
-X-Forwarded-Encrypted: i=1; AL+hErG4CJ5bcGDCjkhv7/lP6IlTuDcvudVr90I5p8hBpNGa8esw5YWiSkqPkfpN48THsyIUbK2EjiR7Jz1Nc0YQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0GRe7/CWUMHiUNBVonR6pSmAeLEF67cn/icFjR7QOShDDUYZR
-	8+CfNJuybVNI0lQtZ1yGOcf6T4nbMPcB4iGZPS/bos7XSzhETOGvoBdAv8uIU/rNjLvd
-X-Gm-Gg: AZFdTZd7QU5KFBfbeo2y7KBlyQWIBPpuZLuXqFIyDSOHErP6YkEY8UsN/ZoC7sWxKMk
-	kl7Yfm7gTMYzAIDTRvVLxYJAx+smsSMPFVzpHIv8NQY54d90JxQ1ZDUSJq0aa/lKZZK3liOtvtg
-	kHzF6732UVr+FrpU0fZLjEUWzsMQKWxiID73+Zzn2F62O5w0hjY9tuuEfZox2sjX12wBNVwNLE9
-	A/azWGieLXebAbRzwqKOKzUbsnF+uyy0zUsmU3hZemExlgwSlQIz3qWLoIkZZPrRhFCcw8CuRTG
-	NmJFZcFzdLyiu8a4c9Es1BcXaXYH4esKnSZMEmtrsg8rrrSZtFLDiC2hkZuzOtMgVNGi64dHsh/
-	F6qBz4fhLJ5o97W0h1wt7uTnE7suphWbnryiWkXvM7hNBveAIurrEw8J9YhAgSBNJaka9X6OxE6
-	GLojahXO6t17+UDHNPcUrfO1Eg7ROxudkxXB0HDKFIXOHxEsqO0JIK2Z3XMv8kSwSuEWkOCHgP/
-	B8eJtt/CIcDapWSKhCAuwgHlp5KrVr7xOPV754qUiCfFCOWDVgrgvXs1bwJx1rYZ2ImG3MJwmxN
-	MI9vrvwjHhcaWwkzf61XrYboxzdfSb91rzXdT5sGnDepuHGwtfbh97sIbSJ0d4kF5lxcfKk++Rm
-	ttG+2N33VYNfPYmbObIBE03xbm/WeuS7UAItzHFC9PW6NJ36ZwPpCm3owWa5VHNFVAOKK0nKUdI
-	cCLA==
-X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr114825325e9.34.1798040774669;
-        Wed, 23 Dec 2026 07:46:14 -0800 (PST)
-Received: from ?IPv6:2003:cf:5713:9e00:93eb:9a9e:51c8:7407? (p200300cf57139e0093eb9a9e51c87407.dip0.t-ipconnect.de. [2003:cf:5713:9e00:93eb:9a9e:51c8:7407])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm384538985e9.0.2026.12.23.07.46.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:46:14 -0800 (PST)
-Message-ID: <68fee64c284c51724458aa4b23634b0f5d32791f.camel@amutable.com>
-Subject: Re: [PATCH] nsproxy: fix pidfd setns() TOCTOU between access check
- and snapshot
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Syh-Xiong <1850029304@qq.com>, brauner@kernel.org, 
-	ptikhomirov@virtuozzo.com
-Cc: alexander@mihalicyn.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org
-Date: Wed, 23 Dec 2026 16:46:13 +0100
-In-Reply-To: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
-References: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798042752; x=1829578752;
+  h=to:cc:message-id:from:date:subject:mime-version;
+  bh=TV4ffMZka2XXpfJ+AzC4o8ftEHB+cnPQJTmXInVdgME=;
+  b=p5aQWEGFf9wj/7Ihp84zoQEF1fa0NBcwNP936v2lNpksPfcJlbB8/F2v
+   emjq3Y+szbX8NFWBaSdrBxnjK3CjEnFuxGD1GENN0ISbFUiMLR7AXQ4G5
+   jJvJcMc6j+xzerauj9ziDXbTJ+sbWHmJ9h9YTbLVgix9iVkZCKMiT08OM
+   hdyPk7ujxVcQwas0YiGWJgFbYgNWr/B/PV07goJ87reQNpqbJntZ9eZXQ
+   nteu9haaETHOR9LJBsfgRhvYrvzZ66tz/Wrnzd3Ri1kU5LKe2OJtKP8Gz
+   VriKBwowdfN0LFpO7A+NraXxT+7y+UhzatpHcGJZkSftuoDPWZ8EC1awZ
+   g==;
+X-CSE-ConnectionGUID: si+bJtAISamRQ1P9pIIxWw==
+X-CSE-MsgGUID: JAu0jj97S4ie+NdLMzJA1Q==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
+   d="scan'208";a="37764268"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 16:19:12 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:6137]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id 23bb1dab-4450-4b4b-94f5-df5832950cdf; Wed, 23 Dec 2026 16:19:12 +0000 (UTC)
+X-Farcaster-Flow-ID: 23bb1dab-4450-4b4b-94f5-df5832950cdf
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 23 Dec 2026 16:19:11 +0000
+Received: from dev-dsk-drrubins-1a-51776c22.us-east-1.amazon.com
+ (10.169.115.211) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Wed, 23 Dec 2026
+ 16:19:11 +0000
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, "Bernd
+ Schubert" <bernd@bsbernd.com>, Jimmy Zuber <jamz@amazon.com>
+Message-ID: <20261223161858.38661-1-drrubins@amazon.com>
+From: Daniel Rubinstein <drrubins@amazon.com>
+Date: Wed, 23 Dec 2026 16:18:58 +0000
+Subject: [RFC PATCH] fuse: take i_rwsem in buffered reads to exclude truncate
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,171 +80,235 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Tue, 2026-12-22 at 22:17 +0800, Syh-Xiong wrote:
-> validate_nsset() checks access to the target task with
-> ptrace_may_access() and then snapshots the target's nsproxy, active
-> pid
-> namespace, and credential user namespace. These operations are not
-> atomic:
->=20
-> - ptrace_may_access() only holds task_lock() for the duration of the
-> =C2=A0 check. The target task can concurrently exec(), setns(), unshare()=
-,
-> =C2=A0 change credentials, or transition its LSM credentials between the
-> =C2=A0 check and the snapshot.
-> - nsproxy is sampled under task_lock(), while cred->user_ns and the
-> =C2=A0 active pid namespace are read afterwards under RCU only.
-> Credentials
-> =C2=A0 and nsproxy can change independently, so the resulting namespace
-> set
-> =C2=A0 may combine state from different points in time.
-> - pid_task(pid, PIDTYPE_PID) can return a different task if a non-
-> leader
-> =C2=A0 thread executes and takes over the thread-group PID in de_thread()=
-.
+This change causes buffered reads to take i_rwsem, a per-inode lock that
+is held during a truncate.
 
-Dear Syh-Xiong,
+Today, buffered reads do not take i_rwsem, so a read can run while a
+truncate is in progress. If the truncate decreases the file size
+("truncate down"), the server may shorten the file before it answers the
+read, while the kernel is still waiting for the truncate's reply. The
+read can then return zeroes past the new end of the file.
 
-first of all thanks for your submission. Good catches :-)
+This happens because a read returns data up to i_size (the kernel's copy
+of the file size). A truncate() or ftruncate() call sends the server a
+FUSE_SETATTR request with the new size, and the kernel updates i_size
+only after the server replies to it. So if the read gets the reply to
+its FUSE_READ request and looks at i_size before the truncating thread
+has updated it, i_size is still the pre-truncate size, and the read is
+padded with zeroes up to that size. This can happen even if the server
+sends the FUSE_SETATTR reply first.
 
-> As a result, the permission check may apply to a stale target state
-> and
-> the namespaces installed by commit_nsset() may never have belonged to
-> the task state that was checked.
+The zeroes come from the kernel. It copies the FUSE_READ reply into
+pages in the page cache. When the reply is short (fewer bytes than the
+read asked for), it fills the rest of those pages with zeroes.
 
-This statement is incorrect. Correct is to say that by the time we do
-commit_nsset() task state may be different and namespaces may be
-different too. And your description sounds much more serious and
-dangerous than mine ;-)
+Normally a short reply also lowers i_size, because it shows that the
+file ends at an earlier offset. That does not happen here, because the
+truncating thread sets the FUSE_I_SIZE_UNSTABLE flag before it sends the
+FUSE_SETATTR, and clears it only after it has processed the reply. While
+the flag is set, a short reply does not lower i_size.
 
->=20
-> Fix this by pinning the target's cred, nsproxy and active pid
-> namespace
+This change fixes this race between a read and a truncate down. A
+truncate that increases the file size ("truncate up") does not have this
+problem.
 
-Can active pid namespace change?..
+With this change, reads take i_rwsem as a shared lock, so they can still
+run in parallel with each other. Truncates take it as an exclusive lock,
+so a read and a truncate of the same file no longer run at the same
+time.
 
-> before the access check, using the pinned credentials as the source
-> of
-> the user namespace, and verifying after ptrace_may_access() that the
-> pinned objects are still the current state of the task. The pinned
-> objects are immutable and cannot be recycled while references are
-> held,
-> so pointer identity proves that the check and the installation refer
-> to
-> the same task state. If a concurrent change is detected, fail with
-> -EAGAIN so callers can retry against the new state.
->=20
-> Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
-> Signed-off-by: Syh-Xiong <1850029304@qq.com>
-> ---
-> =C2=A0kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
-> =C2=A01 file changed, 30 insertions(+), 10 deletions(-)
->=20
-> diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-> index 2dcf105e8ee2..2b2746cfd33f 100644
-> --- a/kernel/nsproxy.c
-> +++ b/kernel/nsproxy.c
-> @@ -14,6 +14,7 @@
-> =C2=A0#include <linux/nsproxy.h>
-> =C2=A0#include <linux/ns/ns_common_types.h>
-> =C2=A0#include <linux/init_task.h>
-> +#include <linux/cred.h>
-> =C2=A0#include <linux/mnt_namespace.h>
-> =C2=A0#include <linux/utsname.h>
-> =C2=A0#include <linux/pid_namespace.h>
-> @@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0	struct pid_namespace *pid_ns =3D NULL;
-> =C2=A0	struct nsproxy *nsp;
-> =C2=A0	struct task_struct *tsk;
-> +	const struct cred *cred;
-> =C2=A0
-> =C2=A0	/* Take a "snapshot" of the target task's namespaces. */
-> =C2=A0	rcu_read_lock();
-> @@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0		return -ESRCH;
-> =C2=A0	}
-> =C2=A0
-> -	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-> -		rcu_read_unlock();
-> -		return -EPERM;
-> -	}
-> -
-> =C2=A0	task_lock(tsk);
-> =C2=A0	nsp =3D tsk->nsproxy;
-> =C2=A0	if (nsp)
-> @@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0		return -ESRCH;
-> =C2=A0	}
-> =C2=A0
-> +	cred =3D get_task_cred(tsk);
-> +
-> =C2=A0#ifdef CONFIG_PID_NS
-> =C2=A0	if (flags & CLONE_NEWPID) {
-> =C2=A0		pid_ns =3D task_active_pid_ns(tsk);
-> =C2=A0		if (unlikely(!pid_ns)) {
-> -			rcu_read_unlock();
-> =C2=A0			ret =3D -ESRCH;
-> -			goto out;
-> +			goto out_unlock;
-> =C2=A0		}
-> =C2=A0		get_pid_ns(pid_ns);
-> =C2=A0	}
-> @@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0
-> =C2=A0#ifdef CONFIG_USER_NS
-> =C2=A0	if (flags & CLONE_NEWUSER)
-> -		user_ns =3D get_user_ns(__task_cred(tsk)->user_ns);
-> +		user_ns =3D get_user_ns(cred->user_ns);
-> =C2=A0#endif
-> +	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-> +		ret =3D -EPERM;
-> +		goto out_unlock;
-> +	}
-> +#ifdef CONFIG_PID_NS
-> +	if ((flags & CLONE_NEWPID) &&
-> +	=C2=A0=C2=A0=C2=A0 task_active_pid_ns(tsk) !=3D pid_ns) {
-> +		ret =3D -EAGAIN;
-> +		goto out_unlock;
-> +	}
-> +#endif
+A read now also waits while another operation on the same file holds
+i_rwsem exclusively, such as a write, fsync, fallocate or another
+setattr, and those operations wait for reads in progress. A read with
+IOCB_NOWAIT set does not wait: it returns -EAGAIN if it cannot take
+i_rwsem at once.
 
-Can you explain this chunk? In which circumstances
-`task_active_pid_ns(tsk) !=3D pid_ns`?
+With FUSE_ATOMIC_O_TRUNC, an open with O_TRUNC truncates the file in
+its FUSE_OPEN. A read racing that open can also return zeroes when the
+short reply cannot lower i_size, for example with writeback_cache or
+when the attributes were updated after the FUSE_READ was sent.
+fuse_open() held i_rwsem across such an open only with writeback_cache
+or virtiofs DAX. It now always does.
 
-Kind regards,
-Alex
+Reads take i_rwsem in fuse_cache_read_iter() and fuse_splice_read(), so
+an O_DIRECT read on a file opened without FOPEN_DIRECT_IO now reaches
+fuse_do_direct_io() holding i_rwsem shared, and cannot take it
+exclusively. Where fuse_do_direct_io() used to take i_rwsem and call
+fuse_sync_writes() when filemap_range_has_writeback() is true for a
+read's range, it now calls filemap_fdatawait_range_keep_errors() on that
+range instead.
 
-> +
-> +	if (pid_task(pid, PIDTYPE_PID) !=3D tsk ||
-> +	=C2=A0=C2=A0=C2=A0 READ_ONCE(tsk->nsproxy) !=3D nsp ||
-> +	=C2=A0=C2=A0=C2=A0 __task_cred(tsk) !=3D cred) {
-> +		ret =3D -EAGAIN;
-> +		goto out_unlock;
-> +	}
-> =C2=A0	rcu_read_unlock();
-> =C2=A0
-> =C2=A0	/*
-> @@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0out:
-> =C2=A0	if (pid_ns)
-> =C2=A0		put_pid_ns(pid_ns);
-> -	if (nsp)
-> -		put_nsproxy(nsp);
-> +	put_nsproxy(nsp);
-> +	put_cred(cred);
-> =C2=A0	put_user_ns(user_ns);
-> =C2=A0
-> =C2=A0	return ret;
-> +
-> +out_unlock:
-> +	rcu_read_unlock();
-> +	goto out;
-> =C2=A0}
-> =C2=A0
-> =C2=A0/*
+This change does not cover reads through mmap() (page faults), which do
+not take i_rwsem. It also does not cover an O_CREAT|O_TRUNC open sent
+as FUSE_CREATE, when the server truncates an existing file while
+handling it.
+
+This patch was drafted with an AI coding assistant.
+
+Fixes: 06a7c3c27814 ("fuse: hotfix truncate_pagecache() issue")
+Fixes: 6ff958edbf39 ("fuse: add atomic open+truncate support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Rubinstein <drrubins@amazon.com>
+---
+I tested this on User Mode Linux with lockdep enabled. lockdep reported
+no warnings. For each test I used a minimal single-threaded FUSE server
+that keeps the file in memory.
+
+To reproduce the race, I ran truncate downs on a file, and in parallel
+read the end of that same file. The server for this test applied each
+truncate at once but held its FUSE_SETATTR reply until just before the
+next read's reply (at most 200 ms). Without this change, about 1 in 6
+reads returned unexpected zeroes at the end of the file. After I applied
+this change, no read returned zeroes.
+
+For performance, I used a kernel built without lockdep and a server that
+answered every request as soon as it arrived (no waiting for the
+FUSE_SETATTR reply). With one thread calling ftruncate() to the file's
+current size in a loop and another thread reading random chunks of the
+same file in a loop, we went from around 6,000 to 2,000 reads per
+second. Without concurrent truncates, the same read workload showed no
+measurable performance change.
+
+I also tried a fix without a lock: when a short FUSE_READ reply cannot
+lower i_size, send the read again. That also fixed reads through mmap(),
+and only a read that got such a reply had to wait. But it needs a limit
+on the retries, and a truncate that took longer than the limit still
+returned zeroes. It also needs a change in fs/iomap. I can post it if
+you prefer that direction.
+
+mapping->invalidate_lock is not enough here, because readahead can drop
+it before the server answers the FUSE_READ.
+
+ fs/fuse/file.c | 59 +++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 42 insertions(+), 17 deletions(-)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index f20982e2aa..a74b57fd2b 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -273,7 +273,8 @@ static int fuse_open(struct inode *inode, struct file *file)
+ 	if (err)
+ 		return err;
+ 
+-	if (is_wb_truncate || vdax_truncate)
++	/* Exclude cached reads and writes until atomic O_TRUNC sets i_size */
++	if (is_truncate)
+ 		inode_lock(inode);
+ 
+ 	if (vdax_truncate) {
+@@ -307,7 +308,7 @@ static int fuse_open(struct inode *inode, struct file *file)
+ out_unlock:
+ 	if (vdax_truncate)
+ 		filemap_invalidate_unlock(inode->i_mapping);
+-	if (is_wb_truncate || vdax_truncate)
++	if (is_truncate)
+ 		inode_unlock(inode);
+ 
+ 	return err;
+@@ -1181,6 +1182,15 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	struct inode *inode = iocb->ki_filp->f_mapping->host;
+ 	struct fuse_conn *fc = get_fuse_conn(inode);
++	ssize_t res;
++
++	/* Exclude truncate while the cached read uses i_size */
++	if (iocb->ki_flags & IOCB_NOWAIT) {
++		if (!inode_trylock_shared(inode))
++			return -EAGAIN;
++	} else if (inode_lock_shared_killable(inode)) {
++		return -EINTR;
++	}
+ 
+ 	/*
+ 	 * In auto invalidate mode, always update attributes on read.
+@@ -1189,13 +1199,15 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	 */
+ 	if (fc->auto_inval_data ||
+ 	    (iocb->ki_pos + iov_iter_count(to) > i_size_read(inode))) {
+-		int err;
+-		err = fuse_update_attributes(inode, iocb->ki_filp, STATX_SIZE);
+-		if (err)
+-			return err;
++		res = fuse_update_attributes(inode, iocb->ki_filp, STATX_SIZE);
++		if (res)
++			goto out;
+ 	}
+ 
+-	return generic_file_read_iter(iocb, to);
++	res = generic_file_read_iter(iocb, to);
++out:
++	inode_unlock_shared(inode);
++	return res;
+ }
+ 
+ static void fuse_write_args_fill(struct fuse_io_args *ia, struct fuse_file *ff,
+@@ -1756,11 +1768,15 @@ ssize_t fuse_do_direct_io(struct fuse_io_priv *io, struct iov_iter *iter,
+ 		}
+ 	}
+ 	if (!cuse && filemap_range_has_writeback(mapping, pos, (pos + count - 1))) {
+-		if (!write)
+-			inode_lock(inode);
+-		fuse_sync_writes(inode);
+-		if (!write)
+-			inode_unlock(inode);
++		/*
++		 * A read may hold i_rwsem shared: wait for the range only,
++		 * errors stay for fsync
++		 */
++		if (write)
++			fuse_sync_writes(inode);
++		else
++			filemap_fdatawait_range_keep_errors(mapping, pos,
++							    pos + count - 1);
+ 	}
+ 
+ 	if (fopen_direct_io && write) {
+@@ -1943,6 +1959,8 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
+ 				unsigned int flags)
+ {
+ 	struct fuse_file *ff = in->private_data;
++	struct inode *inode = file_inode(in);
++	ssize_t res;
+ 
+ 	/* FOPEN_DIRECT_IO overrides FOPEN_PASSTHROUGH */
+ 
+@@ -1950,8 +1968,14 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
+ 		return copy_splice_read(in, ppos, pipe, len, flags);
+ 	else if (fuse_is_passthrough(ff))
+ 		return fuse_passthrough_splice_read(in, ppos, pipe, len, flags);
+-	else
+-		return filemap_splice_read(in, ppos, pipe, len, flags);
++
++	/* Exclude truncate while filemap_splice_read() uses i_size */
++	if (inode_lock_shared_killable(inode))
++		return -EINTR;
++	res = filemap_splice_read(in, ppos, pipe, len, flags);
++	inode_unlock_shared(inode);
++
++	return res;
+ }
+ 
+ static ssize_t fuse_splice_write(struct pipe_inode_info *pipe, struct file *out,
+@@ -2919,9 +2943,10 @@ __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
+ 
+ /*
+  * Writes only get here through generic_file_direct_write(), which is always
+- * invoked with the inode lock held exclusively.  Reads also get here from
+- * generic_file_read_iter() without any inode lock, but @exclusive is not
+- * looked at in that case.
++ * invoked with the inode lock held exclusively.  O_DIRECT reads get here
++ * from generic_file_read_iter() while its caller holds the lock shared; an
++ * asynchronous read may complete after the lock is dropped.  @exclusive is
++ * ignored for reads.
+  */
+ static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+ {
+
+base-commit: 485cabb01826ac645a668ca4b652a527142bd063
+-- 
+2.47.3
+
