@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991435;
-	b=TgU7zqYSs8V1zcdhFf2ALZKZfDr1kelPnqwzZxMKUD15tqoLLA2mXY+v308UZ2ulSXp9
-	 AGCH1B/ahWA9JNorFPfmhYYiudg+CdSLDDXP0FCDq52rWSwBgTwwbJoC91nbwvNuj9XNx
-	 QcJGrQ4zdBvfQgFAPRgZSpWSSJso7tpEtQ/2wfxwNG3hH2liPu5kr9j+w+07x2uKhl5xd
-	 JP+4Hs3tT5lJVIxNI5j+g6lv4HRkPXg2g9lg059tt4+0mPfHrGWOdLEX9hOFcoKULt70H
-	 AIJ0aqfqRgLm6hdei6MY1p5ZEnHnbU1+I2agB346zw8KOtezXWZ6xNIHTqpSg6ekN2w==
+	t=1797992865;
+	b=fBRZLsR6PF3LWVKT/UZaqRfT6v6tTyvfiW1CIJyH/gIvsMbD+xfaXG1Yc2XPow+vtohl
+	 1B2dGStKgMZc5ElqVTu6iiIYS3dSWNnm28dVqSUQZ8pNBfCje51j35GXoqOYKifJVVIei
+	 XoNyO69sKgClcJO1r+LZUKt++nBS+CpqHfV+bbj6eiZ4QsG6tmOqfd/+h92FOdt7gwInR
+	 XriJ2Y5lLMjcWX680/9LVWgN9uol7Pk74Im3njpcKwE+Milcf/4bmI3+mjEkmjPyAIg0j
+	 tyCX8w5Y+0DV/WGomW0J2FuxE3gYbwfRgoG4FiY4TZREqaU01iowhMECQhx6mguO9Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991435;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=w3Sl2KZhw/7xivWBzEuUaBPOEpkZ+KKnJCyQrU+pZwk=;
-	b=vmwT8cpS3dE+lpzXXCmO9wKH+GmE2EgZYJRefUoaAyLnx2gMBQaeJ3Kb6oGvv859zB3r
-	 yMCThke8HTh5c3avJ5QDsfkiGEZnSwdHsm8jXCQJ6+9rB3HSI9G/4HIrJGjrRrlXectEK
-	 WSirzFjgdaJtPrVm3vAG5MSuDYN52Nh1D0Jv6sjpu5ZJNhBuIxthop3koTvxaxd8FwSfM
-	 Wn/WPSymbzap9a33vzyytq/XUlVkXWZwdiE+4l9BgFiaXtyXwTIsPV9sm6pIve+s2uXvo
-	 Hh8CnuhGaikjOULNtqsg0nRTLgwR9RTOt+7sH+krPTlIheM5UkXtlCkDZ0Oj3xefZNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=7zYWQ6RoAr3x9+IbwOVMF2tS+HQ+pdLsT823kek8xe4=;
+	b=QzpDm3Lzm7tHN32pG5aXyNVSWMdLOoQBmpGzk3Sil22hP7itj4DbIQTNxFo/BHNmTj0r
+	 KpGT/siwMYRrzOo8VaQ+Ex1UC/44nTWov64qGtFq6P6gBJ2siZd910dtzegIKS7EQMfBi
+	 O12WTUI7h95GdKlg+j4Vr/Wu9a98iq8EreyeSkRii/88EO9e+haeTRGEIw49HXPPmw6vj
+	 wQ0NDq85gvJRh5oRE/3RJqfdRSop9WBhaavb8ZkJfGgr7NY5aejKNowQtwdq6dtGCY69Q
+	 U/aIQHV1dpFMEE8/U2QmJhFRhqjOgiHTmj2Ip4n6+hFnQuZUypQzLgUISBTE6LIIGSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=gmUga9zW;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A88D606A693;
-	Wed, 23 Dec 2026 02:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A88D606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LdFXjy95;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC68F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 02:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC68F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=gmUga9zW
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C6558C9358; Wed, 23 Dec 2026 11:03:53 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797991433;
-	bh=t/YJvF42UpHXJi8OGAGP98QeJo7pX4OgNJO/Xcwys0I=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=gmUga9zWWjcCJM7Qlz2OJrQNGF5wodnFMN0tu471iNLJYF5BgyaYfFKJImzJhORd7
-	 BghJpA49Hb633pH/UhF9ASHwJrhMjLRonlPD+KyUnCosPXZUoQopFs/qZm9HgpK4zy
-	 uiC1HbQfCwu0nmFWTsTn5rQHLx1O1/lZdg0ONBjjVo694ykkrMbp1KAFV1hwzVcnzq
-	 xkHSxS/wt2hBsksV6HmcTcS0Sbdskc2Nw8Ml3jaJ2AnhyRLDBMUMWp6hBih2jbhRrW
-	 /lDhmvRSaJdu3RJP8scnRrdNqblW28nkW8T12Mi0pdvFaQYJsQr5CpLjJ7PPrM38i1
-	 KzHyBnOh/tWMw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Richard Varone <rich.varone271@gmail.com>,
-    ntfs3@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 2/2] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
-Message-ID: <20261223-ntfs3-03-2-v2@snowrabbit.org>
-In-Reply-To: <20261223-ntfs3-03-0-v2@snowrabbit.org>
-References: <20261223-ntfs3-03-0-v2@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LdFXjy95
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4e778acdbc6so1440210b6e.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 18:27:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797992863; x=1798597663; darn=vger.kernel.org;
+        h=content-type:to:from:subject:message-id:mime-version:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7zYWQ6RoAr3x9+IbwOVMF2tS+HQ+pdLsT823kek8xe4=;
+        b=LdFXjy95TuQuTtm06GVs0TqpGW4SNiDIoyQphw1fd8kcTuQuQkc3CK3vIpIvgZRUW0
+         jqwpVpYtLEIp+V6U/eOqtLk07ERb/zBV9piFdhhj2KQpxnRsSO31/MmSXhPDgBEZgcda
+         JCWfWUhwWRb/9S/7hsaMeP90ji50Q6SFaZr4i4rocl14ziYhzlql+0FPsBTVM4fzMbmr
+         5WBuDLS7Vmc7E9QaTUP2D6LyVM2gtCj6hPXpwj7J4pEd6xwqP50epNphRmmi8nSKoZNr
+         ssvyb973Z8t0lh/l2/vRiLPtubjolWqANe12CXZydXWVBlCa0XSfCFLWspJ2BvrzRfAh
+         39yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797992863; x=1798597663;
+        h=content-type:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7zYWQ6RoAr3x9+IbwOVMF2tS+HQ+pdLsT823kek8xe4=;
+        b=vHEIKyHaoUDpfrtGs9HrbdbugNkg77wkiLcSMvHpdAPT8oldMk9r5CnOoizt8/hkA4
+         of8Vhv85k2mJdmlAdW+/rUYr+HrsCbetvDMwBrGsOxd1MHxvS7oOfs/CwtseOhMqSBYh
+         4lRFNbFl6gvL0qL0nN4t+vaNSy1GN51E3U7C7ZDnOIKV0mh23YLHLzmm45BprSQ1ppIW
+         0ngdfeEDSCMdPdCPHKDzpyznPmR/EqysJU3fGrVpFY7ETE6AsM/1PTBBs7Xofn+/ar+q
+         gGs84XITk72z1rtb3GM6Pm3tEYOLOAsTHjy7JuaYCmA/b17POvnvds63lajHkvnHvUkd
+         PN4w==
+X-Gm-Message-State: AB4q+uFz2j3B87P66lszUtEcYh+Vb8A1dVsifI36C0U9cmYYmNSXH1qx
+	5nqH3gtholYAlPDNAS6R0x9/IdH+UNrIYypVx5HGJ3SA6RktISRqg0D1mzknBlQP42Qk+NhIKIs
+	wZe9x64bIKQbyXkwYTNeNuQnJtz4iHgnan0tmJAO7ihoU7hd8zFLrJ7yZb9cf+LGwKmZzj1pgSx
+	vq2TebZAAeDdXRGQ+YxXQT+ylgLDZzb8hOWDvjBmg94rCXhr9x88Q2Ez+8RZLPKAk3zEuDpp0PJ
+	1vN2A==
+X-Received: from iocny3-n1.prod.google.com ([2002:a05:6602:c743:10b0:9e3:5e00:891c])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:150f:b0:57f:36d6:6f42 with SMTP id 5614622812f47-589a451e3afmr3850531b6e.25.1797992863302;
+ Tue, 22 Dec 2026 18:27:43 -0800 (PST)
+Date: Wed, 23 Dec 2026 02:27:42 +0000
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,66 +76,68 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Date: Wed, 23 Dec 2026 11:03:53 +0900 (JST)
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223022742.3970804-1-zhenwenliang@google.com>
+Subject: [PATCH] affs: take symlink_lock when printing the prefix and volume options
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: linux-fsdevel@vger.kernel.org, David Sterba <dsterba@suse.com>
+Content-Type: text/plain; charset="UTF-8"
 
-When a non-resident attribute is truncated to nothing,
-attr_set_size_ex() sets evcn to -1 and leaves the old mapping pairs in
-the record.  chkdsk on Windows reports such a record as corrupt:
+affs_show_options() prints sbi->s_prefix and sbi->s_volume without
+symlink_lock, while a remount with prefix= frees the old s_prefix and
+copies the new volume name under that lock. Reading /proc/mounts while
+another task remounts with a new prefix= can therefore print freed
+memory. The remount needs CAP_SYS_ADMIN; the reader can be any task.
+Take symlink_lock around both prints, as the symlink code does.
 
-  Attribute record (80, "") from file record segment AD is corrupt.
+Reproduced on next-20261218 with KASAN in an x86_64 VM: an AFFS image
+remounted with a new prefix= in a loop while six threads read
+/proc/self/mountinfo gave "BUG: KASAN: slab-use-after-free in string()"
+from affs_show_options() after 12 seconds, the object freed by
+affs_reconfigure(); with this patch, 25 minutes ran clean.
 
-Richard Varone reports that it does more than that: on Windows 11 a
-program that opens such a file hangs in the open, and with this change
-the file opens and reads as empty.
+This problem was found with AI-assisted search for siblings of recent
+fixes; I have reviewed the analysis and the patch.
 
-Leave only the zero byte that ends the mapping pairs, and shrink the
-attribute to it.  mi_pack_runs() cannot be used for this, it returns
--ENOSPC when there is nothing to pack.
-
-I tried it on two volumes, one where files were written and some of
-them truncated to nothing, and one after fsstress (-n 4000 -p 4).
-Without the patch all 16 empty files of the first and 3 of the 90 of the
-second still had mapping pairs, and chkdsk exited 3 on both.  With it
-there were none, and chkdsk exited 0 on both.  File contents were the
-same after a remount.
-
-Fixes: be71b5cba2e6 ("fs/ntfs3: Add attrib operations")
+Fixes: 26a7655e6a55 ("affs: Implement show_options")
 Cc: stable@vger.kernel.org
-Tested-by: Richard Varone <rich.varone271@gmail.com>
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 ---
- fs/ntfs3/attrib.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Independent of, and applies on top of, "affs: don't forget the file system type
+on remount" (posted 2026-12-21); the two touch different functions.
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 19cca8c..2cb6045 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -819,6 +819,21 @@ pack_runs:
+ fs/affs/super.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/affs/super.c b/fs/affs/super.c
+index 0957af26652d..95d528086686 100644
+--- a/fs/affs/super.c
++++ b/fs/affs/super.c
+@@ -281,8 +281,11 @@ static int affs_show_options(struct seq_file *m, struct dentry *root)
+ 		seq_puts(m, ",mufs");
+ 	if (affs_test_opt(sbi->s_flags, SF_NO_TRUNCATE))
+ 		seq_puts(m, ",nofilenametruncate");
+-	if (affs_test_opt(sbi->s_flags, SF_PREFIX))
++	if (affs_test_opt(sbi->s_flags, SF_PREFIX)) {
++		spin_lock(&sbi->symlink_lock);
+ 		seq_printf(m, ",prefix=%s", sbi->s_prefix);
++		spin_unlock(&sbi->symlink_lock);
++	}
+ 	if (affs_test_opt(sbi->s_flags, SF_IMMUTABLE))
+ 		seq_puts(m, ",protect");
+ 	if (sbi->s_reserved != 2)
+@@ -297,8 +300,10 @@ static int affs_show_options(struct seq_file *m, struct dentry *root)
+ 			   from_kuid_munged(&init_user_ns, sbi->s_uid));
+ 	if (affs_test_opt(sbi->s_flags, SF_VERBOSE))
+ 		seq_puts(m, ",verbose");
++	spin_lock(&sbi->symlink_lock);
+ 	if (sbi->s_volume[0])
+ 		seq_printf(m, ",volume=%s", sbi->s_volume);
++	spin_unlock(&sbi->symlink_lock);
+ 	return 0;
+ }
  
- 			le = (struct ATTR_LIST_ENTRY *)((u8 *)le - le_sz);
- 		} else {
-+			u32 asize = le32_to_cpu(attr->size);
-+			u32 roff = le16_to_cpu(attr->nres.run_off);
-+			u32 nsize = ALIGN(roff + 1, 8);
-+
-+			/*
-+			 * Every cluster goes.  Setting evcn alone left the old
-+			 * mapping pairs behind it, and chkdsk on Windows
-+			 * reports such an attribute record as corrupt.  Leave
-+			 * only the zero byte which ends the mapping pairs.
-+			 * mi_pack_runs() does not take an empty range.
-+			 */
-+			if (nsize <= asize) {
-+				memset(Add2Ptr(attr, roff), 0, nsize - roff);
-+				mi_resize_attr(mi, attr, (int)nsize - (int)asize);
-+			}
- 			attr->nres.evcn = cpu_to_le64((u64)vcn - 1);
- 			mi->dirty = true;
- 		}
 -- 
-2.54.0 (Apple Git-157)
+2.98.0.rc2.307.g244b56dba8-goog
 
