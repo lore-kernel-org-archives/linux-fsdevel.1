@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053784;
-	b=iJe2Y9lVOdG7Q7H4sHfSlFtzydeMwjl2xJfInKMfjIcxvp9MtYpA/z9DFgSci61y2Gzr
-	 boRTRnFcRsQOkdP5dK1UipyAmxHWAttXbVLHgdVmEoMOPcoUC8yz92LNfkOKZIHUob7lJ
-	 ROh+bo+R/r/WhQsr8RMC1O0ek5DXXRAoSTChUbIHETzjrH9982xWdavuS6efusLatcwm2
-	 xu2XfY0ffls+bsRvg8XH8t4Bg1bc+9OTotReVN5WWLYIhhVtWtcGIkDC0V2TpEJiS5uq5
-	 TLxSwAPheYpnqhcQJM6QAqBEf8C38MErdeQzR2Hg0Ii+lgMwgjfCvvaLmX/pZSN8Mbg==
+	t=1798054686;
+	b=yWvzsxEuMWVOVIVrm363y7nzFde7cskOvx0pPtzsYzGFPvCdXXIProiPQ/8dUV/GodgB
+	 tIQWbD8HYSGAJFsoemxckRvaIuLy1zKiL85wKTHDWd5RPtxLzK5iRwSe4w2TzzFDHzJDM
+	 E370nngLvGMSYx8fuc0fjTmrah4fFippp8uER3Pwc6CHDeqh6DYQJ/7FynzS66LBKs9wf
+	 cOSROSsMbtAM+3Am5xz9g9PJufhgfv7YCpW2hC3kkfcuA7gtg0nfsvuj+592wrwgXPcDD
+	 25K6W5EMAORXD4hmZ/+nvCB0TiFm4oVObgC03nFpVvhOXHifK43rlV4+5tSaEdGBVbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053784;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WaFcStHd2LMzkakpN7R+i76lnTggBgCrjLbtqYYnvhY=;
-	b=ZUxy3bdX1jPeBtaTl6uH1iOEgEVhAchSWaOWsvEWVLntrfJ2S4VCy9uxVvaQA3m3q/70
-	 cDk3rH7Vl/cuHf0Vhc8Ci4Q6HzTO7MHmq1hk57TCCUWOtv8KyQfFvuAVijN1arPeypf4N
-	 c8aok7THgOOAtPjo5LNOGgXYKDrjvQDX9kb2l75BiZttjqhyTdHVz34NWtAYQhZYvSIoH
-	 bBKCSwS7TIX3coStjf1Kc5pZV7FSU9sZHv0HiMK8nU9znU/tMdxDTsu9vWiK06wALFxXk
-	 /aHGXd6+aO6igsiH1Rrcs9b0/vmwWYqCuTd9+hRGYeMz88nL4povML5m34gRjZ8fs+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054686;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=koxMYp322iIBFJpTtGwrtTaZ3RmVakrUqu0gvDGaVs0=;
+	b=ufo8t4BWHgqkOXlOMFp8ou/n/oi+vJNkZmB1tXVwOhZ6pYH2gRotT9LQZYWelVl/Akfd
+	 twkzyuOpoT2VTSiQKuahWdjoysQLCFtIVPuZTWzaAZHO0sjLfvzksBllrkWValg7j8/V/
+	 BOo1pDGpmnKPQXY9BJPiVtVqevettjZCb0nH1WEI4d2oSBPUZAmhGyCm+/KJX/z1IlZ5p
+	 NoiCIwkfypu8ocDpZlDqB3NO1thMXLVWSLh9tjSDmbLIUE6RqCDrWSIUERFqS0Z8W7MDJ
+	 4bfa6/ScnBAfSHOh49OO8ua10uDx8WRvU3Dv/YdBqqet05XaT0kGRPLPnrd6kE/PagA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnBrDRk+;
-	arc=none smtp.remote-ip=95.215.58.23
-Received: from out-23.mta1.migadu.com (out-23.mta1.migadu.com [95.215.58.23])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqYXomL8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F90606A31F
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 19:23:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F90606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6765D606A31A;
+	Wed, 23 Dec 2026 19:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnBrDRk+
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BRIeyQhILzO+9eCeFrgcJdGO3si7LnM63QBE+35IUIM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798053782; v=1; x=1798658582;
- b=GnBrDRk+XT4pqvuewfrhJA8mbweoLGyePaOp0dwYfmxYztSAOhbsWf+iwWZh82crNmijeAmZ
- +vnzh2lfYFR0BG+dKqP6rBSM25YtjNS+Yln2dFND5D1MCQxkvonWSQW5gCS5tBXx297JgH46u4T
- qrCvWn37bxL0hUGgar0+459Q=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d820e34e5068f16f;
-	Wed, 23 Dec 2026 19:23:02 +0000
-X-Mizu-Trace-ID: d820e34e5068f16f
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 19:22:57 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: soovwv@gmail.com
-CC: alexander@mihalicyn.com, brauner@kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, ptikhomirov@virtuozzo.com,
- stable@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_nsproxy=3A_restrict_setns=28=29_?=
- =?US-ASCII?Q?via_pidfd_to_the_caller=27s_pid_namespace?=
-In-Reply-To: <20261222145312.54636-1-soovwv@gmail.com>
-Message-ID: <70D6E817-8630-4309-8A9F-CE4C49BFD1D2@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqYXomL8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 407BB1F000D9;
+	Wed, 23 Dec 2026 19:38:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798054686;
+	bh=koxMYp322iIBFJpTtGwrtTaZ3RmVakrUqu0gvDGaVs0=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=QqYXomL8WSKZg+Si+u+1tXJpaTbID1t/HJ6GDEqf9m8t0cqkXz/K7n6qtZMX2u7yR
+	 Rnye1+i29HNOq6pSWigygOlKx2tvbpfEfHmjoDiFT4FhZRN3WusP8+1VFgRSKvX+PB
+	 067uY32xKGZhTAR6huiGwwu7pdbHFcfzvwpZHaE53nsKt9QMjAtzN4TyadJHg3DyAK
+	 6OCwIDIwDUrmEQ6+yxLJzwpWg1RVKN9pNYo5K7sihaVezKjy0RadxCBh8Z7LZLZxdN
+	 dHM4mZhEUxsj4q57LmhGwCYdswUt/ZF5R/6p5DjNCFO5EJatxW8GVt+ch+VWppCiEK
+	 2eq9bTOvdX1bg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 331163808236;
+	Wed, 23 Dec 2026 19:38:06 +0000 (UTC)
+Subject: Re: [GIT PULL] sysctl changes for v7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <ayLo2A7LfrT4CXyM@hobbes>
+References: <ayLo2A7LfrT4CXyM@hobbes>
+X-PR-Tracked-List-Id: <linux-fsdevel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <ayLo2A7LfrT4CXyM@hobbes>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/sysctl/sysctl.git/ tags/sysctl-7.05-rc1
+X-PR-Tracked-Commit-Id: 3e9aec4cbc82e478e5a841c170abded9d23b2374
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 00ce038e598d6dfe00c628624e40e251c7af17e8
+Message-Id: <179805468479.1908903.5658223194401873708.pr-tracker-bot@kernel.org>
+Date: Wed, 23 Dec 2026 19:38:04 +0000
+To: Joel Granados <joel.granados@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Bradley Morgan <brads@mainlining.org>, Kees Cook <kees@kernel.org>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,113 +67,16 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-On 22 December 2026 14:53:12 GMT, soovwv <soovwv@gmail.com> wrote:
->pidfds can cross pid namespace boundaries: a task can obtain one for a
->process outside of its own pid namespace hierarchy through SO_PASSPIDFD
->or SO_PEERPIDFD, via SCM_RIGHTS, or through file descriptor
->inheritance.
->
->Commit ee8323fdc827 ("pidfd: restrict task access ioctls to the caller's
->pid namespace") made the pidfs namespace ioctls fail with -EREMOTE
->unless the target is visible in the caller's active pid namespace, and
->commit 0a5864ad213c ("pidfd: restrict pidfd_getfd() to the caller's pid
->namespace") did the same for pidfd_getfd(), following the rule that
->operations which hand out resources of the target require this [1].
->
->setns() with a pidfd attaches the caller to the target's namespaces.
->validate_nsset() only performs the ptrace access check, which does not
->take the pid namespace relationship between the caller and the target
->into account. For a pidfd whose target is not visible to the caller,
->PIDFD_GET_USER_NAMESPACE, PIDFD_GET_MNT_NAMESPACE and
->PIDFD_GET_NET_NAMESPACE fail with -EREMOTE, while setns() on the same
->pidfd with CLONE_NEWUSER | CLONE_NEWNS | CLONE_NEWNET succeeds.
->
->The pidfd_getfd() submission noted that setns() accepts such pidfds and
->left it alone because it requires CAP_SYS_ADMIN over the namespaces
->being joined [2]. That requirement is met without any capability in the
->caller's own user namespace when the target is in a user namespace
->that is owned by the caller's uid and is a child of the caller's user
->namespace: CLONE_NEWUSER is installed first and the remaining
->namespaces are checked against the new credentials.
->
->Apply the same rule to setns() and fail with -EREMOTE unless the target
->is visible in the caller's active pid namespace. Callers in ancestor pid
->namespaces are unaffected. As the check is done before the task lookup,
->a reaped target outside of the caller's hierarchy answers -EREMOTE
->instead of -ESRCH.
->
->I led this work and used an AI coding assistant as a tool, including for
->the patch and this changelog.
->
->The problem was reproduced in a QEMU guest on c912c0c963de, and the fix
->was tested there. Of the 39 pidfd, namespaces, pid_namespace and
->filesystems/empty_mntns selftests, 38 pass both with and without this
->change. clone3_empty_mntns_test fails the same subtest on both kernels.
->
->Link: https://lore.kernel.org/all/20260925-gewischt-auftrag-tierzucht-c153cb3f9f74@brauner/ [1]
->Link: https://lore.kernel.org/all/20261117152332.1221-1-arpe1618@gmail.com/ [2]
->Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
->Cc: stable@vger.kernel.org
->Signed-off-by: soovwv <soovwv@gmail.com>
+The pull request you sent on Wed, 16 Dec 2026 20:39:04 +0100:
 
-real name, please, unless.. hmm there's like a new rule or something
-allowing pseudonyms.
+> git://git.kernel.org/pub/scm/linux/kernel/git/sysctl/sysctl.git/ tags/sysctl-7.05-rc1
 
->---
->
->Notes:
->    -EREMOTE is a new error for setns(). The check is done before the task
->    lookup and before the ptrace access check.
->    
->    On whether this should rather follow procfs: in the test the caller has
->    its own procfs instance for its pid namespace, so /proc/<pid>/ns/ of the
->    target is not reachable for it either.
->    
->    A reproducer goes to the maintainers separately.
->
-> kernel/nsproxy.c | 3 +++
-> 1 file changed, 3 insertions(+)
->
->diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
->index 2dcf105..0c17b87 100644
->--- a/kernel/nsproxy.c
->+++ b/kernel/nsproxy.c
->@@ -410,6 +410,9 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
-> 	struct nsproxy *nsp;
-> 	struct task_struct *tsk;
-> 
->+	if (!pid_in_current_pidns(pid))
->+		return -EREMOTE;
->+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/00ce038e598d6dfe00c628624e40e251c7af17e8
 
-we don't need this, NAK, 
+Thank you!
 
-setns() already does ptrace_may_access() right below
-this, and joining still needs CAP_SYS_ADMIN over the
-namespaces. A pidfd handed to you over SCM_RIGHTS or
-SO_PASSPIDFD is meant to work when you cant see the pid
-in your own pid namespace, thats half the point of it.
-
-The userns case isnt a hole either. Namespace owned by
-your uid, child of yours, just of course you have CAP_SYS_ADMIN
-in it once CLONE_NEWUSER lands first. Thats simply how setns()
-install order works, not no "bypass" crap..
-
-pidfd_getfd() hands out fds from the target, the ioctls
-hand out namespace fds, setns() moves you, with checks.
-Different thing. This just adds a new -EREMOTE error,
-turns -ESRCH into -EREMOTE for reaped targets, and
-breaks cross pid namespace attach people pass pidfds
-for, which in my opinion is simply unnecessary, sorry.
-
-> 	/* Take a "snapshot" of the target task's namespaces. */
-> 	rcu_read_lock();
-> 	tsk = pid_task(pid, PIDTYPE_PID);
->
-
---- Thanks!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
