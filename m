@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006598;
-	b=H5PZ3NDAEpKHZSKuL0izX+4NPBs2Yr+7Rhq6uFf1/UirLUWJRteKJoMYplfHEY3tTQ/9
-	 hHuzM6QvjvYe3FeJ5OjrP3ysB0nZqQzfdnPSl+oXYmAVn5YnI6NqPvff8UIm/EBiDXHDv
-	 VfATjbbja7DyjaBKNH+/5BwQy593jbWnzPLt3umk/FZUdc7onLJgn/Kqosx8I/4kawPHg
-	 Tkhss+gnl8X0drxvw/ejxm11Fq5y6h2AdM13RbcEA93auuJ2sZ9L3shN8kaCPhNXgKc9F
-	 75mnCZpLuApaU3A4bWwNWecTNjPqYjJiI2Y6SDVULekXUYStvoFbjkW5W2pcNx3aQ5Q==
+	t=1798006801;
+	b=2Zed+fAmeWpD94vkB1X04hiToAFCydfnRj7e4A4SWLTWp1VoJgvOMaNTF3sNKjnIzCcA
+	 Cys8qtlYA6cdqo8J088GSiQiU/ps/Spc/jDz5BOjHdkrx0wnH+s/DJfL4PAkavs1eJmNE
+	 9r/Csuji0AiPEPxiGpH82Akei78ln3BEdqrkCeG/dPzx6/fEZfO2pTg5u7rkFvnMYxqOR
+	 WqFkJSvmOxcPAmdxMqdv5gUnkcJYbRvOVmgWfU6q0sgr7cVr7q5YofnOw1xqpVRQ+LGIy
+	 a4WDUF8HGNcJbI38iU9PIvo0+h0PsD5U1C15d+Iv71CxJh0ZwmPFQ5YeagNKG+8F0gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006801;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=TUs4TxkFd5lCi0JHI/QJv5rbv4Kk8/wAQHBWnSKJR6A=;
-	b=G6mH63uXt4mKuKA5E53w5TdsRq7aV62wrFDs5Afpz8UcgdKtBXvw5zyg1Cz3DXnx4cUf
-	 gvgcnrllz2fcNVzW6KbFlKoJZqR2fI0x+DvuvKxFUMGIkmeMxhNXKXy/IPuRDenDSSIlx
-	 EOT9YSpNDTfJxhbhn+bqY0Ybi1I4lLkr5fUVvyEoiVMsfgZtFg1Y3DdV2/QMFaAw3yw4+
-	 PhtPTZZyzi0wfra1fP+S4GXUm2oC1ZyrhqPk79WOVk0lebl0iTQxVqRyldHjxBSt+s75H
-	 tg6SFd3k6Yf+os4znZvDw79jdxQ46W1DvPJi5FB5eTKPMsnNYpJzZbHA5qVyOcMiNzw==
+	bh=vjfXk2K6f7ACmfWCjblInIpBBvB3RedEVIpyp2vqJDY=;
+	b=1cwAcKBi5LEmavpLE6SalgZaX15TNFYwj/jRfi5t+e4D9Nret0sHIBSDhmWPRQc1KJ8R
+	 mrTQ+h135pMbD8NAqq2rqMMgCfJKkRCYUfwqH5w4EqEzFzu4DbRi5XpaZI/AaIqdmwnQ4
+	 54ChJo/VFFS4qwbxevKXgl0PG4bnvJ1QQgHKQrq7vLyatUNdyYIjRTT2k2eCZOrE/kc5B
+	 FB/m/AmaHKQ3rrevOF+3bg2YPDwxbULe9UaGVFP6MCy30N0zXHR23pRrIDz+bcYmzzP7w
+	 NehS2ayV4jDUZgsHvbXk7i0PA4RGU0Y84CSDDEys5OXAYsqK4O6j22uocGECT2xIH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U9NQ/7OB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fi6hVmI/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EBB606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 06:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42542606A31A;
+	Wed, 23 Dec 2026 06:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9NQ/7OB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3AB1F000D9;
-	Wed, 23 Dec 2026 06:16:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi6hVmI/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECCE81F000D9;
+	Wed, 23 Dec 2026 06:19:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006597;
-	bh=TUs4TxkFd5lCi0JHI/QJv5rbv4Kk8/wAQHBWnSKJR6A=;
+	s=k20260515; t=1798006801;
+	bh=vjfXk2K6f7ACmfWCjblInIpBBvB3RedEVIpyp2vqJDY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=U9NQ/7OBbYCVfezl54kk6vAMJ2f3OV6/cmfLS3s7DXOTOem3gsSGGbnv64e4ZCvdl
-	 p6lQIO7qU+/0qy0C/EhJtr/2lym/jbyROK3uzxWTLHsK0L9YP6aRvLta/LqzsQckZs
-	 LS8i73wlMCukVdunCAOyTC2GU3sNagBQKJ3CucNlTGgEKnk2DhCjYzN436iIgXRobC
-	 PPBN6rSKyipj3mc9ffqXzT0jeIIu7emYh4WLDSTOnrTJupwcqDs+uNVFumnVYt0lzv
-	 8OudA1YDdYIAiRy5N34B7raze4p5VqMtizFTIKxp48fWDx/sz388S1PWcCHqNhA6of
-	 xoSZwuGuD0UcA==
-Message-ID: <d45743d1-5e70-422c-ace1-f0ce77ae3cd0@kernel.org>
-Date: Wed, 23 Dec 2026 07:16:32 +0100
+	b=Fi6hVmI/pL51XniAJ0TTl44g8ouxDnAOdXA49ZJ8R6gPvYLa+G9sQ2+KVdi7FQCyD
+	 +LQSSJSRqtcQO4mmNuVktYjYg3yOn8QJozq7RteMrt9zBXkpaXvIBiy7Vcabbo9tdY
+	 rFTemfF8SV6aD6rTafhh1JRwF2WvId6SiiPluOudWeOjbUhJCoujfv38gumgV1TPZP
+	 qKmEXNIfPHREHTxAByB+M0+AVE67epWxrJzM2J1xtU62h74rjg+sOcCJE+P3YXbfsC
+	 kI64P3RWiTPqWPThvGDkhQnezZCLK8vpMrqO/0gqeDO831eFkKMznCSlykXIwnnpqw
+	 c08fjlDFSfiQA==
+Message-ID: <c6f24a01-f3ea-44be-99a6-093f771e6527@kernel.org>
+Date: Wed, 23 Dec 2026 07:19:54 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,14 +52,16 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] tmpfs: Keep NUMA node lists intact in statmount option
- arrays
-To: Ng Tian Xun <luckilystar08@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org
-Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz,
- hughd@google.com, baolin.wang@linux.alibaba.com, akpm@linux-foundation.org,
- Ng Tian Xun <tianxun.ng@bytedance.com>
-References: <20261223043525.51023-1-luckilystar08@gmail.com>
+Subject: Re: [PATCH 0/3] fs/proc/task_mmu: reduce per-PTE and THP overhead in
+ smaps
+To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222231710.319374-1-colinwsnm@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -106,41 +108,33 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261223043525.51023-1-luckilystar08@gmail.com>
+In-Reply-To: <20261222231710.319374-1-colinwsnm@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/23/26 05:35, Ng Tian Xun wrote:
-> From: Ng Tian Xun <tianxun.ng@bytedance.com>
+On 12/23/26 00:17, Colin Schäfer wrote:
+> Profiling /proc/<pid>/smaps_rollup across user processes on x86_64
+> (AMD Ryzen 5 7600, Fedora distro config) shows almost all CPU time
+> spent inside the page table walk and accounting path:
 > 
-> With mpol=bind:0,2, STATMOUNT_OPT_ARRAY returns "mpol=bind:0" and
-> "2" as separate options. Passing the reported options to fsconfig()
-> fails because tmpfs does not recognize "2" as an option.
+> 1. Non-CoW VM_PFNMAP VMAs (e.g. large GPU/DRI VRAM mappings) are walked
+>    PTE by PTE in smap_gather_stats_range(), dropping and reacquiring
+>    RCU and taking PMD locks only to account zero bytes.
+> 2. smaps_account() combines the single-PTE and compound-PMD paths, so
+>    GCC emits both smaps_account() and smaps_page_accumulate()
+>    out-of-line, paying two call/return-thunk round-trips and stack
+>    spills on every present 4K page.
+> 3. For shared PMD THPs (folio_ref_count(folio) > 1), smaps_account()
+>    loops over all nr sub-pages (512 on 4K x86_64, up to 8192 on 64K
+>    ARM64) even when the entire folio is uniformly mapped or
+>    CONFIG_NO_PAGE_MAPCOUNT is enabled.
 > 
-> The array parser splits the filesystem's output on literal commas
-> before unescaping the individual values. tmpfs leaves commas in its
-> NUMA node list unescaped for the legacy mount listing.
-> 
-> Tell the filesystem when formatting an option array and use
-> seq_show_option() for mpol in that path. This keeps the node list
-> together without changing the legacy listing or STATMOUNT_MNT_OPTS.
-> 
-> On x86-64 and arm64 guests with three NUMA nodes, all 23 statmount
-> and listmount selftests passed before and after the fix, with no skips.
-> The tmpfs policy matrix went from 4/9 to 9/9 on both architectures:
-> all five sparse policies now replay through fsconfig(). The options
-> in /proc/self/mounts, /proc/self/mountinfo and STATMOUNT_MNT_OPTS
-> were unchanged for all nine policies.
-> 
-> Fixes: 2f4d4503e9e5 ("statmount: add flag to retrieve unescaped options")
-> Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
+> This series addresses these three overheads in fs/proc/task_mmu.c while
+> preserving accounting semantics for normal mappings:
 
+Thanks, ignored:
 
-Hi,
-
-per [1], non-urgent stuff will be ignored during the holiday season.
-
-[1] https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
