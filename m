@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042797;
-	b=fOkPP1aY+/VaJHEodR7kd/ZlTg8fDsiInWyF/3AeTm84OvCUmrLBwQiE9Z//jmxjUcd8
-	 oiX2m5ZRDVMqeYwX1iVhQwKG0aklfA3s4UDK8pH8bOccL00Uff7iED2twGbNslN8Mx8ff
-	 Ck2TSi8rd7zOatuUPC62Q6tcNhb7enz+LNK+E/8vthFbYlAjhJihli+tbJe5FlKs1ioep
-	 zc13kiIIwJM+nWle4/B3OHqNLkXc4zeL0xDIQWQQLjkCywlXHkd783nIkQzU7M/yMf+ma
-	 QL2Zq0MWDQ9LuWqytU/Ttyjfokq01wLI6+KgAjnVD3hBkU81mp81yoEhFU+tZsZyqpQ==
+	t=1798045292;
+	b=DnfsldmxysGCEEXmZ12KTDj7ElR6xgmACenLPpksEUQI413XgKQJXDjDZRmrbPE9FICC
+	 J4rR8iOznHNKMIe/Red1JvoWqELPlj2+C7QdruK8AxUD2S/qt01MeQr2qrDcdhbuuVSVm
+	 SHI0ODlEMbBcKkGxRyGkbUAunc0emR/eX1Vi1zUyicVJkOl4Ra6jKsnJglkYE+7h4Ubd5
+	 JMnN1cDD7/hQcJrmtfkX45YbLQHEednNyVJDVePoq9AjlGuy9YpSbmIwpGFST/RAlEDvC
+	 G98oSAL0SoBxjGIS5njX6iVsXF5u/+9CzJhwQUBsN3KG+VidlifwpRzXd5FJmG/TPuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ygbM6FgIBmVJBv+jTDTx7I3SgJAU1Nz6sy1jHqRmZOc=;
-	b=BMoY5h6lVXbrIsHknUxgY3Xy+tuA0mzPpOtAldvX1SDbHAJLaj0VYin8P1vIB2AmRJIc
-	 XchD206ZVUuggQTfHPFe1Z4r6Bc5e7+ymaeLTRz63WZKbSKiUx3S84z5mD1+w6BQE9YuA
-	 8CADkHEfsciJdAnpoCFTr4+wQQvrG75Onl2GiyH44u8tSoQ8etPjp8AJUU2JEhObNuqh9
-	 cSo4I4Udh6Tqlw9j4I853hzZN63pJudRyHzhcnEOzvCdDYBIvK0Jud/3ZsuYymZMFPQ5X
-	 SjStnRtXRzpbHhGKOvd4BxXcEHGo7kcPpenO2n3Sh9Yz2cJZM+L6lpMryw9xb2END0A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sBs8kME2s2Wd7nFiGIKvREilSezoxGIDF2NLXT3YWFs=;
+	b=tTc1Nt2e/oYQWgwHXZFy64PXHighKk07SdbFztjJCG8TmgiBssWppaXofpfQkHyM/POn
+	 V7+3o5hM4CHm5pDudBzvQ7H+A8A0xRVqzbGgMtR+ZUGzXlU3LUfxECYCZ+3tQ7umoxGhP
+	 49nFNvPTqyT7jhRb0pKes9JZJbSCRzivVf97yOTmdbPtYrNY/sKyVT7rTNJyOEmsgL2YO
+	 PgqMxYeUEhT846bldl0aOIalLuuEW+tRbn+TzTJrDB5X2/og2LnXf2ja2kRqOWjheXlO0
+	 zi35Co6OYt8bMkWRnNBm5RzRuJc6p2zjQLmvEfrf0AZ7es5HtOdFSdkBH4E/EdRlkGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=kOIszSZJ;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P3Lf/482";
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB78606A686
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 16:19:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB78606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1701A606A333
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 17:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1701A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=kOIszSZJ
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-952e98a9400so212146585a.2
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 08:19:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3Lf/482
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so592075eec.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 09:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798042796; x=1798647596; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ygbM6FgIBmVJBv+jTDTx7I3SgJAU1Nz6sy1jHqRmZOc=;
-        b=kOIszSZJg9nGoB7fxHkpuBeNYrYUrR2a7JrUKyEzdrd/KvfbNwSDVrkWOMRBc23Dgp
-         LqNjdL5UyTuG+4s+tSsFP3DWO00CU4gomKQsgdhqVUF9inAFwW0jgkFa9PctWHzDlWJD
-         WAU6P2HlCpr16OmM1hQXlSy3hWM7O08hmDZMmcuGf66ttNBozv0xagaAQg4/Wq6SwNlg
-         TImt4OLXLvHqmsPyvE7baFFUJTs8MLQkE50sbUIzoC0SXTDTCXWS1e2UOE1SsQR0h0fB
-         ZonijyZzTpJEpMmApVHk+vmq7h9LEBzd8Xk1mSTaOwVd9zyUuS48cVyYglp5keakB+Lo
-         JZmg==
+        d=gmail.com; s=20260707; t=1798045291; x=1798650091; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sBs8kME2s2Wd7nFiGIKvREilSezoxGIDF2NLXT3YWFs=;
+        b=P3Lf/4822kPaPHSJ4+YLQ1Dv7AXTW9eaDQxjyZ/xpCG4y4kq+p3xgpHplbtXtL1DCL
+         XcLuduY9tJyd5SLOC4IQZinVE7cQ0vdphw5d70FObNSEc2vPiyAJzWs/OPmh067FMXxc
+         41D13KxjzC6AFgNJF9aRjgNtpp+96Z6G7w1eVIDGeP0pog6aQpWGL/PoUDn2dkMrB0ES
+         Ik/BmF9COrB/NRlYOqmzp/7fA1vQziF1Q9v/ghFytUFOjWP5ES6Zs/ExZIN3SBljspvu
+         Xw3zQ4pkvXuwEYB5sJpPzhZ5Jgfgqb98GbbZACWaInbCjE2vnbzHuPcF1EI0RlRUGReJ
+         v/Zw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798042796; x=1798647596;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ygbM6FgIBmVJBv+jTDTx7I3SgJAU1Nz6sy1jHqRmZOc=;
-        b=2gudOk+5RHAN+mi2F12hDiYhv/oDiju3HXjTuyJFI2lUBITzW1yIn2b+y0Vjm421Bm
-         GJWycK+TzFRsgrJYaArUTydtoV7gQODnfcmzER90cf4MyltomuWyUtdg5OiK9NAAiGYU
-         khDvwr6MornBDoci8GkaS0Q5RIFkJtuWiYJkKvyFiBDoT3UCAG8lb9X1+fBcVb1OMlWU
-         PTNODyItXr3fafG53JD8dIEhOtgTRnE4nXeHYEdU637wd/OPP/itbk6ovXygn89aPtur
-         ORslTSjp3wWQzIeLr0e68NTnbnvc54HaHBCL43I+eMFfHahbXrq12H84g0t0A+zVVCm2
-         BWCw==
-X-Forwarded-Encrypted: i=1; AL+hErFFoZOxQLiAD0s7yA4DETY+lgefPC9m6tzp2k22ORQmvYKkiaToNF2VrU9nTaKevwtNIniiH87rQ40Vzbm5@vger.kernel.org
-X-Gm-Message-State: AB4q+uEW+cvThvpNm38qRSb3+mP593hVfEe5ggR8aXUt+FPv0SUbBb0O
-	t5lYwZ84ShDafIc3hsyqY9kg9/6v9gFXcftTwPcmoQsDeYQvicEuHsHJTrVH0KNjoQ==
-X-Gm-Gg: AZFdTZc7JOc2A1jv9YfL/RP8cE0MYMi+lplO6ZUvxC7qK7h76ullTIflq8aRLPK281x
-	d9deicVkzK8Bu8yvmMfF/WXxkY/tlv/iKELA2ZHFWzD850gTYbD0oqWCjA53vmG9gqj8FrXtOl+
-	J2v2ijlnmpbB/fw1msIzAcbpuMIrhzwaEWlPSSMn9Otc/18Nsrp8bpbRhFGyHfA0d1D8x1JeA8J
-	c/4B++S4INgxJmLXPdHdVh9dJqTbQ6x5UldJxE5M2G493xVR7odu5jdpeKo+sVUM4Gb+S1OMNIT
-	QxmT2lzTrGPxSYeVhGRP6dvCTYTlNWJ9MPVnpsaa+SmCa5yI+fTNjH2giuBFap+rx67z9UAdsaE
-	CUJK3dqJ945+pgxKHBLD2yWMcUFYgzguAei4Wx5ilg9ggtZzCc2gDPc33/xTaTm7pNGOPs2yN9Q
-	fhlFEmUzbJG1I2IY6yomxCXsJE0Vsy2pzvFCKzx4/9mEZA8rS53SH5JtaUmsqbit9c8zOAD0H3i
-	ETnfpDfWeLSJti9lq/HgzjBd6t5IB+oCt/v3kTiY1jHZPSQOhmEDtGoD6ABA7kMsH37g2dpGdiG
-	LU9Kj8ImCZSd3tJs0Jpl3+RlpWDyNuk4qQ1SCbWB4V/MGnSDJ+Zr2IiD1JMI0cJsykf/
-X-Received: by 2002:a05:620a:448f:b0:93e:e376:9b1d with SMTP id af79cd13be357-95628aace84mr1026845885a.9.1798042795968;
-        Wed, 23 Dec 2026 08:19:55 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm876091285a.38.2026.12.23.08.19.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:19:55 -0800 (PST)
-Date: Wed, 23 Dec 2026 11:19:53 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
-	syzbot@lists.linux.dev, syzbot@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Message-ID: <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
-References: <20261223150726.2436905-2-krystianmkaniewski@gmail.com>
+        d=1e100.net; s=20260707; t=1798045291; x=1798650091;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sBs8kME2s2Wd7nFiGIKvREilSezoxGIDF2NLXT3YWFs=;
+        b=ovX+Jeclqog8g5aDq8/FH4qwo2SxttNentfuSH2V+9Fm3pHO9x1xixVOyYN10tIxpi
+         Jtrt/BJKGeXmiubVdtV62FQmatKQeoUaDewOTcd37X+Z0dJXW5A7pGPjWSUaycNw35DP
+         C682GhzsclMKCn5JM20SDO3n+H/1qa8AYjPm/PEzcE4vSU9lOFQFWZ4Ul3xHq9FEUnCe
+         SMN5oQvK8+NExEYEsoFNvaTaMPCWgFSlTRiKCCCCthK9ZDAXCD5oWUPDrpNh49HuPcmV
+         W3ZYQxPoDoJZgDu1KnbzfsmJEHbpJDYgTTFqoNekZcTNdp8x1lBbqb+6G/qQlHBe66sW
+         xo6A==
+X-Gm-Message-State: AB4q+uEOnQPXyCHEG0rhv1uoA7mNqmNoWWVZYBKuTVCX1/QJ9iievKv3
+	IwW7YE8Wq4C/KwuhVaGWA6QkxhNKAluZ+avVLTOY/3YiMMxpADFE2FEs
+X-Gm-Gg: AZFdTZfdsew7AoXWOfm9YV9O/EK05R+rH+zsleEw0qOkOl0xws/lRblM2jM90zk3sHw
+	p+0KTfyicvb1az5cAV5H6lwdxpvJBI3Z5KYmAw5A5tKImIWxPS3LINQjPA8tYsZdgie43W262JX
+	lmiVicTpI8es2vZg/cpYSjK0HKJBTcr1pqR1Q8IV/a63oEpn3GLpeunEFaFFN3uVRTQg1rMTYAm
+	KbaM38/6ZPlwIU9BzvJQk9ueCI9YkuiAeOdPVpSisPzoNyF7OsO0sTX2uabILC6wu+d/Oiwj1K9
+	2mHHDx+JljqbwM07dykEjAyd+sLXG5jGTY2C2Rc3we43jHbWjhlDAnvPVOdcF+7lpNTGk3jvI2C
+	lsCyr9KuiZAaJeU+2X+6dk6hcn1NGGyeheR05hRDt3hVDh2TIu0GxYV60r3H/8zJWLwmCQdFSQf
+	oqXMiTBPZg+a0PES+dp3pTcMTNwWsn7+SNaQ8gcBZEYh6VVvL+pw8TWNU8K661LU3rtkZdsZ3Bh
+	mRtQk0CaYQvz88ul2A8SjBoAHI6W9mz5LfuD9KnBtRv2IuynNlKijmoAYFN2OPLTkwNZOTEJQDP
+	SqqZPmB9TtuLDYab9HnaeXTgj8c09iW1XlBTizlFho/6VxJL2tI4iE8fhdLgPqyXJTEzfrFNlin
+	oYbwundOFHI/El+v4RzbSDvCB4FhltHM0mAwR
+X-Received: by 2002:a05:7300:f691:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38b278cf5bemr9031753eec.9.1798045290833;
+        Wed, 23 Dec 2026 09:01:30 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm41661665c88.15.2026.12.23.09.01.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 09:01:30 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	ntfs@lists.linux.dev
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ntfs: check attribute header length before reading length
+Date: Thu, 24 Dec 2026 01:01:26 +0800
+Message-ID: <20261223170126.73790-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,130 +97,36 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223150726.2436905-2-krystianmkaniewski@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 04:07:24PM +0100, Krystian Kaniewski wrote:
-> When a user writes a file path to a configfs attribute such as
-> lun.0/file and the path resolves to the same configfs filesystem,
-> lockdep reports a recursive acquisition of the sb_writers lock on the
-> same superblock. Configfs attributes are regular files, so vfs_write()
-> acquires sb_writers through file_start_write() before invoking the store
-> handler. The path through configfs_write_iter(), fsg_store_file(),
-> fsg_lun_open(), filp_open(), and mnt_want_write() then tries to acquire
-> sb_writers again. Configfs and sysfs cannot be frozen, so this is a
-> lockdep violation rather than an actual hang.
-> 
-> The extra write access comes from the last-component lookup done by
-> filp_open(). For an O_RDWR open with an uncached final component, the
-> slow lookup calls mnt_want_write(). This recurses into sb_writers when
-> the backing file is on the same configfs superblock as the attribute
-> being written.
-> 
-> Resolve the whole path first with kern_path(). Then pass the resolved
-> path to file_open_root() with an empty name. The empty name opens the
-> resolved dentry without another last-component lookup, so the
-> mnt_want_write() path is not entered. Permission checks and the actual
-> file open still run.
-> 
-> Validate that the resolved inode is a regular file or block device
-> before opening it. Keep the existing check of the opened file and
-> release the resolved path after the open attempt.
-> 
-> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
-> Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
-> Link: https://lore.kernel.org/r/b2f6dc55-7c79-4d46-8c1a-e94c41cca331@rowland.harvard.edu
-> Tested-by: syzbot@syzkaller.appspotmail.com
-> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> ---
+do_next_attr_loop() only verifies that four bytes remain before reading
+a->type, then unconditionally reads a->length at offset 4.  A malformed
+attribute record with only four bytes left before bytes_in_use reaches
+past the end of the resident MFT record and triggers a slab-out-of-bounds
+read in ntfs_attr_lookup().
 
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Require the full fixed attribute header (type and length) before reading
+a->length, while keeping the existing early AT_END handling.
 
-By the way, do you know why the slow lookup path of filp_open() calls 
-mnt_want_write()?  It can't be specifically because of the O_RDWR 
-setting, since file_open_root() doesn't call mnt_want_write() even 
-though it gets the same O_RDWR flag.
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/ntfs/attrib.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-And if you don't know the answer, can you suggest someone else to ask?
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 6ab27cc..97840cc 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1469,6 +1469,9 @@ do_next_attr_loop:
+ 		if (mft_free_len >= sizeof(a->type) && a->type == AT_END)
+ 			continue;
+ 
++		if (mft_free_len < sizeof(a->type) + sizeof(a->length))
++			break;
++
+ 		attr_len = le32_to_cpu(a->length);
+ 		if (!attr_len ||
+ 		    attr_len < offsetof(struct attr_record, data.resident.reserved) +
+-- 
+2.50.1 (Apple Git-155)
 
-Alan Stern
-
-> Changes in v3:
-> - Explain why separating path lookup from open avoids recursive
->   sb_writers locking.
-> - Add a comment describing the same-configfs locking constraint.
-> 
-> Changes in v2:
-> - Restore the file type check after opening the backing file, as requested
->   by Alan Stern.
-> - Keep rc initialized to -EINVAL and use a separate variable for the
->   kern_path() error.
-> 
-> v2: https://lore.kernel.org/all/20261221145516.1166281-2-krystianmkaniewski@gmail.com/
-> v1: https://lore.kernel.org/all/f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org/
-> 
->  drivers/usb/gadget/function/storage_common.c | 25 ++++++++++++++++++--
->  1 file changed, 23 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-> index f026cb714ee1..4beabb10b44d 100644
-> --- a/drivers/usb/gadget/function/storage_common.c
-> +++ b/drivers/usb/gadget/function/storage_common.c
-> @@ -24,6 +24,7 @@
->  #include <linux/file.h>
->  #include <linux/fs.h>
->  #include <linux/kstrtox.h>
-> +#include <linux/namei.h>
->  #include <linux/usb/composite.h>
->  
->  #include "storage_common.h"
-> @@ -182,21 +183,41 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
->  	struct file			*filp = NULL;
->  	int				rc = -EINVAL;
->  	struct inode			*inode = NULL;
-> +	struct path			path;
->  	loff_t				size;
->  	loff_t				num_sectors;
->  	loff_t				min_sectors;
->  	unsigned int			blkbits;
->  	unsigned int			blksize;
-> +	int				err;
-> +
-> +	/*
-> +	 * Split lookup and open to avoid recursive sb_writers locking for
-> +	 * a backing file on the same configfs filesystem as this attribute.
-> +	 */
-> +	err = kern_path(filename, LOOKUP_FOLLOW, &path);
-> +	if (err) {
-> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
-> +		return err;
-> +	}
-> +
-> +	inode = d_backing_inode(path.dentry);
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-> +		LINFO(curlun, "invalid file type: %s\n", filename);
-> +		path_put(&path);
-> +		return -EINVAL;
-> +	}
->  
->  	/* R/W if we can, R/O if we must */
->  	ro = curlun->initially_ro;
->  	if (!ro) {
-> -		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
->  		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
->  			ro = 1;
->  	}
->  	if (ro)
-> -		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-> +	path_put(&path);
->  	if (IS_ERR(filp)) {
->  		LINFO(curlun, "unable to open backing file: %s\n", filename);
->  		return PTR_ERR(filp);
-> 
-> base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
