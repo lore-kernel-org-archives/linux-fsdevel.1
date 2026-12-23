@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036004;
-	b=iCJngFh2FcEIBsE9JuffjtazL5GASP2AYs69Dbym72Ul5EUHqhuO80vzqgN+uoHg63uT
-	 qshxSxfk5adm9cuGVsD5u/FqZXK1wVIgXGR9tgycEtIqzBb626o9Za8S+Fil+wHW8A6PA
-	 qS2Vvcj4l/pY/s4JjHB2gK8sxPg68d58CsC8q2gaCtn96j4k6TSub8RejEqJ5Bz8PYlI3
-	 +JBkw/4AReiUkROP3JG/eiQJzEhYGZYNpKRtObzxYkwYSs0WcB+QMwKKLnjW70t4Mouz7
-	 sfUBTJE7lHo24D7SH/MttQXimkKFe8Egxh6yMwWtwogKD0dmfDJQUQrMe+SutyEV7ZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036004;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=nPwUcvgMekhOseCuyq5v+PMieATi/2faoWVSzinsfkE=;
-	b=weZVTC2g5uiZZX1wV2FjNQB2elGpBGQfWdq6wefGorJlm1jGdBbWzuRx/SqCbMFDSiYT
-	 jmGVMGiiDjAqn3xGllwXB2O/bf80O+mehY6zSoIjh0h/sN5EHcidINtkm9dB6hPTqhIX1
-	 QwC6bvbSC3dxwpfA2uMnAK3p5Y9BOke67BrWj8gbJxtPkFRWFE0HO5LBjfzPx615ALeJx
-	 FF4fj1riA0SN1/S1F0rPtNoAqCcgqIqzxy+U/dI8GPfP/O76qpnPi+MwKY13cTkkpk6rf
-	 EBtKTpdqo380lpEP0OvOFrNQK6u71ZPUI4C9ouQxkk7MXtpUu9rVQPiqstMiEBfr18A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdOHEQth;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798036834;
+	b=1duGsfq/AvH3Z4OvzOS/nTzELL/FgOvlVExcpBIZuojFdEiW5U4yHzoXw527LUCGaHEv
+	 S/ftS8wGYan/hgffNPTPd9nRwzxiED9jsGvbKXtGNq4Ixijt3dM2A3w2UNnEHHjlxyBAm
+	 1Ux4IlZZ/jQ+oGYjP91c7aOvkPrwofBlGw5H2CG19ifBYSuK33nUmHBXg2nplY04VdUYR
+	 zgDDRZLaDkDf2OnhfLDMBBmG7fTPT3T20O52Yjh80/kIru2fHGm7VPH3FDu8Jxag+RHi7
+	 v3KDp33GxGuR+cWn6m9pFPSstEeYjoAgmvokKlPq8oSPXIHjMI/zpYUMc5oVI5BMk9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
+	b=0ZjO89RoiujfA40NbqxTdRaq5tUQda5Fr0rKiNZcLt49PpwBMDtwj/Pb70BZ7e4frarV
+	 pYbdR8fkarWuFRsHL97wOnE7wz90Aqf0Fv8gT0xk+gIOmx8r+GJP1gsACsW0mbwKxN29k
+	 5awYOsHKk5SuHUEqY5ckgu4Ph1A+uQmRIRKe0ifRmS+aGlj75XNcEWlWsViYtrxgYBI0G
+	 38ma0edssATa/SEsJyW5mZukw+vQZsJGWaSptfhajXz4/aGGM8YKBZ0/PJzZkI77jIICE
+	 4LugR8tX0QXgcpsEXzuVYCYNcBX+fSSIEo+GCO29RsotLjB8S8CtnW1I8dzlzX+Y2Pw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A/LOxk3k";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA33A606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 14:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55262606A31F
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 14:40:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55262606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdOHEQth
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AC9F1F000DB;
-	Wed, 23 Dec 2026 14:26:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036004;
-	bh=nPwUcvgMekhOseCuyq5v+PMieATi/2faoWVSzinsfkE=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=RdOHEQthAcksEVf97FvtEFyJEgSz+Tbq06QiHDJzhL/syZhpQqgk/tCVevjpMsskD
-	 c38MqW8OvqNY3PaPac8zN3k1Wlk1nZB9lQMgsoUsYL2iBeblf5LGpOkEi9MRhaQw2i
-	 7Gr2iKQDoOe6DMfmki0xaWAIobEZEN83ay+EAGJSnvcCcneB3THuT413xnCUp2aKr3
-	 Ay/csl3P6RjnwqE8i6TNnyTdIKOXIvLkUFnif4jF419Yon8HcER5+cTt6jqwiTUJMI
-	 qHso8QiLNgT8koUJW9MwgF8740tsqGWikeAbyeufOMg2Gdl0MkKOzZtB1SwaaA2wMh
-	 EGMspbSph6tSQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 80C2FF40066;
-	Wed, 23 Dec 2026 09:26:43 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 23 Dec 2026 09:26:43 -0500
-X-ME-Sender: <xms:I9ora_MBR_I29id5GFoDJzfBp2Rws4FZSxDErLBTiw9lEKjn0its_A>
-    <xme:I9ora0z6jlWh2vJDSMjF6dSDcj0x_7ENoldDtcC1W12avR0933xc1kB4vu8EF8FIw
-    Vp7zwcQf9nodjBpGKtdf_x0AfocDSN1mqyLIP1YwYPeZUBsNodXjJU>
-X-ME-Proxy-Cause: dmFkZTFjZAV4To2hqO6Y47ik8O0MqLX6B6mVN76ApBLwBygQ60NfFxqAd0RUaTtWk/jtLj
-    6XJSKUKSIiLEvaZ/RIBbTOlXlHEYtTyy2+HVFbyR7iCcuRO4CNSyjju/kvRyH+4sSXcNPl
-    zaBXiiloidu3yrT3SocSluqCxoNmkjJ7x0jewRRL+aU7RsDrkgk1aaTSK2voc1Twf7OHGv
-    +LmEZrnOcS7th+C7xPr4F0UvFEbTTEyYfrizP/Yp9/9yxAyKs8JdwQKMwPPL5AzPshmltP
-    Gv/+rQ4IiFR3o0+fXOpWUl20N/JqUPx4kmY+08X3HN1V1V9xvNDg/8wkI/lO/Oi+YH1jeh
-    cZWcb2sijg9GwuBq071L6/TQd6O66s+VTGInMiYBh7H14F7waGrPOQl2t/ebRQAejplDVQ
-    sXinxlY+QGh0R1I6PbVo9bdvrCJX9ntV+1AEHqqY5kllv5qHZaDk/+wdNBIbl8OR+PcHS8
-    6NGbNEo5ZMqlGb8Zf65wj3hMhy6gleKkvuAbxaq86u9y+LS3QEOP0IidN0cCQzkohTCtHI
-    gm7Q/FTMnO/h8GZVlXYsjiqpS20QtctLFRoNwp3Pkvy9AMBtHKHy4ASqtV+shBWfp3MKnc
-    YEeUBn2e9rAWUbAWx3//4dKR7VDgasj6eH/PWXIyb5vFQDRqCBrkSBTIoNIA
-X-ME-Proxy: <xmx:I9ora-HDLX2cFOxxiHkUOc_H8DxRVL04ThTTgGsRIfnnRsGjkIGUiw>
-    <xmx:I9ora0NktpgWSdDVNvrzE0gukOc9ZaF0R83qGXGBGkcLRAnO4egqiA>
-    <xmx:I9orawsrzZ6cWbZQURiXe1bEbh0ZhWuqvlYgdsjMiEOWo7vLfc5ylA>
-    <xmx:I9ora5WELgYU8XADSoYxoEPJQM6kk1D3FfgUSzOoZqfON-MLU04Cmw>
-    <xmx:I9ora3Q4XOXI2R999umWBqA9XFJO8XzCPyE3574tt4RPJc3vy8GEwm_w>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 5611B780070; Wed, 23 Dec 2026 09:26:43 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A/LOxk3k
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f596345d15so10664605ad.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 06:40:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798036834; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q04i4UlQRJ+15H7tk6JbU7QkpwGsS/hWeQOwqYk6nmESrQ0TbPurnjktLn6F4HKUTe
+         fXUUt63cxO6Ft8Db4kZQF331Aj5LotAoh7QDfB7B7MlVq7RqH1c168nC2c0SgVab0Nqg
+         Id8VwVQJKeL/fYF4TLzQzHhfu7L57AZsiWh1+tHoJRAkZAMxQybUSd9T6vQ8yBVrvT09
+         DT7uD3pmIFVFEqO7BMG69tR/FIj3ka6399wSfFntjVw8UErxlsFkcVO/mt1QEWKWxC0S
+         2wt3ZCLuCHmdtu1/NuLsWDHNIMUBp4JJl7htEueWnAFID5/zRahDE9inS4zXVRxVUXIP
+         Roqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
+        fh=9Url8wRvvKS5ekRRcQzMENiL5U74jCSzQaLlf+3JUSE=;
+        b=e5CNqIPgSnu3OSTB0Pio2ROgkWd646FmrJM/mkrrOuRGw9yrBxYA/7/LHwBMLP+Ge9
+         ucEhzM4zqWlQDENFnMzUOCHt/r98rrI1VK/Acz8zjqBpU3EjSRqUMhngx3W9HTJq8q+i
+         y+oqdHyXn8a5CUve1Wmmnn6kijFrYWBf6Tbk5dVMssTaDLFQcKFVAzjFAKdWUwV5EPom
+         95319E4DUCz0VO+9qnoDTDHtsto7JU550+MpBtVeyM7GOXJ3o6MLfGV7nMgc8ZDHkXp4
+         9rspsMxID07w/QVxieU/epAArsXkCTcb09dDrlfbeTtL37jJ/fj8kL0xIf6YYYXS/YBW
+         3B4A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798036834; x=1798641634; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
+        b=A/LOxk3kqRudEcw9jqQHPTSVvpgYjSoWC7UBUWXYaT6zq+APbq5+nRIZ2ZYgyMT71S
+         YjYHZ1o/XyAaKoinpmOBAZv8KXWnS2/dGhrtqYbpzeRBngUeJvAnsiUQBRiS00tYwaJE
+         Adu2I1NxN2hR/qtGj6PDP3xMZguBGq62lBPvAknHWO1uFNnYbw+fkcqgDwp+RYuo33pA
+         aRLRwhDgCG4cn7ta+jMJBfCwk8AYbGMOZFtFnajQMQAyOjZ8o7kObTy+qZI3pWbiNO0g
+         vDJsQfrf73GeG/UcGzk/Ghl4neWCqwjHSJ9hXkUoagiIE1uNVZfLUlPuPjg3HV0AWUYC
+         JG+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798036834; x=1798641634;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Ngk4ggXIS1WTb2+6YoG+y8QGsmEvFJ6W9RcyizIIJi8=;
+        b=m9IzLrLcuaYyLXB3X4ewe0ZCRcd1FaqwPo2qenPyZ2a56KHcThnzu6DdZXiIfE6Xsg
+         7LxhlzTYYSegEIViN/C24fbkAhRretqtTjlWzsLmOZbTv8sOskTnGiJlUg8z6YSkWN/o
+         A1sVF8k7rAnxE+EJ7H3PA4Y1VnfW/sb1P1pcellHEv3Ty0U+LSZoSdOp7M34SEoZEvTh
+         93ps4qrkgdseEAuy4taW5wCbjSVC9r0e+yMpaikMHDmWzD0+zHlMPV/2/LORa5eWW3SO
+         mzBDhMSBiIXS4Vn0l4tJBheAYxZQ43hiNMk95GTTEnLz2QVSNNtQOHtl0224AsFRUuLU
+         iKKQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6UTJvjbBZ/a8PiHh7OFCsfYLh8TyzoQU+SO2rBr/f+FWskaoLLyrWaHwCNx5R2xacAZkOnGgqeQoquRci@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9OSHt00SULQGIH8FLgWQFGAW7EkV0+E7o88D/DmwvUOCtCz9T
+	oc806/6evy7dEvKnr5ZvO4aQKtpOU6Mx8P5TfZPFBuQt3+YRDTUKUYJNbkBT62TdLt8QuSGB0BX
+	GLGSAQecAuXFrXmpx4Mk9eDORXG8i6Ng=
+X-Gm-Gg: AZFdTZcH8R8oHsbj/aatIxl9sBc/2FKUI4Aw8bApJpGppsff9TfLu/Y2JhCNISXfx3E
+	cybleFBFjvPpaOKUBfscTf96ub0NRBNf6G8VhxSfK7uTwc/qzm7ztutCznY+wijNsCLqsCat1G4
+	SdZ7jXGXPDmLdiYbjJwS5/htjmn6HG3XLwglA8Nt3z+oBc2xX9BjwetJPt5DIXf2hEioEa5e4i+
+	I+kWut9oRo2aXon1EI19gVynfduA318ratc6RfjnA+4t6lcO3c6gb1/XIXXLP5LWo5YtbRXi9B5
+	KpNYLoz3C80eLDSc/Osh6aHjRWqoeJoKE/9YGNaHxmw48pbwkoUHuq1zL1JeT7Q2QrnUW32v1M+
+	hCsAKZzH9bJiJF8sOZjepPyHakKPZBZIKbf9j10ZGkVuFjQGRj/IZBQ2ESr1w/ZOMHbNEN/qyto
+	l2d7bhuLBS93g+tg4QU3jrJFqzY6iLjNP9bB3hlYk=
+X-Received: by 2002:a17:902:db04:b0:2f7:2ec8:a778 with SMTP id
+ d9443c01a7336-2f7722e78cemr52383285ad.17.1798036833590; Wed, 23 Dec 2026
+ 06:40:33 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,77 +104,42 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AtPiKpnLDvzk
-Date: Wed, 23 Dec 2026 09:26:23 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>,
- "Christoph Hellwig" <hch@infradead.org>
-Cc: linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
- "Andreas Gruenbacher" <agruenba@redhat.com>,
- "J. Bruce Fields" <bfields@fieldses.org>, "Christoph Hellwig" <hch@lst.de>,
- "Mike Snitzer" <snitzer@kernel.org>
-Message-Id: <0f7d4e48-6c6b-4c71-9436-09410421d935@app.fastmail.com>
-In-Reply-To: <20261223-acl-reply-hch-1@snowrabbit.org>
-References: <20261221112732.23296-1-zakinko@snowrabbit.org>
- <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
- <ayk0JP-aCenlzl6h@infradead.org> <20261223-acl-reply-hch-1@snowrabbit.org>
-Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261222145312.54636-1-soovwv@gmail.com> <f86abe388df8b1c260e6c9b21f120416bd1735e0.camel@amutable.com>
+In-Reply-To: <f86abe388df8b1c260e6c9b21f120416bd1735e0.camel@amutable.com>
+From: soovwv <soovwv@gmail.com>
+Date: Wed, 23 Dec 2026 23:40:20 +0900
+X-Gm-Features: Aa3M54pO8RBbdXj_1q76hrl398bTVmbCYeQ0Fxx1kdoJHdqCdVLZzmR7nznY-f8
+Message-ID: <CAHt6fQNAdLg1vewGw5oZ3n1EpS6ZYKN_L5=bFnZ_-J=hdDKxZQ@mail.gmail.com>
+Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
+To: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Christian Brauner <brauner@kernel.org>, Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Alex,
 
+Thank you for looking at the patch and for explaining the problem with
+it. You are right about the capabilities: the owner of a user namespace
+has them there, and that is how it is meant to work.
 
-On Wed, Dec 23, 2026, at 5:28 AM, Showta Ishizaki wrote:
-> Hi Christoph, Chuck,
->
-> Thank you both for explaining this.
->
-> I did mention ZFS in the cover letter, and the inode operations in v2
-> would have been open to any filesystem. I understand now that this is
-> not acceptable, and I am dropping them. I am not proposing NFSv4 ACLs
-> for the VFS or for local filesystems.
->
-> I would still like to ask about the re-export alone. Christoph, you
-> recommend a userspace server for it, because translating to the VFS
-> semantics and back does not work out. For the ACL I tried to avoid that
-> translation. I have reworked the series so that nfsd hands the ACL to
-> the NFSv4 client directly, without going through the VFS or a POSIX ACL,
-> and the server underneath decides what it means. All of the code is in
-> the client, nfsd and nfs_common, and it has no interface for other
-> filesystems.
->
-> Chuck, in March you wrote that you recognize the need to avoid ACE
-> mapping when NFSv4 is re-exported, and that you would accept a clean
-> implementation of that. Is that still something you would look at, given
-> what Christoph says here? If so, I will post the reworked series. If
-> not, I will leave it there.
+> Imagine somebody privileged but sitting in non-initial pid namespace and
+> holding nsfd fd. With your change it is now blocked.
 
-IMHO, the community's need here is handling the ACL re-export case.
-Re-exporting NFS is something lots of hyperscalers already do, and
-they carry out-of-tree patches to implement some of this. It would be
-better to have a well-maintained implementation built in to the
-kernel instead of the current menagerie of floaters.
+I see your concern, and I should have mentioned it in the changelog. As
+far as I can tell, an nsfs fd would still work, because it does not go
+through validate_nsset(). But a privileged caller holding a pidfd for a
+target that is not visible in its pid namespace would be blocked, as you
+say. I do not know of a program that relies on that, but I have not
+surveyed userspace.
 
-The common approach to security labels like ACLs is to provide VFS
-APIs that enable filesystems to publish support for them, and NFSD
-would then consume those APIs. So my hope is we can see a way to
-navigate the minefield of protocol standards to get the Linux VFS to
-support NFSv4 ACLs.
+May I ask one thing, to understand the design better? ee8323fdc827 and
+0a5864ad213c return -EREMOTE to such a caller for the namespace ioctls
+and pidfd_getfd(). The pidfd_getfd() submission left setns() alone
+because it requires CAP_SYS_ADMIN over the namespaces being joined. Are
+the existing checks considered enough for setns(), or should the same
+rule apply there in some form? I would be glad to hear any views on
+this.
 
-The next step might be to understand the specific concerns and issues
-around introducing NFSv4 ACL APIs to the VFS before proposing a
-particular approach.
-
-PS: Supporting Windows ACLs should be a separate discussion. I do
-not deny there is interest in that, but adding that larger scope
-to the NFSv4 API question will not serve either cause well.
-
-
--- 
-Chuck Lever
+Best regards,
+GeunSoo Son
