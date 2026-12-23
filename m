@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984681;
-	b=vy2inTxXdZJcWIEmQD71piVJwg+sllPlOr5Fjus8qgpGZTbNlwTpb6bWq+WQnA813th6
-	 mIi9r5rBKOFlk5N2UhRTAH3KaGqJjtKlfJ6Igv4G1u7jAogtSPaJCZisECBgRItDK+9Pe
-	 G+M15/QYw4zpqJhkae7iRV5ELYZS42aqKv2RvLc69spljD6L/ylyX+Ov7FQ4ethyG77u3
-	 ob/3WFWRJsNGLXfemfrQ3hTH0gZmnQHjgSr2bah00oFBbiFWW/SsqxF7HwA0Cx+N2wNF7
-	 0GP2pM3QW7xRiVeVo8z572zgZ1+C5mDZgypEDIu+gzFFGTrKpoSf3SwqLB3skDhJ80Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sGDdeql11lLsnh1Shzrt6iJRdGeNfOnWsgxUbeuM12c=;
-	b=Y3n08WmYmXp5LpEpQQkT8vjqJO8XiAQvxYmDUJg3Pdxqhd4qDoiGGftDlFNJfQsJzP1i
-	 RFCPmE2GXJ+uEN8vowe3qVrSSU0FIITD3Jq0ZPDppTtdm2umHp3PiSXTreixXvDoKdDqa
-	 rFSWrLAx5qXnPt8TYlIPMf9varYNGvYFDqtA5HzwoKUtVfc6CdBoDOjmBJjS4RzhBuKiP
-	 B0a4JGJwGJZgrsQao9MpZYXcK3xs8rlc7Psd9fFEiecRP5zk6tUdv4k0kstlnOajIBnPx
-	 lK4X8qUchBpD7ste9ekHxBoFS18GwTc0gfaRXzpF/GTMmkQ3A78bvQVC8gdRE0Tzg9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUBYS5M2;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797984995;
+	b=hz+CdbdIm5OxqIVEjMji9/UW++x5HA+LNGdmXAROFt9LwaxDqVsWutQT/5W/obVNxqKa
+	 AFrdpo/UhR7zHnisnVMCVa9twJXCE76qihkowohc2Yjj/4I1f5FAdG+hrW7orxwhfwWwK
+	 DHoU6+C/CxF2aVEP3L6lem1ur3tZZGI6rXwaJItGY7t0jThf1EBvBXNQt6dnavKgFte+Y
+	 JVE8G7hye0zdDIwA2IoUAN8rytEockhWDCOJmXrC/hTDWoSuCGwFBhveIXNhbFaICWTuh
+	 1aq+N23zXvx4+fSJrrmsb78PTrUMNq75MMmxMQU/I2BwS9prQ62cAW3mt2e8Yr1EQ7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984995;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=Us/V7vOqz+7cGUImr9/Gf7Um6K9Q8iCbm/8c/rSntbU=;
+	b=pTqewRivBB01xSRd6GNO91jSJXkkIhLwKfp1CO95DLmijER/Lixr3lWZu1HWCi6PgWFn
+	 1K/Z9TC8bYFpYB0B+1ZMLPu1Lq8nHyig+Tmi4BufzXEoc7IN0zA9EButCh4XnLn3oclw4
+	 WAzQg/bt/9Bo+0/KIlSUac9FsrwJrr/L0C3CC7Sk+G1X8zgZni3v1+ZbneFHlReTF6vQY
+	 qwyYKQYwR8VPsZp39m/RjrsZed3coF5f9JPQvouvsaTIHCfhv2LK+yWvO0F/DFlzOGRFM
+	 WyCEH4GTvVy9ynSfrr0EbxhUniskg6gGRAUwFsFRO1ksStwKFkQ3loU8L+x7ZuLZjbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=biBhiEX0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+Received: from sender6-pp-g120.zoho.com (sender6-pp-g120.zoho.com [165.173.180.120])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFE7606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 00:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCFE7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E23A606A31A;
+	Wed, 23 Dec 2026 00:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E23A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUBYS5M2
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38acbc73b74so1612385eec.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 16:11:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797984680; x=1798589480; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sGDdeql11lLsnh1Shzrt6iJRdGeNfOnWsgxUbeuM12c=;
-        b=mUBYS5M2di3phcYqQU3ngiS1T05gRybIHLcKcMEt1ZVwl5BGN/bDIhQd09QoLQnMXI
-         VWsxNgXNwguGjHgmoy4bGA7pjzE7K4BxH9q+5EmwDG95V50hWuplcTrv0/tLzI5N0MdC
-         WCHTFH8NuUjVwNELi5xiy23H7ScYxFt2ZCAS8D0V/Mtm7168TOBcKczYypxJ1STBbsgs
-         3zlUrmGAmYvlrsM6wTDKEPIq8451UQaYnbjZ+AInvDqnJf/LfQ+094Q2a01l3cJi3OSa
-         V8z5Of5G8UoEvprimgmIKYFhsWtdG/Y6xHMcCIlgh2powVRTVXv//HTFeiakXbN+tyyZ
-         sBpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797984680; x=1798589480;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sGDdeql11lLsnh1Shzrt6iJRdGeNfOnWsgxUbeuM12c=;
-        b=LUBputeEXG0uJUgUVeuUE84GvLyy7jIPmPFK4FWqFJR9GbOeyglv0CocMwLCXteaYQ
-         9RSgJUYC/xiFRJy8No4BqPXnDk8ofa8i7z4F/B6um6bzYgGar1LlvMHm8EsFu1H2+gIl
-         RoGdjCgZ7suhIurdX1DgAdOmcFXGAEKr1UJZ3Kz/5gYYh9iRMw12GR+z5D9t7LZzPuaH
-         D4Ga1MsA4GY8GWCnq9EadvNVdZ314cXuBDhUoxeTzbptOXmyHcfuxnqsPtGHsC4DJb9J
-         wVt3/QaFASr/DXSGKTd3jK8/X14mTOXKVIQ3fMCHedqiuRpOvEfiX5J/ZNoLbfr+I4e0
-         nIQw==
-X-Forwarded-Encrypted: i=1; AL+hErFoRE1C0pn6qt6CPsvQTc2NK7kZDDnW2JAU+pUaJ/5o6NXU3ypKPDdgFxZbQtekr3s53cX+pEsh8KVY+wZk@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfSNctjQXAy/aV91Ooab0sjW7g743UN3F3jZlG2L9tceqjjupB
-	fkIJvpSlYCVo5C69+dr3PJQqkht9N0caeKChj1Q+KSVSpRUbRzHHzbdM
-X-Gm-Gg: AZFdTZe1Kc1d/jcMPaVP/9HAxG/P82d4WHihpA+sBYaYHgsPXbGeC4s/QTGRlskLKnQ
-	ay+iVeCMptpCBbhFuwjdK2Mvi/MXT9RI0ddMcbD5Z/OC5ay1tny7BJG93ZP3c4n47wFjv60HGHZ
-	EsApdMbzApwPqPSSeANKuyMsRvWm/6RNnify6DHNUVYd1ZFM3J3kMECTvB8Unbb43w08Xy1SpTW
-	ZWGQrFw0zhiYiMv13BUsb8nASVU+5GSofvwbCpY/HN6SJLSXnispdWA5Dgyl/Is5BEDA+H9frw1
-	+0t4qNnfT2UEo+R391akLoh4uTCr+me69wQtkyh5/9kD02OD3mdILFu/uX4hFSTAS+4Tztizl8A
-	w2igLxdbmT2oq3xaeBaRR51umUwRLzt/yqRqM9AMThyKsL2XKZrhLoAtT2J5O80oj6Kfi/3Ep3c
-	P8e5S8ZYnEe5X4FqinH2vzMX2dLjnbtNowb7w9zCFezMCYau32HcXeLkRxVuTr+HhEOgTEiBCeE
-	t/kpVI0kltlzkPAu3S/Iqhmytr6AY3SMUiiXB43uUGRdKo3Z6KG9Wrp1tDejX8cz3zJwYcfhS2N
-	rsoh3A8yhg1kyImnGR3rU14/hqERjC9D296HdToxfeJWcBvFDW9FlK0v0cETlI77nYmtZvriImA
-	=
-X-Received: by 2002:a05:7300:5b83:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38b278ae184mr5492050eec.4.1797984679502;
-        Tue, 22 Dec 2026 16:11:19 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm36928930eec.20.2026.12.22.16.11.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:11:19 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Jan Harkes <jaharkes@cs.cmu.edu>,
-	coda@cs.cmu.edu,
-	Christian Brauner <brauner@kernel.org>
-Cc: codalist@coda.cs.cmu.edu,
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=biBhiEX0
+ARC-Seal: i=1; a=rsa-sha256; t=1797984990; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Dqd4ugFKx7Ayv+uE6KZs95b681uevkdWhnkna25vNxvb7S5DqcVzI4MSMHL3w3mYLFPtVbpjBpBSXqh0bfqJcUqIHoEudTP4qMXflt0oPa7PEdNeerDbket94pO7CdBXas/QAHHsP2rudrP+eTr9nOaxWwCLoNvWznVDga0dU2Q=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797984990; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Us/V7vOqz+7cGUImr9/Gf7Um6K9Q8iCbm/8c/rSntbU=; 
+	b=hDDSgHPKFZ1Hp0GNgb7fCOxnUWxDVbzHaipOmSRic8NbgxhsIibq002nq0RgPDEyhnwS/TzmESyuy5QNfbWquQxvT/DKK/hyckIFMuE64JCXVdArmrccH+a8xKnT9hAjq8MNW/alA7XDB+8Gl8SAzx6jOb0dj29s1YgIwmNlzL0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=biBhiEX0ioZ7GTPvAzAhyY+xRzpZnHFLsuolaSFz+09IWpTEZOFdw69LiyuOYgBq0/CeMfh4Xe09bI8dAiQwLgihZALkzla1NG/4racrKtaxwBp+xlpCuFvQXZIHaU6MUESx75fWKP3uQKWyaqQiPodvwDEfOTC24wP/w8XPyrI=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=Us/V7vOqz+7cGUImr9/Gf7Um6K9Q8iCbm/8c/rSntbU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797984989434430.4678518322469;
+	Tue, 22 Dec 2026 16:16:29 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: linux-kselftest@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH] coda: copy upcall reply before unlinking request in coda_psdev_write()
-Date: Wed, 23 Dec 2026 08:11:15 +0800
-Message-ID: <20261223001115.1210702-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
+	linux-kernel@vger.kernel.org,
+	Brian Mak <brian@bmak.me>
+Subject: [PATCH] selftests/coredump: Use small stacks for the threads that crash
+Date: Tue, 22 Dec 2026 16:16:03 -0800
+Message-ID: <20261223001603.730761-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,191 +68,88 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-coda_psdev_write() unlinks the matching request from vcp->vc_processing
-under vc_mutex, drops vc_mutex, and only then copies the reply from user
-space and sets CODA_REQ_WRITE.  Because copy_from_user() can sleep or
-fault indefinitely, a signal delivered to the waiting process in
-coda_waitfor_upcall() can observe the request with neither
-CODA_REQ_WRITE nor CODA_REQ_ABORT set and unlink it a second time.
-coda_upcall() then frees req, and its venus_*() caller frees the buffer
-req->uc_data points to.  When the writer resumes, it writes into the
-freed request and reply buffer.
+crashing_child() and crashing_child_thread() start 128 threads with the
+default stack size, usually 8 MB. A socket gets the holes of the stacks as
+zeros, so each coredump has more than 1 GB.
 
-Observed on v7.4-rc5+ (d14d00a5fea1) with CONFIG_DEBUG_LIST and KASAN
-when interrupting a lookup while the reply write was paused on a page
-fault:
+This makes the tests slow, and socket_coredump_signal_sigsegv and
+socket_coredump_thread fail with ENOSPC if the machine has 2 GB of memory,
+because they write the coredump to tmpfs.
 
-  list_del corruption, ff110001094c7000->next is LIST_POISON1 (dead000000000100)
-  WARNING: lib/list_debug.c:56 at __list_del_entry_valid_or_report+0x117/0x210
-  Call Trace:
-   coda_upcall+0xbce/0x1870
-   venus_lookup+0x277/0x4b0
-   coda_lookup+0x1aa/0x3f0
+Use stacks of 256 KB. In a VM with KASAN, coredump_socket_test takes 1 s
+instead of 12 s, and coredump_socket_protocol_test 5 s instead of 42 s.
 
-  BUG: KASAN: slab-use-after-free in coda_psdev_write+0x7cb/0x880
-  Write of size 2 at addr ff110001094c701c by task venus_stub/408
-  Call Trace:
-   coda_psdev_write+0x7cb/0x880
-   vfs_write+0x2a0/0x11d0
-   ksys_write+0x12a/0x250
-
-Look up the request under vc_mutex first to bound nbytes by
-req->uc_outSize without unlinking it, copy the reply into a kernel
-buffer with vmemdup_user() outside vc_mutex (matching the downcall path),
-and then re-acquire vc_mutex to re-find, unlink, populate, and wake the
-request atomically.  If the waiter already gave up and removed the
-request while the copy was in flight, free the temporary buffer and
-return -ESRCH.
-
-On CODA_OPEN_BY_FD, a failed fget() used to return -EBADF after setting
-CODA_REQ_WRITE but without waking the waiter.  Now that this runs under
-vc_mutex, record EBADF in outp->oh.result, wake the waiter and drop
-vc_mutex before returning -EBADF.
-
-Compile-tested on v7.4-rc5+ (d14d00a5fea1) with KASAN and W=1 -Werror;
-the fix itself was not runtime-tested.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
+Signed-off-by: Brian Mak <brian@bmak.me>
 ---
- fs/coda/psdev.c | 81 ++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 57 insertions(+), 24 deletions(-)
+ .../coredump/coredump_test_helpers.c          | 23 ++++++++++++++-----
+ .../coredump/coredump_test_helpers.h          |  1 +
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/fs/coda/psdev.c b/fs/coda/psdev.c
-index 3c3148588..7852cb914 100644
---- a/fs/coda/psdev.c
-+++ b/fs/coda/psdev.c
-@@ -88,14 +88,25 @@ static long coda_psdev_ioctl(struct file * filp, unsigned int cmd, unsigned long
-  *	Receive a message written by Venus to the psdev
-  */
-  
--static ssize_t coda_psdev_write(struct file *file, const char __user *buf, 
-+static struct upc_req *coda_find_processing_req(struct venus_comm *vcp,
-+						u_int32_t unique)
-+{
-+	struct upc_req *req;
-+
-+	list_for_each_entry(req, &vcp->vc_processing, uc_chain) {
-+		if (req->uc_unique == unique)
-+			return req;
-+	}
-+	return NULL;
-+}
-+
-+static ssize_t coda_psdev_write(struct file *file, const char __user *buf,
- 				size_t nbytes, loff_t *off)
- {
--        struct venus_comm *vcp = (struct venus_comm *) file->private_data;
--        struct upc_req *req = NULL;
--        struct upc_req *tmp;
--	struct list_head *lh;
-+	struct venus_comm *vcp = (struct venus_comm *)file->private_data;
-+	struct upc_req *req;
- 	struct coda_in_hdr hdr;
-+	void *reply;
- 	ssize_t retval = 0, count = 0;
- 	int error;
- 
-@@ -143,39 +154,56 @@ static ssize_t coda_psdev_write(struct file *file, const char __user *buf,
- 		goto out;
- 	}
-         
--	/* Look for the message on the processing queue. */
-+	/*
-+	 * Look up the request first so the user copy is bounded by
-+	 * uc_outSize, without unlinking it yet: copying from user space may
-+	 * sleep or fault, and a request left on vc_processing without
-+	 * CODA_REQ_WRITE or CODA_REQ_ABORT is still owned by the waiter.
-+	 */
- 	mutex_lock(&vcp->vc_mutex);
--	list_for_each(lh, &vcp->vc_processing) {
--		tmp = list_entry(lh, struct upc_req , uc_chain);
--		if (tmp->uc_unique == hdr.unique) {
--			req = tmp;
--			list_del(&req->uc_chain);
--			break;
--		}
--	}
--	mutex_unlock(&vcp->vc_mutex);
--
-+	req = coda_find_processing_req(vcp, hdr.unique);
- 	if (!req) {
-+		mutex_unlock(&vcp->vc_mutex);
- 		pr_warn("%s: msg (%d, %d) not found\n",
- 			__func__, hdr.opcode, hdr.unique);
- 		retval = -ESRCH;
- 		goto out;
- 	}
--
--        /* move data into response buffer. */
- 	if (req->uc_outSize < nbytes) {
- 		pr_warn("%s: too much cnt: %d, cnt: %ld, opc: %d, uniq: %d.\n",
- 			__func__, req->uc_outSize, (long)nbytes,
- 			hdr.opcode, hdr.unique);
- 		nbytes = req->uc_outSize; /* don't have more space! */
- 	}
--        if (copy_from_user(req->uc_data, buf, nbytes)) {
-+	mutex_unlock(&vcp->vc_mutex);
-+
-+	reply = vmemdup_user(buf, nbytes);
-+
-+	mutex_lock(&vcp->vc_mutex);
-+	req = coda_find_processing_req(vcp, hdr.unique);
-+	if (!req) {
-+		mutex_unlock(&vcp->vc_mutex);
-+		if (!IS_ERR(reply))
-+			kvfree(reply);
-+		pr_warn("%s: msg (%d, %d) not found\n",
-+			__func__, hdr.opcode, hdr.unique);
-+		retval = -ESRCH;
-+		goto out;
-+	}
-+	list_del(&req->uc_chain);
-+
-+	if (IS_ERR(reply)) {
- 		req->uc_flags |= CODA_REQ_ABORT;
- 		wake_up(&req->uc_sleep);
--		retval = -EFAULT;
-+		mutex_unlock(&vcp->vc_mutex);
-+		retval = PTR_ERR(reply);
- 		goto out;
- 	}
- 
-+	if (req->uc_outSize < nbytes)
-+		nbytes = req->uc_outSize;
-+	memcpy(req->uc_data, reply, nbytes);
-+
- 	/* adjust outsize. is this useful ?? */
- 	req->uc_outSize = nbytes;
- 	req->uc_flags |= CODA_REQ_WRITE;
-@@ -187,14 +215,19 @@ static ssize_t coda_psdev_write(struct file *file, const char __user *buf,
- 			(struct coda_open_by_fd_out *)req->uc_data;
- 		if (!outp->oh.result) {
- 			outp->fh = fget(outp->fd);
--			if (!outp->fh)
--				return -EBADF;
-+			if (!outp->fh) {
-+				outp->oh.result = EBADF;
-+				retval = -EBADF;
-+				count = 0;
-+			}
- 		}
- 	}
- 
--        wake_up(&req->uc_sleep);
-+	wake_up(&req->uc_sleep);
-+	mutex_unlock(&vcp->vc_mutex);
-+	kvfree(reply);
- out:
--        return(count ? count : retval);  
-+	return count ? count : retval;
+diff --git a/tools/testing/selftests/coredump/coredump_test_helpers.c b/tools/testing/selftests/coredump/coredump_test_helpers.c
+index 85bf5cdf4c4a..ad26d658e8fa 100644
+--- a/tools/testing/selftests/coredump/coredump_test_helpers.c
++++ b/tools/testing/selftests/coredump/coredump_test_helpers.c
+@@ -54,16 +54,29 @@ void *do_nothing(void *arg)
+ 	return NULL;
  }
  
- /*
+-void crashing_child(void)
++static void spawn_threads(void)
+ {
++	pthread_attr_t attr;
+ 	pthread_t thread;
+ 	int i;
+ 
++	/*
++	 * The default stack size of 8 MB is quite large when spawning a ton of
++	 * threads. Use a smaller value.
++	 */
++	pthread_attr_init(&attr);
++	pthread_attr_setstacksize(&attr, THREAD_STACK_SIZE);
+ 	for (i = 0; i < NUM_THREAD_SPAWN; ++i)
+-		pthread_create(&thread, NULL, do_nothing, NULL);
++		pthread_create(&thread, &attr, do_nothing, NULL);
++	pthread_attr_destroy(&attr);
++}
++
++void crashing_child(void)
++{
++	spawn_threads();
+ 
+ 	/* crash on purpose */
+-	i = *(volatile int *)NULL;
++	(void)*(volatile int *)NULL;
+ }
+ 
+ void crashing_child_sparse(size_t size)
+@@ -1273,10 +1286,8 @@ static void *crashing_thread(void *arg)
+ void crashing_child_thread(void)
+ {
+ 	pthread_t thread;
+-	int i;
+ 
+-	for (i = 0; i < NUM_THREAD_SPAWN; ++i)
+-		pthread_create(&thread, NULL, do_nothing, NULL);
++	spawn_threads();
+ 
+ 	/* crash from a non-leader thread */
+ 	pthread_create(&thread, NULL, crashing_thread, NULL);
+diff --git a/tools/testing/selftests/coredump/coredump_test_helpers.h b/tools/testing/selftests/coredump/coredump_test_helpers.h
+index e7f0998347ca..c8612829c242 100644
+--- a/tools/testing/selftests/coredump/coredump_test_helpers.h
++++ b/tools/testing/selftests/coredump/coredump_test_helpers.h
+@@ -15,6 +15,7 @@
+ #endif
+ 
+ #define NUM_THREAD_SPAWN 128
++#define THREAD_STACK_SIZE (256 * 1024)
+ 
+ /* Size of the mostly unpopulated mapping the sparse coredump test maps. */
+ #define SPARSE_MAPPING_SIZE (256 * 1024 * 1024)
 
-base-commit: 01501348095533e86c662735e2b45e32950f77a6
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.49.0
+2.56.1
 
