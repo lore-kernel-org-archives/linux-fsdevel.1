@@ -1,76 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042753;
-	b=ZSiLic7JXnlbwRA6Klel+xt7dllIIE0zI5r1sb4BCDMMT9QP9/yRAG/Ms8Ly9/SYDCNJ
-	 P+0XZSmZgoqrizODkvnXgOmA/qf0gIsNYuTWguulHJG1zx8Wv/Rvq10F7mBgMyapAvwNX
-	 PRxtMiJDylxsMQoGy5S/2O0njSOeaBp0U0DW45th+hmL7hJvn+g/xaqScjeZoMNfLHC88
-	 9H6pA/o+u/18QtvOtxUxtn3Nd97x5qOK8S71NYl0BTu93l8ESS5+RmhDzAx831IHhG3nG
-	 qoyqTRG1dkj64H1bvpSE1Q6g7ZyXtOCYGrIp62DubC3J+0tbnptML1pPqkGxb5hZwTA==
+	t=1798042797;
+	b=fOkPP1aY+/VaJHEodR7kd/ZlTg8fDsiInWyF/3AeTm84OvCUmrLBwQiE9Z//jmxjUcd8
+	 oiX2m5ZRDVMqeYwX1iVhQwKG0aklfA3s4UDK8pH8bOccL00Uff7iED2twGbNslN8Mx8ff
+	 Ck2TSi8rd7zOatuUPC62Q6tcNhb7enz+LNK+E/8vthFbYlAjhJihli+tbJe5FlKs1ioep
+	 zc13kiIIwJM+nWle4/B3OHqNLkXc4zeL0xDIQWQQLjkCywlXHkd783nIkQzU7M/yMf+ma
+	 QL2Zq0MWDQ9LuWqytU/Ttyjfokq01wLI6+KgAjnVD3hBkU81mp81yoEhFU+tZsZyqpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042753;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 To:CC:Message-ID:From:Date:Subject:MIME-Version:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=TV4ffMZka2XXpfJ+AzC4o8ftEHB+cnPQJTmXInVdgME=;
-	b=nOvb/3SQHKbMEMmZArJNVxCT9mJzoSbDslByKvdlfsmKe4UVBgOjCfHUDIkhvO+qrVLy
-	 5DpKrmRz0fC1zQTx+NCBc4FuB5po0RHDCaw2U92bE5uos9Q89jOkpn5c8WMlyRXpukvsm
-	 oSXdva5u3LneVy+AKwxg75RWucVwH1Hpx0d/Z8M3eO6c0YeXxxNOfWwxBxN+CdiigHGwS
-	 d5cPnQ9ONQyECH+mqeg4THhr1x03/OH6o84D1NWdPne9wpWY6wscWxYta+oVYzP1NuYlL
-	 5Qb0/p86TPN6zqn9DLB/IcnIGBNRbWNzEJMp/HkubQ/RhXSVt4pYYhuW2seKwOHrRIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042797;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ygbM6FgIBmVJBv+jTDTx7I3SgJAU1Nz6sy1jHqRmZOc=;
+	b=BMoY5h6lVXbrIsHknUxgY3Xy+tuA0mzPpOtAldvX1SDbHAJLaj0VYin8P1vIB2AmRJIc
+	 XchD206ZVUuggQTfHPFe1Z4r6Bc5e7+ymaeLTRz63WZKbSKiUx3S84z5mD1+w6BQE9YuA
+	 8CADkHEfsciJdAnpoCFTr4+wQQvrG75Onl2GiyH44u8tSoQ8etPjp8AJUU2JEhObNuqh9
+	 cSo4I4Udh6Tqlw9j4I853hzZN63pJudRyHzhcnEOzvCdDYBIvK0Jud/3ZsuYymZMFPQ5X
+	 SjStnRtXRzpbHhGKOvd4BxXcEHGo7kcPpenO2n3Sh9Yz2cJZM+L6lpMryw9xb2END0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p5aQWEGF;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=kOIszSZJ;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4ED8606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 16:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4ED8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB78606A686
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 16:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB78606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p5aQWEGF
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=kOIszSZJ
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-952e98a9400so212146585a.2
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 08:19:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798042752; x=1829578752;
-  h=to:cc:message-id:from:date:subject:mime-version;
-  bh=TV4ffMZka2XXpfJ+AzC4o8ftEHB+cnPQJTmXInVdgME=;
-  b=p5aQWEGFf9wj/7Ihp84zoQEF1fa0NBcwNP936v2lNpksPfcJlbB8/F2v
-   emjq3Y+szbX8NFWBaSdrBxnjK3CjEnFuxGD1GENN0ISbFUiMLR7AXQ4G5
-   jJvJcMc6j+xzerauj9ziDXbTJ+sbWHmJ9h9YTbLVgix9iVkZCKMiT08OM
-   hdyPk7ujxVcQwas0YiGWJgFbYgNWr/B/PV07goJ87reQNpqbJntZ9eZXQ
-   nteu9haaETHOR9LJBsfgRhvYrvzZ66tz/Wrnzd3Ri1kU5LKe2OJtKP8Gz
-   VriKBwowdfN0LFpO7A+NraXxT+7y+UhzatpHcGJZkSftuoDPWZ8EC1awZ
-   g==;
-X-CSE-ConnectionGUID: si+bJtAISamRQ1P9pIIxWw==
-X-CSE-MsgGUID: JAu0jj97S4ie+NdLMzJA1Q==
-X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
-   d="scan'208";a="37764268"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 16:19:12 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:6137]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
- id 23bb1dab-4450-4b4b-94f5-df5832950cdf; Wed, 23 Dec 2026 16:19:12 +0000 (UTC)
-X-Farcaster-Flow-ID: 23bb1dab-4450-4b4b-94f5-df5832950cdf
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 23 Dec 2026 16:19:11 +0000
-Received: from dev-dsk-drrubins-1a-51776c22.us-east-1.amazon.com
- (10.169.115.211) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Wed, 23 Dec 2026
- 16:19:11 +0000
-To: Miklos Szeredi <miklos@szeredi.hu>
-CC: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, "Bernd
- Schubert" <bernd@bsbernd.com>, Jimmy Zuber <jamz@amazon.com>
-Message-ID: <20261223161858.38661-1-drrubins@amazon.com>
-From: Daniel Rubinstein <drrubins@amazon.com>
-Date: Wed, 23 Dec 2026 16:18:58 +0000
-Subject: [RFC PATCH] fuse: take i_rwsem in buffered reads to exclude truncate
+        d=rowland.harvard.edu; s=google; t=1798042796; x=1798647596; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ygbM6FgIBmVJBv+jTDTx7I3SgJAU1Nz6sy1jHqRmZOc=;
+        b=kOIszSZJg9nGoB7fxHkpuBeNYrYUrR2a7JrUKyEzdrd/KvfbNwSDVrkWOMRBc23Dgp
+         LqNjdL5UyTuG+4s+tSsFP3DWO00CU4gomKQsgdhqVUF9inAFwW0jgkFa9PctWHzDlWJD
+         WAU6P2HlCpr16OmM1hQXlSy3hWM7O08hmDZMmcuGf66ttNBozv0xagaAQg4/Wq6SwNlg
+         TImt4OLXLvHqmsPyvE7baFFUJTs8MLQkE50sbUIzoC0SXTDTCXWS1e2UOE1SsQR0h0fB
+         ZonijyZzTpJEpMmApVHk+vmq7h9LEBzd8Xk1mSTaOwVd9zyUuS48cVyYglp5keakB+Lo
+         JZmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798042796; x=1798647596;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ygbM6FgIBmVJBv+jTDTx7I3SgJAU1Nz6sy1jHqRmZOc=;
+        b=2gudOk+5RHAN+mi2F12hDiYhv/oDiju3HXjTuyJFI2lUBITzW1yIn2b+y0Vjm421Bm
+         GJWycK+TzFRsgrJYaArUTydtoV7gQODnfcmzER90cf4MyltomuWyUtdg5OiK9NAAiGYU
+         khDvwr6MornBDoci8GkaS0Q5RIFkJtuWiYJkKvyFiBDoT3UCAG8lb9X1+fBcVb1OMlWU
+         PTNODyItXr3fafG53JD8dIEhOtgTRnE4nXeHYEdU637wd/OPP/itbk6ovXygn89aPtur
+         ORslTSjp3wWQzIeLr0e68NTnbnvc54HaHBCL43I+eMFfHahbXrq12H84g0t0A+zVVCm2
+         BWCw==
+X-Forwarded-Encrypted: i=1; AL+hErFFoZOxQLiAD0s7yA4DETY+lgefPC9m6tzp2k22ORQmvYKkiaToNF2VrU9nTaKevwtNIniiH87rQ40Vzbm5@vger.kernel.org
+X-Gm-Message-State: AB4q+uEW+cvThvpNm38qRSb3+mP593hVfEe5ggR8aXUt+FPv0SUbBb0O
+	t5lYwZ84ShDafIc3hsyqY9kg9/6v9gFXcftTwPcmoQsDeYQvicEuHsHJTrVH0KNjoQ==
+X-Gm-Gg: AZFdTZc7JOc2A1jv9YfL/RP8cE0MYMi+lplO6ZUvxC7qK7h76ullTIflq8aRLPK281x
+	d9deicVkzK8Bu8yvmMfF/WXxkY/tlv/iKELA2ZHFWzD850gTYbD0oqWCjA53vmG9gqj8FrXtOl+
+	J2v2ijlnmpbB/fw1msIzAcbpuMIrhzwaEWlPSSMn9Otc/18Nsrp8bpbRhFGyHfA0d1D8x1JeA8J
+	c/4B++S4INgxJmLXPdHdVh9dJqTbQ6x5UldJxE5M2G493xVR7odu5jdpeKo+sVUM4Gb+S1OMNIT
+	QxmT2lzTrGPxSYeVhGRP6dvCTYTlNWJ9MPVnpsaa+SmCa5yI+fTNjH2giuBFap+rx67z9UAdsaE
+	CUJK3dqJ945+pgxKHBLD2yWMcUFYgzguAei4Wx5ilg9ggtZzCc2gDPc33/xTaTm7pNGOPs2yN9Q
+	fhlFEmUzbJG1I2IY6yomxCXsJE0Vsy2pzvFCKzx4/9mEZA8rS53SH5JtaUmsqbit9c8zOAD0H3i
+	ETnfpDfWeLSJti9lq/HgzjBd6t5IB+oCt/v3kTiY1jHZPSQOhmEDtGoD6ABA7kMsH37g2dpGdiG
+	LU9Kj8ImCZSd3tJs0Jpl3+RlpWDyNuk4qQ1SCbWB4V/MGnSDJ+Zr2IiD1JMI0cJsykf/
+X-Received: by 2002:a05:620a:448f:b0:93e:e376:9b1d with SMTP id af79cd13be357-95628aace84mr1026845885a.9.1798042795968;
+        Wed, 23 Dec 2026 08:19:55 -0800 (PST)
+Received: from rowland.harvard.edu ([140.247.181.15])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm876091285a.38.2026.12.23.08.19.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:19:55 -0800 (PST)
+Date: Wed, 23 Dec 2026 11:19:53 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+	Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
+	syzbot@lists.linux.dev, syzbot@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] usb: gadget: f_mass_storage: use kern_path() and
+ file_open_root()
+Message-ID: <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
+References: <20261223150726.2436905-2-krystianmkaniewski@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -80,235 +102,130 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223150726.2436905-2-krystianmkaniewski@gmail.com>
 
-This change causes buffered reads to take i_rwsem, a per-inode lock that
-is held during a truncate.
+On Wed, Dec 23, 2026 at 04:07:24PM +0100, Krystian Kaniewski wrote:
+> When a user writes a file path to a configfs attribute such as
+> lun.0/file and the path resolves to the same configfs filesystem,
+> lockdep reports a recursive acquisition of the sb_writers lock on the
+> same superblock. Configfs attributes are regular files, so vfs_write()
+> acquires sb_writers through file_start_write() before invoking the store
+> handler. The path through configfs_write_iter(), fsg_store_file(),
+> fsg_lun_open(), filp_open(), and mnt_want_write() then tries to acquire
+> sb_writers again. Configfs and sysfs cannot be frozen, so this is a
+> lockdep violation rather than an actual hang.
+> 
+> The extra write access comes from the last-component lookup done by
+> filp_open(). For an O_RDWR open with an uncached final component, the
+> slow lookup calls mnt_want_write(). This recurses into sb_writers when
+> the backing file is on the same configfs superblock as the attribute
+> being written.
+> 
+> Resolve the whole path first with kern_path(). Then pass the resolved
+> path to file_open_root() with an empty name. The empty name opens the
+> resolved dentry without another last-component lookup, so the
+> mnt_want_write() path is not entered. Permission checks and the actual
+> file open still run.
+> 
+> Validate that the resolved inode is a regular file or block device
+> before opening it. Keep the existing check of the opened file and
+> release the resolved path after the open attempt.
+> 
+> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
+> Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
+> Link: https://lore.kernel.org/r/b2f6dc55-7c79-4d46-8c1a-e94c41cca331@rowland.harvard.edu
+> Tested-by: syzbot@syzkaller.appspotmail.com
+> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+> ---
 
-Today, buffered reads do not take i_rwsem, so a read can run while a
-truncate is in progress. If the truncate decreases the file size
-("truncate down"), the server may shorten the file before it answers the
-read, while the kernel is still waiting for the truncate's reply. The
-read can then return zeroes past the new end of the file.
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
 
-This happens because a read returns data up to i_size (the kernel's copy
-of the file size). A truncate() or ftruncate() call sends the server a
-FUSE_SETATTR request with the new size, and the kernel updates i_size
-only after the server replies to it. So if the read gets the reply to
-its FUSE_READ request and looks at i_size before the truncating thread
-has updated it, i_size is still the pre-truncate size, and the read is
-padded with zeroes up to that size. This can happen even if the server
-sends the FUSE_SETATTR reply first.
+By the way, do you know why the slow lookup path of filp_open() calls 
+mnt_want_write()?  It can't be specifically because of the O_RDWR 
+setting, since file_open_root() doesn't call mnt_want_write() even 
+though it gets the same O_RDWR flag.
 
-The zeroes come from the kernel. It copies the FUSE_READ reply into
-pages in the page cache. When the reply is short (fewer bytes than the
-read asked for), it fills the rest of those pages with zeroes.
+And if you don't know the answer, can you suggest someone else to ask?
 
-Normally a short reply also lowers i_size, because it shows that the
-file ends at an earlier offset. That does not happen here, because the
-truncating thread sets the FUSE_I_SIZE_UNSTABLE flag before it sends the
-FUSE_SETATTR, and clears it only after it has processed the reply. While
-the flag is set, a short reply does not lower i_size.
+Alan Stern
 
-This change fixes this race between a read and a truncate down. A
-truncate that increases the file size ("truncate up") does not have this
-problem.
-
-With this change, reads take i_rwsem as a shared lock, so they can still
-run in parallel with each other. Truncates take it as an exclusive lock,
-so a read and a truncate of the same file no longer run at the same
-time.
-
-A read now also waits while another operation on the same file holds
-i_rwsem exclusively, such as a write, fsync, fallocate or another
-setattr, and those operations wait for reads in progress. A read with
-IOCB_NOWAIT set does not wait: it returns -EAGAIN if it cannot take
-i_rwsem at once.
-
-With FUSE_ATOMIC_O_TRUNC, an open with O_TRUNC truncates the file in
-its FUSE_OPEN. A read racing that open can also return zeroes when the
-short reply cannot lower i_size, for example with writeback_cache or
-when the attributes were updated after the FUSE_READ was sent.
-fuse_open() held i_rwsem across such an open only with writeback_cache
-or virtiofs DAX. It now always does.
-
-Reads take i_rwsem in fuse_cache_read_iter() and fuse_splice_read(), so
-an O_DIRECT read on a file opened without FOPEN_DIRECT_IO now reaches
-fuse_do_direct_io() holding i_rwsem shared, and cannot take it
-exclusively. Where fuse_do_direct_io() used to take i_rwsem and call
-fuse_sync_writes() when filemap_range_has_writeback() is true for a
-read's range, it now calls filemap_fdatawait_range_keep_errors() on that
-range instead.
-
-This change does not cover reads through mmap() (page faults), which do
-not take i_rwsem. It also does not cover an O_CREAT|O_TRUNC open sent
-as FUSE_CREATE, when the server truncates an existing file while
-handling it.
-
-This patch was drafted with an AI coding assistant.
-
-Fixes: 06a7c3c27814 ("fuse: hotfix truncate_pagecache() issue")
-Fixes: 6ff958edbf39 ("fuse: add atomic open+truncate support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Rubinstein <drrubins@amazon.com>
----
-I tested this on User Mode Linux with lockdep enabled. lockdep reported
-no warnings. For each test I used a minimal single-threaded FUSE server
-that keeps the file in memory.
-
-To reproduce the race, I ran truncate downs on a file, and in parallel
-read the end of that same file. The server for this test applied each
-truncate at once but held its FUSE_SETATTR reply until just before the
-next read's reply (at most 200 ms). Without this change, about 1 in 6
-reads returned unexpected zeroes at the end of the file. After I applied
-this change, no read returned zeroes.
-
-For performance, I used a kernel built without lockdep and a server that
-answered every request as soon as it arrived (no waiting for the
-FUSE_SETATTR reply). With one thread calling ftruncate() to the file's
-current size in a loop and another thread reading random chunks of the
-same file in a loop, we went from around 6,000 to 2,000 reads per
-second. Without concurrent truncates, the same read workload showed no
-measurable performance change.
-
-I also tried a fix without a lock: when a short FUSE_READ reply cannot
-lower i_size, send the read again. That also fixed reads through mmap(),
-and only a read that got such a reply had to wait. But it needs a limit
-on the retries, and a truncate that took longer than the limit still
-returned zeroes. It also needs a change in fs/iomap. I can post it if
-you prefer that direction.
-
-mapping->invalidate_lock is not enough here, because readahead can drop
-it before the server answers the FUSE_READ.
-
- fs/fuse/file.c | 59 +++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 42 insertions(+), 17 deletions(-)
-
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index f20982e2aa..a74b57fd2b 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -273,7 +273,8 @@ static int fuse_open(struct inode *inode, struct file *file)
- 	if (err)
- 		return err;
- 
--	if (is_wb_truncate || vdax_truncate)
-+	/* Exclude cached reads and writes until atomic O_TRUNC sets i_size */
-+	if (is_truncate)
- 		inode_lock(inode);
- 
- 	if (vdax_truncate) {
-@@ -307,7 +308,7 @@ static int fuse_open(struct inode *inode, struct file *file)
- out_unlock:
- 	if (vdax_truncate)
- 		filemap_invalidate_unlock(inode->i_mapping);
--	if (is_wb_truncate || vdax_truncate)
-+	if (is_truncate)
- 		inode_unlock(inode);
- 
- 	return err;
-@@ -1181,6 +1182,15 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	struct inode *inode = iocb->ki_filp->f_mapping->host;
- 	struct fuse_conn *fc = get_fuse_conn(inode);
-+	ssize_t res;
-+
-+	/* Exclude truncate while the cached read uses i_size */
-+	if (iocb->ki_flags & IOCB_NOWAIT) {
-+		if (!inode_trylock_shared(inode))
-+			return -EAGAIN;
-+	} else if (inode_lock_shared_killable(inode)) {
-+		return -EINTR;
-+	}
- 
- 	/*
- 	 * In auto invalidate mode, always update attributes on read.
-@@ -1189,13 +1199,15 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	 */
- 	if (fc->auto_inval_data ||
- 	    (iocb->ki_pos + iov_iter_count(to) > i_size_read(inode))) {
--		int err;
--		err = fuse_update_attributes(inode, iocb->ki_filp, STATX_SIZE);
--		if (err)
--			return err;
-+		res = fuse_update_attributes(inode, iocb->ki_filp, STATX_SIZE);
-+		if (res)
-+			goto out;
- 	}
- 
--	return generic_file_read_iter(iocb, to);
-+	res = generic_file_read_iter(iocb, to);
-+out:
-+	inode_unlock_shared(inode);
-+	return res;
- }
- 
- static void fuse_write_args_fill(struct fuse_io_args *ia, struct fuse_file *ff,
-@@ -1756,11 +1768,15 @@ ssize_t fuse_do_direct_io(struct fuse_io_priv *io, struct iov_iter *iter,
- 		}
- 	}
- 	if (!cuse && filemap_range_has_writeback(mapping, pos, (pos + count - 1))) {
--		if (!write)
--			inode_lock(inode);
--		fuse_sync_writes(inode);
--		if (!write)
--			inode_unlock(inode);
-+		/*
-+		 * A read may hold i_rwsem shared: wait for the range only,
-+		 * errors stay for fsync
-+		 */
-+		if (write)
-+			fuse_sync_writes(inode);
-+		else
-+			filemap_fdatawait_range_keep_errors(mapping, pos,
-+							    pos + count - 1);
- 	}
- 
- 	if (fopen_direct_io && write) {
-@@ -1943,6 +1959,8 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
- 				unsigned int flags)
- {
- 	struct fuse_file *ff = in->private_data;
-+	struct inode *inode = file_inode(in);
-+	ssize_t res;
- 
- 	/* FOPEN_DIRECT_IO overrides FOPEN_PASSTHROUGH */
- 
-@@ -1950,8 +1968,14 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
- 		return copy_splice_read(in, ppos, pipe, len, flags);
- 	else if (fuse_is_passthrough(ff))
- 		return fuse_passthrough_splice_read(in, ppos, pipe, len, flags);
--	else
--		return filemap_splice_read(in, ppos, pipe, len, flags);
-+
-+	/* Exclude truncate while filemap_splice_read() uses i_size */
-+	if (inode_lock_shared_killable(inode))
-+		return -EINTR;
-+	res = filemap_splice_read(in, ppos, pipe, len, flags);
-+	inode_unlock_shared(inode);
-+
-+	return res;
- }
- 
- static ssize_t fuse_splice_write(struct pipe_inode_info *pipe, struct file *out,
-@@ -2919,9 +2943,10 @@ __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
- 
- /*
-  * Writes only get here through generic_file_direct_write(), which is always
-- * invoked with the inode lock held exclusively.  Reads also get here from
-- * generic_file_read_iter() without any inode lock, but @exclusive is not
-- * looked at in that case.
-+ * invoked with the inode lock held exclusively.  O_DIRECT reads get here
-+ * from generic_file_read_iter() while its caller holds the lock shared; an
-+ * asynchronous read may complete after the lock is dropped.  @exclusive is
-+ * ignored for reads.
-  */
- static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
- {
-
-base-commit: 485cabb01826ac645a668ca4b652a527142bd063
--- 
-2.47.3
-
+> Changes in v3:
+> - Explain why separating path lookup from open avoids recursive
+>   sb_writers locking.
+> - Add a comment describing the same-configfs locking constraint.
+> 
+> Changes in v2:
+> - Restore the file type check after opening the backing file, as requested
+>   by Alan Stern.
+> - Keep rc initialized to -EINVAL and use a separate variable for the
+>   kern_path() error.
+> 
+> v2: https://lore.kernel.org/all/20261221145516.1166281-2-krystianmkaniewski@gmail.com/
+> v1: https://lore.kernel.org/all/f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org/
+> 
+>  drivers/usb/gadget/function/storage_common.c | 25 ++++++++++++++++++--
+>  1 file changed, 23 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
+> index f026cb714ee1..4beabb10b44d 100644
+> --- a/drivers/usb/gadget/function/storage_common.c
+> +++ b/drivers/usb/gadget/function/storage_common.c
+> @@ -24,6 +24,7 @@
+>  #include <linux/file.h>
+>  #include <linux/fs.h>
+>  #include <linux/kstrtox.h>
+> +#include <linux/namei.h>
+>  #include <linux/usb/composite.h>
+>  
+>  #include "storage_common.h"
+> @@ -182,21 +183,41 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+>  	struct file			*filp = NULL;
+>  	int				rc = -EINVAL;
+>  	struct inode			*inode = NULL;
+> +	struct path			path;
+>  	loff_t				size;
+>  	loff_t				num_sectors;
+>  	loff_t				min_sectors;
+>  	unsigned int			blkbits;
+>  	unsigned int			blksize;
+> +	int				err;
+> +
+> +	/*
+> +	 * Split lookup and open to avoid recursive sb_writers locking for
+> +	 * a backing file on the same configfs filesystem as this attribute.
+> +	 */
+> +	err = kern_path(filename, LOOKUP_FOLLOW, &path);
+> +	if (err) {
+> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
+> +		return err;
+> +	}
+> +
+> +	inode = d_backing_inode(path.dentry);
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
+> +		LINFO(curlun, "invalid file type: %s\n", filename);
+> +		path_put(&path);
+> +		return -EINVAL;
+> +	}
+>  
+>  	/* R/W if we can, R/O if we must */
+>  	ro = curlun->initially_ro;
+>  	if (!ro) {
+> -		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
+> +		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+>  		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
+>  			ro = 1;
+>  	}
+>  	if (ro)
+> -		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
+> +		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
+> +	path_put(&path);
+>  	if (IS_ERR(filp)) {
+>  		LINFO(curlun, "unable to open backing file: %s\n", filename);
+>  		return PTR_ERR(filp);
+> 
+> base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
