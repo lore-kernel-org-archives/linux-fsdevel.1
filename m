@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798027009;
-	b=NCR39alb7iFc+kuhTSaxhPdwLk6XG7aCqTVMhFjSiPbdINOScxLp6vVgRkT6amqe6b/Q
-	 gIh0+sTKBOPcrWDiIb2Ex+0VRu3WoNvl1CQgLRw3HCEMdD36V6PJ9aK7274x6NXtbrYBA
-	 jfGLbFUrcn78eA74A9XYtY/3bSUhi4JCQ2LEjAh5HROoDXD2NdL5iILKJ1hXuftp/17hO
-	 lUgQpimwJseWPqAibtSwapGNuGy3y2i7g8DMBF/SQHifydb6Ak1lMexT5qboDIB9R4g49
-	 KTc5ycgrnzPoh49jmSvshIIIqIjoB2SiH/zDRq+1dA6AUXE45RQIN/T4ei90eQzT01w==
+	b=g0vbWyj122RWyux5k9AnjEAr+wi8mjKdGzAkMQcMoiNTKty8930RE03/VxBVUtj466aR
+	 xs7+jps9cbhtaW40OFALhrt+anbIk4LueLI995MZmpyLjR7+Xa4hYvRPNQHhd+G2R51nA
+	 x3ES+3K7aFrN6/N+gmmt7taXBsIgD19fMtENXHgOKVoy6gVXcxWZcHhhvzDwPVJf2K6I4
+	 uGk6XcJQQPvvXNYGOEkuGvGq5ex5V2/L72IvqllMjyY5HzeVf0XtCF2x/55BZfHC47L0X
+	 WKVPQB+OMaKpNTsS1oE+pTIN7WPDJPBztK+7MRsQxP0lw4GHf0zu3Quubqq26cUWsZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798027009;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=I1C8H8zsg1+xUovslIC0ez2HlO3BkrNKxzUA4A8pPUY=;
-	b=W1gRVUb+rmsBAFTeIYxF265mHa3RH6FxzTk1agaHFn+QlECqmlzl+teD+zgy9OvpBIU2
-	 eOa4yaXa8zyivaPAvAnxl0GKbnx+/91/10DtfETDNmRKNZ4fXcTJTtUqdZXDY8ttVWsb/
-	 G2EhZn/pf94QMIPPQzjB8XOuVAFh8bbTNXC0RG9wNUFm39PcGgK2soLQn4uRkAmntrVxB
-	 N4lpzlMv8iaM+R8G2kOEIAbeuhWAohabRU80fgxeO3bWFFsJaAwJwpvPTgInU9I957JDL
-	 HwWDiVrmtWORbCJOOzTZRUxXSw9AsFaltnjtWJ+fsRDjW8uiQ0qYYb1d7Zt9oq/V87A==
+	bh=7ZGBPD4iRKWNz+I+4R0yxFLnfdAMt/ikqdfPJyPsTRA=;
+	b=gUIS4ZQVsKICzESBagzrBtCF3FxCWefPwdnYC30X3qFpVTCn0L3Xm31bKtp0QszJ/of0
+	 4/BEbzn6a/h/VTiXy2xC9b3RX+KrBWyF/6sBGyoEayPEcwgKNS7kOYgIKOpL+KF49U9X5
+	 37OEuKSijXxzUuqC22EyxPannuwB/4/XHOO6Vb7sLmwIX1xo6uhOOXtBYg73iDXp1XrkJ
+	 sYitunPGkyxIXxEU57CfJpRMRW6ITfB1iaGeN+oRMo8qHuaPRU0teqk+O5bpLryJy54M7
+	 QPSYfrllpscWA1iN9BxoKkWdObccPDiycZK7Kl1RcV11ErBPydJMlMLHzgVToMeyWKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835D8606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0A0606A680;
 	Wed, 23 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 835D8606A33B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB0A0606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jvVnG0z0Bz1rrrC;
-	Wed, 23 Dec 2026 19:55:46 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF00T7z20JK;
+	Wed, 23 Dec 2026 19:55:44 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id E547240B44;
+	by mail.maildlp.com (Postfix) with ESMTP id 1403140574;
 	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S15;
-	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S7;
+	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
 	Theodore Ts'o <tytso@mit.edu>,
@@ -65,9 +65,9 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
-Date: Wed, 23 Dec 2026 19:56:35 +0800
-Message-Id: <20261223115636.275396-12-yebin@huaweicloud.com>
+Subject: [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project()
+Date: Wed, 23 Dec 2026 19:56:27 +0800
+Message-Id: <20261223115636.275396-4-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
@@ -81,73 +81,62 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S15
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw45uryUAF1xKFW3ZFyxZrb_yoW8Cr4DpF
-	srCF4rKFWvkF47uwsrJasxXa4fW3sru3W7Ary5ur12qr98tFW8tFy29345tF18ZrsxAw4r
-	XFWFga93Ar1fWrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
-	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
-	rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267
-	AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E
-	14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7
-	xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Y
-	z7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2
-	AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
-	x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6r
-	W5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF
-	7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
-	v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
-	vjxUxrcTDUUUU
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S7
+X-Coremail-Antispam: 1UD129KBjvJXoW7ur4ruw1rtw18Zw17Zr4UCFg_yoW8GF1Dp3
+	ykCF4fGF95ur1xuw4xGan7XryDKw4xWF9rWrWF9w18XFy7X34furyUta4YvFW8XrWfWrnY
+	qF4UtryYy3yfK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUP2b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUWw
+	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMc
+	Ij6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_
+	Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI
+	0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
+	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MI
+	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
+	14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
+	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ru
+	WJUUUUU==
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
 From: Ye Bin <yebin10@huawei.com>
 
-Q_SYNC may write dirty dquots and invoke ->sync_fs() and sync_blockdev().
-It was classified as a read-only quota command, so quotactl(2) for a
-device and quotactl_fd(2) could run it on a frozen filesystem while holding
-s_umount for reading.  If the sync then blocks on the filesystem freeze
-(e.g. in a transaction or filesystem specific sync code), thaw_super()
-that needs s_umount for writing deadlocks.
+ext4_statfs() can be reached from ustat(2), which holds s_umount for
+reading.  Instantiating a not-yet-cached project dquot through
+ext4_statfs_project() starts a transaction and deadlocks with
+thaw_super(), which needs s_umount for writing.
 
-Classify Q_SYNC as a write command so quotactl_block() waits for the
-filesystem to thaw and quotactl_fd() takes mnt_want_write().  Also skip
-frozen superblocks in quota_sync_all() used by Q_SYNC without a device,
-since there is no safe way to wait for thaw while iterating superblocks
-and a frozen filesystem was already synced before freezing.
+Make statfs a truly read-only operation: use dqget_readonly(), which reads
+the dquot from the quota file but never instantiates it on disk.  This
+removes the deadlock; the reported limits come either from the quota file
+or from an already active cached dquot, so the result may still reflect
+in-memory changes of an active dquot.
 
-Fixes: dcdbed853d9f ("quota: Fix deadlock with suspend and quotas")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/quota/quota.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ fs/ext4/super.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/fs/quota/quota.c b/fs/quota/quota.c
-index 791cb0f766d3..60c8476e5f68 100644
---- a/fs/quota/quota.c
-+++ b/fs/quota/quota.c
-@@ -55,6 +55,13 @@ static void quota_sync_one(struct super_block *sb, void *arg)
- {
- 	int type = *(int *)arg;
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 8f2046ba1514..e639e51e28df 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -7063,7 +7063,12 @@ static int ext4_statfs_project(struct super_block *sb,
+ 	u64 curblock;
  
+ 	qid = make_kqid_projid(projid);
+-	dquot = dqget(sb, qid);
 +	/*
-+	 * A frozen filesystem was already synced before freezing and must not
-+	 * be written to.  There is no way to wait for thaw while iterating
-+	 * superblocks with s_umount held for reading.
++	 * statfs() can run with s_umount held for reading (ustat(2)) and on a
++	 * frozen filesystem, so it must not instantiate (and thus write to) the
++	 * quota file.  Use a read-only dquot lookup instead.
 +	 */
-+	if (sb->s_writers.frozen != SB_UNFROZEN)
-+		return;
- 	if (sb->s_qcop && sb->s_qcop->quota_sync &&
- 	    (sb->s_quota_types & (1 << type)))
- 		sb->s_qcop->quota_sync(sb, type);
-@@ -776,7 +783,6 @@ static int quotactl_cmd_write(int cmd)
- 	case Q_GETINFO:
- 	case Q_GETQUOTA:
- 	case Q_GETNEXTQUOTA:
--	case Q_SYNC:
- 	case Q_XGETQSTAT:
- 	case Q_XGETQSTATV:
- 	case Q_XGETQUOTA:
++	dquot = dqget_readonly(sb, qid);
+ 	if (IS_ERR(dquot))
+ 		return PTR_ERR(dquot);
+ 	spin_lock(&dquot->dq_dqb_lock);
 -- 
 2.34.1
 
