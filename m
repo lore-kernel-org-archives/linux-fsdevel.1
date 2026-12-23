@@ -1,69 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998434;
-	b=KxmAj3jRM3MFA1s827l2NyYWuHlCIGJlZow4yuK5L+5EenSX8jddpuookw5Qi6PLNc5N
-	 i1oedvLsQyRF3tbsIi8xN0hcQoOUTUqA0aGA83Z5PgRnLHy0fpC8pdO//y/dsnv7B0x56
-	 dVNQgOoU8l9dlS8HfRJMAK/jcVxmp3XlAG+BvYOcgdoVT6wFf94BUtUtjaprwrupSc2Kc
-	 MbsbM73sonaRZruBt2OC4GAFDqTmK6ydIxBqmRCmRMRZPInJA2ABFgKAkE+B1xjFW/SfU
-	 UrnRROpxjI5DQugctO1/76x6L4LL2ZsRKWcj5H4ZVf7Hd7VXd+8mSF7k/cVz2YjzBJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998434;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uW9iheL+wiyrsWpvS08AeCbEFEt2Z2gbiFXEN9Tz9WA=;
-	b=3ssiLtrpDVp9kP8h28ZM2BDnWZTLDVcHSqkCFz/Goix0vP46eUWFxvjsj8P9nnQSknlC
-	 EcqpCHVG2PSxN9eLVjvCdAp8N5bT/SVeNE/PZswhlXKIWaE3kKmIvJH/ba1qpV813+Ed7
-	 XrQKw0gKEBNk+tijFIemgWWpu8iVxEbxcp4rO966rdWXPD699uFua2UhxyTl4ywrqctc7
-	 Jvy+swHAwQzlHGlK4Ijo44pOIjaPhW99OCAPcHqeUiSurdjqHdf6yt0Xu3Tm/kYSof+6b
-	 oTEo8NpthKAiBQfUcWokk1r69ruAPd+Fq+ifqp9josS56wrIHKLWSH5mIdH78hNll6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798000476;
+	b=IN9owtFzIIU5TpGy4x9HiTINdgu/LfeKSIZWigaDptrBGZxWjJBNh59eTHC7KL01JAL3
+	 HzwT/4gCVHUouQDxRBMp3C99yDiSKZg2XIazsimPEl8ln+WLT9UJaKAHR8c3rlLUpVhHA
+	 cMIuS08XigNuHRxr5ht2vEwuFcG5sRGIARRxeVNwBciENWN0j2TCjxRdSYedu/Zou3kPn
+	 UviKcmV/k9xIYb+jAUYKgqJA8S/mrFFaG+dGDDnkp5XHCZiuyL9qpGUxqR2fI3MrKhC4A
+	 opWdnE6yUWhe1yWHyztRS0It+g3uLsZjx3PV+uJqtZgoIHTvIw8ngRuLFohERYSVpTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000476;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SGqInI/Guq+iHPffboWc2bRtP5lhqvyxor3urYDxHZk=;
+	b=B9gkQ+bMSO3BdLpjTkDfpcfsdkt/C5RwxXQxgeVmW+zY59g6o6PrvP+rxl2P4S86DzB9
+	 fyPQ/UiPIWMdToPLGoxRlfW5c7ISnzasjnqFt1XitjWt0O+61sFojvabKlfF+fLFfp8Po
+	 00Vx+6jRtjA/BlbW7jLXyIPIVB6lVlT4G0IbPHtf3NzE+5hSzpb8CQqj3ruEMdr4fE2s/
+	 QqX/mXmyCVEZ+YqyUX9Z3kDKyLXm4QNmfYhBp2ak/C6MSgWdPXdxMz4+iMFbB7kmZ/T5c
+	 +drCdRnaFUg/aibu0m4iT0Mw8+Xy7yG6kZ0oKQ+ZSblAJ/tODQRmIqkL1VtosDRfmyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=iPd0L7Lq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.25
+Received: from SY2PR01CU004.outbound.protection.outlook.com (mail-australiaeastazolkn19011025.outbound.protection.outlook.com [52.103.72.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A322F606A336
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 04:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A322F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 60d625aefe8511f19a56ed5b684f684d-20261223
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:cb716acf-b55d-49c9-ac1f-65d023eb0cdb,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:d20761c99bedbe77696b88afe6074600,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 60d625aefe8511f19a56ed5b684f684d-20261223
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 673241700; Wed, 23 Dec 2026 12:00:23 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D62606A31A;
+	Wed, 23 Dec 2026 04:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D62606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=iPd0L7Lq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F1eRKDyB7/9gf2QyqDDqnJfD/lw6HVm6/iey4wbk78grQI6B7jV8/xxYwlEAozJK3mSp5oNwHKoUG0+MAErwbF3Yy9RySqU+9GG3Wvph9v2TLNm3SMtOwZ0j1Xyg2B7e+nW6pwkdhMRqYe5eMR4XuzdJHg43QrGid8y8NpoPX5JV8+8JX6B0sKAawjfnTxMOemzKpGOOChmiIg0xhjCrUl7U/Waxom/qLLzH9j5Ki6nqy0+9JBKap3pfbqaUkOh5MUOWNZBBWLfW4Vsx1WVRA3qAuSu78/gSGhebtiiiOX4DIkA+POMijETFPCSwN+ptpJevhDilQdWAi1Kv3lVTsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SGqInI/Guq+iHPffboWc2bRtP5lhqvyxor3urYDxHZk=;
+ b=jAfnTrECD55/MEzuqZ29wZvMBAGw7HVWSMnlsP4e+lu/z4+j3mkFq0brw7jdCyJqavwTypHlNk0eKOTvnlddYh9/gQQtF/cpWfOT/a4pYo7U0Z0Vhu7ocqYx1F8fmAHstLafZL9QHgz2KUhZmG/J/+KoL095QEc/x+LaRymNlBXcmRqJDRPwq4lAKVYkewmrWZ54hzcxz2lioUQELco3b3iYOeoZ7lmCtjts7I1Z2kjEw7p5h/IbAXq4dmOuoU8x3Nx95zcFckQG2CA79UhByxCVHrfvuYr+7uXyp4RQINFJ4wgJdDPLkoRBogl+ICPmIRlY2UDReof0Lc614NUFYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SGqInI/Guq+iHPffboWc2bRtP5lhqvyxor3urYDxHZk=;
+ b=iPd0L7Lq6KiD0UkBZZHjdmNhGsLpxGNycNuItBBwJxI9j3wKP6sPfc1IUeE9HFPs5SL0XoTS/otbL02+AAPbxhY4RDtsxKqa4dOwIIOeKyTah15QlRuP6Zhnj131iUAFcDgPkW7gFIV8r35v/90dxGjXuP1TqIvyBa9744PHwPekKNx0h80vF1reBiAeE0mFRXgzsCW9OiW2os3unolw0SGCDFbLwbA42GBxP06gNNuenmsQgjf17CyRX4zwsqlAjl94j/acfTv89TFDCq+y6jciSf8JaxqBT6hxDtQfPN2aq29bzCGB2U9dCO4PUGiqsjX7shecv69qJi494R+Jkw==
+Received: from SY0P300MB0964.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:281::20)
+ by ME0P300MB0684.AUSP300.PROD.OUTLOOK.COM (2603:10c6:220:22c::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 04:34:32 +0000
+Received: from SY0P300MB0964.AUSP300.PROD.OUTLOOK.COM
+ ([fe80::3ebf:7be5:cf76:5af0]) by SY0P300MB0964.AUSP300.PROD.OUTLOOK.COM
+ ([fe80::3ebf:7be5:cf76:5af0%4]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 04:34:31 +0000
+From: Lei Yang <yanglei_fage@hotmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Christian Brauner <brauner@kernel.org>
+Cc: linux-kselftest@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH v14 3/6] ntfs: update the in-memory sizes under the size lock
-Date: Wed, 23 Dec 2026 12:00:15 +0800
-Message-Id: <20261223040018.1875121-4-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223040018.1875121-1-zenghongling@kylinos.cn>
-References: <20261223040018.1875121-1-zenghongling@kylinos.cn>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/empty_mntns: fix child exit race in setns() test
+Date: Wed, 23 Dec 2026 12:34:24 +0800
+Message-ID:
+ <SY0P300MB0964E288674B13026AF44309E427A@SY0P300MB0964.AUSP300.PROD.OUTLOOK.COM>
+X-Mailer: git-send-email 2.43.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0002.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::11) To SY0P300MB0964.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:281::20)
+X-Microsoft-Original-Message-ID:
+ <20261223043424.947682-1-yanglei_fage@hotmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -73,469 +96,151 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SY0P300MB0964:EE_|ME0P300MB0684:EE_
+X-MS-Office365-Filtering-Correlation-Id: d8850d74-14ba-4890-2698-08df60ae09dc
+X-MS-Exchange-SLBlob-MailProps:
+	Vs63Iqe4sQkGaLwEdeYxLY7yqos8lGqV1cO5Xtg2mq8P1P8K2MSDE07ycsvzAKmMlW5kX+Wvq2xalgpSsi/8degU0BVTLeoesfkr2p1TTBKXqHrdQH+mXBAbeXOVeB1DmZGUwhpcJxHeaCv7oaAzEENadhsDB0YDdTuXl23+m19CtMTVPn5LmINmlvQgmhilJiXZOg9hvALgY76sFrV6zKz6tlv7+HUtEZY+TI/4ytH3TS4/R394Ccf1mq7b/+IjF/JAZjINlIm3M0I92jgFs+BrKDCWfG0sisSWPiCprJe5jW428r4l8AJR/+xppSUSg9pmAJtVWNqBH8oMOhH4WPpjYWgOiIUL9Ke2a7ki7Jb1JM6E7WtYz7Xjpl9AeN+gx3ksPrCbU0PTNcu5ZdJupfG1Bh33YUcViI4yMJGLf2dSB75EngJcjNNxq3Z6VcbrjnISfwpxuvCYjlIKCKgXaXg9dmAyCzQrgoRUyK/qRS4/XesJfogJGoDkVbKEHEu4XUdzcQA6uAvVmtNn3CDYFF1J4nCqfg4JAt2y0UiiRJxZ1TbOFx+CrPLv25lt+DdyRRmRcCEsLwvuA/DX4eHddbryr2J4+TBGztcuO2BIdVsN6mNv4QkjKfYxX74Nqc5qzVZTp57uicvnE8ejrFT1ocu9pDZfNHXvZVxtuPR/0XotKZuxmUfN++g/k80MPBvtph38REQ0IZ6DTAQaky8xO8hFcGw/rqoIpiO5b2Crh0Q=
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|6090799003|15080799012|260925184616899003|25031999004|23021999003|55001999006|24021099003|5062599005|25010399006|5072599009|39105399006|20031999006|24071999003|19110799012|4140399003|8060799015|3412199025|440099028|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?enFXVzkyNXA5aW5zVUR6cnVvZ0Foa1B5ZE4rVG1pbkpoc0VjTFNUb3NHaldC?=
+ =?utf-8?B?V0hvOFExMU4xaTZvaXdtSnNaS3lkdHB3K2VBOVhoMUdKUkFEVFRyS0U2S00y?=
+ =?utf-8?B?OWRTVGJ4cmpralpFUFliRE13YmJaNUZ0a3A2RnJNRVk3cHpiUUtkOGF4U3VF?=
+ =?utf-8?B?alJjSFRRUDl5b1l5dFpNZnVZdmFvbTJ4STJ0b0E0QlZtVWtmRkhHc25LZkVx?=
+ =?utf-8?B?MmNUSWxaQXdiMTh1c1c3c3RBdmdBQU1za3VpcWR2SVpHeW1vU2xzZXJYMDR1?=
+ =?utf-8?B?TUhLUFFtQTY4L05Pc21NWm1vVGh1U0VEODI0TG9pM2FiWXhsS1RQekFWUXlG?=
+ =?utf-8?B?REFES1JDTHNNT2NIMWtRZ3lIanNQeFdNWDdHaHkyQTlsNytpWUd4eDFGaEs5?=
+ =?utf-8?B?VTJ0NWtGNVBYamRGTW5lZ3VXQnl0Y3lBalZGN3BXcUYyaG5yZFhhK1ljSXRK?=
+ =?utf-8?B?SWZqdDh1ZjBVWUVNN3UrenVzbTNTM1FNaFNpanZJbnFUZ09NU2tyK3d0TVR6?=
+ =?utf-8?B?ME9BbUdTTVBpSTFvRlpQSVJWMFVXNE9EWDVFWmMrYlA3TzczemxhaWcyWEJt?=
+ =?utf-8?B?ZitxK0NxKzhlOU5uTFRKb2xRNUJxU2UvYlI1NEJoUUQ1Tld5dzBwZGp1bWdI?=
+ =?utf-8?B?Skp2eFNIWlB0d0FJRWxZdDIwWTFuNjVPRWpZV0dWUFdJN3pSei9peTNLc25u?=
+ =?utf-8?B?ZDdiYko2ME45WXZRVzd4a0ZlY0t2UWN1VEdZOWNTMWxsMkRsN2tRT1lONngr?=
+ =?utf-8?B?bzM2UUxJWFRuT0Y2ckgycSt3b05mcTN2TlErU0pINExjVjVBNy9OQ25HQXV3?=
+ =?utf-8?B?OXpDb3h5UGRWbWsxanNwazQydCs4VmJOQ3M1V1gzakFZajlWZTRuQ3RmN1VQ?=
+ =?utf-8?B?NndYZVprL1VWb2kxTEpVVU1palQ4STI1M0FWaWlPNjA4V1V0YjBHWW5QcXZX?=
+ =?utf-8?B?Q0tDemcrUTJZcEQvM3V6WllVeU1DcU5vdXZuMXNGWEgzeUNLMmJIUUFLVktD?=
+ =?utf-8?B?MStkMmN3SWpkckY2c2pQak5VKzVubmdiMGNnNDlrT1pod0Qvd1R3SnhkUHRh?=
+ =?utf-8?B?U1J1Q0p4R0pYdXAyU3FmNXc1Y1Z6d0cvSUZCYjIwL1VkNGtvY0JlSkdNTDdh?=
+ =?utf-8?B?U2lod1F1bU9rdXlMampQcjhQUWhiSWM1K0FWUENQZy9RM1M4SDgrMUVwWWwz?=
+ =?utf-8?B?UWVXOHdVWll2MXc4V3VaSWpnRXN6ZGVNNXBXenV4MzdGWDV0c0NuLzBIQnZG?=
+ =?utf-8?B?WnQ3MnFHcXhxcVFWN2ZWdHVVSGJTVnZEOHRsaXlRY1VrS0RJYVpqQjdQS0VO?=
+ =?utf-8?B?b3AwQTVhTGNQTlNDT3ZpWTQyd0pqY3BDVUhPbVVGMzZBOGY2MEhoUGZXc0tt?=
+ =?utf-8?B?UEs4VHIrelFjdUtXTmFseThHNklTQ3RsS0hubVJmQ2hQRU9vQlpTQ2tWSTdv?=
+ =?utf-8?B?dTRBeXk4cjNnS1RtUGNRZmJ3emZqemZWMENmS3M2aE1GOVJNOUdWY0s4MW1B?=
+ =?utf-8?Q?4TkWBNt5TK2JbJu9vXr3DxL9uln?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Y2VnV1c2ZFZyRVV0NUhnS0NwMXZCSmNhZzB3blJWcVIrWWVIbFZtQm1vVTBX?=
+ =?utf-8?B?SGlkcUEvWVdXUm9MZDV0VGJjZklCMEVKbEpzQS9ZYUl0ZStRTHRpQjhtVWNQ?=
+ =?utf-8?B?dm9zTlFCZkxxRExaNnRZUStJK25iTlB1YkE0S0RUc0N1Sk9YazNoWVg4Z2p5?=
+ =?utf-8?B?T05HSUxOcDhCQ0wrOWZUWld3QnNMN24yTFkyQTBabjhDcWtYUlh4aVFva2kx?=
+ =?utf-8?B?NHljYVRSVHVLSkxpYjIySlEyUEFNM2dqVVN0QmZiU2lFRDBGOW85NGJGQWJt?=
+ =?utf-8?B?bGJoNy92YTREaWxPMUx5dTFrYWh2V1I4MHdtR1BxTlp6VGNxZ1V0eXNpd0N2?=
+ =?utf-8?B?cXBpWGtQQ0liRWk3M0xtYkJueXFOcTRkbFJnOUJKdUM4MmJLL1hYeHNvNStB?=
+ =?utf-8?B?RC9lZ1JIZzhJME1lbFgzWmZEak16anpWTkE0a1JVVU5EQmpOaUt0QU1qK2dG?=
+ =?utf-8?B?Tk5yY3FuY0gxa1N4eUl2Z1BQc0o5cVRNcXlXRUJ3MkxreTk1UFd4b2JoU2NE?=
+ =?utf-8?B?VXBBU3JjUkFaZ3BQSmY2MWE5RWNtZzZBdFZtVFpzUU9PcTFyaVhueVd2L2tD?=
+ =?utf-8?B?c3R1U1BkSzRFcHhXVXE3Y1ExSnBPdFIvNW9aekdvSDFUaEMvOWZzYk4wMnVB?=
+ =?utf-8?B?eHpZODZTaW84UmRhNWtFRi92U2RTT2x4TWpoOUNvRER1Z0x1VE5TUWZpdFl5?=
+ =?utf-8?B?R3BQcW1qWDFFdWVnN1pKTDhscU1yQWJRVmhjUVBKeHVoQjM4Y0ZOTWYvM095?=
+ =?utf-8?B?YU45c2dCNFJ5WmFNbU1iMUhoanRsMmo1RlZxTUovTUMxalM4V0h0REEwdCtW?=
+ =?utf-8?B?VWp4WlR5eW5yVFA3ZnRXenUvZGIxR25qVlBKZzlsTVV0NUJKZnFjQVkyRitU?=
+ =?utf-8?B?T1VNb2orVml6aXR2UE84eVBhL05aeU4xUUV0NGFocDhPbmE4ZzljbzMxLzUw?=
+ =?utf-8?B?aVl2QUdqUmROdkNienVPckxYNG12ektNMHk2bFRlTmtvMkJWZ0R4UllGamFQ?=
+ =?utf-8?B?d0dhR1hINXFlRnFYSVZ3akY4SFJBMGZIWCtvRzE1TnNjdmptV2hGUGVxTXFQ?=
+ =?utf-8?B?U0ZYc0RmSWhLNFMrczNQTlhXU0x1N05RNllYZEZYY0tNZDdLWVZYTVhRcS9R?=
+ =?utf-8?B?REhjTksxSys4a0svam9kdUJOdHF6V2I0Zm0rZVNZaHpVcXFuNzNXd3QxMXQ1?=
+ =?utf-8?B?SHFxR2hydjl4emd5dmdKN1hPOXZ2ZXlxWktqSXhpTzZaUjdBVGJ5SHlqVlIr?=
+ =?utf-8?B?ZmxLQk16QjVGb05hazZQWlVkTCtWYTdJY3pwN0g4aktpWU1nOGhVODQrTFAz?=
+ =?utf-8?B?NjI4U3ZlUTVFeWR5OHZuVHM0R3Nrek5aeG5nZE13KzI4UnhaeldLUnc1TjJQ?=
+ =?utf-8?B?aWhwSVo5WEtyU2tUUDNnSU1SNzBlUGVOOGlqV2RHR2Vsa0RkRUNZamRyZncy?=
+ =?utf-8?B?NHhvRms0NU5IYk4wcHlDODdOa1lnQUVrbk9iY2NXeUoxWS83N1lZY0NxVllh?=
+ =?utf-8?B?aStZMlFkZXJTdlpzUkRkeHRkNHBjM1NsWDkrMEcxT05yOGtJZENGU21jbW13?=
+ =?utf-8?B?cFdQcUFTTlFja3FxcHpJSkZrbFhmZG1NWGttNHJ0TXdnWnROTHdlMHdtRFU0?=
+ =?utf-8?B?VkUyRFd6dDVJQ0gxUlhTVGYzcC8rU2RzdHUxNnNNTER0Sk5BYW1nL1g1aUVU?=
+ =?utf-8?B?N2t2YWluNFFkbG9EY3ppdnNTVEE5Unc2NTFvMjJVQk1jblZtQkVzZEJCQmdQ?=
+ =?utf-8?B?eGd2WXJDdVBqbU5ZTzAwZW9nS3dqS00wOGsxUEoyUGdqUW1lVzU4VlExcFgr?=
+ =?utf-8?B?UzYrcW5KRUlEZlZPSTFMN3BvZmZNSHF1OFNiMjk3RVloREJQQUZPbzdLK1p2?=
+ =?utf-8?B?S2xiZEtydS8vWGxpNWFMOGR0U0hIdjFabktYZThTYVA4WHc9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4606f.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: d8850d74-14ba-4890-2698-08df60ae09dc
+X-MS-Exchange-CrossTenant-AuthSource: SY0P300MB0964.AUSP300.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 04:34:31.8297
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ME0P300MB0684
 
-The runtime mutation paths update data_size, initialized_size and
-allocated_size without size_lock, racing with the readers that use the
-lock to obtain a coherent snapshot.
+Reading the pipe's write end fails with EBADF, letting the child exit
+before the parent opens /proc/<pid>/ns/mnt. Since clone3() creates
+the namespace before returning, replace the readiness byte with a wait
+for EOF on the read end.
 
-Protect the shrink and expand tails, make-resident and resident-resize
-paths, insert/collapse range, KEEP_SIZE rollback, internal initialized
-size updates, preallocation trimming, the index root reparent, the
-compressed size recalculation, and the writers in
-ntfs_attr_set_data_size() and ntfs_new_attr_flags().  Group assignments
-that form one logical size-state update into the same critical section
-where possible.
-
-The attribute record updates and the record dirtying stay outside the
-lock; they are serialized by the mft record lock.  The checks that gate a
-few of the stores, such as the bounds of ntfs_attr_set_data_size(), also
-read the fields without the lock: they run under the same record lock,
-which already serializes them against the other writers, so size_lock is
-still only needed to publish the new value to readers.  The inode load,
-creation and eviction paths are unchanged, because the inode is not
-concurrently visible there.  All the paths here are already serialized
-against one another by the inode lock or the relevant MFT record lock;
-size_lock only publishes the result to readers.
-
-LOCKING PROTOCOL:
-- size_lock protects: data_size, initialized_size, allocated_size,
-  itype.compressed.size (allocated size for compressed files)
-- itype.compressed.block_size, block_size_bits, block_clusters are NOT
-  protected by size_lock (reader and writer access patterns confirmed)
-
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+Fixes: 5b8ffd63fbd9 ("selftests/filesystems: add clone3 tests for empty mount namespaces")
+Signed-off-by: Lei Yang <yanglei_fage@hotmail.com>
 ---
- fs/ntfs/attrib.c | 79 +++++++++++++++++++++++++++++++++++++-----------
- fs/ntfs/ea.c     |  3 ++
- fs/ntfs/file.c   |  3 ++
- fs/ntfs/index.c  |  5 +++
- fs/ntfs/inode.c  | 37 ++++++++++++++---------
- 5 files changed, 96 insertions(+), 31 deletions(-)
+On x86-64 QEMU with four CPUs, setns_into_child_mntns failed 225/800
+times before the change and 0/800 after. Adding a 20 ms delay before
+open() for testing reproduced the failure 80/80 times before and
+0/80 after. Another 800 runs passed with one CPU after the change.
+The full binary still fails the unrelated unknown_flags_rejected test.
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 6ab27cc1dc78..d0318d67b2a0 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2436,6 +2436,7 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	int err = 0;
-+	unsigned long flags;
+I asked Codex to find and reproduce a kselftest failure. It identified
+the pipe error, drafted the fix and message, and ran the QEMU tests.
+I also asked Antigravity to review the fix and the test results.
+
+diff --git a/tools/testing/selftests/filesystems/empty_mntns/clone3_empty_mntns_test.c b/tools/testing/selftests/filesystems/empty_mntns/clone3_empty_mntns_test.c
+index e0ca10f84d86..e8ed10bf87cd 100644
+--- a/tools/testing/selftests/filesystems/empty_mntns/clone3_empty_mntns_test.c
++++ b/tools/testing/selftests/filesystems/empty_mntns/clone3_empty_mntns_test.c
+@@ -804,27 +804,17 @@ TEST_F(clone3_empty_mntns, setns_into_child_mntns)
+ 			_exit(3);
  
- 	if (!NInoNonResident(ni))
- 		return -EINVAL;
-@@ -2450,7 +2451,9 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- 		goto out_ctx;
+ 		if (inner == 0) {
+-			/* Signal parent we're ready. */
+-			close(pipe_fd[0]);
+-			if (write(pipe_fd[1], "r", 1) != 1)
+-				_exit(1);
++			ssize_t ret;
  
- 	ctx->attr->data.non_resident.initialized_size = cpu_to_le64(new_size);
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->initialized_size = new_size;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	mark_mft_record_dirty(ctx->ntfs_ino);
- out_ctx:
- 	ntfs_attr_put_search_ctx(ctx);
-@@ -2468,6 +2471,7 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
- {
- 	struct ntfs_attr_search_ctx *ctx;
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
-+	unsigned long flags;
- 	int err = 0;
- 
- 	if (!NInoNonResident(ni) || new_size < ni->initialized_size ||
-@@ -2484,7 +2488,9 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
- 		goto out_ctx;
- 
- 	ctx->attr->data.non_resident.data_size = cpu_to_le64(new_size);
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->data_size = new_size;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	/* Update data size in the index. */
- 	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
- 		NInoSetFileNameDirty(ni);
-@@ -3776,6 +3782,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 		struct ntfs_inode *locked_ni, bool defer_attrlist)
- {
- 	int sparse, err = 0;
-+	unsigned long flags;
- 	struct ntfs_inode *base_ni;
- 	struct super_block *sb = ni->vol->sb;
- 
-@@ -3881,7 +3888,9 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 			goto out;
+-			/*
+-			 * Wait for parent to finish.  Reading from our
+-			 * write end will block until the parent closes
+-			 * its read end, giving us an implicit barrier.
+-			 */
+-			if (read(pipe_fd[1], &c, 1) < 0)
+-				;
++			/* Wait for the parent to close the write end. */
+ 			close(pipe_fd[1]);
+-			_exit(0);
++			do {
++				ret = read(pipe_fd[0], &c, 1);
++			} while (ret < 0 && errno == EINTR);
++			_exit(ret == 0 ? 0 : 4);
  		}
  
-+		write_lock_irqsave(&ni->size_lock, flags);
- 		ni->itype.compressed.size = new_compr_size;
-+		write_unlock_irqrestore(&ni->size_lock, flags);
- 		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
- 	}
- 
-@@ -4341,6 +4350,7 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
- 	struct attr_record *a = ctx->attr;
- 	int name_ofs, val_ofs, err;
- 	s64 arec_size, freed;
-+	unsigned long flags;
- 
- 	ntfs_debug("Entering for inode 0x%llx, attr 0x%x.\n",
- 			(unsigned long long)ni->mft_no, ni->type);
-@@ -4446,8 +4456,10 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
- 	ni->flags &= ~FILE_ATTR_SPARSE_FILE;
- 	NInoClearEncrypted(ni);
- 	ni->flags &= ~FILE_ATTR_ENCRYPTED;
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->initialized_size = ni->data_size;
- 	ni->allocated_size = ni->itype.compressed.size = (ni->data_size + 7) & ~7;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	ni->itype.compressed.block_size = 0;
- 	ni->itype.compressed.block_size_bits = ni->itype.compressed.block_clusters = 0;
- 	return 0;
-@@ -4471,6 +4483,10 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 	s64 first_free_vcn;
- 	s64 nr_freed_clusters;
- 	int err;
-+	unsigned long flags;
-+	s64 allocated_size, blocks;
-+	bool update_data, update_initialized;
-+	bool compressed, set_blocks;
- 	struct ntfs_inode *base_ni;
- 	bool runlist_locked = locked_ni == ni;
- 
-@@ -4541,14 +4557,18 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 	 * above the data size to keep preallocated clusters, so never raise
- 	 * them.
- 	 */
--	if (newsize < ni->data_size) {
-+	write_lock_irqsave(&ni->size_lock, flags);
-+	update_data = newsize < ni->data_size;
-+	update_initialized = newsize < ni->initialized_size;
-+	if (update_data)
- 		ni->data_size = newsize;
--		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
--	}
--	if (newsize < ni->initialized_size) {
-+	if (update_initialized)
- 		ni->initialized_size = newsize;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
-+	if (update_data)
-+		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
-+	if (update_initialized)
- 		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
--	}
- 	mark_mft_record_dirty(ctx->ntfs_ino);
- 	ntfs_attr_put_search_ctx(ctx);
- 
-@@ -4616,16 +4636,21 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 		}
- 
- 		/* Prepare to mapping pairs update. */
--		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+-		close(pipe_fd[1]);
 -
--		if (NInoSparse(ni) || NInoCompressed(ni)) {
--			if (nr_freed_clusters) {
--				ni->itype.compressed.size -=
--					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
--				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
--			}
--		} else
--			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+		allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
-+		compressed = NInoSparse(ni) || NInoCompressed(ni);
-+		set_blocks = !compressed || nr_freed_clusters;
-+		write_lock_irqsave(&ni->size_lock, flags);
-+		ni->allocated_size = allocated_size;
-+		if (compressed && nr_freed_clusters) {
-+			ni->itype.compressed.size -=
-+				ntfs_cluster_to_bytes(vol, nr_freed_clusters);
-+			blocks = ni->itype.compressed.size;
-+		} else {
-+			blocks = allocated_size;
-+		}
-+		write_unlock_irqrestore(&ni->size_lock, flags);
-+		if (set_blocks)
-+			VFS_I(base_ni)->i_blocks = blocks >> 9;
+-		/* Wait for child to be ready. */
+-		if (read(pipe_fd[0], &c, 1) != 1)
+-			_exit(4);
++		close(pipe_fd[0]);
  
- 		/* Write mapping pairs for new runlist. */
- 		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
-@@ -4904,7 +4929,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 		}
+ 		/* Open child's mount namespace. */
+ 		{
+@@ -846,7 +836,7 @@ TEST_F(clone3_empty_mntns, setns_into_child_mntns)
+ 		if (count_mounts() != 1)
+ 			_exit(7);
  
- 		/* Prepare to mapping pairs update. */
-+		write_lock_irqsave(&ni->size_lock, flags);
- 		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
-+		write_unlock_irqrestore(&ni->size_lock, flags);
- 		if (ni->type == AT_ATTRIBUTE_LIST && !runlist_locked) {
- 			/*
- 			 * Making room for the list's mapping pairs can resize
-@@ -4950,7 +4977,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+-		close(pipe_fd[0]);
++		close(pipe_fd[1]);
+ 		_exit(wait_for_pid(inner));
  	}
  
- 	/* Update data size. */
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->data_size = newsize;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
- 	/* Update data size in the index. */
- 	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
-@@ -4996,7 +5025,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 			ntfs_error(sb, "Failed to restore old mapping pairs");
- 
- 		if (NInoSparse(ni) || NInoCompressed(ni)) {
--			ni->itype.compressed.size =  org_compressed_size;
-+			write_lock_irqsave(&ni->size_lock, flags);
-+			ni->itype.compressed.size = org_compressed_size;
-+			write_unlock_irqrestore(&ni->size_lock, flags);
- 			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
- 		} else
- 			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-@@ -5032,6 +5063,7 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
- 	struct ntfs_volume *vol = attr_ni->vol;
- 	struct super_block *sb = vol->sb;
- 	int err = -EIO;
-+	unsigned long flags;
- 	struct ntfs_inode *base_ni, *ext_ni = NULL;
- 
- attr_resize_again:
-@@ -5080,10 +5112,12 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
- 					newsize);
- 		if (!err) {
- 			/* Update attribute size everywhere. */
-+			write_lock_irqsave(&attr_ni->size_lock, flags);
- 			attr_ni->data_size = attr_ni->initialized_size = newsize;
- 			attr_ni->allocated_size = (newsize + 7) & ~7;
- 			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
- 				attr_ni->itype.compressed.size = attr_ni->allocated_size;
-+			write_unlock_irqrestore(&attr_ni->size_lock, flags);
- 			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
- 				NInoSetFileNameDirty(attr_ni);
- 			goto resize_done;
-@@ -5886,6 +5920,7 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	struct ntfs_volume *vol = ni->vol;
- 	struct ntfs_attr_search_ctx *ctx;
-+	unsigned long flags;
- 	int ret;
- 
- 	if (ni->type != AT_DATA)
-@@ -5902,10 +5937,12 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
- 		return ret;
- 	}
- 
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->allocated_size += ntfs_cluster_to_bytes(vol, len);
- 	ni->data_size += ntfs_cluster_to_bytes(vol, len);
- 	if (ntfs_cluster_to_bytes(vol, start_vcn) < ni->initialized_size)
- 		ni->initialized_size += ntfs_cluster_to_bytes(vol, len);
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
- 	up_write(&ni->runlist.lock);
- 	if (ret)
-@@ -5943,6 +5980,8 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 	int dst_cnt;
- 	int ret;
- 	size_t new_rl_cnt;
-+	unsigned long flags;
-+	s64 allocated_size;
- 
- 	if (ni->type != AT_DATA)
- 		return -EOPNOTSUPP;
-@@ -5976,6 +6015,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 	ni->runlist.rl = rl;
- 	ni->runlist.count = new_rl_cnt;
- 
-+	write_lock_irqsave(&ni->size_lock, flags);
- 	ni->allocated_size -= ntfs_cluster_to_bytes(vol, len);
- 	if (ni->data_size > ntfs_cluster_to_bytes(vol, start_vcn)) {
- 		if (ni->data_size > ntfs_cluster_to_bytes(vol, (start_vcn + len)))
-@@ -5990,8 +6030,10 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
- 		else
- 			ni->initialized_size = ntfs_cluster_to_bytes(vol, start_vcn);
- 	}
-+	allocated_size = ni->allocated_size;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
- 
--	if (ni->allocated_size > 0) {
-+	if (allocated_size > 0) {
- 		ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
- 		if (ret) {
- 			up_write(&ni->runlist.lock);
-@@ -6101,6 +6143,7 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 	int err = 0;
- 	struct runlist_element *rl;
- 	bool balloc;
-+	unsigned long flags;
- 
- 	if (ni->type != AT_DATA)
- 		return -EINVAL;
-@@ -6148,7 +6191,9 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
- 				err = -EIO;
- 				goto out_unmap;
- 			}
-+			write_lock_irqsave(&ni->size_lock, flags);
- 			ni->data_size = old_data_size;
-+			write_unlock_irqrestore(&ni->size_lock, flags);
- 			i_size_write(VFS_I(ni), old_data_size);
- 			if (NInoNonResident(ni))
- 				ctx->attr->data.non_resident.data_size =
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 63c705a01df9..121eedc6a8c3 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -679,6 +679,7 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 	__le16 new_aflags;
- 	u16 old_name_ofs, old_mp_ofs;
- 	int mp_size, mp_ofs, name_ofs, old_arec_size, arec_size, err;
-+	unsigned long flags;
- 
- 	m = map_mft_record(ni);
- 	if (IS_ERR(m))
-@@ -838,7 +839,9 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
- 		if (new_aflags & ATTR_IS_COMPRESSED || ni->vol->major_ver < 3)
- 			a->data.non_resident.compression_unit = 4;
- 		a->data.non_resident.compressed_size = 0;
-+		write_lock_irqsave(&ni->size_lock, flags);
- 		ni->itype.compressed.size = 0;
-+		write_unlock_irqrestore(&ni->size_lock, flags);
- 		if (a->data.non_resident.compression_unit) {
- 			ni->itype.compressed.block_size = 1U <<
- 				(a->data.non_resident.compression_unit +
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a041108cecf..8b948b946f61 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -95,6 +95,7 @@ static int ntfs_trim_prealloc(struct inode *vi)
- 	s64 vcn_ds, vcn_tr;
- 	ssize_t rc;
- 	int err = 0;
-+	unsigned long flags;
- 
- 	inode_lock(vi);
- 	mutex_lock(&mrec_ni->mrec_lock);
-@@ -121,7 +122,9 @@ static int ntfs_trim_prealloc(struct inode *vi)
- 			ni->runlist.rl = NULL;
- 			ntfs_error(vol->sb, "Preallocated block rollback failed");
- 		} else {
-+			write_lock_irqsave(&ni->size_lock, flags);
- 			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
-+			write_unlock_irqrestore(&ni->size_lock, flags);
- 			err = ntfs_attr_update_mapping_pairs_locked(
- 					ni, 0, ni);
- 			if (err)
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index f80cd42ed0d1..39e669b390e9 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -1376,6 +1376,7 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 	u32 old_value_length;
- 	int ix_root_size;
- 	int ret = 0;
-+	unsigned long flags;
- 
- 	ntfs_debug("Entering\n");
- 
-@@ -1431,9 +1432,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 		if (ret)
- 			goto resize_failed;
- 
-+		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
- 		icx->idx_ni->data_size = ix_root_size;
- 		icx->idx_ni->initialized_size = ix_root_size;
- 		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
-+		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
- 		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
- 	}
- 
-@@ -1453,9 +1456,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
- 		if (ret)
- 			goto resize_failed;
- 
-+		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
- 		icx->idx_ni->data_size = ix_root_size;
- 		icx->idx_ni->initialized_size = ix_root_size;
- 		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
-+		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
- 		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
- 	}
- 	ntfs_ie_set_vcn(ie, new_ib_vcn);
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index b0e2676868fc..e88616682d09 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3869,14 +3869,18 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	struct super_block *sb = vi->i_sb;
- 	unsigned long flags;
- 	s64 old_data_size;
-+	s64 new_initialized_size = pos + count;
-+	s64 initialized_size;
-+	s64 data_size;
- 	int ret;
- 
--	/* Snapshot the rollback target under size_lock. */
-+	/* Snapshot the rollback target and the bound below under size_lock. */
- 	read_lock_irqsave(&ni->size_lock, flags);
- 	old_data_size = ni->data_size;
-+	initialized_size = ni->initialized_size;
- 	read_unlock_irqrestore(&ni->size_lock, flags);
- 
--	if (pos + count <= ni->initialized_size)
-+	if (new_initialized_size <= initialized_size)
- 		return 0;
- 
- 	if (NInoEncrypted(ni) && NInoNonResident(ni))
-@@ -3885,7 +3889,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	if (NInoCompressed(ni))
- 		return -EOPNOTSUPP;
- 
--	if (pos + count > old_data_size) {
-+	if (new_initialized_size > old_data_size) {
- 		ret = ntfs_attr_truncate(ni, pos + count);
- 		if (ret) {
- 			ntfs_debug("Failed to truncate attribute");
-@@ -3932,26 +3936,31 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 		}
- 	}
- 
-+	/* ntfs_attr_truncate() may have updated data_size, re-read it */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+
- 	if (!NInoNonResident(ni)) {
--		if (likely(i_size_read(vi) < ni->data_size))
--			i_size_write(vi, ni->data_size);
-+		if (likely(i_size_read(vi) < data_size))
-+			i_size_write(vi, data_size);
- 		return 0;
- 	}
- 
- 	/* Named streams initialize gaps after dropping the MFT record lock. */
- 	if (ntfs_inode_is_named_stream(ni)) {
--		if (i_size_read(vi) < ni->data_size)
--			i_size_write(vi, ni->data_size);
-+		if (i_size_read(vi) < data_size)
-+			i_size_write(vi, data_size);
- 		return 0;
- 	}
- 
--	if (pos + count > ni->initialized_size) {
--		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(pos + count);
--		mark_mft_record_dirty(ctx->ntfs_ino);
--		ni->initialized_size = pos + count;
--		if (i_size_read(vi) < ni->initialized_size)
--			i_size_write(vi, ni->initialized_size);
--	}
-+	ctx->attr->data.non_resident.initialized_size = cpu_to_le64(pos + count);
-+	mark_mft_record_dirty(ctx->ntfs_ino);
-+	write_lock_irqsave(&ni->size_lock, flags);
-+	ni->initialized_size = pos + count;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
-+	if (i_size_read(vi) < new_initialized_size)
-+		i_size_write(vi, new_initialized_size);
- 	return 0;
- }
- 
--- 
-2.25.1
 
