@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048746;
-	b=bpgmFFNmYgVr+6LHE3Vgq0w2wqXC+0EtmL8VshmjutkPPR95A+o1v4aOnaKc+OLd/Sno
-	 6JyA1gYPTa2+rv8C1V307Ui74lrUgZZKjz9xHSfG8ktdtTCLuHCkMrp939AhzYCQe4qzw
-	 c09FjmUEeMhdRKP9JTwDSJiYm1sojGzDaRwbXY+mtLnZgHaCgUOjR1hvQMtnHBBnchKFH
-	 xoRr6tx6MOR7y3uU2HC19RpZzs6JYe08crWmCiNQ6x6HAhQ95nAOlL8Pm2KqsdCtMjMNE
-	 eqvBpVJZYzQK6FKeTEFta/jFJcPef3wEDLD2vsk8rcrJnlVGoEPeoDVs8aHKrUi15Kw==
+	t=1798048742;
+	b=oFnJofDeYdHmK23WEEvTj/9bGm0BvrjmnZa3JL2mq/ZWc+3Janq4E7//x6DKVYv7lJ8l
+	 Ehzr4wsjsUOaFlbMiZ2S1c+F6/CN2p8+QdtEM49/+ObxWXHHtnOYsvS0+oNOSewkmUJxX
+	 tTZ6Ayx4PwuVvbGA1Vd7EX6wdyFM+JxwKDIIui5yOOyLDQHnUrt6I+IZXGwKek3PAOBoV
+	 w6s+Vkq2+xLTY1qr+Z2JJgGlVFSpkJSziPKykBczS1t4r0Zk+9/4kjYqYpxGJdGg4zDQ8
+	 fZfK9DcNUywNILjSebrB6CxdNWxMshMJuUHg1WMAmbL2LAEd63Isg99mPKaIYUgjbUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048742;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e4hDPR2dllZa9Z+S/4ZgPc6QCV81Q9Tee5iF0wpBITg=;
-	b=rop0UwSi+rNDfHF95f7OkSKKJU83/f492vXS2pRWQOwsNt4k9qyQDmbCaK3RTzyY1iYZ
-	 8SrrlbjqntA8xLysrVaKw1maVUr5sa9mxvDcGqE53jwcRzAWm6z6ePzrVaMnPJm4Cq6KB
-	 FdsT2sX/3Ocf92FOGFr74z1itOKfx/nJYxevne/wvWwqQp35unrD870ZZ6/AjHy7IPtnv
-	 fgJC9ZJXcT/v6m3+z+4MLOX5jvRqOjCgHbVJq+tKWSXP8S+zEyWsuPhVyfXBNUeEWMiGA
-	 N2lRYV2AF69eLsJtpNrXBGVgrTyBPj2T0oPvhjMYUljdFYXYqv7evlY7FqGFzOpn+ug==
+	bh=rfQYSCjXr6LTtUUT4D5WSoUDp8mOedSKBKc/Og7+Tuo=;
+	b=buCuywsJ5goFEInyaQL+mZ/Mz+mmFJRSbwWzIxfrh5dSRbu8EqiZ+n2Jh8RpRXFcMhrw
+	 Eo2Ow/HDHD/V/80FOtg46O7m0sOnVgrjUGNZw++ixfvMQRoCTE9odJMnXN9RlOT7WrkkX
+	 RFQv2xg3kBadRj30bfQ8ZbD2Ecc0J7X+8E/Xwp4EJ6HfQXQVDP/aCegsRI/9fMV3IK6jG
+	 8Vn06Iyr0OpnuN/e/35d7mOEQiVMO5IAU2z5Ag7inZYGmzygTxbCNiRdmhlIPD/zBq7qX
+	 c7InOddRvlDml4quTs5WOmOhZjMqgnCQcX3Wyh3RyJqtg6Oi83RSfkUEkw2OUHUXQkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azCvQw81;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDB47ZFm;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BDC606A338
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BDC606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9244E606A31F
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9244E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azCvQw81
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso3753846eec.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDB47ZFm
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a3c08d6928so2421177c88.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798048745; x=1798653545; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798048742; x=1798653542; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e4hDPR2dllZa9Z+S/4ZgPc6QCV81Q9Tee5iF0wpBITg=;
-        b=azCvQw81QlCU0hXw9Bys3GvBDTw9JZ/qjpgiAAON/uWYUpu/wEFRFAaagV+RXzww4V
-         7jCC1sgJ3H+lXLHrELRuP5anbnY9EwysArZkJt6lOP/S+vnyi2iZPBUUMA7pz9tJhAw7
-         MAiN+N3pgBaRQT3vNAnRCunFaW+wqxNXTg7qm5wpclpE/YL+rfd6bd1Z5m0X4OZMyKYp
-         XLc3IEc7dS/4GY7+TdDt1FHJDUuCVPZCPnzTe+wUaaQPrKTXksHMwK1wcdM4xpjNT71b
-         CC8dXRl/l+a2owuecTjcvLvE46LgdA6riXcvbkzarL6ckOOg0U117BHKLtgKE7QzyF2N
-         2JkA==
+        bh=rfQYSCjXr6LTtUUT4D5WSoUDp8mOedSKBKc/Og7+Tuo=;
+        b=rDB47ZFm/Hd35xSe5kbtePZU098g0jKzTkjt8G1FiNl1TA45Fhla779X3cNv3rhSSc
+         EXbDaIbxvXeE4FAi0xc3ZkIBbWasQ9M9sgfBbwAaSZU7CsOqAVvXuBtV1VwhQa3hnHGu
+         i+c2HcZymIkd8F2cHOIoKNDQkJETIec12gTbXGsHJ91zTjyitLkaIIbjFT+adwfzKrgr
+         bymxh60ilhzQdeO++9ChPobbJdnNFeQSAzgxZ1I2qXe4pFCZDfDbd0KnMSDCLdwb8HGJ
+         iU2M0yT/iiwcOsQmEWeNJnE60e3T0S112wjZcKez3VEcesaH2CFbLdnqC5OvgegvJ7bM
+         dkIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798048745; x=1798653545;
+        d=1e100.net; s=20260707; t=1798048742; x=1798653542;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e4hDPR2dllZa9Z+S/4ZgPc6QCV81Q9Tee5iF0wpBITg=;
-        b=ZMWIUPtbaARj7f3hu3CxDdu6Q9YctU5Vg2f/9iLkkv2o5qcyxOkiY03NTi7dCh48iO
-         laQwJZSGjOKQL8dBWh0qWHfwHNbm0reVjU+NkN1r71G+T1SIoBePpmDyx8so3WUO/SkR
-         xzfzOYk4LEEnpkqLEERR4aMU9FJjBY38ortGjoHVya5O7qUePsYXqQi12hSq0aB2gwh4
-         tIAbtjMlpW5d0WeCmceYaEG+XPQ8OzhWVN+jxOpJN+aS1k7j7NuwyJmtBEUXS7GF2WCr
-         XvFaTa6rUA6HftH1w40lboA4f7ND+9f/QviRbSE4Cfhyrvq6c3zHNBfgYHNWzK+HUP61
-         a17A==
-X-Gm-Message-State: AB4q+uEAj02mzQCNIAsxdcUtwsSGu685nCrsJWXFNPjB86w2Ri7fudCg
-	t0xJWIvqAhRDMGRlnGMpf+zXY3oSWtmb/LwMyWXzksJN3rA2P7wmmYhT
-X-Gm-Gg: AZFdTZdS1IvCusi4TIrBN53sTKKy07WpxstPTiPXHIJrmQ65otYMJhkykxHRIs+YbvJ
-	SgDvwrnMvDQ5svIMwX0QGy4399Xw6Gd8h8GoNtFKqdLR+aOuBYRkqWYRDH0du8jE61T8/uGFMXw
-	ru5R9iD7ITicVTqJRECbo9s+UiNhgFCAATVVYRA3iwZBQF0WYMLAONJEaLl7nhSINTSC00feLgm
-	2Nc9i837oFsuuAJ85aTHonrU1DZwwh/yqycXyZPHHCZEcX/0E0BYLfUXDkS5ETMyoNTJx+PadkM
-	mcsCxBijJZf9HxQHzevEXwSurdHDLNnMQsWACVXo1DSyN2DCYsxP26MisEhMmInJBD+V5ncPjHV
-	sysDRUeJYEqt5QE8tFZe/6qw7EvAtldI/1N4A2Kup2z1P5w77eSKtvshAKj73cF4MC3rARwAb5A
-	u5QHRHGrrro6BnPtP/kAvcvB/GW8kTHoa/JQzlZn843rARJCsGV5Vhnme/jPE5myUbE0AkRo8VE
-	tkO+hwnpltDs9SuDSvYQzNXy0aZiVrCYNArNBx+JQpoyfmthSc6zHzhhfFd8YZimYHl4Mvnu83P
-	uwmMkaQYpNDeOxvrfEJmIOmNiQpthIkEPOWBUvjpITtw465d10c6+WEIfJZPBjsxx8creUrnFpS
-	HxU3rLqQzw8ji+1Q=
-X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr8941987eec.1.1798048745168;
-        Wed, 23 Dec 2026 09:59:05 -0800 (PST)
+        bh=rfQYSCjXr6LTtUUT4D5WSoUDp8mOedSKBKc/Og7+Tuo=;
+        b=0wbJife7a7wsQvPIIDxcxwep7Xl9UezkFzca0S41BcZH3Q0dr3Ff0WqlIZcJwcBLrT
+         xk24sheWpC57NGReLd2PrtK88mU8JQKVJZSwfxxAITAzuIi73BCc/dy4fZFgoYMOplQm
+         UrsVAwWwbsan8V8Ocj5hRVli6Cir3RPJVm/vzIxtUUzHOq5T9TrSThekMgsb+jdvjEgK
+         /eXuipdVCAanamv3yV0pPa5WU5Up4tWUnWBujvbaadQJ5L0BsNhtAs0gFkSE8oE4M33h
+         17FzdROo+QtNaiiXr6q0B3OX1dT9lBbBSQvXOZZsTJNSJWtglLZzlXwZ8qiz2MCLSYor
+         7dGA==
+X-Gm-Message-State: AB4q+uEjA465lAtTGt0rvYoWV91xpdXqhY9QwEm9Fd8NFclz9/rhGnjj
+	EeZlzgJDw0UndlGVhsH0Xl+kugHEYvKvhfeBWDF4aY5CTED5s//OdwoX
+X-Gm-Gg: AZFdTZdKrNuOVuXPdhdlo6w7x0cDr3O8Jdcvra7i6Wu1lqGIIziqM2eeqh9UmlFL202
+	vX4SgzAb3ZWLXkevAR2ovxKdDeXiU5dmRsuYMd135qDetx7C+BjsmeHg15sCWjIyNsrdFz0lgtv
+	cBivNwRg5PT+Y2gb0L/YFlKwpJDoE5w4ARdXi+C82Loy8D/JG1Wtpu8t+lD61jjSp2ZK05KLOcM
+	sSQgx9Jw60qM+OpDuliXFze/KzdaK5zMv32dUCXPSBCKr86bfHeuul+9RDE4IflRSmkyQwPClst
+	/yCYhvk2s6l81ItGT9jL4ccJJnKGP72USaYsX93GJjMi5K47pks4CFH71/u2qfVKt/qkqILqmJ9
+	/tnllLsm5YQES2wTd/TI6hKiS0886yNKmjNqzOPkULC+D00PTVJAZVkR3vCtMQ4108QC5v3tWXG
+	GejiZtOrz/Cpuda7uWmOC2IPJV9Z/KT6YjcylZJfhdb4VC3UNYUTUt1Xc/oYIeefj4rPo5C0hkG
+	hF89zbzF6PT6zmbmqVRL2Pr+HQZO4iN7Pmmtr0jB3afE44eIIvYJJNc//umyrqB3rWLue3ddV+u
+	DnXlpqUdGW+xZs81MqDmJXx89imk6W7pOvyaFHdigPmWwbFJMiQHHRPZAXmhXeSMzeiNrHIbSU+
+	imU0NWVDUj1lQ+fK65EUIpEUWAuf8pmB4lDrx
+X-Received: by 2002:a05:7023:c9cc:20b0:1b7:72bd:c9b8 with SMTP id a92af1059eb24-1c9b2109cc6mr5631418c88.4.1798048741601;
+        Wed, 23 Dec 2026 09:59:01 -0800 (PST)
 Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm43863261eec.20.2026.12.23.09.59.03
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm42125543c88.13.2026.12.23.09.59.00
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 09:59:04 -0800 (PST)
+        Wed, 23 Dec 2026 09:59:01 -0800 (PST)
 From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 To: Namjae Jeon <linkinjeon@kernel.org>,
@@ -84,9 +84,9 @@ To: Namjae Jeon <linkinjeon@kernel.org>,
 	ntfs@lists.linux.dev
 Cc: linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ntfs: validate collation rule of view indexes
-Date: Thu, 24 Dec 2026 01:59:01 +0800
-Message-ID: <20261223175902.94032-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: [PATCH v2] ntfs: check attribute header length before reading length
+Date: Thu, 24 Dec 2026 01:58:56 +0800
+Message-ID: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -99,81 +99,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The $Reparse and $ObjId view indexes are expected to use
-COLLATION_NTOFS_ULONGS.  A corrupted index root with another collation
-rule makes the lookup path call the collation function with a key whose
-size does not match, leading to a stack-out-of-bounds read in
-ntfs_file_compare_values().
+The do_next_attr_loop label in ntfs_external_attr_find() only verifies
+that four bytes remain before reading a->type, then unconditionally
+reads a->length at offset 4.  A malformed attribute record with only
+four bytes left before bytes_in_use reaches past the end of the
+resident MFT record and triggers a slab-out-of-bounds read in
+ntfs_external_attr_find().
 
-Validate that extend_sys view indexes use COLLATION_NTOFS_ULONGS when
-loading the inode, require the MFT_RECORD_IS_VIEW_INDEX flag for the
-$Reparse and $ObjId system files, and reject keys shorter than a file
-name attribute in ntfs_collate_file_name().
+Require the full fixed attribute header (type and length) before reading
+a->length, while keeping the existing early AT_END handling.
 
-Fixes: af0db57d4293 ("ntfs: update inode operations")
+Fixes: a198a0c4b898 ("ntfs: add bound checking to ntfs_external_attr_find")
 
 Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
- fs/ntfs/collate.c |  4 ++++
- fs/ntfs/inode.c   | 17 +++++++++++++----
- 2 files changed, 17 insertions(+), 4 deletions(-)
+ fs/ntfs/attrib.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/ntfs/collate.c b/fs/ntfs/collate.c
-index 5417288..8a7f168 100644
---- a/fs/ntfs/collate.c
-+++ b/fs/ntfs/collate.c
-@@ -100,6 +100,10 @@ static int ntfs_collate_file_name(struct ntfs_volume *vol,
- {
- 	int rc;
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 6ab27cc..97840cc 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1469,6 +1469,9 @@ do_next_attr_loop:
+ 		if (mft_free_len >= sizeof(a->type) && a->type == AT_END)
+ 			continue;
  
-+	if (data1_len < offsetof(struct file_name_attr, file_name) ||
-+	    data2_len < offsetof(struct file_name_attr, file_name))
-+		return -EINVAL;
++		if (mft_free_len < sizeof(a->type) + sizeof(a->length))
++			break;
 +
- 	rc = ntfs_file_compare_values(data1, data2,
- 				      true, IGNORE_CASE, vol->upcase, vol->upcase_len);
- 	if (!rc)
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index fb84328..1003753 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -1097,6 +1097,11 @@ view_index_meta:
- 				ntfs_error(vi->i_sb, "Indexed attribute is not zero.");
- 				goto unm_err_out;
- 			}
-+			if (ir->collation_rule != COLLATION_NTOFS_ULONGS) {
-+				ntfs_error(vi->i_sb,
-+					   "View index has invalid collation rule.");
-+				goto unm_err_out;
-+			}
- 		} else {
- 			if (ir->type != AT_FILE_NAME) {
- 				ntfs_error(vi->i_sb, "Indexed attribute is not $FILE_NAME.");
-@@ -1196,16 +1201,20 @@ view_index_meta:
- 			 */
- 			extend_sys = ntfs_is_extended_system_file(ctx);
- 			if (extend_sys > 0) {
--				if (m->flags & MFT_RECORD_IS_VIEW_INDEX) {
-+				if (extend_sys == 2 || extend_sys == 3) {
-+					if (!(m->flags & MFT_RECORD_IS_VIEW_INDEX)) {
-+						ntfs_error(vi->i_sb,
-+							"View index inode is not marked as a view index.");
-+						goto unm_err_out;
-+					}
- 					if (extend_sys == 2) {
- 						name = reparse_index_name;
- 						name_len = 2;
--						goto view_index_meta;
--					} else if (extend_sys == 3) {
-+					} else {
- 						name = objid_index_name;
- 						name_len = 2;
--						goto view_index_meta;
- 					}
-+					goto view_index_meta;
- 				}
- 				goto no_data_attr_special_case;
- 			}
+ 		attr_len = le32_to_cpu(a->length);
+ 		if (!attr_len ||
+ 		    attr_len < offsetof(struct attr_record, data.resident.reserved) +
 -- 
 2.50.1 (Apple Git-155)
 
