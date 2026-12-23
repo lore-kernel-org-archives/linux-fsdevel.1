@@ -1,91 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048766;
-	b=QPq3vhXLFdmvjeNGGEDHQK2tneBq9ImugjKEkZJzWGxTw/jxQ/EaK0dU83zz2bvuZM2C
-	 Ui0uJadh6aAw6Yu1wYxtcKbAjn2K/DI5zmq1e9Ma0Ghis+P3Ga1p/rd2IfQ+5PrxRB2TB
-	 4vTmoD8HJxIyrQmclekrIxQ2OicIV/v3EuErqhxL3Lt7uqJqNX1RD5hbbFBTCHBwPGCgf
-	 yg9voP8mnkW7dUzc+LiGbiLLdMLmQzw7W2IwWQQhBG0Ln/HmZawo8T/py0h5M4KwlG3Tz
-	 ohWZLQevsqgUDnK6W4pIuu6hz9j/C7TN7JfN4TEmts7DjfgvJ76a/aMaiFMF4O1BXfg==
+	t=1798048771;
+	b=U8/Lo2YusXy4jU7ypMzceKvKAhPYvAX2y6YMFRYN5KpCgDq2I/BuqbgPNQoTy06yms2R
+	 /0JLWxCEmVNeX7KrIuR0SgtBoKHhPf9a3YJ9WvxlIeAwKcmwDFfJAZ4uB7bvXcVKt2+x9
+	 1fHv7q4zQfPUvi7FIh7Sfc+ElYXnoNyd3jYRH1cSTBHEOs7RWQ5fV1hKzzwxUrnUs/h/M
+	 ZbHZYkBm6LIe+zQD7s7LmVTpAa3L8n4Rnt8Ui+iYM4ERYEBn6/RRkCdupoMC5SeI2arZu
+	 Kg6Ct78+VZQO23HhUI8sWaVI1B94fXjGwOefp7ya+x4Xf+1Uk7rpq3vsIQ213fft0aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LMusWRsivHD03eojSAviqlsweyvGkTlnbUoKVMB/OMM=;
-	b=gXg7N5iI2q50lS1S4YBl1GvDBfOZpjX3OJJluZinpFdUYw8R4R1/TGBS+6pTV/XN1GCh
-	 wtfaLrSXhxpEXcFiGzjLlUYm4FY5sziTtSLBVMkhEBTkXsPnjt9jP1zCzOmdAeDHpO58W
-	 tYC3183gpWoqRIP15lSUsEPwuZHs9vq6n/PJm77cVwamV1B16/l3zt5PpfdObThWhXBw4
-	 CwaiwupN+E5iwYZMSvahlYEPsyjTlj7iMlf+9njjZdkoWv8gOhuxXCql3cYgR7vtMayda
-	 rkMSj1sXkBLs13YTlqULmBNLfxWFWnUvvGVxA2SJwJf1SPkBjbeFT6tA01AruBKbFiA==
+	bh=zVpSZ+4kLTGRbtluZy/kAltGlEqbtfP8sjy0jqThhho=;
+	b=hAyHCujijEbAySwbYpGX3PIu0K1GOVZBNChTPnCIqjCSzKU9svCSNvbDrPp0hZmekyoi
+	 wm1eQJrLIeSmCf2J3bUV7k/8E+PexNJeaw09sQWIrYTgJFjq9o8bFtD7w0eLc1B/UbuQE
+	 /6kWp3zm+rHoGRBlDv5UNSwjBHUBRCwdwFiUaljHDKo4x4s9xPHUL6UPNss1hpPdOPWX7
+	 LZPFc0ATDQ6jfkqhU/8hisGD/8+rf9pdnmTKIB1mfxMQHwbS1vzHKEQaddmQzMQCF9QRL
+	 TiIZUOgNSgEkYQvNNz8D4LkuvQFq6hD23mXfWPPGbfILSbfukvgRkUUgUPrMibEBzqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R8fx78ka;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIgdUQC9;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD90606A33D
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FD90606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAED606A336
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAED606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R8fx78ka
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa699ce1cso3700246eec.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIgdUQC9
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so4069113eec.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798048766; x=1798653566; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798048770; x=1798653570; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LMusWRsivHD03eojSAviqlsweyvGkTlnbUoKVMB/OMM=;
-        b=R8fx78kaGB6vI80Qr01ByHLYnS1KkxGQhTANNg9X94lLA3Jfo0wf1GxIVqx4+nykQl
-         tv7xmrna8uUdfqn0MFVudgd0N9sQ3ROk1LQoJHZtERd7czYjYxnsZ2F+1Q9qMoCGET4t
-         /rVMZsZ2w2HKHk6ra8ch1x6pXxXM0REKDoFX1yPO+KSd5JGHhnJ7LygHlIyNVV7AwBwo
-         ZpfOlwiGhjXW1pOfhNJeHMKwDkOF2dNgXgSDcrb3E1UnNhi0Yx00cFZG0+/+xblzXG+Z
-         ifcAgEentKBTuYIZ/PwbiFIxw+dbZHdrGiTqmcG3nyrhRRrKGZ0DFQYFSSgSkPHio1uG
-         q3Yg==
+        bh=zVpSZ+4kLTGRbtluZy/kAltGlEqbtfP8sjy0jqThhho=;
+        b=fIgdUQC9X0Z9FqXjuFmKqsMilu9xT4jTjJaIZIae+u7MxC07FzEyBTbqsE+PSdYYcR
+         R8nWrC0akIGYLFbWo+8PaXoTKw0294i++ffk++UBLdDWONBEGGPJa9EKAH1gquH0H2ma
+         YbmqoOGLVSP2Cx7FrBMJY89ocU8Bqk4Nf/KGHcd0ux7Nbyhyz/RHX1G9sSTwPtCqZmV0
+         yZWeJKQ/TkWKgKMboWiLYQJyrP72AcQ0+Sm1w4araFmtJxqpWzPr7ExOT+hkSlA67BB+
+         Pxkhwdaj9guuzkrng9oQ0Gvmd0QtYeUTgAym2QL7D44iEQmYbszyDvQNOs3JKUpqqOtE
+         Qgjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798048766; x=1798653566;
+        d=1e100.net; s=20260707; t=1798048770; x=1798653570;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LMusWRsivHD03eojSAviqlsweyvGkTlnbUoKVMB/OMM=;
-        b=GOJzSJurhYGXNlBMbAWWbegPcgIaJQy2E2TBlkE1RAnP3uSo2OnRccu0m3nhE86Ojr
-         3O0KduKHTEeP12heUETZysBXvKcdjncmlHdwQpYcj0EXTzyJ5gHIOY66apFdfiDFtsNV
-         +D5zurUoz94pHajoXOp/gtTBMc5y5OwUhZDUBSPOnjp+8WCBXP6c6o1gqiRsrDZ+FxPp
-         wFNnC3quQ/Z9Sjl2r1gY4UqP9mg3vuS7OY8lhNxYHW/MBecjUKdQvmQDyr8kW/+8Sj9f
-         nlq3YAAG9zIyJiDSkhbsJMZsyjvOzMwV24jolz0W58+g00eqrsmuQcN16F7pznMhbI43
-         ubbg==
-X-Gm-Message-State: AB4q+uEC/36gsFrNbq5cj1tkRrMFGwm3/zBOjY4TiuYSxGOBXGugi3gs
-	oPbHc3b3Ov1sevnPFja9N/HCYBF3FUwJqlzwgGt7/mzg+ETnh+ygh8p9
-X-Gm-Gg: AZFdTZeMu8t4h+nlt3R2nBRqEGUssbgfJRcHd0VxFRcvpki82xK5Ml0cvHBsUbtjnGV
-	vcu8HvUQGE9dMCDAkXNTv/X5Ko0rUA0EGD+nNRI1R2ZcIo5Mo1Ku42szfv6dWRsW3I8Lk1zTQGs
-	jDhTtUgGW/2F9FEaH5z2UUpxT7qYo1v669/+GgiYYR/YSYuzDaVhc3Tro9EJ2V0hwfR6pPGUhJC
-	ga6KvX7IXy70NQiDGGk6P5DZDywogJtL1yr82jzp7hBdXANUyjNhmH31oEaTZImCCRiLjUiO9Y/
-	0F07S/rPIlmkxAFIy50qI7RludmnT2I6jAxlyHAk9TB2SW6Jkf89Jc3MTfJusGKuf8XDIhj3PEu
-	y2IsCf7Ur/MBar0dllXmEqgjiMCH6pjKLuEzCx6dh4+D0jSE0jKOr21vti7wEcAFzsbinwvH8GE
-	rQPIhoLWLV8wlfZ1a3YCKBhFdfNx2PPitNmT+PNh1GfkRTHspkQ2y+6GNYXjrCDYtGwb7qGk76O
-	bAJTlbJvZ6qT0DKd5BVqIgoh/5//SMII+Wda26x4khIG+5SQToKuy4NOhHwSRSXVDu+rTAYR1FZ
-	EC7VEXFm6XK2RjS31+M8UabvSTkWgu35agbd2tvmgf3BPIli36T8Z7Bw2LsW7mFuTvmekbnScaJ
-	sQ9po3tsADhJMrRo=
-X-Received: by 2002:a05:7300:dc11:b0:38a:3cd6:10f7 with SMTP id 5a478bee46e88-38b181e6befmr7397230eec.4.1798048765556;
-        Wed, 23 Dec 2026 09:59:25 -0800 (PST)
+        bh=zVpSZ+4kLTGRbtluZy/kAltGlEqbtfP8sjy0jqThhho=;
+        b=LiQ6ClNhNmAZS8dG+NEUgMjZU7hRNt2+1H8yXen+if4n6xFfQo7WeknosBprI0YXdQ
+         C1ndQ8UrHlRN1RVKG71L//0OeBTvXO7/cxRInu2eumCnWV2l+y9Hz2Vgdd3t6IpLh7gL
+         1AfiztEZJlBYbZKTkbEYaeFy6LowOBH3PQWfSmW3kdoRfyGq7P8OtLdRI9RaEBurEAMs
+         YKIhYZZYiG+zWuJEqDqgxH/G9xpv6iPH8QWhYZP/eM15Uos3tNPi7A+MxPtn+jFxbz43
+         vpYVjN4Tc0BdzsGAFUeCQ1BhaTLfoPexTotcplJo5uBdlOiRk9GtX1zQWcIl7aBfoPat
+         yfAg==
+X-Forwarded-Encrypted: i=1; AL+hErEwJsXAtml2xbULyMBjuf2koFG84X7IYpxXSDjnmZyxWNeXFHHZZu+HOEPgtV3rTq22iAxPDIIVBWHd+jDA@vger.kernel.org
+X-Gm-Message-State: AB4q+uHV4AmQzrLDXlqdZwJ/LoorXfd+TJ6OwBZ/Y0kLpMq19tT+A1wl
+	Vx7CyLSZsNv9Ic3UQbcniHwm86U9+vosKRGzpE71bHQssx0P6xQVOcmg
+X-Gm-Gg: AZFdTZdF4nHie+0dR0Q1jVT1dwINq4agbGQ/oQLXD60436yQxZfba5MMXH2R8X8kJqv
+	XqfcoW0z1mRj0W5bdU5YlnOxInA8dRCU5O2IyC+sf9JgFhDUdZQFZKuaWMjD+Z2pBRpLLEjqvn4
+	BfWJ7mLx2cKdfppeLA0uQBK4kJJNqehSOVIvIv9WKqroijcwuevaBT7O8dS9Ksf67MHTLMh04Ra
+	vJ+EOYsTTnNYZONKkivHneJDhtdJuvVQjsbOW3H1C6Gyueugz4vWY74W8zY0HrkErpFW5Iq/lUh
+	QHOna7jjifTcHhfEcbFtFnQYlYW1HqDzUYwkU3dTf6eQY2+wpHVnbQdlL66D9XW376HDRTwH2qx
+	VYoqBcIZk8uKulFivLjMfzLd3qU86IhQyS3KdoeiuQHDU/fXw74Ovj1HqkxomLhhLmEd7CWlBdi
+	Lw3sqV1CBgcVR4NEQSpKn+W5ONTDVQXelNi/KXFj3qjwRrQubwsdqhY7aB1it3Ek0qOnATRP04D
+	50WP3+/6E1V5R9ic4Obm+v/E1zjwPRrLpKR3XZV9Cljx2Nx5oxkFCd8AQXevtmGzAlH42yyEeia
+	1elO2mTZyl2mVJLYB6WZt/YTJs/htxz6QPiNcD9GyunB3M1JCjP71H0drg1ELb32QBGIyo6WInv
+	Eyzu407cRXe3uAZQ=
+X-Received: by 2002:a05:7300:80d5:b0:376:19bd:2af9 with SMTP id 5a478bee46e88-38b2787ba68mr8714696eec.5.1798048770265;
+        Wed, 23 Dec 2026 09:59:30 -0800 (PST)
 Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm46524603eec.26.2026.12.23.09.59.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm18109686eec.3.2026.12.23.09.59.27
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 09:59:25 -0800 (PST)
+        Wed, 23 Dec 2026 09:59:29 -0800 (PST)
 From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org,
+To: Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	fuse-devel@lists.linux.dev
+Cc: Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	John Groves <jgroves@micron.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] xfs: drain zoned writes before realtime flag changes
-Date: Thu, 24 Dec 2026 01:59:22 +0800
-Message-ID: <20261223175922.94711-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: [PATCH v2] fuse: avoid touching torn-down DAX pages on inode eviction
+Date: Thu, 24 Dec 2026 01:59:25 +0800
+Message-ID: <20261223175925.94740-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -98,55 +109,267 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfs_fileattr_set() checks xfs_inode_has_filedata() to decide whether
-the realtime flag can be changed.  Zoned buffered writes drop their
-delalloc extents on submission and only record the real extent on
-completion, so xfs_inode_has_filedata() can be false and userspace can
-clear FS_XFLAG_REALTIME while the write is in flight.  The zoned ioend
-then completes through xfs_end_ioend_write_zoned() on an inode that is
-no longer realtime, or takes the non-zoned completion path and loses
-the write and the open zone reference.
+When a fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
+with MF_MEM_PRE_REMOVE.  fuse_dax_notify_failure() only records
+dax_error, while the vmemmap pages backing the device are freed.  DAX
+entries left in an extent-map inode's address_space are invalidated
+later from fuse_evict_inode() via dax_break_layout_final(), which walks
+them with dax_to_folio()/pfn_to_page() and faults on the released
+vmemmap.
 
-On a zoned filesystem, drain buffered writeback while holding the inode
-lock and MMAPLOCK before changing the realtime flag.  This waits for
-all in-flight zoned ioends to record their extents and blocks new page
-faults before xfs_ioctl_setattr_xflags() checks the inode.  Empty files
-can clear the flag once their data is drained.
+Add dax_zap_mapping_range() to drop DAX entries without dereferencing
+their pages, with periodic rescheduling for large mappings.  Keep DAX
+backings referenced on the inode after the last passthrough close while
+the mapping still has cached entries, so eviction can check both
+dax_alive() and dax_error for each extent and detach from dax_srcu only
+after dax_break_layout_final().  For non-cyclic extent maps zap only the
+ranges of dead devices before handling the remaining live entries.
+New faults and I/O are already rejected via dax_error.
 
-Fixes: 058dd70c65ab ("xfs: implement buffered writes to zoned RT devices")
+Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
 
 Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
- fs/xfs/xfs_ioctl.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ fs/dax.c            | 40 ++++++++++++++++++++++++++
+ fs/fuse/ext_map.c   | 68 +++++++++++++++++++++++++++++++++++++++++++++
+ fs/fuse/fuse_i.h    |  6 ++++
+ fs/fuse/inode.c     |  9 ++++--
+ fs/fuse/iomode.c    | 17 +++++++++++-
+ include/linux/dax.h |  7 +++++
+ 6 files changed, 144 insertions(+), 3 deletions(-)
 
-diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-index c76e36d..ded56cc 100644
---- a/fs/xfs/xfs_ioctl.c
-+++ b/fs/xfs/xfs_ioctl.c
-@@ -815,6 +815,22 @@ xfs_fileattr_set(
- 	if (isreg)
- 		xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7..085f955 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -945,6 +945,46 @@ void dax_delete_mapping_range(struct address_space *mapping,
+ }
+ EXPORT_SYMBOL_GPL(dax_delete_mapping_range);
  
-+	/*
-+	 * Zoned writes drop their delalloc extents when submitted and only
-+	 * record the real extent on completion, so xfs_inode_has_filedata()
-+	 * can be false while zoned I/O is still in flight.  The VFS already
-+	 * holds the inode lock across fileattr_set, and the MMAPLOCK blocks
-+	 * new page faults, so drain buffered writeback here to let all
-+	 * in-flight zoned ioends finish before checking the flag below.
-+	 */
-+	if (isreg && fa->fsx_valid && xfs_has_zoned(mp) &&
-+	    (!!(fa->fsx_xflags & FS_XFLAG_REALTIME) !=
-+	     XFS_IS_REALTIME_INODE(ip))) {
-+		error = filemap_write_and_wait(VFS_I(ip)->i_mapping);
-+		if (error)
-+			goto error_unlock;
++/*
++ * Remove DAX entries from @mapping without dereferencing the pages they
++ * point to.  This is used when the backing dax device has already been
++ * torn down and its vmemmap may no longer be valid.
++ */
++void dax_zap_mapping_range(struct address_space *mapping,
++			   loff_t start, loff_t end)
++{
++	void *entry;
++	unsigned int scanned = 0;
++	pgoff_t start_idx = start >> PAGE_SHIFT;
++	pgoff_t end_idx;
++	XA_STATE(xas, &mapping->i_pages, start_idx);
++
++	if (end == LLONG_MAX)
++		end_idx = ULONG_MAX;
++	else
++		end_idx = end >> PAGE_SHIFT;
++
++	xas_lock_irq(&xas);
++	xas_for_each(&xas, entry, end_idx) {
++		if (!xa_is_value(entry))
++			continue;
++		entry = wait_entry_unlocked_exclusive(&xas, entry);
++		if (!entry)
++			continue;
++		xas_store(&xas, NULL);
++		mapping->nrpages -= 1UL << dax_entry_order(entry);
++		put_unlocked_entry(&xas, entry, WAKE_ALL);
++		if (++scanned % XA_CHECK_SCHED)
++			continue;
++		xas_pause(&xas);
++		xas_unlock_irq(&xas);
++		cond_resched();
++		xas_lock_irq(&xas);
++	}
++	xas_unlock_irq(&xas);
++}
++EXPORT_SYMBOL_GPL(dax_zap_mapping_range);
++
+ static int wait_page_idle(struct page *page,
+ 			void (cb)(struct inode *),
+ 			struct inode *inode)
+diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
+index 0c55440..2b3f607 100644
+--- a/fs/fuse/ext_map.c
++++ b/fs/fuse/ext_map.c
+@@ -327,6 +327,74 @@ bool fuse_ext_map_is_dax(struct fuse_backing *fb)
+ 	return fb->extents[0].backing->type == FUSE_BACKING_DAXDEV;
+ }
+ 
++#if IS_ENABLED(CONFIG_FS_DAX)
++static bool fuse_daxdev_dead(struct fuse_backing *fb)
++{
++	return fb->dax_error || !dax_alive(fb->dax_dev);
++}
++#endif
++
++void fuse_ext_map_evict_dax(struct inode *inode, struct fuse_backing *fb)
++{
++#if IS_ENABLED(CONFIG_FS_DAX)
++	unsigned int i;
++	bool dead = false;
++	int id;
++
++	if (mapping_empty(inode->i_mapping))
++		return;
++
++	if (!fb) {
++		dax_break_layout_final(inode);
++		return;
 +	}
 +
- 	tp = xfs_ioctl_setattr_get_trans(ip, pdqp);
- 	if (IS_ERR(tp)) {
- 		error = PTR_ERR(tp);
++	id = dax_read_lock();
++	if (fb->type == FUSE_BACKING_DAXDEV) {
++		if (fuse_daxdev_dead(fb)) {
++			dax_read_unlock(id);
++			dax_zap_mapping_range(inode->i_mapping, 0, LLONG_MAX);
++		} else {
++			dax_break_layout_final(inode);
++			dax_read_unlock(id);
++		}
++		return;
++	}
++
++	if (WARN_ON(fb->type != FUSE_BACKING_EXTMAP)) {
++		dax_break_layout_final(inode);
++		dax_read_unlock(id);
++		return;
++	}
++
++	for (i = 0; i < fb->nr_extents; i++) {
++		struct fuse_backing *ext_fb = fb->extents[i].backing;
++
++		if (fuse_daxdev_dead(ext_fb)) {
++			dead = true;
++			if (!fb->cycle_length)
++				dax_zap_mapping_range(inode->i_mapping,
++						(fb->extents[i].start),
++						(fb->extents[i].end - 1));
++		}
++	}
++
++	if (dead && fb->cycle_length) {
++		dax_read_unlock(id);
++		dax_zap_mapping_range(inode->i_mapping, 0, LLONG_MAX);
++		return;
++	}
++
++	/*
++	 * For a non-cyclic map, dead ranges were zapped above and all
++	 * remaining entries still belong to live devices.  dax_srcu
++	 * prevents a concurrent kill_dax() from tearing them down.
++	 */
++	dax_break_layout_final(inode);
++	dax_read_unlock(id);
++#endif
++}
++
+ int fuse_ext_map_populate(struct fuse_conn *fc, struct fuse_notify_backing_map_out *arg,
+ 			  struct fuse_extent *ext)
+ {
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index f2acbe4..c72aa62 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -1347,11 +1347,17 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+ /* backing.c */
+ #ifdef CONFIG_FUSE_PASSTHROUGH
+ void fuse_backing_put(struct fuse_backing *fb);
++void fuse_ext_map_evict_dax(struct inode *inode, struct fuse_backing *fb);
+ #else
+ 
+ static inline void fuse_backing_put(struct fuse_backing *fb)
+ {
+ }
++
++static inline void fuse_ext_map_evict_dax(struct inode *inode,
++					  struct fuse_backing *fb)
++{
++}
+ #endif
+ 
+ struct fuse_backing *fuse_backing_lookup(struct fuse_conn *fc, u64 backing_id);
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 98af2bb..3f3adcd 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -146,8 +146,13 @@ static void fuse_evict_inode(struct inode *inode)
+ 	/* Will write inode on close/munmap and in all other dirtiers */
+ 	WARN_ON(inode_is_dirty(inode, false));
+ 
+-	if (IS_DAX(inode))
+-		dax_break_layout_final(inode);
++	if (IS_DAX(inode)) {
++		if (IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) &&
++		    FUSE_IS_EXTMAP_DAX(inode))
++			fuse_ext_map_evict_dax(inode, fuse_inode_backing(fi));
++		else
++			dax_break_layout_final(inode);
++	}
+ 
+ 	truncate_inode_pages_final(&inode->i_data);
+ 	clear_inode(inode);
+diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
+index a571d54..2ae3f15 100644
+--- a/fs/fuse/iomode.c
++++ b/fs/fuse/iomode.c
+@@ -11,6 +11,7 @@
+ #include <linux/sched.h>
+ #include <linux/file.h>
+ #include <linux/fs.h>
++#include <linux/pagemap.h>
+ 
+ /*
+  * Return true if need to wait for new opens in caching mode.
+@@ -134,7 +135,21 @@ void fuse_inode_uncached_io_end(struct fuse_inode *fi)
+ 	fi->iocachectr++;
+ 	if (!fi->iocachectr) {
+ 		wake_up(&fi->direct_io_waitq);
+-		oldfb = fuse_inode_backing_set(fi, NULL);
++		oldfb = fuse_inode_backing(fi);
++		/*
++		 * Keep a DAX backing pinned after the last passthrough
++		 * open only while the inode still has cached pages/DAX
++		 * entries.  Eviction needs to check whether the backing
++		 * device was torn down before cleaning them; if the
++		 * mapping is empty there is nothing to clean and the
++		 * backing can be released now.
++		 */
++		if (oldfb && (!IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) ||
++			      !fuse_backing_is_dax(oldfb) ||
++			      mapping_empty(&fi->inode.i_data)))
++			oldfb = fuse_inode_backing_set(fi, NULL);
++		else
++			oldfb = NULL;
+ 	}
+ 	spin_unlock(&fi->lock);
+ 	if (oldfb)
+diff --git a/include/linux/dax.h b/include/linux/dax.h
+index 2e0797e..381e08b 100644
+--- a/include/linux/dax.h
++++ b/include/linux/dax.h
+@@ -233,6 +233,11 @@ static inline int __must_check dax_break_layout(struct inode *inode,
+ static inline void dax_break_layout_final(struct inode *inode)
+ {
+ }
++
++static inline void dax_zap_mapping_range(struct address_space *mapping,
++					 loff_t start, loff_t end)
++{
++}
+ #endif
+ 
+ bool dax_alive(struct dax_device *dax_dev);
+@@ -260,6 +265,8 @@ vm_fault_t dax_finish_sync_fault(struct vm_fault *vmf,
+ int dax_delete_mapping_entry(struct address_space *mapping, pgoff_t index);
+ void dax_delete_mapping_range(struct address_space *mapping,
+ 				loff_t start, loff_t end);
++void dax_zap_mapping_range(struct address_space *mapping,
++			   loff_t start, loff_t end);
+ int dax_invalidate_mapping_entry_sync(struct address_space *mapping,
+ 				      pgoff_t index);
+ int __must_check dax_break_layout(struct inode *inode, loff_t start,
 -- 
 2.50.1 (Apple Git-155)
 
