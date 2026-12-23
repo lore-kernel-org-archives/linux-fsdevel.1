@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997787;
-	b=QEumcPNFXNrmp5Q1GlTBZiqgDLC6G3TYxd5SJkjyqHINimrtanaOhy7+fTtzOUdNjFzs
-	 9l4hDFck7MWqoldHsLV+uWw/Zq3NayQ3ku8+TiV9nzyCYKasgXPB1cQHuol2ZJh0SSBL8
-	 gr05RIsrum958+kpHnoePUqZ2ZmJZwZv1bhSM8ZLdW1hxfegUz1bSQI/Z3CwWkodW2BUC
-	 ziHSxxJHFPxB7nQSvdyAnwUSsndcoRaqdElrR470ni4HPtL0z4cgx0961QzgnVkgn4GIZ
-	 AScxlQnpy7xnI/4ArhyoeU8t1LiYxkCGWYGwRFWiVVFRBDMcMlCf+Y5LU1oaiCpzeWA==
+	t=1797998434;
+	b=nTaDy6eM17gAayqNC1jjGS3BF+CV5UpU/Pyxt54Td6Ms5ihjroQUsoOY8+pSFoS3tJ4T
+	 o6NxeSD/SoLRgOsDcUyQW1pb1/QOhY0CadgtWKmbwU/oUZGGdtuVMOv9TkSPNv1CALk8S
+	 iI87S/nXF+pki/LZGkQJQj63G4XOWWLbxcxzTRQ3u7uH0mZlUuzT2Rm23h+NiLGUCHEs7
+	 za5eFC1iqlZipZt3ENsi37hh0kWzD8Eh2tCdD/PtFKRd1apOaqTeJF3vzYcLo9vkPXVM/
+	 3NcZHnzXZTgdOaXWFCUUyTCpZ757Edgp4AbJD+KRgIWLxqqysPazcMNMjCZyvQQeDfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
-	b=fnRBHvegHPqnQyPmzqzt9OeFCnK9rIdkJUtdPohNr6ZMbHav77PKUIL1hV6eh1FARryT
-	 7xmeStrnydKDaU+JYOj68vEo0Y+yGE0C8ftCcYhM1YoCmzwiMpJaO99GO/xPbyPfa7x4c
-	 mm21sVw7ZoNyAyNYIEWXhdGrggWcpx+EazMPHVaof7jSuptWMtjJGNMMaiqlAfDkVMsmo
-	 tt3EIbp8MRAeiED1gWuOOvc2FXlxzrhz69ZYcunBtZHRYSN8ysSjCvwM346JLqCQSCf2l
-	 HlO275E+pMT7w73k7hCL0sVUPAjivmCqygTijrzLnPdb7MLHop5nCCly5miPkUIwq7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998434;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rW1pw2tN89InVh3v3aQM5bibHCg+puRVE0TxXRJ/MoU=;
+	b=kQKpvkTZJoEMkYwIpAz1GWvuYCEqcqFUlk2JOf5a4sdfVWqcxmu6q9ZLILwIP74J4SqX
+	 9DL9cUAixS/YX5Ozs1/jwaiZKpVEs71oC9YDDLYITrIS+0Db9qcHBcywj7w7BLohZ/dmw
+	 priiSrJbRouXeDgNPpfTooxPNpgaW+iHPVmYQqPD6Wk8p0AvbM2KOwTz1TS5Ox7ljnqPH
+	 sFJmjaoBmU4bfaiYSUgT8jZmVvxIZt082oEfvSCBRvvyvxN330YJzuwoXX8cCFqwhWSpw
+	 lcNb1dRhtVZQaaEFCKllOFBVwNU3N1emNmkW4t/wMzPsQM+XlB00opRW/dbqgHsAaGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFYbYx9H;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1ED2606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 03:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1ED2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFYbYx9H
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-952e8420bdbso131108085a.2
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 19:49:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797997786; x=1798602586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
-        b=XFYbYx9HOM4cvHruT72JFE381NqivrGLLMOsMDkHtAS88dE6v3frUMm/bhbk/F1hzK
-         LDS6Ku4I2w6o8iT8SgPq1eyrRUA9QnBpXPc8NCaUqNDZZZytDRy7J0vhG2ghjnt4la/O
-         VFxewR6kltruY/yXD3QYLCa22i7RLRCgn0deqrdlki5BpYw0/m9RsDvElSJXWWvXE0VJ
-         9SfeZ3Vb0VmRIq54M5EtAZB8PlT3IwUCSzsqlKudnL21ztkAfP5MoWqMmh92oLdPOcVR
-         XX465F0yW4zx5FfBvetAgenEIr2Ba5R2Ox6+OTkgTC1R7enKu0dS8KtmJhjL82EclbtV
-         uFVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997786; x=1798602586;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
-        b=Mc/BDsag51OrgFeeB7y8hVmsd1yC6APr98KceEYdaMRTWPdQX88E8asWlX6LGnWyD4
-         68CUPkDrxEnE0/UBfzI2lO1rxIp80pgQozDjaSA5+gSMvrrCvsHfinUpI/saRtC+9Gw1
-         RCsyFhsivuIiUUmoOZns4s0DjvMfzPmPUQHBIFp+4JCvZsjQwLALrY01MASZnkmIcUKm
-         Ww5AftALkdwlbWoem8WeNfvHrbKpZyZztwmHOnReQm0IvCv6borAs7fFCC1q03so2YZI
-         p1tUjGIcfS4EtderlpF3F1j46/bhLISjnq4JWsU7aAaYP9kgGMZ3vkW+bs/0UNWRm3V5
-         CbLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHqsLu3gOCiqoTZvtEnABzCeuC7EkGmCAoxhX+rXlkG7NOYqxHLePqRl0yi119SR3QzLuzeBxMTLOYZykTi@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLmUNREtfbPU2SmFs9RzYVUqgFaaQE62Z7Yjzr9DTF9WvEE7Hv
-	5sk5ep+HBzkkwpVbVkcbv0mxvtCaJ41mjScG2F49O5Htoumt0scbvZyN
-X-Gm-Gg: AZFdTZecdZvOIw22yRWkzuDqgViiL8LtKLRHmzAmOpxmRwCFZNWb93ObtCO41ovQJBr
-	uiDRTa8rs4D/InT+E1StpwaHZ8/lMl3vNx0L4pk1yLGHjl6xGrxdev2tzd4UKBdLXIWI0GPfgJ7
-	0T08Meji0mseDXJlqdmdzs0MlDmAnci7GDK11UXUSucrtUuNdc2yJVXPrhq6wCB6bFr+07YCHop
-	jTQKNPZIvXsIxqLq84nQZ+5DVsMhqcuWmCEJxL8D3TS8gD4JcL0EEu0jG+iIjW4wrvWzrBLu60l
-	hyLnfjyELFROxJB2iZPUr1jVmUsBhhpNsmKd3AAgMqX/fJ2z5j908R019RioXn0aTcT8ZHKCzrB
-	PW6DfQp2exGNin+0VDtpWy2woK6lJDz6LzXmUhdfdd8R8s3M1t5u0913PU/WrZPwKRwcdvTRE4q
-	9Mvu9XIn9hafd9dgLnUK0cMnKGZyQHCd4suf/ltq+nHE+ak4TeXr0eCa93qpI3VtC3amSqjoQeS
-	gI9HeP0njKsiiAYhdAH1p8u9j60+SiJ7iedkh3FEri/DW7umX83NZJwnZbZ4OL9xuXVO82r1hx5
-	itw1rVpWHdVj/n+oXDQqu4dDEataHOt34QfU4j0qBLE6Ubty6EqNU4LtNgQ+SjofeNzF7HTN5yw
-	Q5Y78dEeNNr290XHX7BoFQX/56N0wwEYyLmw1jNiHRWt87kfUYJ7O
-X-Received: by 2002:a05:620a:28cf:b0:94e:ec0e:b508 with SMTP id af79cd13be357-9562c002ba5mr747987685a.22.1797997785816;
-        Tue, 22 Dec 2026 19:49:45 -0800 (PST)
-Received: from battlestation.localdomain ([65.254.2.140])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm952376785a.24.2026.12.22.19.49.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:49:45 -0800 (PST)
-From: Richard Varone <rich.varone271@gmail.com>
-To: zakinko@snowrabbit.org
-Cc: almaz.alexandrovich@paragon-software.com,
-	ntfs3@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F580606A334
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 04:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F580606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 5fe41b38fe8511f19a56ed5b684f684d-20261223
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:40991b06-0b6f-4b1d-9704-7193262a670d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:89817555c5454dc0a7d9aabc3c07e438,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 5fe41b38fe8511f19a56ed5b684f684d-20261223
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 722388267; Wed, 23 Dec 2026 12:00:21 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	shawnq1@163.com
-Subject: Re: [PATCH] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
-Date: Tue, 22 Dec 2026 22:49:42 -0500
-Message-ID: <20261223034942.355841-1-rich.varone271@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223-ntfs3-03-re-varone@snowrabbit.org>
-References: <20261223-ntfs3-03-re-varone@snowrabbit.org>
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v14 0/6] ntfs: synchronize the in-memory size handling
+Date: Wed, 23 Dec 2026 12:00:12 +0800
+Message-Id: <20261223040018.1875121-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,20 +73,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 23 Dec 2026 11:03:44 +0900, Showta Ishizaki wrote:
-> Are you planning to send a fix for it?  If not, I would like to look
-> into it.
+The in-memory size fields of an ntfs inode - data_size,
+initialized_size, allocated_size and the compressed size - are meant to
+be protected by size_lock, but the iomap readers and the runtime
+writers reach them without the lock in several paths, and the mmap
+write fault path extends initialized_size without the MFT record lock
+every other caller of ntfs_attr_set_initialized_size() holds.
 
-Yes, I am working on one. It lets ni_write_inode() write the base inode
-when it is called for a stream. That already saves most changes, but
-fsync() on a stream can still miss some of them. I will post the patch
-once that is fixed too.
+The first patch fixes a bug found while auditing those paths: a failed
+write leaves the attribute extended. The next four close the races: the
+iomap paths take a coherent snapshot of initialized_size, the writers
+publish the sizes under size_lock, the fault path is serialized with the
+MFT record lock, and the mmap prepare path reads initialized_size under
+the size lock. The last patch extracts the size trim that the two
+write-path rollbacks share, without changing behaviour.
 
-My patch does not cover deleting a stream. Shawn Shao's patch of 8
-December ("ntfs3: mark the base inode dirty after ADS unlink") does: with
-it, deleted streams stayed deleted after a new mount in all my tests.
+On an internal attribute the rollback still races the page cache: a writer
+can dirty a folio in the range that is dropped or freed, a reader can fill
+it again before the clusters go away, and a writeback pass can keep using
+an extent it mapped before the free. The attribute paths take no lock that
+excludes the other users of that mapping, unlike the file paths, which take
+the mapping invalidate lock across their size updates. Giving the attribute
+paths the same exclusion is a separate change and is not attempted here.
 
-Thanks for the quick v2.
+This series is based on ntfs-next.
 
-An AI assistant (Claude) wrote the fix, ran the tests and drafted this
-mail.
+Tested on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs: no
+lockdep or BUG reports, and no data lost on re-read after dropping the
+page cache, with and without fault injection. The rollback was also
+driven with the attribute lookup failed on purpose, and gives up on the
+trim when the page cache of the attribute is still busy. Named streams
+were driven through NTFS_IOC_STREAM_WRITE: the size came back on every
+failed write and no folio was left over the freed clusters. Compile-tested
+on x86_64 and um with W=1.
+
+Changes in v14:
+
+- 1/6: use truncate_inode_pages() for the drop.  The range form computed
+  (LLONG_MAX + 1) >> PAGE_SHIFT for the last index, which is 0 once pgoff_t
+  is 32 bits, so nothing was dropped there.
+
+- 1/6: skip the writeback check for a named stream.  The stream ioctl holds
+  the inode lock and the mapping invalidate lock across the write, so no
+  other thread is on that mapping and the second truncate pass waits for
+  the folios it drops; the check only made the rollback give up on every
+  non-empty stream.  The i_size restore added in v13 goes with it.
+  (sashiko)
+
+- 6/6: drop the clause saying that an internal attribute keeps its folios,
+  which 1/6 changed.  (sashiko)
+
+Changes in v13:
+
+- 1/6: drop the page cache at or past the size to keep before freeing the
+  clusters, so a folio filled before the shrink is not read back once its
+  clusters have been handed to someone else, and let i_size follow
+  data_size when the rollback gives up on a named stream.
+
+Changes in v12:
+
+- 1/6: gate the trim on the page cache.  Writeback maps a range under
+  mrec_lock but submits the bio after releasing it, so a cluster the trim
+  frees can be under I/O when the drain returns.  Take the record lock
+  first, and skip the trim when filemap_range_has_writeback() finds a
+  dirty, locked or writeback folio at or past the size to keep.  Shorten
+  the comment to match.  (sashiko)
+
+- 2/6: init the two initialized_size snapshots to zero.  Both are
+  assigned on every path that reads them, but gcc cannot see it through
+  container_of() and warns under W=2.  (sashiko)
+
+- 3/6 to 6/6: no change, patch-id verified against v11.
+
+Changes in v11:
+
+- 1/6: no code change.  Correct the locking rationale: the rollback is
+  entered with the attribute inode's mrec_lock released, and callers such
+  as ntfs_setxattr() do hold the base inode's record lock across the
+  write, which writeback of an internal attribute does not take, while
+  the resident read and write paths, which do take it with a folio
+  locked, cannot be on this attribute while it stays non-resident under
+  that lock.
+
+- 3/6: ntfs_enlarge_attribute() dropped the second read of
+  initialized_size and the test on it.  The grow in between moves
+  allocated_size and data_size only, and the record lock the caller
+  holds across the call excludes the other writers, so the test could
+  not have been false.  (Baolin Liu)
+
+- Rebased onto the current ntfs-next tip, three commits in, one of them
+  rewriting the synchronous attribute write next to the code added here.
+  No other change.
+
+Changes in v10:
+
+- 1/6: fix the reason given in the locking comment.  It is the writeback
+  path that locks a folio before ni->mrec_lock; the resident readers are
+  not an example on a path already limited to non-resident attributes.
+
+- 2/6: take the snapshot of initialized_size only when the head-cluster
+  condition reads it, so that an aligned write, which is the common case,
+  does not take size_lock twice back to back.  Both write paths had the
+  same redundant acquisition.
+
+
+Hongling Zeng (6):
+  ntfs: roll back the size update when the attribute lookup fails
+  ntfs: read initialized_size under size_lock in the iomap paths
+  ntfs: update the in-memory sizes under the size lock
+  ntfs: serialize the mmap write fault initialized size update
+  ntfs: read initialized_size under size_lock in the mmap prepare path
+  ntfs: share the size trim between the write path rollbacks
+
+ fs/ntfs/aops.c   |  13 +++-
+ fs/ntfs/attrib.c | 107 +++++++++++++++++++++++++++------
+ fs/ntfs/attrib.h |   3 +-
+ fs/ntfs/ea.c     |   3 +
+ fs/ntfs/file.c   |  32 +++++-----
+ fs/ntfs/index.c  |   5 ++
+ fs/ntfs/inode.c  | 153 +++++++++++++++++++++++++++++++++++++++++------
+ fs/ntfs/iomap.c  | 118 +++++++++++++++++++++++++++---------
+ 8 files changed, 349 insertions(+), 85 deletions(-)
+
+
+base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
+-- 
+2.25.1
+
