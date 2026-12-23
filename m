@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006801;
-	b=2Zed+fAmeWpD94vkB1X04hiToAFCydfnRj7e4A4SWLTWp1VoJgvOMaNTF3sNKjnIzCcA
-	 Cys8qtlYA6cdqo8J088GSiQiU/ps/Spc/jDz5BOjHdkrx0wnH+s/DJfL4PAkavs1eJmNE
-	 9r/Csuji0AiPEPxiGpH82Akei78ln3BEdqrkCeG/dPzx6/fEZfO2pTg5u7rkFvnMYxqOR
-	 WqFkJSvmOxcPAmdxMqdv5gUnkcJYbRvOVmgWfU6q0sgr7cVr7q5YofnOw1xqpVRQ+LGIy
-	 a4WDUF8HGNcJbI38iU9PIvo0+h0PsD5U1C15d+Iv71CxJh0ZwmPFQ5YeagNKG+8F0gA==
+	t=1798006884;
+	b=5RP3F+2K6LVwFMbG7QpaEg60J6YoeaRL6pFG9OCq7aINEj+6UNgeeUzese3DZpIRbu27
+	 33327TxgT5J7W2IPwF+wil6yfWECI40t/JL+831Pr9/LJkZ3dQwl/T3Z92IUWeZgtD2bl
+	 WhDcjNyL3ytqzTMM+uxw+NUHGbCfqW2R5wC4jmOCF/y6TjkwgvVWRFWK7wTsmCPag8mRy
+	 IN/tQadVn0AX+MzS7U593v8CmSdTXrgv8+yivHalj2CGZ+KOfnlInVyvwhrkfrs39wce4
+	 1j+IQr8jx7Tz2BgMC+3OUgOJA4P2jq0sSznNrcnjpgbffEdckV4H7jsyTf84TAHNE3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006801;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vjfXk2K6f7ACmfWCjblInIpBBvB3RedEVIpyp2vqJDY=;
-	b=1cwAcKBi5LEmavpLE6SalgZaX15TNFYwj/jRfi5t+e4D9Nret0sHIBSDhmWPRQc1KJ8R
-	 mrTQ+h135pMbD8NAqq2rqMMgCfJKkRCYUfwqH5w4EqEzFzu4DbRi5XpaZI/AaIqdmwnQ4
-	 54ChJo/VFFS4qwbxevKXgl0PG4bnvJ1QQgHKQrq7vLyatUNdyYIjRTT2k2eCZOrE/kc5B
-	 FB/m/AmaHKQ3rrevOF+3bg2YPDwxbULe9UaGVFP6MCy30N0zXHR23pRrIDz+bcYmzzP7w
-	 NehS2ayV4jDUZgsHvbXk7i0PA4RGU0Y84CSDDEys5OXAYsqK4O6j22uocGECT2xIH5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006884;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BM/wELZ/M1nkdSVCYfp1Vrax9fmNTp5nIONNd1xTwro=;
+	b=x7SZarxgpEMni7VSWaVbB7C34kYTYvk594n0vaSi4kFFHsgTfCMnEH/WbkOsGShih1IJ
+	 rdTOpIjrH5pH++i9N46vZXQWjdIC3AauaYORh3wkrAiCHdmWsY4PgMArhKyTXqyDecbZS
+	 YaFIelY9C6wKfu3AryJVtTWCFAJn8F6JltCJGp0Mz0ctX1qHBd4ze0ZO1YqxoiStbochi
+	 KePKzp6Zz139BPaainw54Z6tOhQTcAwwxkC52MORymG3e/ZjM83TsyW5wJMoh3z2vxrWw
+	 NJEkh2sNiXMqD2BSwTSrlHsmiV4YabdgiGiD/UGWvibwYAUMdxAWkOdPEZ/0UWgDUxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fi6hVmI/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42542606A31A;
-	Wed, 23 Dec 2026 06:20:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi6hVmI/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECCE81F000D9;
-	Wed, 23 Dec 2026 06:19:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006801;
-	bh=vjfXk2K6f7ACmfWCjblInIpBBvB3RedEVIpyp2vqJDY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Fi6hVmI/pL51XniAJ0TTl44g8ouxDnAOdXA49ZJ8R6gPvYLa+G9sQ2+KVdi7FQCyD
-	 +LQSSJSRqtcQO4mmNuVktYjYg3yOn8QJozq7RteMrt9zBXkpaXvIBiy7Vcabbo9tdY
-	 rFTemfF8SV6aD6rTafhh1JRwF2WvId6SiiPluOudWeOjbUhJCoujfv38gumgV1TPZP
-	 qKmEXNIfPHREHTxAByB+M0+AVE67epWxrJzM2J1xtU62h74rjg+sOcCJE+P3YXbfsC
-	 kI64P3RWiTPqWPThvGDkhQnezZCLK8vpMrqO/0gqeDO831eFkKMznCSlykXIwnnpqw
-	 c08fjlDFSfiQA==
-Message-ID: <c6f24a01-f3ea-44be-99a6-093f771e6527@kernel.org>
-Date: Wed, 23 Dec 2026 07:19:54 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDBA606A334
+	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 06:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDBA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0de8dee0fe9911f19a56ed5b684f684d-20261223
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:dfd4a921-7200-42cd-b246-fbdbd4b2b53a,IP:0,U
+	RL:0,TC:0,Content:38,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:38
+X-CID-META: VersionHash:7db8b62,CLOUDID:44e96fa5ad1afa6fd37b06b208be2034,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:4|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0de8dee0fe9911f19a56ed5b684f684d-20261223
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 384938283; Wed, 23 Dec 2026 14:21:14 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH 0/5] ntfs: publish the in-memory sizes under size_lock
+Date: Wed, 23 Dec 2026 14:21:06 +0800
+Message-Id: <20261223062110.1942113-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,92 +71,53 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] fs/proc/task_mmu: reduce per-PTE and THP overhead in
- smaps
-To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222231710.319374-1-colinwsnm@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261222231710.319374-1-colinwsnm@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/23/26 00:17, Colin Schäfer wrote:
-> Profiling /proc/<pid>/smaps_rollup across user processes on x86_64
-> (AMD Ryzen 5 7600, Fedora distro config) shows almost all CPU time
-> spent inside the page table walk and accounting path:
-> 
-> 1. Non-CoW VM_PFNMAP VMAs (e.g. large GPU/DRI VRAM mappings) are walked
->    PTE by PTE in smap_gather_stats_range(), dropping and reacquiring
->    RCU and taking PMD locks only to account zero bytes.
-> 2. smaps_account() combines the single-PTE and compound-PMD paths, so
->    GCC emits both smaps_account() and smaps_page_accumulate()
->    out-of-line, paying two call/return-thunk round-trips and stack
->    spills on every present 4K page.
-> 3. For shared PMD THPs (folio_ref_count(folio) > 1), smaps_account()
->    loops over all nr sub-pages (512 on 4K x86_64, up to 8192 on 64K
->    ARM64) even when the entire folio is uniformly mapped or
->    CONFIG_NO_PAGE_MAPCOUNT is enabled.
-> 
-> This series addresses these three overheads in fs/proc/task_mmu.c while
-> preserving accounting semantics for normal mappings:
+The in-memory size fields of an ntfs inode - data_size, initialized_size,
+allocated_size and the compressed size - are meant to be protected by
+size_lock, but the iomap readers and the runtime writers reach them without
+the lock in several paths, and the mmap write fault path extends
+initialized_size without the MFT record lock every other caller of
+ntfs_attr_set_initialized_size() holds.
 
-Thanks, ignored:
+This is that protocol work, split out of the previous series, "ntfs:
+synchronize the in-memory size handling".  The patch that rolled back an
+attribute left extended by a failed write, which was 1/6 there, is not
+included: it needs work on the attribute page cache and on the extent a
+writeback pass caches across folios, and keeping four reviewed patches
+waiting on it gained nothing.  It will be posted as a series of its own on
+top of this one.
 
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+Patches 1, 3 and 4 are byte for byte what was reviewed before, so their
+Reviewed-by tags carry over.  Patch 2 drops the hunks inside
+ntfs_enlarge_attribute(), which belonged to that rollback; removing them
+only shrinks what that patch does, but say the word if you would rather
+look at it again.  Patch 5 extracts the size trim ntfs_write_rollback()
+performs and states what its caller must hold and have already dropped,
+without changing behaviour.
 
+Tested on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs: no
+lockdep or BUG reports, and no data lost on re-read after dropping the page
+cache.  Compile-tested on x86_64 and um with W=1.
+
+Hongling Zeng (5):
+  ntfs: read initialized_size under size_lock in the iomap paths
+  ntfs: update the in-memory sizes under the size lock
+  ntfs: serialize the mmap write fault initialized size update
+  ntfs: read initialized_size under size_lock in the mmap prepare path
+  ntfs: factor the size trim out of ntfs_write_rollback()
+
+ fs/ntfs/aops.c   |  13 ++++--
+ fs/ntfs/attrib.c | 108 +++++++++++++++++++++++++++++++++++--------
+ fs/ntfs/attrib.h |   3 +-
+ fs/ntfs/ea.c     |   3 ++
+ fs/ntfs/file.c   |  32 ++++++-------
+ fs/ntfs/index.c  |   5 ++
+ fs/ntfs/iomap.c  | 118 ++++++++++++++++++++++++++++++++++++-----------
+ 7 files changed, 214 insertions(+), 68 deletions(-)
+
+
+base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
 -- 
-Cheers,
+2.25.1
 
-David
