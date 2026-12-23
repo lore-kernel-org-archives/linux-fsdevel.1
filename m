@@ -1,96 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000534;
-	b=HFOFc3ZvlpPtUcUZlsb+bW78h4Nv5/59+cHSdWNfnKzCRq3YvIlrW0wKdqdT2b0dEpl8
-	 3Uuo5hIdNR25DSd3cSDzlZ07XX4CHQJ9yy+IYCW7VlVNYH9nxGC8EReiopLKFftIRMNaQ
-	 Sze5YkR4kpD3t1MZEsVDEHy9xOpwgLkpNQFDI3ZuNVd+NSFvfqFxs79oaWSxH3+/lupOA
-	 LtxPAYVgQGUUeEA4iPITb8LcRM4O4ZgKToOdm9+LBvwtetqXaRAT2ieXmWLdZB0tdFZLU
-	 vVO6r+oJr8pBjhcnhi3augs7MRa7wV6ykoRN24qQM7wKG2yD9dx0/1aYIOopMr0e00A==
+	t=1798001841;
+	b=iCxaC+ANrGX3yh2Cp1NcoubGfcfoVEOWn5zhg72Cn09dJaDY/pICBmnBhugScbQrbdXS
+	 EA5mhB+ADJb0nxe2xfpZ/Ndug96ESLGmefTsPVq4FNXBRTVEro7jKlZsAaReFCw/WgvrS
+	 nOF3TZtP8lr5m95wUkxMK3wmDBu2JAEgJ9FBXv+UiR8uzS94rvq9upQ2+6Yg7qH622MOO
+	 8yBYA/kADCMm3eLpnmPM70uO1FBk8eIxgIWBza58EsWydzkMHEdkQsnjswHNTNc6/8Gxs
+	 opcgsWGWUCEyTdSdPdYwZsHyTZkY85K56nX8JRXdgJvq3p145/+9CvviONo2l29/oqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
-	b=p7nn9iW0cC4p3N+x0Id+BqcGwMH5wLV5o9ha3DZGae64qNd5K4/hLF+m4QRK6AqzH0XX
-	 tNB5D7T/1Db3Y4XrNSUXLcOc9AEM8jR4DVoIpVEwKQftXiuAz0qwYY3x12mJkh0Za2HUj
-	 VZkylNjMwTgJmGRHmsIOW08P+ZgOXcM8/wmXVhh2wE8PtPelyJSyhbjxhr7mifVhzFiol
-	 GoFPSv2bTgyGFOzpwTkyX2X5fZG1/bOmDoSztlKwQ0Uw5CFpAzPJKAU7nahZKxVR777Gr
-	 yE3erG7mrS18WyJL1EPyxgS4o4OoYHl5VZZXEOZxTyXDglJc1nVWbq/wxo3kdqNmQhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001841;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6dOKCd1y61bifh5vFNrmo5xYpeq3r8UlM4AN3TVFDNI=;
+	b=5b5TVanpBTu7n8fTmLmVO6ac9AHzMJKyJkodJhJv3SqzH7nVT3BE6ZjcqvezJ5jtzVUD
+	 ZLWZ+NvShlqu9C38TtWZaXXU1kJy8aFZxjFq3IwCFxT5H8LjDCGYq+f7SS9627j3QTuRK
+	 /D26rVsmU07gfu46J0dMJDL+3iuW9Tm0cTA70st+S6Zmw4NgNEdf/ljxLQo0tUa8xsXn0
+	 4n2MSP2hgPrVHct5OVull7vq9y/J5eUoC3831QcmcxPg8+YmEsijNTToD+vJmylgeI8Pe
+	 hK/7luVe2Biwif9pjcaZ+/Cq59rCUUK2eqT6Aiq8nmJ4Q8VqCcAdBfzh12TrtSxJ1EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P0DyF/Xt";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hbtklr25;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68285606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 04:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68285606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3405606A333;
+	Wed, 23 Dec 2026 04:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3405606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P0DyF/Xt
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1020597c88.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 20:35:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hbtklr25
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798000533; x=1798605333; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
-        b=P0DyF/Xt97OP4UF5RgsLOazGShI9osFlMPlGnVwIsTPCzfiq2xPmrLOraWuf/HUKBI
-         HzAn0C7/V9BcRfAzLfkn8889zUXwkNt4T8N6bPPpDv5mK90+wdJKrN7nlHuYhMBWhiPf
-         lGCfuhoF50431N95p6Wz0uGxSjyhwOdmO2MuA/yfgAEhTLyATDIzIMrC4WgIQz/fk9x+
-         a0xBOhh95BVHM9tSJVzNJZvNR+OllF24OyilPRms2ApbjtjhiPEB2C5UKcjWWpvFOGbX
-         bFlE5mLdHcEm3txH3wrwyQhJeUF+T2eKNN154oM9qhqCI4akHvGt5yMToYDy1QN3PDOb
-         oHgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798000533; x=1798605333;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XZeCrQxi6M+B5V0aZf/oWxqFokG0K0S4G9bZWFJRS+w=;
-        b=0wN4a0Mil3k44mrfxhKPBeFqO81WqlpxLa2vS89iA8CR+k2QjBWdtncGE/NhbsmZC4
-         fH/gU0glF3C++CymphgTZbHace7VHl6UaX+3EAex+6E38nS4AK6t4p+6ly4xqqgECMRe
-         W8HzAdi5RMjKYcLrlvAWa8XiuptGWoosf1Oo7ASYSv21VX+13VPhrYOR3DbeLPy5hlyv
-         aGi0ZsP+mas3j3wYQ946OADNRhQU3devdJW6DkmcXr2Sh9x9H39KKBYFYuiIxzp2NwMG
-         DMs9IQZdrINlFTSwAI/YafyDpomb+obXaTrJf8g6Ewvgikzyh006XfNCEWcfSErrvb+n
-         cKww==
-X-Gm-Message-State: AB4q+uEVYKSz49GlIzrepatPdDkOQzXYXb3qH1W5KSzpIJdSVrEW3PFV
-	g4W+JXbx+1S16dKrYqnDLksNdaiA+PtDjdL3vWobyOIE++N34eCDe1Y1v1LEWxlG
-X-Gm-Gg: AZFdTZeDcwj36CwGzQw++dsTXCB/z5kRkTTjcmPPzZ2TzinuDt605D3BvYRMCtaQMqa
-	0+zOu5Lvdb4qrh+qPB21xq1uGoRR/rOZvDc+tew/BRv/KJxELhPBeuHkRF24wYCBCh6rieaJbxm
-	v9W3xsCa2ZQyj8LeJFgwDsH3PIB75/c6J3GBBDcKSl01bI+HvErIOftwvNipVaIX69+lGld8T9g
-	+Qzu7NnRkKojd3pPWuhEbBWfQqjK9Z6hVTN9CWE+KUxFNuGykr3P+YM0sa8XjHq5SYfVg6jA5SS
-	CafZz2ya+vNAAyqTuz+ayTWluNtxq4dCjLQJNlT0yicxtthiUfyqC8jGV90U2bUXZi9DIoe2KL5
-	Aggugl/Mu1bmhrELFphIemeH6h5fh0e6e3sUvKASuXW9a9ff8Neu17nFGlbS79VeCFXbpFhPDJP
-	uzF0ZpAguHc9Iuq72xEmeVxnxhhTdNmTqo3TZQQcN8VrPP+rANENh0juVs3kmcU1meV5orSGo7e
-	N4J2qpxEAjd9aqkzvgNv/BRPNS5Y3sFqtiOmfme9ZcyRc2gpjHpuPOQmg8wEebMnhCaLcS5bSe/
-	dJxq5iQAfHDCAcYHOotUkEMzabZEFDiPzmx1cSI50xhVoxzKKvxCx8QzD1xV2sMd5zDpfhCxXfB
-	tdJCSf9/pLQRsieLiucfB36QFEHzm/lGEjlL9hzmehbqHl5shk7mBa88DsQ==
-X-Received: by 2002:a05:7022:b183:20b0:1c5:b555:1310 with SMTP id a92af1059eb24-1c9b837630dmr3670077c88.6.1798000533323;
-        Tue, 22 Dec 2026 20:35:33 -0800 (PST)
-Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm36913407c88.15.2026.12.22.20.35.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 20:35:32 -0800 (PST)
-From: Ng Tian Xun <luckilystar08@gmail.com>
-To: linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Cc: brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	hughd@google.com,
-	david@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	akpm@linux-foundation.org,
-	Ng Tian Xun <tianxun.ng@bytedance.com>
-Subject: [PATCH] tmpfs: Keep NUMA node lists intact in statmount option arrays
-Date: Wed, 23 Dec 2026 12:35:25 +0800
-Message-ID: <20261223043525.51023-1-luckilystar08@gmail.com>
-X-Mailer: git-send-email 2.50.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798001840; x=1829537840;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6dOKCd1y61bifh5vFNrmo5xYpeq3r8UlM4AN3TVFDNI=;
+  b=Hbtklr25VMoqUdDmjL6kKCHJ+Bzudc3DFvthRBa2dpc8ge7nqXvLr6D2
+   Qa2lctugNkAaQuQOtvZPE+X+RCGBTIagrnLQDuHTuA31OqaEREfQAHzCq
+   ZvxnQr5AJi+YVK6GE9UmHo6F7KLmrEUZMLFXTiqZ57yFhJ+0EOJXV0sLZ
+   ccXL/sjGUvy3ZXRgh+Pom1FrdDJ9EkpzQs+o2YhejDU1gHtDkSIhE7aoH
+   efPMFZQIEKdXueEuYZfJtF0V+nUU67LNNQEKm0WXVNeUy2jH4yby8bLtv
+   bK4ElxVhpIox2qk1jcc1OMQOBzvohjNQ3CJRnXw/hoJAPCS8THX45uoL0
+   A==;
+X-CSE-ConnectionGUID: sVo//jG2R7uIwnk43L8M3g==
+X-CSE-MsgGUID: X6M4T+xDRJ6ryUDBKpBnAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7252032"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7252032"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:57:20 -0800
+X-CSE-ConnectionGUID: HA10uSikRv+62mF8k1xunQ==
+X-CSE-MsgGUID: Cx0RiVQLQnyJcZ/QAxe65A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19091792"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 22 Dec 2026 20:57:17 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgEPZ-000000005Vn-3LYM;
+	Wed, 23 Dec 2026 04:57:13 +0000
+Date: Wed, 23 Dec 2026 12:56:53 +0800
+From: kernel test robot <lkp@intel.com>
+To: soovwv <soovwv@gmail.com>, Christian Brauner <brauner@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	soovwv <soovwv@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid
+ namespace
+Message-ID: <20261223124935.E3zaZLYR-lkp@intel.com>
+References: <20261222145312.54636-1-soovwv@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,76 +86,83 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222145312.54636-1-soovwv@gmail.com>
 
-From: Ng Tian Xun <tianxun.ng@bytedance.com>
+Hi soovwv,
 
-With mpol=bind:0,2, STATMOUNT_OPT_ARRAY returns "mpol=bind:0" and
-"2" as separate options. Passing the reported options to fsconfig()
-fails because tmpfs does not recognize "2" as an option.
+kernel test robot noticed the following build errors:
 
-The array parser splits the filesystem's output on literal commas
-before unescaping the individual values. tmpfs leaves commas in its
-NUMA node list unescaped for the legacy mount listing.
+[auto build test ERROR on linux-review/Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332]
 
-Tell the filesystem when formatting an option array and use
-seq_show_option() for mpol in that path. This keeps the node list
-together without changing the legacy listing or STATMOUNT_MNT_OPTS.
+url:    https://github.com/intel-lab-lkp/linux/commits/soovwv/nsproxy-restrict-setns-via-pidfd-to-the-caller-s-pid-namespace/20261222-235312
+base:   https://github.com/intel-lab-lkp/linux Jiwoo-Kim/pidfd-restrict-pidfd_getfd-to-the-caller-s-pid-namespace/20261118-002332
+patch link:    https://lore.kernel.org/r/20261222145312.54636-1-soovwv%40gmail.com
+patch subject: [PATCH] nsproxy: restrict setns() via pidfd to the caller's pid namespace
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261223/20261223124935.E3zaZLYR-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 9e962886429df8364d0ce00c206c616bfae2b24c)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223124935.E3zaZLYR-lkp@intel.com/reproduce)
 
-On x86-64 and arm64 guests with three NUMA nodes, all 23 statmount
-and listmount selftests passed before and after the fix, with no skips.
-The tmpfs policy matrix went from 4/9 to 9/9 on both architectures:
-all five sparse policies now replay through fsconfig(). The options
-in /proc/self/mounts, /proc/self/mountinfo and STATMOUNT_MNT_OPTS
-were unchanged for all nine policies.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223124935.E3zaZLYR-lkp@intel.com/
 
-Fixes: 2f4d4503e9e5 ("statmount: add flag to retrieve unescaped options")
-Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
----
- fs/namespace.c           | 2 ++
- include/linux/seq_file.h | 1 +
- mm/shmem.c               | 5 +++++
- 3 files changed, 8 insertions(+)
+All errors (new ones prefixed by >>):
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 24c3751203d7266dc8c3a37cdf062afe308148ee..c2b46e3373b9c1781c795e9ba448348b4311ea23 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -5877,7 +5877,9 @@ static int statmount_opt_array(struct kstatmount *s, struct seq_file *seq)
- 	if (!sb->s_op->show_options)
- 		return 0;
- 
-+	seq->escape_option_commas = true;
- 	err = sb->s_op->show_options(seq, mnt->mnt_root);
-+	seq->escape_option_commas = false;
- 	if (err)
- 		return err;
- 
-diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
-index 834daff48b7da905bab4fe0cd9777b5c2e964946..62af463aceb03ee40253b8d09264787f7f621751 100644
---- a/include/linux/seq_file.h
-+++ b/include/linux/seq_file.h
-@@ -24,6 +24,7 @@ struct seq_file {
- 	struct mutex lock;
- 	const struct seq_operations *op;
- 	int poll_event;
-+	bool escape_option_commas;
- 	const struct file *file;
- 	void *private;
- };
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 7eca9d89e8c3fa792daf6da01806adf307ff55d0..078d392539787823caa113b07f5485abe6aa36ce 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2091,6 +2091,11 @@ static void shmem_show_mpol(struct seq_file *seq, struct mempolicy *mpol)
- 
- 	mpol_to_str(buffer, sizeof(buffer), mpol);
- 
-+	if (seq->escape_option_commas) {
-+		seq_show_option(seq, "mpol", buffer);
-+		return;
-+	}
-+
- 	seq_puts(seq, ",mpol=");
- 	seq_escape(seq, buffer, " \t\n\\");
- }
+>> kernel/nsproxy.c:413:7: error: call to undeclared function 'pid_in_current_pidns'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     413 |         if (!pid_in_current_pidns(pid))
+         |              ^
+   1 error generated.
+
+
+vim +/pid_in_current_pidns +413 kernel/nsproxy.c
+
+   396	
+   397	/*
+   398	 * This is the inverse operation to unshare().
+   399	 * Ordering is equivalent to the standard ordering used everywhere else
+   400	 * during unshare and process creation. The switch to the new set of
+   401	 * namespaces occurs at the point of no return after installation of
+   402	 * all requested namespaces was successful in commit_nsset().
+   403	 */
+   404	static int validate_nsset(struct nsset *nsset, struct pid *pid)
+   405	{
+   406		int ret = 0;
+   407		unsigned flags = nsset->flags;
+   408		struct user_namespace *user_ns = NULL;
+   409		struct pid_namespace *pid_ns = NULL;
+   410		struct nsproxy *nsp;
+   411		struct task_struct *tsk;
+   412	
+ > 413		if (!pid_in_current_pidns(pid))
+   414			return -EREMOTE;
+   415	
+   416		/* Take a "snapshot" of the target task's namespaces. */
+   417		rcu_read_lock();
+   418		tsk = pid_task(pid, PIDTYPE_PID);
+   419		if (!tsk) {
+   420			rcu_read_unlock();
+   421			return -ESRCH;
+   422		}
+   423	
+   424		if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+   425			rcu_read_unlock();
+   426			return -EPERM;
+   427		}
+   428	
+   429		task_lock(tsk);
+   430		nsp = tsk->nsproxy;
+   431		if (nsp)
+   432			get_nsproxy(nsp);
+   433		task_unlock(tsk);
+   434		if (!nsp) {
+   435			rcu_read_unlock();
+   436			return -ESRCH;
+   437		}
+   438	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
