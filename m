@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087999;
-	b=qLBoqAKSP3RFLo+Bot5GwhREls7ZP6xdyn92rrXmHMLGJn220yhWvuoZlKfvpP3IEeKd
-	 VS8R8sMYMUUxk/iUrHi6rOFG6Lx5wgZyZHmzU/VNsi+B60xcuAiknHQ5a3E9DsfIGw9va
-	 WAOpD6BkrXjNMZidWBd/Xpbj7CFu3yRFaj+JfyWVWDMWiiESffiWei22O3CXVtD1wzMgn
-	 2NCJv5l0m1OknFEiCikxpmZWAVnreJVnL+AF8lKOeZkaIvJoUNDZlifh/r5QH72RFOItD
-	 42mApHsrCQfCz5HaZbMNxRcw3qO3bxOYlfxW3hdbP9sXZakMgeFJDw+FL57iYOgn5OA==
+	t=1798090767;
+	b=Brlt4GX10HBvJZ+8L6/GDIR4DO7Ku9W5uUFXi2nt9bsX19ryEo+hSb9btn6nclNo4y1s
+	 TeNDp3c92gL5IX0NQf4tyGRpaFldvLdquKUNlFiHpWoNs6b1ZZ4K8yPZQUOaz3LjryPnQ
+	 zSDsZXE1744yxO457TagkbXXCX8EbTZQsST0svAtGfJJQQt4DUtCVZwbANbNnzR1BjX96
+	 pt3rWcYiMNM9YXRoDeJYHAq5ep0RhnxzpU0HV/r3bEWqLNUyoxVtXFzY2sWNvtyONN4K9
+	 pURFxJhAwPgwG6mr8rGYaBMlxmZQkXoiZHyFQP2AbJCLqRmXwMldjGiTNDlMdB1bRcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087999;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
-	b=vq0leAne8yuPFc4Zbzyy0ltLIXYO/7CEZfCleipNd/1Nf6OqXjwBlJBoGJkLSgp12qfV
-	 woG0RMx9vmMDtYm6QjuW5LJLEJwj3y91fEkJbz3FZbGm3ikNC6sFa/T1N3zmla0Eo+e+q
-	 4h6PFaMPukpO/DpxwDQstBCM/QP1ME1xjqW1s1gSdACXRHa3bB6uhYATjhPfECcewOsRT
-	 39mKARTfgc1BrdKFU4YyJNZbSU81gbSMkfYFH7LLrJLjNIb0fbsX0dAfJdQEKtUUWgFZL
-	 dFSI2yyoPLkMMMfYUmmMigw0Th/Uds9P+aXmb81Cm96PA05uk7U8A417a0OzD8ryvEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090767;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QGbe4anyF73v2R+X0m7MDIqBm7n+BvwIw73OtqvnrHU=;
+	b=b7EFNytrGPBcwXRZkkJOvX3KaRgBSUb/RhOtRjSIetBwKCq9uqvnaTLUu6Iil40tsKNB
+	 0iepR33JzgpgE53FC/0qtnDtmCPRja4OlwurTplvHFpxbsUuH48xCKxv2t0USGPxx+klw
+	 fibTVK0gIkeEsFi21gFIwU+wRaZKkqLwSFYWvPPPv2TkdhefOjv6ON1dWv5xgLkOyw66H
+	 6izVE25J4TBsqHVVsZKlqnw7oMbtYXNc3eaPs31wuNNRWY4waDcqp/GyrLo389NPVVoOp
+	 G6+flVOG9CVULzX8p8MD71zF80ry9rrjtJso3u9UM56UjOd0QdpXSUTRqJSJU4VXErw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk+K7UeS;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E468606A31F;
-	Thu, 24 Dec 2026 04:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E468606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1693606A333
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 05:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1693606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk+K7UeS
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1c00498b978so1580756c88.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 21:39:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798088000; x=1829624000;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
-  b=jMlLssmpwxWjpEzfdaCAVvsTOHBtmUtJEdIbiUwMhPVjK8zuiAVNeaXq
-   eFIhPRmoDEXv3miRdxppK3Luw/jyqNjqtIoe8ib+lBmKqwy+2x+CsAO0E
-   E66j9A7NFt7sjOlI8fVaqvT9p9ICW5Y2wKDSN3SFIwbD+HoU4zEm3cRAv
-   jP7RUi/YoYOP7H3Ae0c8HWq4tRjA3qjSqVwlnD+cgex6ljCsUeVJCuKSi
-   WqvpACHeYOhdRQ+a1GnNNNUeQIDt/STqpHwnV79XfEHKSDKwOcv24k9g+
-   Zwls7iqXSnGOoZqAlPh+LrWhpgqOqa4Br0ndzv1nLAV9D4iVBG0L09vUg
-   w==;
-X-CSE-ConnectionGUID: G1Sw2R+GT7GgDXnN5eWMLg==
-X-CSE-MsgGUID: kw1CGOlLSMeTktlMw6X1vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7174175"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7174175"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:53:00 -0800
-X-CSE-ConnectionGUID: TBKl5lOaSO+a67AKdvePGQ==
-X-CSE-MsgGUID: ldi9NNSYRJeZ+k4/lnzopA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="20136947"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 20:52:58 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgaot-000000001hX-1dcF;
-	Thu, 24 Dec 2026 04:52:51 +0000
-Date: Thu, 24 Dec 2026 05:52:50 +0100
-From: kernel test robot <lkp@intel.com>
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1798090766; x=1798695566; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QGbe4anyF73v2R+X0m7MDIqBm7n+BvwIw73OtqvnrHU=;
+        b=Xk+K7UeSOroqjoQlahsZqo224D1P61CBau8GSvDQg2VODxAXcCDh6yqgQWuGspOQeK
+         Qcry8kAC0HLag1K3SJuNS66YYK09ieZtgm9PD5SnIovpJfJFYSszfMn2+k/yb3I77M/H
+         rMLYiCkoQKaUEnpd2jfosdUu5KxSxBs8xFur5FNmj0FEvjB+HTSewkNF3sMg/bLsbqvh
+         2ieNfPQSjVyi7LmxT5ghtzT6ETAMsG26657yxz0Mg3MNPy74x74F8a1P9nyLQ2wX6m9h
+         loH2b9zfu4DkwEW62JCe4eiRLbK8iTn08P/WWJNydChavgx3fy0k2yM+3wRy7ADNfHx4
+         1m3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798090766; x=1798695566;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QGbe4anyF73v2R+X0m7MDIqBm7n+BvwIw73OtqvnrHU=;
+        b=1z5gOcQkETF6LLtMoD+RfO0EgoNbjD+y19iV8LqtJUVzO4m1NvXriZ6+NI+/1m4R2w
+         LOhF5i1JKJj0vohnGoSqKaragsuZj5TowLa6NdT/gtLn3smfAPENrpClyht8Bt8ipGn7
+         lJDJkqt4MWDKqoFe2b3YV5v7Ar8FeJDbVEZVP4oF3rjRURbGikc6XXaWpCsE6gQhWkvl
+         +a44esEnlNgFtjiG2TCBVPX2n0N3WPxzimh+jeqVXA8fJO/7N0DorEisq15YqS6OnXwW
+         c2o8qmovfTFRpiAifMWpKUVAhXGVjqa3Ns0/i3Z4uGyMmTDaYJ9LaGZKs4acl3itsr78
+         VU8g==
+X-Forwarded-Encrypted: i=1; AL+hErFVB5OHcxOF4pe2MzTo5YsQv+VrZvN1JE69W1HeR2rgVlXvdvT9WZTyOfN1PCc1ZRZinxGbsdTjnriDIraF@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuTFh3Jq2Ps2mgno5BdUb6lucaUhhAdHoD49XcxWWEBbnGTMEO
+	dPO+ouyxcoNOVM8bx1hznFoGCUtpDRHx1ehI0GlpOxT3IJpHV/m3I/zd
+X-Gm-Gg: AZFdTZfxWdiHS8UtRro8JUhOmH5/+iydbsUEkugU0kO9OWO2fpfvuxUTP8ET+x86CjJ
+	PF31CasLvGTcUertZeD5TUKdSF51ZWQFSqUPvIJqLOGkE3jQ0PkbbPu6i9yOeFpKspc2Zr8g05E
+	VYJXE20733UXztUNrsAoVbOugv5yqkZeLfroTcj4k+08f26LrYnqOa8bOwoOExUqOaDQs6dGJYV
+	n8NcoNvbLRSV8BWlO23phbXno86UVogcr9y1rgSdfdY9OnyRqFpSDfoejvNowStvi1+sNTkOdqh
+	cN/TCWt8IX/JglDp3aNPwxB7RKzO9WZj+koyd3Rlfi6PiG1kBD4pdZjT3SlRRBYAgeJaTngsO+i
+	1nkyJLuYyHQEIjrrzognoplqPZGKk8EA566d9tWc0lfA5WRz5NIrxc7shiNirp5x0utiGaHRZ7b
+	srzkgkmWkUJsLmAyHZTmeGVsGcXeytkZHK/Pc31QVj2lw8fhRfVCUOMLO8a7x1r83RnnQV8Wk64
+	RuEZpxTRdux4rXEO4c4og7ZHjBD1pV8zboAw1K4aZgl1bGL/w3A3td7bQ/pKamfdBqmQkCEXNaQ
+	3bJ/ofENEEdSNpzjNYHJkphlYhj8ks5Kk5MJ8ha8lJgJmxlIa5vdB/YrjbJucKP5zhUi3qeRLJ+
+	PcLc6opjt9ISfDQg=
+X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr12270924eec.1.1798090765622;
+        Wed, 23 Dec 2026 21:39:25 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm1978305eec.2.2026.12.23.21.39.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 21:39:25 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
-Message-ID: <20261224054920.lXOGDTsx-lkp@intel.com>
-References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: [PATCH v7] cifs: reject large encrypted READ response for sync mids
+Date: Thu, 24 Dec 2026 13:39:20 +0800
+Message-ID: <20261224053920.47937-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,95 +99,171 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Ruofan,
+receive_encrypted_read() and smb2_decrypt_offload() assume a large
+(> CIFSMaxBufSize) encrypted SMB2_READ response belongs to an async
+netfs read and pass mid->callback_data to handle_read_data() as a
+struct cifs_io_subrequest.  For synchronous READs such as SMB2_read()
+or the related READ in smb2_query_mf_symlink(), callback_data is the
+waiting task_struct, so a malicious server can make handle_read_data()
+write I/O vector fields into task_struct and corrupt scheduler state.
 
-kernel test robot noticed the following build errors:
+Only route the response to handle_read_data() when the mid has an async
+receive callback.  To serialize smb2_decrypt_offload() on decrypt_wq
+against cifs_demultiplex_thread() lookup paths
+(receive_encrypted_standard(), receive_encrypted_read(), and
+unencrypted find_mid()/handle_mid()) without dequeuing async READ mids
+prematurely, track demux ownership with a standalone bool mid->claimed
+under server->mid_queue_lock.  __smb2_find_mid() skips claimed mids,
+smb2_find_mid() marks the matched mid claimed, and dequeue_mid(),
+smb2_reject_sync_read(), and the negative-return cleanup in
+cifs_demultiplex_thread() clear it.  This keeps async READ mids on
+pending_mid_q for handle_read_data() (avoiding double-dequeue and
+stranding on STATUS_PENDING or STATUS_NETWORK_SESSION_EXPIRED) while
+preventing concurrent demux and decrypt_wq ownership of the same mid.
 
-[auto build test ERROR on xfs-linux/for-next]
-[also build test ERROR on linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Extract shared smb2_is_sync_read_mid() and smb2_reject_sync_read()
+helpers for receive_encrypted_read() and smb2_decrypt_offload().  On
+sync READ rejection, log via cifs_server_dbg(), record the response
+credits and receipt time, dequeue the mid if still queued and mark it
+MID_RESPONSE_MALFORMED under mid_queue_lock, invoke the mid callback,
+wake waiters on server->response_q, and release the mid.  Return 0 with
+no pending mid from receive_encrypted_read() so chained-PDU framing and
+deferred reconnects remain intact.  Keep non-READ commands such as echo
+and write on handle_read_data(), which rejects them with -EOPNOTSUPP
+without invoking callbacks on a NULL resp_buf.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
-base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
-patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
-patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
-config: sparc-randconfig-2001-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/reproduce)
+Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224054920.lXOGDTsx-lkp@intel.com/
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/smb/client/cifsglob.h |  1 +
+ fs/smb/client/connect.c  | 10 +++++++--
+ fs/smb/client/smb2ops.c  | 44 +++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 52 insertions(+), 3 deletions(-)
 
-All errors (new ones prefixed by >>):
-
-   sparc64-linux-ld: fs/xfs/xfs_ioend.o: in function `xfs_end_ioend_write_zoned':
->> fs/xfs/xfs_ioend.c:175:(.text+0x598): undefined reference to `xfs_zoned_end_io'
->> sparc64-linux-ld: fs/xfs/xfs_ioend.c:192:(.text+0x604): undefined reference to `xfs_open_zone_put'
-   sparc64-linux-ld: fs/xfs/xfs_ioend.c:195:(.text+0x61c): undefined reference to `xfs_open_zone_put'
-
-
-vim +175 fs/xfs/xfs_ioend.c
-
-6b855256eb9e652 Christoph Hellwig 2026-08-11  148  
-6b855256eb9e652 Christoph Hellwig 2026-08-11  149  static void
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  150  xfs_end_ioend_write_zoned(
-6b855256eb9e652 Christoph Hellwig 2026-08-11  151  	struct iomap_ioend	*ioend)
-6b855256eb9e652 Christoph Hellwig 2026-08-11  152  {
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  153  	struct xfs_inode	*ip = XFS_I(ioend->io_inode);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  154  	struct xfs_open_zone	*oz = ioend->io_private;
-6b855256eb9e652 Christoph Hellwig 2026-08-11  155  	struct iomap_ioend	*tmp;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  156  	int			error = -EIO;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  157  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  158  	ASSERT(!(ioend->io_flags & IOMAP_IOEND_SHARED));
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  159  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  160  	if (xfs_is_shutdown(ip->i_mount))
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  161  		goto done;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  162  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  163  	/*
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  164  	 * Zoned writes update the in-core open zone accounting before I/O
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  165  	 * submission.  A failed write leaves that state inconsistent, so shut
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  166  	 * down the filesystem instead of letting later writers wait forever for
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  167  	 * open zone space to become available.
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  168  	 */
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  169  	error = blk_status_to_errno(ioend->io_bio.bi_status);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  170  	if (unlikely(error)) {
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  171  		xfs_force_shutdown(ip->i_mount, SHUTDOWN_META_IO_ERROR);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  172  		goto done;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  173  	}
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  174  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24 @175  	error = xfs_zoned_end_io(ip, ioend->io_offset, ioend->io_size,
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  176  			ioend->io_sector, oz, NULLFSBLOCK);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  177  	if (error)
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  178  		goto done;
-6b855256eb9e652 Christoph Hellwig 2026-08-11  179  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  180  	if (!(ioend->io_flags & IOMAP_IOEND_DIRECT) &&
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  181  	    xfs_ioend_is_append(ioend))
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  182  		error = xfs_setfilesize(ip, ioend->io_offset, ioend->io_size);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  183  done:
-6b855256eb9e652 Christoph Hellwig 2026-08-11  184  	/*
-90388d46b08ac8d Christoph Hellwig 2026-10-13  185  	 * Put the open zone references for all ioends merged into this one in
-90388d46b08ac8d Christoph Hellwig 2026-10-13  186  	 * addition to the main one they were merged into.  If the submission
-90388d46b08ac8d Christoph Hellwig 2026-10-13  187  	 * failed before xfs_zone_alloc_and_submit got called, there is no open
-90388d46b08ac8d Christoph Hellwig 2026-10-13  188  	 * zone and at least in theory that could also happen for merged ioends.
-6b855256eb9e652 Christoph Hellwig 2026-08-11  189  	 */
-90388d46b08ac8d Christoph Hellwig 2026-10-13  190  	list_for_each_entry(tmp, &ioend->io_list, io_list) {
-90388d46b08ac8d Christoph Hellwig 2026-10-13  191  		if (tmp->io_private)
-6b855256eb9e652 Christoph Hellwig 2026-08-11 @192  			xfs_open_zone_put(tmp->io_private);
-90388d46b08ac8d Christoph Hellwig 2026-10-13  193  	}
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  194  	if (oz)
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  195  		xfs_open_zone_put(oz);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  196  	iomap_finish_ioends(ioend, error);
-6b855256eb9e652 Christoph Hellwig 2026-08-11  197  }
-6b855256eb9e652 Christoph Hellwig 2026-08-11  198  
-
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 3bfa9b1..8e18f14 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1767,6 +1767,7 @@ struct mid_q_entry {
+ 	__le16 command;		/* smb command code */
+ 	unsigned int optype;	/* operation type */
+ 	spinlock_t mid_lock;
++	bool claimed;		/* claimed by demux under mid_queue_lock */
+ 	bool wait_cancelled:1;  /* Cancelled while waiting for response */
+ 	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
+ 	bool large_buf:1;	/* if valid response, is pointer to large buf */
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 064b70b..1be6505 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -989,6 +989,7 @@ dequeue_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid, bool malfor
+ 		mid->mid_state = MID_RESPONSE_RECEIVED;
+ 	else
+ 		mid->mid_state = MID_RESPONSE_MALFORMED;
++	mid->claimed = false;
+ 	/*
+ 	 * Trying to handle/dequeue a mid after the send_recv()
+ 	 * function has finished processing it is a bug.
+@@ -1394,9 +1395,14 @@ next_pdu:
+ 		}
+ 
+ 		if (length < 0) {
+-			for (i = 0; i < num_mids; i++)
+-				if (mids[i])
++			for (i = 0; i < num_mids; i++) {
++				if (mids[i]) {
++					spin_lock(&server->mid_queue_lock);
++					mids[i]->claimed = false;
++					spin_unlock(&server->mid_queue_lock);
+ 					release_mid(server, mids[i]);
++				}
++			}
+ 			continue;
+ 		}
+ 
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 54f6d54..1104ee5 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -421,11 +421,14 @@ __smb2_find_mid(struct TCP_Server_Info *server, char *buf, bool dequeue)
+ 	list_for_each_entry(mid, &server->pending_mid_q, qhead) {
+ 		if ((mid->mid == wire_mid) &&
+ 		    (mid->mid_state == MID_REQUEST_SUBMITTED) &&
+-		    (mid->command == shdr->Command)) {
++		    (mid->command == shdr->Command) &&
++		    !mid->claimed) {
+ 			smb_get_mid(mid);
+ 			if (dequeue) {
+ 				list_del_init(&mid->qhead);
+ 				mid->deleted_from_q = true;
++			} else {
++				mid->claimed = true;
+ 			}
+ 			spin_unlock(&server->mid_queue_lock);
+ 			return mid;
+@@ -5368,6 +5371,38 @@ struct smb2_decrypt_work {
+ };
+ 
+ 
++static bool
++smb2_is_sync_read_mid(const struct mid_q_entry *mid)
++{
++	return !mid->receive && mid->command == SMB2_READ;
++}
++
++static void
++smb2_reject_sync_read(struct TCP_Server_Info *server,
++		      struct mid_q_entry *mid, const char *buf)
++{
++	const struct smb2_hdr *shdr = (const struct smb2_hdr *)buf;
++
++	cifs_server_dbg(VFS,
++			"Unexpected large encrypted read for sync mid %llu\n",
++			mid->mid);
++	mid->credits_received = le16_to_cpu(shdr->CreditRequest);
++#ifdef CONFIG_CIFS_STATS2
++	mid->when_received = jiffies;
++#endif
++	spin_lock(&server->mid_queue_lock);
++	if (!mid->deleted_from_q) {
++		list_del_init(&mid->qhead);
++		mid->deleted_from_q = true;
++	}
++	mid->claimed = false;
++	mid->mid_state = MID_RESPONSE_MALFORMED;
++	spin_unlock(&server->mid_queue_lock);
++	mid_execute_callback(server, mid);
++	wake_up_all(&server->response_q);
++	release_mid(server, mid);
++}
++
+ static void smb2_decrypt_offload(struct work_struct *work)
+ {
+ 	struct smb2_decrypt_work *dw = container_of(work,
+@@ -5389,6 +5424,8 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 	if (mid == NULL) {
+ 		cifs_dbg(FYI, "mid not found\n");
+ 		smb2_add_credits_from_hdr(dw->buf, dw->server);
++	} else if (smb2_is_sync_read_mid(mid)) {
++		smb2_reject_sync_read(dw->server, mid, dw->buf);
+ 	} else {
+ 		mid->decrypted = true;
+ 		rc = handle_read_data(dw->server, mid, dw->buf,
+@@ -5522,6 +5559,11 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
+ 		cifs_dbg(FYI, "mid not found\n");
+ 		smb2_add_credits_from_hdr(buf, server);
+ 		rc = -1;
++	} else if (smb2_is_sync_read_mid(*mid)) {
++		smb2_reject_sync_read(server, *mid, buf);
++		*mid = NULL;
++		*num_mids = 0;
++		rc = 0;
+ 	} else {
+ 		cifs_dbg(FYI, "mid found\n");
+ 		(*mid)->decrypted = true;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.50.1 (Apple Git-155)
+
