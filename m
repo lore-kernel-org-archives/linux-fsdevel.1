@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798113844;
-	b=0myADVA7YiKbNtQxHIVVjSFzmu8olOTJ1jxHkikNj5EWel/TObqe3AgBP7keqSYO4o7A
-	 gI4VZyWiPWxlGCPs3Xua9pq3q7rlkLTM5LZT5FCsFiqIoPHX5KxYX3tdf22ZC3vDXd85Z
-	 h8jQvVjZnoqaq8Mu4KJ/htN8NpPzEOZCmHScSad6gMZ259poRoDEQHM2r9MxrdZE1BILG
-	 FO1lHYEh76OW3yT2955rdErgALu3RTp/+vgKhGDeImh4pNDuCL8GB8LK1GEZ4SU3fqXEE
-	 B2x+VLYA5iVjmXu60b8OXXdo6lkog8krtI3geSmpUpFWbFUdY6FHrURmgt4ibFjjjHg==
+	b=ZjhskRacJqi3WhcY+qtcodYdfU9TASdnG30BldnxuK9LuodO+pvbw//LghHrNaU68pYB
+	 fDW1N3XpdW9MSyS5Z0zcYjVoj8iTXNfb6JG122k+dffylK5T4iiGFuyJjbAMhWO+Y5jJA
+	 BMfIl5Ep6yNevr8q2rCcAKPDSFKYdU2LtYauas4tiOmRs03YfbpBGKpAQIG1ExQKJ3r8O
+	 Lmz1ZDhZdcOJe4I++n1c/bqFVMGeQgp5wTOLCo7XyQDMKXRahQWDdXPf/ONRFDk9gclrV
+	 QVJz67S9hEwHVXuclaXV4IMUNyZPsS+/VavoXF/Q/7AhnYVEPaVT85urci4qlD0d8og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798113844;
-	h=DMARC-Filter:Received:DKIM-Signature:To:Cc:From:Subject:In-Reply-To:
-	 References:Message-ID:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RqvXpEoqPj50UyDL56aINwdrrrG9jjjiu259P54rkMQ=;
-	b=4KawIIc7BCzqhq7UK6YQpgFLm3TUHAsSA/7ZbIEinwhWCf17IvVzmrVkUm36PlqEScdO
-	 rg+cgKDg+VICragQ2wJwNELmMgFDxOIB7dI2imOWRnm2SIoKiSau0aYDTqm9Ks/NFEd81
-	 wCZBMxQOdCTG9ozyjBIeb/eM9JC1Eh2n6GvgzauJhEQY9vH+bcr1HY6FiWLdbyzV72VnR
-	 8H22b63ZJx9d7QPIcwsL3v8hQtYhVNKDvMK7fTmQm5Rsknlb3P/AL4W1JDfcCa7VszuhP
-	 ZSfBVnQu6rV+zKj/khbawZiPlCYqL65I5GCfLrSfyu6y4PxY+X4iBGalBEwD+X3GRhQ==
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pg/AfKIVT47TOwFlMAtZX8SzEOpnkylC48UreT57/Z4=;
+	b=1rXpGFereUI7DDrWWN8DFgYBJVEuQoV8wvteEUBkU3jCTg3jb1FQU2NPufGAk/4ShGH3
+	 SK35yvSAWJjQDw7GUezLycpmTVPZjf9JuusnKFkDVPUj6C00Dc1Gb8Fv0AqhSn0zo0o90
+	 AN31ifKBGE1EeF3gOhSofshPriiBX1qMTjgKSjPY/+V1UHZ7oyYpOK9qCfXLXPnTKGmiK
+	 8kUTaGyA3ZpAfotvuzGn0mdfQwfctwiVFXQKfpMn0pj2m8O6suB59QxG/HQdZc/J4M3bn
+	 NyHXmGppqaykba39FnfyslsyrHq208NTwOzoaHmD9qxZexBb94KKiHwAN3YBtGBBdSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=J4uFMYM7;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=aSYFoltl;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E62D606A31A;
-	Thu, 24 Dec 2026 12:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E62D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52759606A31F;
+	Thu, 24 Dec 2026 12:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52759606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=J4uFMYM7
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=aSYFoltl
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 003BFC9313; Thu, 24 Dec 2026 21:04:01 +0900 (JST)
+	id 73748C9358; Thu, 24 Dec 2026 21:04:02 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
 	s=bambi; t=1798113842;
-	bh=RqvXpEoqPj50UyDL56aINwdrrrG9jjjiu259P54rkMQ=;
-	h=To:Cc:From:Subject:In-Reply-To:References:Date:From;
-	b=J4uFMYM7ztUGFcXiWKUv+KVkfLfLkfmBB0OHVQNzAGMi4dcmWopRfODpuQDFRl4Er
-	 uzHQJ9wO6lXuacSKXXJ8SNt2AyHIANtLob7FUs98gYhLnp8q385VbUw+DwP5dnlljB
-	 81I4QcwmcGEuwT9jEeakItphf8Eoo6ofzmj/GCLha8ZXpW4mljINPwO0h8ZiIFgYJv
-	 7ehXOAbM60iPXQsskdQJAfAnt/uyTL7OCs3dBUPbE2NmQC9H2EBK/HC29PCKT7eGlU
-	 /er2protGX62TwueRZUKJDvB8O42Hj272jE5/yCDC9mmbltaRRx79ig1rJbmh8SX1g
-	 1u3RQNFN57AQA==
-To: Ali Ahmet Memis <ali@iusegentoo.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+	bh=/HxmGcZxrtHGRX7d2PxUEpV6QJTHC5ykBgMFASufVEc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=aSYFoltlPS1161nNSwLH5w61srgjo13GnPZP0z5/bHXvxBUE9NHhLHiFPPwvfQwUs
+	 Z5fOHKj02Igu8TBTv6FsaELga+noMdRKi8iVix36+dMj4xedb+OwRytEv8XgUF/Rzw
+	 xFNYvb1r+BZD1u16iciuQo4UsE45ihEEnsT2xFYLHYFjl7GBS+U4g9v0dgZTEJk4Ur
+	 71w5+axBEwGtO8slTS9M9YTwhXdp+nxz/YQgMJJUPVlyZzfhrmmhg7fHDHAU+8PVjN
+	 8sgDm09RURE8Qc4Sie1xSyQ8Ic1uo77gUNE+ivPA5hiQnFD6J6EU3jzdSBtj/qI99e
+	 yiJEOiTarDPEw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH 06/10] ufs: fix fragment relocation offsets within a folio
-In-Reply-To: <20260801225530.148386-7-ali@iusegentoo.com>
-References: <20260801225530.148386-1-ali@iusegentoo.com>
- <20260801225530.148386-7-ali@iusegentoo.com>
-Message-ID: <20261224-ufs-re-memis-06@snowrabbit.org>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] fs/ntfs3: write the index root when an entry is replaced in it
+Message-ID: <20261224-ntfs3-index-root-dirty-1@snowrabbit.org>
 Date: Thu, 24 Dec 2026 21:00:15 +0900
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -66,31 +61,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-On Sat, 1 Aug 2026 22:55:26 +0000, Ali Ahmet Memis wrote:
-> The tail of the relocation ends up past the
-> end of the new allocation, which is only count fragments long, leaving
-> dirty buffers pointing at fragments that can belong to another file or
-> to metadata.
+indx_delete_entry() replaces an entry that has a subnode with the next
+entry from a leaf. In the root, the replacement goes into the room that
+the old entry leaves. If both have the same size, mi_resize_attr() has
+nothing to do and does not mark the MFT record dirty. The leaf is written
+without the entry, but the root is not, and it still has the deleted one.
 
-Thank you for this one. I ran into the same bug while writing to UFS images
-from FreeBSD and NetBSD on an arm64 kernel with 64K pages, came to the same
-fix, and then found that you had already sent it.
+All entries of $Extend/$Reparse:$R have the same size, and that record
+is seldom changed by anything else. After the symlink whose entry is in
+the root is deleted, the index has an entry of a file that does not
+exist, and the entry of another symlink is lost. chkdsk reports "An index
+entry from index $R of file 1A is incorrect".
 
-For me it was the metadata case. A 40 MB file written to a new filesystem lost
-its first indirect block: the moved tail was written over it. After umount and
-mount about 20 MB of the file read as a hole. There was no error, and the
-filesystem was marked clean.
+Mark the record dirty.
 
-I tested your patch on master with 8 new images, UFS1 and UFS2 made by FreeBSD
-15.0 and NetBSD 11.0, with blocks of 4K to 32K and 8 fragments in a block. The
-test writes 42 files into each, 40 of which grow a little at a time in turn.
-With 64K pages and without the patch, 41 or 42 of the 42 files are wrong after
-a new mount in every image where I could compare them, and fsck_ffs reports bad
-blocks in most of them. With the patch no file differs in any of the 8. With 4K
-pages all files are right with and without it.
+Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+Creating 300 symlinks on a new volume and deleting one that has its entry
+in the root shows it every time. With random symlinks, unlinks and
+renames split over 40 mounts, $R was wrong at the end of 31 of them, and
+of none with this patch.
 
-It still applies to today's master (902b6b938e50) with an offset, and builds
-there without new warnings at W=123 and with sparse. It would be nice to see it
-merged.
+chkdsk on Windows found the error on all five volumes written by the
+plain kernel, and no problems on the five written with the patch. Both
+kernels were ntfs3 master at 6ad211033e3e, with KASAN and lockdep on.
 
-Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
+ fs/ntfs3/index.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
+index c06b367..6bfee54 100644
+--- a/fs/ntfs3/index.c
++++ b/fs/ntfs3/index.c
+@@ -1677,6 +1677,8 @@ static int indx_insert_into_root(struct ntfs_index *indx, struct ntfs_inode *ni,
+ 		hdr->total = cpu_to_le32(hdr_total + ds_root);
+ 		e = hdr_insert_de(indx, hdr, new_de, root_de, ctx, cmp);
+ 		WARN_ON(!e);
++		/* mi_resize_attr() does nothing if the size is the same. */
++		mi->dirty = true;
+ 		fnd_clear(fnd);
+ 		fnd->root_de = e;
+ 
+-- 
+2.54.0 (Apple Git-157)
+
