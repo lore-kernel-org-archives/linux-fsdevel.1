@@ -1,50 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078443;
-	b=VCAnnSf02miQPu0uakBZqzzaY/Ar/W3oWaADO8O3933pM/YSv6Esu+IDR+V3GiU253Fk
-	 S4EhfQbyEWWMKZ5CXIuPeX7dtVIBxvFUGDaGaP2eBaccLdWYj5Dm3J5vqqq1jIf2T3j8h
-	 pi2+cWQozARgwlBbiAbIWpPIJsfxGNxiUxIyrfM0UTFL1KSwPxFDnb7GtJqs9PRM8W5sU
-	 UrBXufuC1wo8QVcWC9XS4kaxxp9i0F/pAQobLXVeMmxSuKUwjcUOPxLVS8SSIolz+IhH4
-	 BB4vwuG9Rbsh3s4xepNPpBmEZ33X1ygmOhy4Ky2H6xw4WgbkIntW2DrPoDvOQ/+o0Zw==
+	t=1798078976;
+	b=TRAxspZCbL7SFjy7+rZtchCA1Y85jndgpDHPldEVa6aeVFVrQ3vyh3i5IhvYIkYdKQPS
+	 cPjQjEf3jvVjVlLnlN6oeTbnRAnsxoln2LCTbdQ30hUqhwfg5VbPN8dQJ+azDlGMLdngV
+	 X5MFnPD5duj6UYQMSTvsAnUPgs+oRyh3gh7kSiH40SiO7yCDJOFys46fjg6IMZsrIh6i6
+	 jOwRX+pg+eGlFDs4AtR1vdYe+6h6EXqxRBNyh1Vl3Hv3J62ZKx/shB9XRmI3ltoR/RsKm
+	 5FWTCjf+eh/qelyL8S4tU9Qb3VV8Km3OKFnIIKqt5JhTA5XZxeymvvRkvdqhqFeObIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078443;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=jfiX5bDPdi9uvYwcdsrMLX+EiQmbg5JfKxuieDGEcEE=;
-	b=JW2VweICyWXpt09RbxZKRM2tDq73s+baxT2A2uODz7qaXaCktOvJSIN8xxfwD2VpqhPY
-	 pzfc/pxZ2B3DGZL4LzsjUZaJPVX6d84zWimALT4jVh8cpncGuRsaxSX7nh2A1oJHmbYrl
-	 87FojxQhaAmiJrpAcAT9chCiSDBjrDRJEC93tpWXAO7oWW0HPJTu4tD8R34Z2kedPOTeX
-	 1+ZXqks3t7bYrN/OP2tvVSIORfP9OfVJRYcpsacYhBDVNxjQ3wWJR6hM1CmMDGT1XwBuR
-	 UYEGMWZ3DQ5LLW64WiMDOSiiVl1EL9GX3wlUG2glQ9kYU/lSXvrUKMUx2l9/P7rIzaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
+	b=SrAiNi6UbdvCKa4llMfLs3mSpyi2NimMfDDj+tsWp/P8fZMl3k7B9sJ6o/O4nF5cXxa+
+	 USn6oQfsjklrcaojJgcHAc4TgZ4WaKd+avInxbkOw00yU2hDDQur8IbsKK92zL825T8e0
+	 mgrG9YSlXMI6SGx8COxt+jP1y1dQ60OL3ec2L9xgXokXmhlwv9YLI9nfKCer4DEDI49UW
+	 x25r6I+RzII3qEwHKLIKSiUVV5uBihzDyOXLIyvdsH/aHk9LDX2oQipSs/9xCCD6VqECH
+	 pO1z1nZKg32jN3cZSGkHRWSp+AA8UtatqLEavlcVvIcEmScSdymSWkfpDgX9wxgVgYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N29WHBW1;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTIZPgAC;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F16D606A31A
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F16D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108EA606A333
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108EA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N29WHBW1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=jfiX5bDPdi9uvYwcdsrMLX+EiQmbg5JfKxuieDGEcEE=;
-	b=N29WHBW1MJkMiR6Dp2vfrRCAMjEeBSVJVgSO4TS5YOm6XnkuU8tel+Pw9pOjjJ
-	9H06/qm28Ukhb8pv+sVsTsy+/3IPOpuJbLtNFglc+1+2vy+1DQz19twNjJwJ2AVv
-	p0aqbyPED+35YHcB9V6tRWKqs+BFX41rN0+Ix1d/+4nD8=
-Received: from [IPV6:2409:8951:626:808:1275:8386:cc7d:4ff5] (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnp3_YfyxramUHRQ--.48201S2;
-	Thu, 24 Dec 2026 10:13:45 +0800 (CST)
-Message-ID: <97259636-d403-4cec-8d1f-b4305b93b22b@163.com>
-Date: Thu, 24 Dec 2026 10:13:44 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTIZPgAC
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1196330a91.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798078975; x=1798683775; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
+        b=eTIZPgACWm8OJPIt4gSvMKgtDgdf5A7fGTMMFDdz8UDBKhilZXkBVzHLKozJy9G+hk
+         ftRQTJxRnNAe0SUTE396KT3SgjsSj438KgTs3zjS+WEkn7VEj/FgFcRFL9RzhaLFwXwd
+         RtWbN5UJ8YxXlJL2hWLNBHl+iJGpE4+x4tjJExEBzliMp6b0POIhz+qhRif/jGitlCg6
+         W8Rv5XuwBwHT61N+54Fe+ZqpSI5ORq5NyG9jsZYFvI4guGz/vJVcIWQQsYyYcRyxX9Gu
+         HNkXgnooiz4EDsZIdJRYN3Oz0kiRYHtAKNmq2nMDbJ3oXPoI5rKZ+CyUSe5OGCLhKOew
+         Vh4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798078975; x=1798683775;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
+        b=SSjzxst7wXoqSk/enObtbn2iTHN+CcCeRcsyozdAY7Yh7wohv4Sy7mIczkp5qu+A2X
+         vpxF2hInALI0ZrCYsdhrjNztgC8u1xQmUBCognaByW4GwdS4Iez2B8p3LqUOw6xEYyLF
+         EM+cStTCmVVlUDOJK6OV3dUPgQkChfZc418uL2ycJdrZuhXFPXy8Kn9bz7+asbEuQlk3
+         +L7r9G/QOuV+1hmXHzJfkXTdUDJq2Zk3S3Yr3P8MAoZHTXIM+X/+tdlaHGo7tqqmQ3Pt
+         SF6SeI7+V2gGgh1Ma05DqmcXSn36WeChZejNQxMP/5Cz5dzWhX/LbNQhDQ1wPPfqTsJs
+         eKXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhTdeqB9CJcTwNwVL4+GtIBkMupNQGUp2KTfXhnCEeb0CTSsltINf+MYC00EwE4QcvIZHINmD81SHlN2iu@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUwGCDkAzexpEZfuL3LSnIexZB8ShsGZZuq6Ys3UcsuNHUtEx0
+	FUJwNCCaKTBGrByKauMQSHwiyxRgDLIrGGPaoEnxk5Nk8rihlOWFLvHap+JaCHoE
+X-Gm-Gg: AZFdTZc6stolp6E5ZaxQ2yAKsDkW4g1bJ3nswPbL8ZCfRgndAYzHzNAEcY2OeG0JSu7
+	832LHVi0oXLzdgTeLEldMspHjFQhuJP6UVEezoFvFbBgzeFA5uB8SEGudOph+2RvS4q8OAvXKPf
+	v1zF3yKsIDV/a6hVTrOOnEUWP4r5z1Bd6p38peBM1lRsWMTv9Olv6ogLUknAHpOnLa0v0Hhzjqd
+	Z9j4iDCTp4KCUajdvN9QMxGAyHTv8GJmrHyMuXoag+yQnz6UgWLlIqc222ZBW2OEbidVk2R+q1W
+	MAVRaNJrf508TvKeqsTx2TfVceWW7UHSCrkQAhgJsXWQCsRpmNENxu8WEYuRTntzP4HNNvKOg27
+	aOyfTn1bvH4W8IKYPijzbjF5MYvVPy+R44qfaxXkzthn92AjUKKqoq10HCmlmlxtQztf75jOi43
+	YlDT09sWTle5UhbNG7r3WAJI1u9pEOay1uyK1vhU5BPvYKmxr/FTOQm2PHQh0sLJqqoo2d87X6a
+	3unl/4yZKPLv8481TydIaurcPCVDpJTWtyE+ZZi2zVIiGpPLBJsMPWXgHbkwmyH6ieEL6dH5yzn
+	UfvQqxjf8V86CgebmRowIo1+QryQ2q3FYbeBjpFh8gJ8EDrNUi7AQMhezwt/V0pYBDQNLia1gCy
+	OdDMOJqQzSrSbSy1qdhYufQdD2cx/cw==
+X-Received: by 2002:a17:90a:da8f:b0:3bb:7cb7:a754 with SMTP id 98e67ed59e1d1-3bbbb454e4bmr6073845a91.33.1798078975357;
+        Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+Received: from localhost.localdomain ([14.22.11.167])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.22.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+From: Ziheng Zhang <zyhengzhang@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	Pavel Zun <pavel.zun@gmail.com>,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Piyus Kedia <piyus@iiitd.ac.in>,
+	Ziheng Zhang <zyhengzhang@tencent.com>
+Subject: [PATCH 0/4] fs/ntfs3: protect system files and fix MFT locking
+Date: Thu, 24 Dec 2026 10:22:38 +0800
+Message-ID: <cover.1798077277.git.zyhengzhang@tencent.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,160 +102,118 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] ntfs: factor the size trim out of
- ntfs_write_rollback()
-To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- liubaolin@kylinos.cn, zhongling0719@126.com
-References: <20261223062110.1942113-1-zenghongling@kylinos.cn>
- <20261223062110.1942113-5-zenghongling@kylinos.cn>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261223062110.1942113-5-zenghongling@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnp3_YfyxramUHRQ--.48201S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3WFWfAFyrZw1fXryUZrWrZrb_yoW7CF1DpF
-	y2kF1ftwsrJrnrKwnakr1UX3WFgws7Wr1jgFy7XF12yas5Kw1xtF1Ut3y0gFWxt3ykJwn0
-	qrWqgrWxXry3Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UhIDcUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rn7xmssf9m9WQAA3I
+
+From: Ziheng Zhang <zyhengzhang@tencent.com>
+
+This series addresses two related issues in the handling of NTFS system
+files and MFT record allocation, followed by a reservation-zone
+improvement and a dead-code cleanup:
+
+- On a default mount (without sys_immutable), userspace can modify base
+  NTFS system files through ordinary file operations, fileattr changes,
+  and O_CREAT alternate data stream lookups.  In particular, mutations
+  to /$MFT can enter internal MFT allocation paths without holding the
+  locks expected by ntfs_look_free_mft().
+- During MFT expansion, nested ntfs_look_free_mft(..., mft=true, ...)
+  calls can recursively acquire sbi->mft.ni->file.run_lock when the MFT
+  reservation zone is exhausted.
+
+Note on scope: this series addresses recursive acquisition of the MFT
+run_lock (sbi->mft.ni->file.run_lock).  The separate MFT bitmap lock
+(sbi->mft.bitmap.rw_lock) recursion during $MFT::$BITMAP expansion is
+addressed by Sasha Levin's pending patch [3].
+
+Series overview:
+- Patch 1 makes non-directory base NTFS system files immutable, blocks
+  fileattr changes on them, and rejects LOOKUP_CREATE ADS creation on
+  immutable base inodes.
+- Patch 2 prevents recursive acquisition of the MFT run_lock in nested
+  ntfs_look_free_mft() calls.
+- Patch 3 attempts to replenish a depleted MFT reservation zone with
+  contiguous free records to reduce allocation failures during
+  subsequent MFT extensions.
+- Patch 4 removes the now-unreachable reserved_bitmap fallback and its
+  unused fields, and updates the stale recursive comment above
+  ntfs_extend_mft().
+
+Patches 1 and 2 are intended for stable kernels (Patch 2 depends on the
+protection introduced by Patch 1).  Patches 3 and 4 are not intended for
+stable backporting.
+
+Relation to pending patches on ntfs3@lists.linux.dev:
+- [1] Sasha Levin, "[PATCH 1/2] fs/ntfs3: do not create streams on
+  system files"
+  https://lore.kernel.org/ntfs3/20261220212349.1731228-1-sashal@kernel.org/
+  and [2] "[PATCH 2/2] fs/ntfs3: keep named streams on $MFT out of the
+  $MFT::$DATA path"
+  https://lore.kernel.org/ntfs3/20261220212349.1731228-2-sashal@kernel.org/:
+  [1]'s ntfs_is_meta_file() check covers metadata records identified by
+  ntfs_is_meta_file(), including metadata files outside the first 16 MFT
+  records.  The IS_IMMUTABLE() check in Patch 1 also covers immutable
+  regular files (via chattr +i or sys_immutable).  Both patches modify
+  the same location in ntfs_init_ads_node() and require a small conflict
+  resolution.
+- [3] Sasha Levin, "[PATCH] fs/ntfs3: do not retake the MFT bitmap lock
+  while extending $MFT"
+  https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/:
+  [3] fixes recursive acquisition of the MFT bitmap lock and explicitly
+  leaves the nested run_lock recursion unresolved.  Patch 2 addresses
+  the latter.  Patches 2 and 4 overlap with [3] in ntfs_look_free_mft()
+  and struct ntfs_sb_info and require conflict resolution when applied
+  together.  I am happy to rebase this series on top of Sasha's patches
+  if that is the preferred merge order.
+- [4] Hungyu Lin, "[PATCH v2] fs/ntfs3: accept unchanged read-only
+  fileattr flags"
+  https://lore.kernel.org/ntfs3/20261204082133.58562-1-dennylin0707@gmail.com/:
+  Patch 1 applies cleanly in either order with [4].
+- [5] Piyus Kedia, "[PATCH] fs/ntfs3: do not free the base inode's
+  attribute list with a stream"
+  https://lore.kernel.org/all/20261207170045.2895105-1-piyus@iiitd.ac.in/:
+  relevant to failed ADS lookups and applies independently of this
+  series.
+
+Base tree and applicability:
+- Based on Paragon linux-ntfs3 master/devel (6ad211033e3e), which
+  includes 3435277b32fa ("fs/ntfs3: check wnd_set_used() in
+  ntfs_look_free_mft()").
+- All 4 patches apply cleanly to linux-next (742bc5bf1c12).
+- Patches 1-3 apply cleanly to torvalds/linux master (204d9a62039b).
+
+Testing:
+- Built fs/ntfs3/ with W=1 after each patch on x86_64 with
+  CONFIG_PROVE_LOCKING=y, POSIX ACL and LZX/XPRESS support.  Also built
+  the final series as a module with CONFIG_NTFS3_64BIT_CLUSTER=y (W=1):
+  no build warnings.
+- scripts/checkpatch.pl --strict reported no errors, warnings or checks.
+- Tested default, sys_immutable, and nocase mounts under QEMU with
+  CONFIG_PROVE_LOCKING=y (ADS was enabled in all configurations tested).
+  Verified that opening base metadata files for writing, changing their
+  file attributes, and creating alternate data streams were rejected
+  with -EPERM.  Additional tests on $MFT covered truncate, chmod, chown,
+  xattr, link, rename, and unlink.
+- On a default mount, verified normal directory (root and $Extend) and
+  regular file operations, including ADS access on immutable regular
+  files.
+- Created 55,000 files on a fragmented 4K-cluster volume using eight
+  workers with periodic low-record unlinks, then unmounted and remounted
+  the volume and created another 10,000 files.  No operation failures or
+  lockdep warnings were observed.
+
+Ziheng Zhang (4):
+  fs/ntfs3: make base system files immutable
+  fs/ntfs3: avoid recursive MFT run_lock acquisition
+  fs/ntfs3: replenish depleted MFT reservation zones
+  fs/ntfs3: remove unreachable reserved_bitmap MFT fallback
+
+ Documentation/filesystems/ntfs3.rst |   4 +-
+ fs/ntfs3/file.c                     |   4 +
+ fs/ntfs3/fsntfs.c                   | 191 ++++++++++++----------------
+ fs/ntfs3/inode.c                    |  11 ++
+ fs/ntfs3/ntfs_fs.h                  |   8 --
+ 5 files changed, 100 insertions(+), 118 deletions(-)
 
 
-
-在 2026/12/23 14:21, Hongling Zeng 写道:
-> ntfs_write_rollback() frees only the clusters the failed or short write
-> allocated, preserving the allocation that predates it, then sets the data
-> size back.  Neither step is obvious from the code, and the preconditions
-> they rely on are stated nowhere.  Factor them into ntfs_attr_trim_size()
-> and spell out which record lock the caller holds and which folios it has
-> already dropped.
-> 
-> ntfs_attr_set_data_size() has no other user once the rollback goes through
-> the helper, so make it static and drop it from attrib.h.  A follow-up size
-> rollback needs the same rules, which is one more reason to state them here.
-> 
-> Refactor only, no functional change.
-> 
-> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-> ---
->   fs/ntfs/attrib.c | 28 +++++++++++++++++++++++++++-
->   fs/ntfs/attrib.h |  3 ++-
->   fs/ntfs/file.c   | 21 ++++-----------------
->   3 files changed, 33 insertions(+), 19 deletions(-)
-> 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index b5a0f4114ab7..41a890f779dc 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -2468,7 +2468,7 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
->    * The caller holds mrec_lock.  @new_size must not be below the initialized
->    * size or above the allocated size.
->    */
-> -int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
-> +static int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
->   {
->   	struct ntfs_attr_search_ctx *ctx;
->   	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
-> @@ -5397,6 +5397,32 @@ int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni, const s64 newsize,
->   	return err;
->   }
->   
-> +/*
-> + * ntfs_attr_trim_size - trim a non-resident attribute without freeing the
-> + * allocation that predates the update
-> + *
-> + * Free only the clusters allocated beyond @old_alloc_size, then set the
-> + * data size to @new_data_size.
-> + *
-> + * The caller holds the mft record lock of the record that owns the attribute,
-> + * and has dropped the folios at and beyond max(@new_data_size,
-> + * @old_alloc_size), since __ntfs_attr_truncate_vfs() is called with the page
-> + * cache already truncated.  Not for a compressed attribute, and
-> + * @new_data_size must not be below ni->initialized_size.
-> + */
-> +int ntfs_attr_trim_size(struct ntfs_inode *ni, loff_t new_data_size,
-> +			loff_t old_alloc_size)
-> +{
-> +	loff_t keep = max(new_data_size, old_alloc_size);
-> +	int err = 0;
-> +
-> +	if (ni->allocated_size > keep)
-> +		err = __ntfs_attr_truncate_vfs(ni, keep, keep);
-> +	if (!err && ni->data_size != new_data_size)
-> +		err = ntfs_attr_set_data_size(ni, new_data_size);
-> +	return err;
-> +}
-> +
->   int ntfs_attr_expand_locked(struct ntfs_inode *ni, const s64 newsize,
->   			    const s64 prealloc_size,
->   			   struct ntfs_inode *locked_ni)
-> diff --git a/fs/ntfs/attrib.h b/fs/ntfs/attrib.h
-> index 0415f817dcf5..11c5b1cc410e 100644
-> --- a/fs/ntfs/attrib.h
-> +++ b/fs/ntfs/attrib.h
-> @@ -102,7 +102,8 @@ int ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_size);
->   int ntfs_attr_set(struct ntfs_inode *ni, const s64 ofs, const s64 cnt,
->   		const u8 val);
->   int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size);
-> -int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size);
-> +int ntfs_attr_trim_size(struct ntfs_inode *ni, loff_t new_data_size,
-> +			loff_t old_alloc_size);
->   int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
->   		__le16 *name, u32 name_len);
->   void ntfs_attr_close(struct ntfs_inode *n);
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index b5b851b35364..b815ccf53d7a 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1041,25 +1041,12 @@ static void ntfs_write_rollback(struct kiocb *iocb, ssize_t written,
->   
->   		truncate_setsize(vi, new_data_size);
->   		mutex_lock(&mrec_ni->mrec_lock);
-> -		if (NInoNonResident(ni) && !NInoCompressed(ni)) {
-> -			/*
-> -			 * Only free what the write allocated, not clusters that
-> -			 * were there before, such as space reserved with
-> -			 * FALLOC_FL_KEEP_SIZE.
-> -			 */
-> -			loff_t keep = max(new_data_size,
-> -					  old_alloc_size);
-> -
-> -			if (ni->allocated_size > keep)
-> -				data_err = __ntfs_attr_truncate_vfs(ni,
-> -						keep, keep);
-> -			if (!data_err && ni->data_size != new_data_size)
-> -				data_err = ntfs_attr_set_data_size(ni,
-> -						new_data_size);
-> -		} else {
-> +		if (NInoNonResident(ni) && !NInoCompressed(ni))
-> +			data_err = ntfs_attr_trim_size(ni, new_data_size,
-> +						       old_alloc_size);
-> +		else
->   			data_err = __ntfs_attr_truncate_vfs(ni,
->   					new_data_size, new_data_size);
-> -		}
->   		mutex_unlock(&mrec_ni->mrec_lock);
->   		/* Like ntfs_setattr_size(): stay on the durable size. */
->   		if (data_err)
-
-Hi Hongling,
-    Thanks for the patch.
-    Apart from the fix suggested by the sashiko-bot review, I found no
-problem in the code. I compared ntfs_attr_trim_size() with the inline
-code it replaces and found no difference. Tested on d2faffaa16da
-(4 KiB clusters, QEMU) against ntfs-next with short writes whose
-source buffer faults halfway, on a new file, on a file with
-FALLOC_FL_KEEP_SIZE preallocation and on a resident file: size, block
-count and contents are the same, also after a remount.
-    If the next version only changes the fix and not the code, please
-feel free to add:
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
-
-Thanks,
-Baolin.
-
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+-- 
+2.43.7
