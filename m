@@ -1,136 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145271;
-	b=z3YT5VVS293gbSr3HXg1QB24M+pk356I5nH9cZsFalf2YmonzY83SjlWyIkh3mayADUg
-	 VTpDK+zeO85IZIPdgBQ6BizGFZZeL+5hYpk46YtxCjIkyfOuzENG1g77F11nQl0bfYjw+
-	 anwPp2m0U+4ZaMlNXT7Kjf1hFLYGoYdJnxIKoX+cgdYaw/bpmQXrtFPG/Y44o2PM4ERrp
-	 0TCifpwV78kbd8154EXj2YGBrqMspjEp0TojP1YbGp+2/Im4BGzWjbKcw7yGWoINrDcQ2
-	 2qx85MNhgps87E0Ay82Vz9H2ZHZ3hSf5am0ISflWyFkTwHvkpvQY1vyV5EEpT3evKIA==
+	t=1798147741;
+	b=sQQW15LqEiFGhKaPmj0n5e+BSnG3mrOsJPAllIgImt9ozNX70Lw7ot4WCXYYVPzVGj5q
+	 5ir9gDhe8TV/5VnOrTeoUrKcpUSNT7QVvXVtgEhPvJifg3FMSMc/koXDGd7qdh6vhkKXa
+	 yfQfUQARq4ZH441cUs6CCk29wsTGGmCUGSDX9Y01EERs8ufcPzGJhpQZFfl5Baj4eIRlt
+	 9Oozb4ZxV7ghN8fdrOQWbm6uKEw3O00JZIv1wLGlg3sLBJg0XbDiEH0NkW/ECp7XRdTga
+	 b9SeFxKnKDI9ZpKNzPCOoomyUSpxzNBTI9REp8m8M/m/bO4Z2/q5MpIFO+ps24iKGLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798147741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ZvovoAt1aFo0f5Nnu3FmKjWbgWW7GSr4QDG7RFicMvU=;
-	b=yd2thyvLJdzxUnP3h6BmCrlCPVDi7sA448Gi9wzB03leYk32ANgt9c2jpnmfQ48ihbnD
-	 SM3Puaemsh27I2Z/FJS4D1j6nn3wRU8hjTAhQKoe2k0uyF2eJijPSfA0onqE7vgzl6gST
-	 MbGBmtKWWiEP1etMk5ut2Y4BZUQ5iEhkcouktu+l4wzws3PJ/y7bJYOhZ+vKhpWiQ68vy
-	 rbvz7yqFpjwvi/TBNu5gPYRb45V/sNHofLB5r7qEai77b+mktrscZvuJ8Wn/NgmiIY9QR
-	 wcwNEQuShlyv+740hPpRPA6r9cIrjqw2i4+mfGjgxge5dwhPSzesKRHfNnovfHB1i3w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zuIcxd13aVT4ApWa6wFDQZXzX4bPgMMBB1dlY9CUzY8=;
+	b=PPQwH4GsKB64GMbdynreMlGR9Xcfe9jPWJpagIiAIa5VFTuyNn2kTAcFb10KmQm57euW
+	 8SfOlal4OPuIDgOuS8blBmLj38x00+aqcSiNwTdJUcFR2mzdOW2Ne+We/VNr3GoMsKLEw
+	 Tbdg4z74rRqt6KIzjlLQRA3p/Dbay1awKmU3ju5QZdd9JWVWSTzbpvL+bqnn0vX314N4Q
+	 Bm0jEh61HOL69bSZbJ0m5dwU9EQ1Xmph22zC9orYFP6mi8Pggsm4s3pZ2SEcjplEW7Q5S
+	 A/ZWkt1pcGAQkWxGqyQfCbpALhATE2HeReSDiFT5VZyupbPDdv1k8zy0vTqkYXlJBwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iUz8C1NK;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rlNeptwZ;
+	arc=none smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BCA606A321
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 20:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BCA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF35C606A33B
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 21:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF35C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iUz8C1NK
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b8e3244f6cso29536057b3.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 12:47:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rlNeptwZ
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-98fea7e52b7so1455649241.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 13:29:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798145270; x=1798750070; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZvovoAt1aFo0f5Nnu3FmKjWbgWW7GSr4QDG7RFicMvU=;
-        b=iUz8C1NKZ6mSZMDcAQce4bUneTmPjDEgxBr4lx8OmpPW0Xv/yuxdJQ+LL/4OmXwpZx
-         S6v1GGX3jO4QK7Nhn/o+4FHTHeZxczMnH6kRgV7UeVJYRBFcKnNqEtjJLmnL5gJPcURN
-         RX7dRKFwIQFK3j7aFoAcCpj0ovEgr57pG4dBISNp4UREFU9fWla9g9QHSJhN3coSa48j
-         Tzpq5bQ7/Xw4DN9i2p89HHmeF8usN8409Eiwo69scK0tZ+b9A997yThKhrZ+S89zLj2d
-         fw/G//27nnyNdwr62zJAeYdWOp2CnYFzIqAzvPEzLChvIZbjW7WNe93DGGHdxy+BXyxi
-         uQtg==
+        d=gmail.com; s=20260707; t=1798147740; x=1798752540; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zuIcxd13aVT4ApWa6wFDQZXzX4bPgMMBB1dlY9CUzY8=;
+        b=rlNeptwZkAJRrhP1Iubba7ssJW/G6XGZjTag3wfNnYDHgXQ6cSjrcbXVbULSNrBN+P
+         DbyThb9QtTZ2fS10LZgMGsyWWfYVd5lNqdV3fSIuPGO78NsUlg1NCs73wWe66dBzmaDo
+         DaTIByfqYx5KwpUCcEi3+zp6A0JFSAbpMAhs+aM2dbWorIbpBJL3k9EUDFQPHY4f23Sl
+         38mQ9+zAryvm3CFTKOHBkC9G9mh+SfJZsWLhWeNzhCkM9z9NQXyOJ0xt8nZLOQhQ6L2M
+         QQ6XctAwxaHzJaxpI8RCdWCEL79vFh2D1BALY6cGfe71MdNDNUQxPL+flAxRNXlD9ED1
+         Nymw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145270; x=1798750070;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZvovoAt1aFo0f5Nnu3FmKjWbgWW7GSr4QDG7RFicMvU=;
-        b=FR7Mbm2H00ocS5etjE28CWgI4a18+sbszfk3IcW85wfuWWum02Hmn2Lhvp8Tghr9cX
-         T1/GhO9QNG5OY5ZWZzkmMGuxj1YnaTnC+RDtDjaAulCABuzpa0PpVy/R62z0p2B60Up8
-         2FjdNzs6oLwyOUiuYpUlG/qN17bbGvYFnHMJrtHcxBO4BHUmOhGBtGHnzw9R9xpUWjUG
-         bxNkZHFQwpK8q3pPPjzsmTRM4yo7lBGVWIr5UIPShkoAZ8sHV1yoSMn+u7mYkGvjFbIu
-         u4OKdaBkihhiJyqa9iYPKKp8F2uy/VdsOuuG9YZMgWOcj7fed4IfjtFrGOQUyvJnsgXl
-         fb1g==
-X-Forwarded-Encrypted: i=1; AL+hErEfbWvNNYP6MX/N6OYrpUcGoq30oZp/K2qQhVY82LY4t3C0m4TscxHD/ryF3twRsuvXXYYAvzjJpGnDdLqR@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUM+JMvPRpomHzIa9+GQWvkMKD7G5Jpg6ZAAlinu4E6spxDY/g
-	z1jle4BoD5AnJ3CzkHbEEyUmbDQtVoO78n+ML30/j8dPAFPy2vPFaqiLASEVyacAGbs=
-X-Gm-Gg: AZFdTZf0/bwMi2/4oUSkgEZaIDtbXpSS3e5lapfzhivGSdN+36uWy7j1co41Z3A0FIg
-	FBH3PDfdR7BZT91cwK36gjexCHXhtzdKExPMLssP9LLMJwxNs7cw0kyytfPFbztPW4xB6sYp8QB
-	wSI1RzwRx3ZqZ+wi2fiwNhDXrnTZ2O72UewJFAfLdDgULlmhnBnuTT68B//R6DhZTslqOW257Ky
-	+ucEUVXIIAZHKK8OiH5wUpVGf1W5Yzh0X2Zz+rbwud0kMJWrFEaJvtrizZuGD3ANBPgYMyX1hom
-	bGQj+p2vy5xEY6nRFXMUJrrb2HOHhppck7kgSdZuGybTKTm33DpFYVqjOEjCunYUEWt1ToiDDM/
-	bVL2c7LgsssDuYaj+iE/22zitjCf5D2iZsMyld1neYlq682lj1jEiSrAbP950vY0mTbyaP6/TGY
-	USPSQUdl6D6qXdENmHHTw4lkFrZz5cM+FGUjNnJVr6jgMyxKRMg3HjX/W1Bd0eeobC5NW9I7Zo5
-	rtxTaDxXIlVetNEydXG+uvGb+VNIt3oISXV79k+QADcKeCsOp/eZmc9tPQ0//9gQMjYpNcvghpo
-	F4xy9MsD7RC0htRAcBWDUIknrwIAyqLWzNjb71ar5yaG5hAupZMCwVxBQQ0hyXkWUqp9NVi541G
-	GGufV7bRVpJeqtKZ85+wuVNTbsFEXQA+uZqlefRMDcVtoRzzUJ6rRe4WT816Mipj5fqHlU9zJox
-	7oKrpYW9M8nRwUNDqemX04QCrhWi5AxFq1SKwwhkmj
-X-Received: by 2002:a05:690c:3588:b0:8b9:3d80:5505 with SMTP id 00721157ae682-8b93d805d4emr9603647b3.57.1798145270343;
-        Thu, 24 Dec 2026 12:47:50 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:95d9:7534:f9c0:a9e0? ([2600:1700:6476:1430:95d9:7534:f9c0:a9e0])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b903e13000sm58310087b3.43.2026.12.24.12.47.48
+        d=1e100.net; s=20260707; t=1798147740; x=1798752540;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zuIcxd13aVT4ApWa6wFDQZXzX4bPgMMBB1dlY9CUzY8=;
+        b=MeCHJaXH8u4Vej897g1i8f4mAad2tR8e7DsBmuahfZckTmHGDbSS1HA3Rtg9YIv8/l
+         qBbP+4ONdMSxFUwNBrPx3UYYNlAUO8bh3+pbhiX2e8IRsplJlgcm9RmmS3ILvYNH4FYw
+         VdaAuZKWC04qXggiJE/qO3whWjwM7d2Nz1MfiYMML8yxeP7Wiuo47fmQ6Mw2Pba/u2Ke
+         wqoEwBL5L5rMGTXY+82AV+Mp5bp0fzxvYVMXGGZ76tv2mh2a1n0F8quU2To0YuZsVOaR
+         fkQBRn9NsHA4SO1ZH+zh2RfyK3vQLUNXcY0El/h6hbAK9OjzYLD8HYEYR0dqUbLeGS8i
+         Y+rw==
+X-Forwarded-Encrypted: i=1; AL+hErH/EWilFSC7jXm6ei2YhTMr6NxLgKeLKIWU+y6feJ4hEyc/dwxZR0nVvZpX4sGbQDh8UNIlwPbwiIWrgKSv@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoSORpvYB8toh5I3Ml4i5trLuvjKKUD3Q7gLxX+0eYdwuAnZwu
+	VMV2n4tLRyjHiD1CtzRrl8h3A3IyEOw6oRYPuo03+gDATa3Bqj1Nlf3p
+X-Gm-Gg: AZFdTZe0fQW8pwNVi3ycoi6nd0xRf0t5kT3A5m+t/KP87/8AcrgLhz4IjHeFbGZy94T
+	Cv4mT0OjNBaP93JKCIxP+uUN3LKyE0EepOAo5qHmexBvs45VEqiomcdK6bEAxykR3Yx2guWLlYu
+	ABvbVYPdfHDjhGWr+zI+tZ8BvQWBhTAkb7wux4vNwMsx4U786cI0J/CyJRKYWyUaMzo2mftXiot
+	VLFnpxBJ7sMb+HMDzQIJ0YkZdTtocpws5scS8JyokZlEA9bfoIMyUj9h/zsTGut8PIpQaP6DLva
+	+SFF1vJqXAKU8p5/lKhU+xV3cNxNMfhb812vI0uwib5szy5uXLm2YZwGPyw2B/N3BUVZOpN3k2S
+	m+UCBn2yrsXZYcCUnR99LsgEg9DIUiVswbdJIX+QX/lqR9Js4Gh8xY8p+O5qt0Xnagwzoogf1ms
+	NFmwjRIlQi2/KNwyUP/QDzz/fpQIr6min7UuDppRMYFmn0MVl2ebWNEibxrrShdJp4biwXDxIaU
+	gzfOtG9SAZC86d21WhKL/9Zfk2+oEqNcXSj0WeLxM+y4ZKtlq7t2FyJaS/AVFCHfgc28B0vFVpY
+	MmtyRDsOEwlB5ASo/uk3LBe3GrU7QZNY5La3/LB1mveqAo3gW94Kolj0vGmd9QZtMa9EhEU32uG
+	2gMsvzrz8bvb1u4e3sOug13NfiinXqp89rA78z/CVIa4+Y6qtpoQiNMCfq6EbdUUS3Lo1uRiJTd
+	Ch3w==
+X-Received: by 2002:a05:6102:38ce:b0:7db:1d04:1bd5 with SMTP id ada2fe7eead31-7ddc0007652mr3356370137.19.1798147739816;
+        Thu, 24 Dec 2026 13:28:59 -0800 (PST)
+Received: from kernel-test.us-east1-b.c.kerneles-bugger-518311.internal (86.66.108.136.bc.googleusercontent.com. [136.108.66.86])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908fb1b3sm5390140137.10.2026.12.24.13.28.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:47:49 -0800 (PST)
-Message-ID: <defdab3b829681cdcaea5db51f69e70f3b648f2e.camel@dubeyko.com>
-Subject: Re: [PATCH v2 04/10] nilfs2: reject directory growth beyond max
- file size
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>, jack@suse.cz, 
-	konishi.ryusuke@gmail.com, brauner@kernel.org, viro@zeniv.linux.org.uk, 
-	willy@infradead.org
-Cc: linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 12:47:48 -0800
-In-Reply-To: <20261223225121.304-5-ndokutovich@gmail.com>
-References: <20261223225121.304-1-ndokutovich@gmail.com>
-	 <20261223225121.304-5-ndokutovich@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        Thu, 24 Dec 2026 13:28:59 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: slava@dubeyko.com
+Cc: glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	linux-fsdevel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v3] hfs: propagate errors from B-tree parent updates
+Date: Thu, 24 Dec 2026 21:28:40 +0000
+Message-ID: <20261224212840.2336-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222224040.15289-1-davemadmaxxx@gmail.com>
+References: <20261222224040.15289-1-davemadmaxxx@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -140,60 +101,178 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 2026-12-24 at 01:51 +0300, Nikolai Dokutovich wrote:
-> nilfs_add_link() appends a new chunk at dir_end without checking
-> s_maxbytes.=C2=A0 With the fixed dir_pages(), at MAX_LFS_FILESIZE on 32-
-> bit
-> kernels dir_pages() returns ULONG_MAX, so the "for (n =3D 0; n <=3D
-> npages;
-> n++)" loop can reach the page at EOF (n =3D=3D npages) and append a chunk
-> there.=C2=A0 That extends i_size past the limit; on the next call
-> dir_pages()
-> wraps to 0, so the grown directory is treated as empty.
->=20
-> Refuse to append a chunk when it would make the directory exceed
-> s_maxbytes and return -ENOSPC.
+hfs_brec_insert() ignores the return value of hfs_brec_update_parent(),
+reporting success even if updating an index key fails.
+hfs_brec_update_parent() also ignores failures from __hfs_brec_find(),
+leaks a bnode reference when no predecessor record is found or when
+hfs_bnode_split() fails, and ignores failures from the recursive
+hfs_brec_insert() call.
 
-It would be good to mention that this check also ends the
-"for (n =3D 0; n <=3D npages; n++)" loop when npages is ULONG_MAX.
-Otherwise, n would wrap to zero and the loop would never end.
--ENOSPC is consistent with ext4, which returns it when a directory
-reaches its size limit.
+In addition, when ascending to the parent node in
+hfs_brec_update_parent(), fd->bnode is left pointing at the child node
+that was already released with hfs_bnode_put(). If a subsequent
+iteration fails and returns early, the caller releases that same node a
+second time in hfs_find_exit(), triggering a kernel BUG at
+fs/hfs/bnode.c:540 (hfs_bnode_put()).
 
->=20
-> Fixes: 2ba466d74ed7 ("nilfs2: directory entry operations")
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
-> =C2=A0fs/nilfs2/dir.c | 4 ++++
-> =C2=A01 file changed, 4 insertions(+)
->=20
-> diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
-> index 30e2ffc13a33..cfb51aeed3e4 100644
-> --- a/fs/nilfs2/dir.c
-> +++ b/fs/nilfs2/dir.c
-> @@ -509,6 +509,10 @@ int nilfs_add_link(struct dentry *dentry, struct
-> inode *inode)
-> =C2=A0		kaddr +=3D folio_size(folio) - reclen;
-> =C2=A0		while ((char *)de <=3D kaddr) {
-> =C2=A0			if ((char *)de =3D=3D dir_end) {
-> +				if (dir->i_size > dir->i_sb-
-> >s_maxbytes - chunk_size) {
-> +					err =3D -ENOSPC;
-> +					goto out_unlock;
-> +				}
-> =C2=A0				/* We hit i_size */
-> =C2=A0				name_len =3D 0;
-> =C2=A0				rec_len =3D chunk_size;
+Similarly, when a node becomes empty in hfs_brec_remove() and the code
+ascends to the parent, the return value of __hfs_brec_find() is ignored.
 
-This looks good to me. It is reachable only with a directory of about
-16 TiB on a 32-bit kernel, so it is hardening, and it is fine without a
-stable tag.
+Fix these paths:
+- Propagate hfs_brec_update_parent() errors from hfs_brec_insert() and
+  release any pending split node reference.
+- In hfs_brec_update_parent(), check __hfs_brec_find() (accepting
+  -ENOENT only when a valid predecessor exists), release the parent
+  reference on error paths, keep fd->bnode updated to the held node when
+  ascending or returning from a failed split, and propagate errors from
+  the recursive hfs_brec_insert() after dropping temporary references.
+- In hfs_brec_remove(), check __hfs_brec_find() and fd->record < 0 when
+  ascending after unlinking an empty node. Return -EIO when no
+  predecessor exists, since this indicates a corrupted index node.
+  Leave the trailing hfs_brec_update_parent() call ignoring errors
+  with a comment
+  explaining why: the record is already removed and the old parent key
+  remains smaller than all remaining keys in the node.
 
-I tested it together with the whole series, see my reply to patch 3.
-
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+This follow-up applies on top of the reviewed HFS v2
+("hfs: check parent lookup and __hfs_brec_find() after split")
+rebased on vdubeyko/hfs for-next (2c73838e66db).
 
-Thanks,
-Slava.
+Changes in v3:
+- Return -EIO instead of -ENOENT when fd->record < 0 in
+  hfs_brec_remove(), as suggested by Viacheslav Dubeyko.
+
+Changes in v2:
+- Preserve the trailing parent update in hfs_brec_remove()
+  without propagating errors, and explain why.
+- Check the parent search after unlinking an empty node.
+- Document the double hfs_bnode_put() kernel BUG.
+- Split multiple assignment for checkpatch --strict.
+
+Validation:
+- v3: Compile-tested on x86-64 with W=1 (brec.o and hfs.o).
+- v2: Tested by Viacheslav Dubeyko using fault injection,
+  xfstests, KASAN and lockdep. No new xfstests failures.
+- Runtime testing of v3 was not performed.
+
+ fs/hfs/brec.c | 44 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 37 insertions(+), 7 deletions(-)
+
+diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+index 8ef270fa3..57db66f1c 100644
+--- a/fs/hfs/brec.c
++++ b/fs/hfs/brec.c
+@@ -146,7 +146,11 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 			hfs_bnode_put(new_node);
+ 			return res;
+ 		}
+-		hfs_brec_update_parent(fd);
++		res = hfs_brec_update_parent(fd);
++		if (res) {
++			hfs_bnode_put(new_node);
++			return res;
++		}
+ 	}
+ 
+ 	if (new_node) {
+@@ -205,6 +209,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 	struct hfs_bnode *node, *parent;
+ 	int end_off, rec_off, data_off, size;
+ 	int src, dst, len;
++	int res;
+ 
+ 	tree = fd->tree;
+ 	node = fd->bnode;
+@@ -229,7 +234,11 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 		hfs_bnode_put(node);
+ 		node = fd->bnode = parent;
+ 
+-		__hfs_brec_find(node, fd);
++		res = __hfs_brec_find(node, fd);
++		if (res && res != -ENOENT)
++			return res;
++		if (fd->record < 0)
++			return -EIO;
+ 		goto again;
+ 	}
+ 	hfs_bnode_write_u16(node, offsetof(struct hfs_bnode_desc, num_recs), node->num_recs);
+@@ -267,8 +276,16 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+ 	hfs_bnode_write_u16(node, end_off, 0);
+ 
+ 	hfs_bnode_dump(node);
+-	if (!fd->record)
++	if (!fd->record) {
++		/*
++		 * The record is already removed; propagating an error here
++		 * would make callers skip cleanup (e.g. updating dir->i_size
++		 * or removing the thread record). Leaving the old parent key
++		 * is safe because it remains smaller than all keys left in
++		 * this node, so lookups still reach it.
++		 */
+ 		hfs_brec_update_parent(fd);
++	}
+ 	return 0;
+ }
+ 
+@@ -419,9 +436,15 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 	parent = hfs_bnode_find(tree, node->parent);
+ 	if (IS_ERR(parent))
+ 		return PTR_ERR(parent);
+-	__hfs_brec_find(parent, fd);
+-	if (fd->record < 0)
++	res = __hfs_brec_find(parent, fd);
++	if (res && res != -ENOENT) {
++		hfs_bnode_put(parent);
++		return res;
++	}
++	if (fd->record < 0) {
++		hfs_bnode_put(parent);
+ 		return -ENOENT;
++	}
+ 	hfs_bnode_dump(parent);
+ 	rec = fd->record;
+ 
+@@ -446,8 +469,11 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			printk(KERN_DEBUG "splitting index node...\n");
+ 			fd->bnode = parent;
+ 			new_node = hfs_bnode_split(fd);
+-			if (IS_ERR(new_node))
++			if (IS_ERR(new_node)) {
++				hfs_bnode_put(parent);
++				fd->bnode = node;
+ 				return PTR_ERR(new_node);
++			}
+ 			parent = fd->bnode;
+ 			rec = fd->record;
+ 			rec_off = tree->node_size - (rec + 2) * 2;
+@@ -474,6 +500,7 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 	hfs_bnode_dump(parent);
+ 
+ 	hfs_bnode_put(node);
++	fd->bnode = parent;
+ 	node = parent;
+ 
+ 	if (new_node) {
+@@ -508,9 +535,12 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			fd->bnode = node;
+ 			return res;
+ 		}
+-		hfs_brec_insert(fd, &cnid, sizeof(cnid));
++		res = hfs_brec_insert(fd, &cnid, sizeof(cnid));
+ 		hfs_bnode_put(fd->bnode);
+ 		hfs_bnode_put(new_node);
++		fd->bnode = node;
++		if (res)
++			return res;
+ 
+ 		if (!rec) {
+ 			if (new_node == node)
+-- 
+2.43.0
+
