@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798098703;
-	b=autiHMFYPmZ9mrmx8dD22Xi25V3NE2+dPDoD3A6QFc9sRXPPL4S78SaV4O8hJO2dW5sU
-	 VwhaUAUKnVMvrF5U+m6aIc7uwi5SGrgyEzuz516RwfXvS9JqTKB4wiCZAlHxj5uYaMuEA
-	 8+uwYQa/wVnCnhHydotDZK93z50q+U5GB8z9Ye3oGWeJ7LsYtNLCRYe4XIixBuTG9DYhX
-	 gNGt9I/ULFekwaw8Ddl8VFzW2WkDI6WqnuAHOJIpBmLt6omr468diTeCKVnVy7woYTP2n
-	 KoDoQ7a1sqJ1Do27/CQ+/uayV0m5X2pJc8gvLttyyiziB9gS0HYN/OH+ZRiUmpfa1qQ==
+	t=1798098847;
+	b=Lf/9CveZutTSSYXlGUhmIiDHsX4JMa5Hc3xLfARvVTW+2IjXyHVmzu18BfkOpbevet8H
+	 SKdm4acIjUOUcT9SKnL9ZDMzoYD9GyXyWBAS/9bFLR5GrO6Yhqe5QMRZZb/PlH08T9ZdD
+	 yLrjrmSxh6R0WtkExiwjKt2LNLEkat05tnQe/SMsXm1LZqsIlvdwzI1QliJVrObkpcd7P
+	 VNxLw8kh38mngs57im0uk4C+nMtYBTI5EjvgZ6kEPKZiYKIwH9PFB45rq+RpSOYS7PEL2
+	 XoMOhhxj4O/uCncbuo+CuqJPdcfID4zoqI+L61QnArsIvI48pvSBDfU4dd535dd9Prw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098847;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VK4EpA9P0Y260Bugi9Fw0brT74eTilk8RwVi0ctAlXg=;
-	b=r/L8enPCyp+nhtqVZDVI7wz9wURJaUzgWbv5AUap4OpCbbckrdBVOAm+Gxi9DgIXe9r7
-	 E3Ng9alp/Lf7pLqFCgG7EqeCO2Yp1gcwoDb8OWZbBjwALYGyp+nL+wG/Ly8ldhmmGflWV
-	 ZfIgdD8hYZy8bQVwgu4BTtn+1nIdBJfH/75hQZ7c2yZ/f+WmQt0eq5KiqHHuzwTE1Mkx5
-	 C12mSKvOKRpIM2VSMm1cEZvA2unDJTcEUTpQPMiqnltB8N2WEPeIX9ezlF7TOqOIXEoDL
-	 aWppxSti4HIJmxdsh7RTcZI+bH76AJhfGtlRo9wkkJGL+6XYaaximGBqaXzjuzQAmSw==
+	bh=Qhe/4us+djAtLGMXFvfjmXbrow7lWCp2t2TBfMY+1C0=;
+	b=iXixW0WIzIhVUkCX2Cmjnlz6W+RloWLrW6Hk9zI5vbPDOqL6fB/gsNVZ3QD4QnZ9gSyO
+	 cAqFxHB51wlUgleyRlZrgGFZFo2b9NgEpDo2CTYGvVd1xMns7mWQDyF0H6x9bh02w9bAE
+	 dq9MnuGwxxKvOocIWUDToCyvWM2B+h/nh7eNqGqSibCT0/fxp0KkQy2NZewgbUwrYApnZ
+	 yYYlBDxOjo+AhebN7yj6qk1Wk3s8IDr8T0rzm5ocVwzq8b6kVNW8+fpZ+isY+u3b1SkTW
+	 NMyAYuKX/T4nVg5OYrpl1xZgvXVg3XyAZh8j+H6IBwwacE0n5fGfpdVjYBSI3gPTetQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AGGzzaz/";
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfrVHuKY;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9930C606A326
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 07:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9930C606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478FE606A31F
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 07:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478FE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AGGzzaz/
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1300864a91.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 23:51:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfrVHuKY
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so933193b3a.2
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 23:54:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798098701; x=1798703501; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798098844; x=1798703644; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VK4EpA9P0Y260Bugi9Fw0brT74eTilk8RwVi0ctAlXg=;
-        b=AGGzzaz/GlcXFXSQPLTAuJJFg3uXAgLmAILNa0zh1sBZiY0EFNXHOLJKQEScmX8Lga
-         34RroGajaZvGUbDUbqU22CUM5iRNOvxoTOtoxrrQz6PW7dpLvZu9Bn9gXKDk/ynmBGCt
-         uudUemhWEM2ye/W5NaT4v2HmqX8v/gvVtoNEWtqU06p3hZ/XCsDGoJDo2Bfup0MfWps8
-         8ho5hh8YnV6RTUzgYqyKI4U/hqGxkiMguTGfvAsMbqHvTuetgDgPSx1XRekVdh7LYQWy
-         NEvo0YtIh9N5bNVosMb+ZCAnQeb0XYNfiQ20zLbDIgYTm20VIHjEeuCqTPHMsqvl91iI
-         RBpw==
+        bh=Qhe/4us+djAtLGMXFvfjmXbrow7lWCp2t2TBfMY+1C0=;
+        b=zfrVHuKYsm2JOmEBmPk/NYKTZlvQuliU+S2J1zD80XUN7lj1ItYEseNmj3Ey3Fh8Fm
+         2zwvtneO/pnfX8/FkOXts5YdyGrgFvMk9v5AsaT9hAUMfR6rgjLNdy1HeqEmSxM2WTEa
+         11/6u+cB41mgF9unFEVYvtPzGcTD/Pxqs8v8cJehrkijuEb0Z0rXCJShBeecOJCbNcEc
+         KhxpORpKr5lKzXZRjgh3VBXbbTWEaQ8vP50TtapgfaUn7NTIRlQOjRidZl/8sgIke+SY
+         Pr/HEFhfxK6SbXkjttpMg2LP9a/c7cq0/TzfE4qb2ZSQWqBRb5ksp/9aab1R/wIz0Cbb
+         LSnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798098701; x=1798703501;
+        d=1e100.net; s=20260707; t=1798098844; x=1798703644;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VK4EpA9P0Y260Bugi9Fw0brT74eTilk8RwVi0ctAlXg=;
-        b=RZ+P39OObH09qCShuwfezZZHjNjjx2OaHC5x2gx6Ff7nYOvO1PneHBvrlTqxrIBnSJ
-         2c9iYe8QLCTpDXEwWGf1SP4wmB9s7OpmMYM4w5mxeG9jmO2jUCh2jlhzczYCMeN4AFgc
-         AvPIxoZOHVmBaXLsV8REXGlG0CRnpWEG2GZm4RrB1mcuLgGsV3rykwfi1Fhfqmb+xOVg
-         3SgfIbItlX8mK4duMoydQXcywbmlg1lc33wUYTcuZb9d3YBzbfm9jXszlxPyHjHVzSZj
-         /dxNNf0uCoXUX1wbUNsavoxtkbp7O6MknTtoYGEssMO35E1iUUhc3mFY1kH50D8YrQhP
-         9ibQ==
-X-Forwarded-Encrypted: i=1; AL+hErFE8GJxsW+iUCSBpZio3M1RlYTgYnsen/MKBTkp9xe9g17nRBoOPRZ/JD8NfZQuNiJbqaNzPB5CTJPikUCi@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJkr0OM18rGNq59kXpuUVshf9XZqlE8PUBPjEp0TEnYTBOM7dV
-	NT6ROTb4ok6bVOWE/k0Nrl4pvVLZmuybEpWQwkgDpB5KgH3jv5FgTD/c
-X-Gm-Gg: AZFdTZfAdyNITsDQ+yRQ8TQlcjRSodn9i2Yqxv/U7y3EdFHefbarqp29ZDomfbCN+Rn
-	X39/EiwKb14ZE8iCAyWGxVFkcdOFgoQ21YOKLImulO4H+CkYEng6g/5jWx82oCuS9G8fk7k00Qb
-	IxQMYtMFfl1lstSCGCZbuxTcLmD6peocSYZrsoi7SsS924N4mhrTEhrN6edlGWLVXELxeBydGyv
-	gpQNau4wTF5Z/v4sxFm4cO1WeUdlmdheUbM6pSNIy7YQDtdowlUHFi/Fh7slHllOBnhFNiC1PYK
-	w4OnrSqpMdDeZyUx3Rr28V31OGng37G7CXYhqxbWEEesdVMx/J2HxKDnIaq7PryabDWdusRbFp5
-	pmlq3YNcBSdvll/l27MOPsw8cg1o6xTHJTb2wkgUUI/ul3s3LR0PrRQm47YCKuloUzvWaHsYYCO
-	L71AUGAFFt484f6HS5by1Stqi4w3r9uLHNSHUJ7x7N3YRXDC33liaoMUt4n8/aLa3BJF/bUfdUu
-	yjQjNMSbh+fz0t8+7/H+WRrbUetdAImG85PKd6owDCbrZCuxt7nve7CoAiUVbWrAh3O0wIFhXmW
-	rfz0GA2bQX2brn+3kiJW1sbfkrZdfTcj//8AT/pDB89D/hqANxOfPxabeT0ricE0AYzmHfKVv/G
-	lVZXsEAjI1ycih1g=
-X-Received: by 2002:a17:90a:928b:b0:3ac:7c52:faeb with SMTP id 98e67ed59e1d1-3bbbb4961a3mr5478203a91.41.1798098700599;
-        Wed, 23 Dec 2026 23:51:40 -0800 (PST)
+        bh=Qhe/4us+djAtLGMXFvfjmXbrow7lWCp2t2TBfMY+1C0=;
+        b=RYuNoy+3yKkEak4UQ9OuUM+Mr13RlhYkFKZdsjYXuXhUzqfSkNYv3qNgwOc1hkf3Eu
+         qUQiN7EpHldKMg5Iz8mtvqRvksiwUrUn8FyFtyR/KEw2lsD/5xJ0uhzbnBuL4ceXOUJv
+         Y2tnyEzn9MJTabwOFpzLFI8tRhkSYZ7XfQ0ORqDTQv+nIY8/b1jED1k144qyB6Ll65dr
+         BN7Y5ZAL4fWSwcG7D8gEqIC0b4uheAZjgZmWPoiSghAttHYNGvhPr3es29FwiOEDN7jZ
+         xEdMjvrYn5uXVB7+VtJTa86Z35OKTNw4jBfadk3nQRID+j8cC5hz8Dr6Lx/NPY8LNnt9
+         fNxQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5wvHGw0xKKwrlr3vqeYUedAgcUclKlBuXsULV4F03KMugVoxUAMkGWTHPONOkY8m9QVXPibwH/G4r3ft5@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0dQPxOSdqeUtGKLPFkfdE60VvQsoo73wSBI9FsksHMaP/PVSH
+	+srLZV5MSFhk3zlUysHIH1eopkBJ+HroeOJxBspysvjkEWe5a3+373G5mf+mKt4z4Gb7R6ww
+X-Gm-Gg: AZFdTZfN+inW8K8V9rVXn/LoVXI3vQqPTu3l5vwxO3tvIHtLplsJJqeaedzHSGPO+Yd
+	mZda/Wt3c2U7L+dfqgaqGUH/XP9waCqI9HLig3epWsrsonPHetju1iPzDTKmV7j0IOjHMcJhUZD
+	Xn6ejWsnZU7zT5aEjP6UE2vMoHJDNkaYGTGI3aeoTkcHbDOq/E2ZZjD6N72VC2KlJoyO7v8mPW+
+	/1PSJnyEG+AkUDkaHWuUEw0WStbG7PTErvJn/xDpPwrtkBhntxYZYUDueuue6KniB84tixlR7nx
+	chG+xjsEeCA26rucJYSb8IKFVK7yTEpVWU5ZJDRvXB6bFVezyGfdg9Dd+o48D2QKHPpQ0IuUH8b
+	nbr2wr+VrH7uNWEz3wuJIDLloz9PQNpUa/O47wlIiidgNA0ExNfKxhC+peTJg567+2JgZV3uuSU
+	rRJy7NJ3L0byUoaIQupsFhCxE52q5uRKNQB6Mr3XFJVea2FUF1+ueKf4mcav9KP+H4mE430IpL/
+	ThZ9pnQhtt5iaHUG4W4UJqu/4Hpkv5eq+zlimUCsmR4z4ugoszYplL28jWHNN84EEi8IuJqMEYS
+	kzYdfjxbWkxBBpe0jJfPcyOGQiOyu86/Xwl6jTO8uBEJXwrprDdpgfuam+6LVMw/JqMjuz49AV9
+	+A+oortbdlcM8A0E=
+X-Received: by 2002:a05:6a00:1704:b0:8e4:dc51:fbe6 with SMTP id d2e1a72fcca58-8f274e081f5mr6482862b3a.37.1798098843984;
+        Wed, 23 Dec 2026 23:54:03 -0800 (PST)
 Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm13093789a91.1.2026.12.23.23.51.36
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbd3sm12417814b3a.54.2026.12.23.23.54.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 23:51:40 -0800 (PST)
+        Wed, 23 Dec 2026 23:54:03 -0800 (PST)
 From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	fuse-devel@lists.linux.dev
-Cc: Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	John Groves <jgroves@micron.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org,
+To: Theodore Ts'o <tytso@mit.edu>,
+	linux-ext4@vger.kernel.org
+Cc: Jan Kara <jack@suse.cz>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8] fuse: avoid touching torn-down DAX pages on inode eviction
-Date: Thu, 24 Dec 2026 15:51:33 +0800
-Message-ID: <20261224075133.50669-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: [PATCH v7] ext4: keep disksize grow blocked on failed zeroed EOF writeback
+Date: Thu, 24 Dec 2026 15:53:59 +0800
+Message-ID: <20261224075359.57122-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -109,1477 +100,1823 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
-with MF_MEM_PRE_REMOVE, and devres then tears down the dev_pagemap and
-frees the vmemmap pages backing the device.  DAX entries left in an
-extent-map inode's address_space are invalidated later from
-fuse_evict_inode() via dax_break_layout_final(), which walks them with
-dax_to_folio()/pfn_to_page() and faults on the released vmemmap.
+ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_PENDING before
+checking the bio status, and ext4_iomap_discard_folio() clears it when
+the zeroed folio is discarded.  If writeback of the zeroed EOF block
+fails, i_disksize can subsequently advance and crash recovery exposes
+stale on-disk contents in the old EOF block tail.
 
-Dispatch AS_FSDEV_DAX mappings inside dax_break_layout_final() to a
-safe teardown path (dax_break_layout_final_fsdev()) that takes a live
-dev_pagemap reference before dereferencing each DAX entry's folio.
-Retain acquired live pagemap references across busy waits until the
-entire inode scan completes, and index both live and rejected/dead PFN
-intervals in a unified sorted, disjoint range cache (4 inline entries,
-grown geometrically with GFP_KERNEL outside xas_lock_irq(), with an
-O(1) last-hit shortcut, O(log R) binary search, coalescing of adjacent
-rejected/dead ranges, and an OOM overflow slot that avoids restarting
-the XArray walk).  Batch all put_dev_pagemap() calls strictly outside
-xas_lock_irq().  Tag fsdev_dax pagemaps with PGMAP_FSDEV_DAX published
-via smp_store_release() only after devm_memremap_pages() and probe-time
-folio cleanup have initialized all ranges and struct pages.  Register
-fsdev_clear_pgmap_state() immediately after installing pgmap->ops/owner
-and before devm_memremap_pages() so both probe failures (including on
-static devices) and devres LIFO unbind clear pgmap->ops, pgmap->owner,
-and PGMAP_FSDEV_DAX cleanly after memunmap_pages() drains pgmap->ref.
-dax_break_layout_final_fsdev() acquires PGMAP_FSDEV_DAX, verifies
-MEMORY_DEVICE_FS_DAX and valid non-altmap range bounds, and skips
-entries whose pagemap is dead, still probing, belongs to another driver
-after rebind, or whose folio belongs to another owner.
+Add EXT4_STATE_DISKSIZE_GROW_FAILED in the same inode state word as
+EXT4_STATE_DISKSIZE_GROW_PENDING to form a four-state atomic state
+machine:
 
-Remove the devres unbind registration of fsdev_clear_folio_state() from
-drivers/dax/fsdev.c.  Because devres unwinds in LIFO order, running
-dax_folio_reset_order() on unbind executed before memunmap_pages()
-killed and drained pgmap->ref, racing with eviction and pinned folios
-(clearing compound tail state while eviction waited on a pinned head, or
-clearing folio->mapping before eviction checked ownership).  Leaving
-folio teardown to memunmap_pages() preserves folio metadata until all
-live pgmap references and pinned folios drain, after which
-memunmap_pages() poisons and frees the vmemmap and subsequent drivers
-reinitialize struct pages on probe.  Keep the probe-time sweep before
-publication, skipping already-clean folios, honoring altmap offsets, and
-calling cond_resched() periodically to avoid softlockups on large DAX
-devices.
+  - IDLE (0, 0): normal inode; i_disksize advances normally.
+  - PENDING (1, 0): healthy async zeroed EOF writeback pending.
+  - FAILED (0, 1): zeroed EOF writeback failed; i_disksize growth and
+    unwritten extent conversion beyond i_disksize are blocked, and
+    arbitrary writeback of the blocked block does not tag
+    EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO or clear FAILED.  Page-cache
+    read/write/zero and direct I/O mapping paths reject ranges
+    overlapping the failed block with -EIO so an evicted failed block
+    cannot be reloaded from disk with stale tail bytes.
+  - RECOVERING (1, 1): entered exclusively by
+    ext4_iomap_recover_zeroed_eof() under exclusive i_rwsem after
+    draining in-flight DIO and prior writeback on the failed block.
+    RECOVERING is armed in the .put_folio callback while holding the
+    locked, writeback-free, dirty EOF folio so no sibling block in a
+    multi-block folio can enter writeback without DISKSIZE_GROW_IO and
+    deadlock the ioend worker on PENDING before PG_writeback clears.
+    If metadata completion in ext4_iomap_finish_ioend() fails after a
+    successful bio cleared PENDING/FAILED, rollback of any uncommitted
+    i_disksize advance and re-arming FAILED (only when i_disksize stays
+    unaligned below i_size inside the ioend block) happen atomically
+    under a single i_data_sem write lock before iomap_finish_ioends().
 
-Serialize fsdev_dax folio state updates between dax_associate_entry(),
-dax_disassociate_entry(), and dax_break_layout_final_fsdev() using
-cacheline-aligned striped spinlocks hashed by pfn >> PMD_ORDER so
-compound PMD heads and tails serialize on the same lock, acquiring the
-lock before resolving dax_to_folio(entry) so head/tail transitions cannot
-tear.  Gate this locking on a per-mapping AS_FSDEV_DAX flag (set for
-FUSE extmap-DAX inodes and automatically in dax_insert_entry() whenever
-a dax_device is marked DAXDEV_FSDEV by fsdev_dax) combined with an
-RCU-synchronized dax_fsdev_evicting flag enabled lazily only while an
-fsdev eviction inspects live folios.  Non-fsdev filesystems (XFS, ext4,
-EROFS, virtiofs) never enter the RCU/lock path, and normal AS_FSDEV_DAX
-faults incur only a local rcu_read_lock() with zero spinlock traffic
-when no fsdev eviction is active.  Use plain spin_lock() with
-lockdep_assert_held(&mapping->i_pages.xa_lock) for PREEMPT_RT
-compatibility.  Annotate the concurrent FUSE dax_error accesses with
-READ_ONCE() and WRITE_ONCE().
+When recovering, preserve any valid buffered data written above
+i_disksize while PENDING was active by dirtying only the single failed
+block in an already-cached uptodate folio via iomap_file_unshare() with
+a cache-only get_folio hook; if the block is not cached/uptodate and
+lies on a hole or unwritten extent, skip zeroing and update i_disksize
+directly via ext4_reserve_inode_write() / ext4_mark_iloc_dirty() while
+atomically clearing FAILED alongside advancing i_disksize under
+i_data_sem.  Otherwise reload and zero [i_disksize, block_end).
 
-Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
+All operations that extend i_disksize, zero EOF, punch or zero the
+failed block, or fsync recover FAILED before modifying mappings,
+flushing dirty data above i_disksize, or zeroing a new EOF block.  Add
+IOMAP_DIO_NOSYNC and an optional iomap_dio_ops->write_sync hook so
+ext4_dio_write_iter() always releases i_rwsem before write-path sync
+(including on IS_SYNC inodes) while preserving IOMAP_DIO_WRITE_THROUGH
+FUA on non-extending O_DSYNC writes, and split ext4_sync_file() into
+__ext4_sync_file(..., sb_write_held) / ext4_write_sync() so external
+fsync acquires mnt_want_write_file() (SB_FREEZE_WRITE) before
+inode_lock() while VFS/async write paths that already hold
+SB_FREEZE_WRITE skip recursive freeze protection.  Extending direct I/O
+writes starting beyond an unaligned i_size also zero and sync the old
+EOF tail so live inode eviction after a failed unaligned truncate
+shrink cannot expose stale tail bytes.  ext4_truncate_down() recovers
+FAILED on same-size truncate and restores FAILED on error for unaligned
+shrinks.
+
+Healthy EXT4_STATE_DISKSIZE_GROW_PENDING retains its async behavior for
+buffered writes, fallocate, truncate, and non-extending direct I/O
+without taking i_data_sem on unrelated DIO mappings, calling
+inode_dio_wait() on extending/same-size truncate, or failing racing
+ioends spuriously.
+
+Fixes: 53fe71a6bcad ("ext4: submit and wait for pending disksize-grow I/O on writeback")
+Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
 
 Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
-
-Changes since v7:
-- Merge fsdev_clear_pgmap_ops() and fsdev_clear_pgmap_flags() into
-  fsdev_clear_pgmap_state() and register it immediately after installing
-  pgmap->ops/owner and before devm_memremap_pages(), preventing leaked
-  pgmap->ops/owner on static-device probe errors while preserving devres
-  LIFO cleanup after memunmap_pages().
-- Gate dax_folio_state_locks[] in dax_associate_entry() and
-  dax_disassociate_entry() behind an RCU-synchronized dax_fsdev_evicting
-  flag toggled lazily by dax_fsdev_evict_enter()/dax_fsdev_evict_exit(),
-  eliminating spinlock acquisitions on normal AS_FSDEV_DAX faults while
-  skipping synchronize_rcu() when evicting empty or dead/rebound inodes.
-- Replace the linear pgmap scan and 4-entry rejected ring with a unified
-  sorted, disjoint range cache (O(1) last-hit shortcut, O(log R) binary
-  search, coalescing of adjacent rejected/dead intervals, and direct
-  handling via @overflow under OOM without restarting the XArray walk).
-- Unify fsdev teardown dispatch inside dax_break_layout_final() via
-  mapping_fsdev_dax(inode->i_mapping), making dax_break_layout_final_fsdev()
-  static in fs/dax.c and leaving fuse_evict_inode() unchanged.
-
 Changes since v6:
-- Switch fuse_evict_inode() from FUSE_IS_EXTMAP_DAX() to IS_DAX(inode) &&
-  !FUSE_IS_VDAX(inode) (later unified into dax_break_layout_final() in v8).
-- Replace lockdep_assert_irqs_disabled() with
-  lockdep_assert_held(&mapping->i_pages.xa_lock) for PREEMPT_RT safety.
-- Replace the global dax_fsdev_active static key with a per-mapping
-  AS_FSDEV_DAX flag (set in FUSE extmap-DAX inode init and automatically
-  in dax_insert_entry() via DAXDEV_FSDEV) so XFS, ext4, EROFS, and
-  virtiofs never touch dax_folio_state_locks even when fsdev_dax devices
-  are probed on the system.
-- Cache rejected pagemap ranges (and dead subsections) and batch deferred
-  put_dev_pagemap() calls outside xas_lock_irq() at batch-full,
-  XA_CHECK_SCHED, locked-entry wait, and exit.
-- Add an O(1) last-hit range shortcut and latch grow_failed under OOM so
-  eviction does not retry GFP_KERNEL allocation repeatedly.
+- Recover FAILED in ext4_sync_file() before the initial
+  file_write_and_wait_range() so dirty blocks above i_disksize are not
+  flushed to -EIO and left with unconverted unwritten extents.
+- Add IOMAP_DIO_NOSYNC and iomap_dio_ops->write_sync, release i_rwsem
+  before iomap_dio_complete() / ext4_write_sync() in
+  ext4_dio_write_iter() (covering O_SYNC/O_DSYNC and IS_SYNC inodes),
+  and replace trylocks in ext4_sync_file() with mnt_want_write_file()
+  before inode_lock() (skipped via ext4_write_sync() when VFS/async I/O
+  already holds SB_FREEZE_WRITE).
+- Avoid multi-block folio AB-BA deadlock in
+  ext4_iomap_recover_zeroed_eof() by arming RECOVERING (PENDING +
+  FAILED) inside .put_folio while holding the locked, writeback-free,
+  dirty EOF folio, and skipping iomap_zero_range() when an evicted
+  failed block is a hole or unwritten extent.
+- Restore FAILED on error in ext4_truncate_down() for unaligned shrinks
+  and recover FAILED instead of clearing it on same-size truncate.
+- Reserve the inode buffer before touching i_data_sem in
+  ext4_iomap_clear_failed_and_update_disksize() and
+  ext4_iomap_wb_update_disksize(), clearing FAILED atomically with
+  advancing i_disksize and avoiding holding i_data_sem across
+  ext4_mark_inode_dirty() I/O.
+- Combine i_disksize rollback and FAILED re-arming under one i_data_sem
+  write lock in ext4_iomap_finish_ioend(), drop the IOMAP_IOEND_UNWRITTEN
+  re-arm condition that raced with concurrent ext4_truncate_down(),
+  distinguish healthy PENDING from FAILED/RECOVERING (retrying after
+  journal stop on racing healthy PENDING instead of failing with -EIO),
+  and consolidate blocked/pending checks to eliminate redundant
+  i_data_sem acquisitions.
+- Check only EXT4_STATE_DISKSIZE_GROW_FAILED in
+  ext4_iomap_check_dio_blocked() so healthy PENDING preserves the
+  lockless extent status fast path for unrelated DIO.
+- Zero and sync unaligned old EOF tails on sparse extending direct I/O
+  writes in ext4_dio_write_checks() and warn/clear FAILED on live inode
+  eviction in ext4_evict_inode().
+- Avoid calling inode_dio_wait() in ext4_setattr() during healthy
+  PENDING, retrying outside invalidate_lock if PENDING transitions to
+  FAILED before truncate runs.
+ fs/ext4/ext4.h        |  31 +-
+ fs/ext4/extents.c     |   8 +
+ fs/ext4/file.c        | 115 ++++++-
+ fs/ext4/fsync.c       |  96 +++++-
+ fs/ext4/inode.c       | 680 +++++++++++++++++++++++++++++++++++++++---
+ fs/ext4/ioctl.c       |   6 +
+ fs/ext4/page-io.c     | 208 +++++++++----
+ fs/iomap/direct-io.c  |  10 +-
+ include/linux/iomap.h |   7 +
+ 9 files changed, 1043 insertions(+), 118 deletions(-)
 
-Changes since v5:
-- Remove the devres unbind sweep (fsdev_clear_folio_state_action) so unbind
-  no longer resets folio->mapping or compound tail state before
-  memunmap_pages() drains live pgmap references and pinned folios.
-- Keep fsdev_clear_folio_state() only at probe time (before publishing
-  PGMAP_FSDEV_DAX), skip already-clean folios, honor altmap offsets, and
-  yield periodically with cond_resched(); drop locking from
-  dax_folio_reset_order() and avoid transiently clearing head->pgmap.
-- Replace unpadded per-4KiB dax_folio_state_locks[1024] + spin_lock_irqsave()
-  with cacheline-aligned striped locks hashed by pfn >> PMD_ORDER, using
-  plain spin_lock() under xas_lock_irq() and resolving dax_to_folio()
-  strictly inside the lock.
-- Publish PGMAP_FSDEV_DAX with smp_store_release()/smp_load_acquire(),
-  dropping the mm/memremap.c hunk.
-- Hoist the growable pagemap cache outside the retry loop in
-  dax_break_layout_final_fsdev() so multi-device pinned inodes never drop
-  live pgmap references mid-eviction, and defer all put_dev_pagemap() calls
-  outside xas_lock_irq().
- drivers/dax/fsdev.c      |  89 ++--
- drivers/dax/super.c      |  17 +
- fs/dax.c                 | 947 ++++++++++++++++++++++++++++++++++++++-
- fs/fuse/backing.c        |   2 +-
- fs/fuse/ext_map.c        |   2 +-
- fs/fuse/inode.c          |   1 +
- include/linux/dax.h      |  11 +
- include/linux/memremap.h |   2 +
- include/linux/pagemap.h  |  11 +
- 9 files changed, 1051 insertions(+), 31 deletions(-)
-
-diff --git a/drivers/dax/fsdev.c b/drivers/dax/fsdev.c
-index 910665c..2083f42 100644
---- a/drivers/dax/fsdev.c
-+++ b/drivers/dax/fsdev.c
-@@ -10,6 +10,7 @@
- #include <linux/uio.h>
- #include <linux/fs.h>
- #include <linux/mm.h>
-+#include <linux/sched.h>
- #include "dax-private.h"
- #include "bus.h"
- 
-@@ -125,21 +126,28 @@ static void fsdev_clear_ops(void *data)
- 	dax_set_ops(dev_dax->dax_dev, NULL);
- }
- 
--static void fsdev_clear_pgmap_ops(void *data)
-+static void fsdev_clear_pgmap_state(void *data)
- {
- 	struct dev_pagemap *pgmap = data;
- 
- 	/*
--	 * fsdev installs pgmap->ops and ->owner at probe. For a static device
--	 * the pgmap is shared and long-lived (owned by the dax bus), so
--	 * leaving fsdev's ops behind on unbind would let a later
--	 * memory_failure -- after rebind to another driver, or after this
--	 * module is unloaded -- dispatch through a stale or freed
--	 * ->memory_failure handler. Clear them so the pgmap carries no fsdev
--	 * state once we are unbound.
-+	 * fsdev installs pgmap->ops, ->owner, and PGMAP_FSDEV_DAX at probe.
-+	 * For a static device the pgmap is shared and long-lived (owned by
-+	 * the dax bus), so leaving fsdev state behind on probe error or
-+	 * unbind would let a later memory_failure -- after rebind to another
-+	 * driver, or after this module is unloaded -- dispatch through a
-+	 * stale or freed ->memory_failure handler.  Registered before
-+	 * devm_memremap_pages() so devres LIFO clears these only after
-+	 * memunmap_pages() drains pgmap->ref and unmaps the ranges.
- 	 */
- 	pgmap->ops = NULL;
- 	pgmap->owner = NULL;
-+	WRITE_ONCE(pgmap->flags, pgmap->flags & ~PGMAP_FSDEV_DAX);
-+}
-+
-+static void fsdev_clear_dax_fsdev(void *data)
-+{
-+	set_dax_fsdev(data, false);
- }
- 
- /*
-@@ -191,27 +199,36 @@ static const struct dev_pagemap_ops fsdev_pagemap_ops = {
-  * At probe time, no filesystem should be mounted yet, so all mappings
-  * are stale and must be cleared along with compound state.
-  */
--static void fsdev_clear_folio_state(struct dev_dax *dev_dax)
-+static void fsdev_clear_folio_state(struct dev_dax *dev_dax,
-+				    struct dev_pagemap *pgmap)
- {
-+	struct vmem_altmap *altmap = pgmap_altmap(pgmap);
-+	unsigned int scanned = 0;
-+
- 	for (int i = 0; i < dev_dax->nr_range; i++) {
- 		struct range *range = &dev_dax->ranges[i].range;
- 		unsigned long pfn = PHYS_PFN(range->start);
- 		unsigned long end_pfn = PHYS_PFN(range->end) + 1;
- 
-+		if (!i && altmap)
-+			pfn = max(pfn, PHYS_PFN(pgmap->range.start) +
-+				       vmem_altmap_offset(altmap));
-+
- 		while (pfn < end_pfn) {
- 			struct folio *folio = pfn_folio(pfn);
--			int order = dax_folio_reset_order(folio);
-+			int order = 0;
-+
-+			if (folio_order(folio) || folio->mapping ||
-+			    folio->share)
-+				order = dax_folio_reset_order(folio);
- 
- 			pfn += 1UL << order;
-+			if (!(++scanned & 255))
-+				cond_resched();
- 		}
- 	}
- }
- 
--static void fsdev_clear_folio_state_action(void *data)
--{
--	fsdev_clear_folio_state(data);
--}
--
- static int fsdev_open(struct inode *inode, struct file *filp)
- {
- 	struct dax_device *dax_dev = inode_dax(inode);
-@@ -330,6 +347,18 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
- 	for (i = 0; i < dev_dax->nr_range; i++)
- 		dev_dax->cached_size += range_len(&dev_dax->ranges[i].range);
- 
-+	/*
-+	 * Mark dax_dev as fsdev-backed before mapping, and register pgmap
-+	 * cleanup immediately after installing pgmap->ops/owner and before
-+	 * devm_memremap_pages() so both probe failures (including on static
-+	 * devices) and devres LIFO unbind clear them cleanly after
-+	 * memunmap_pages() drains pgmap->ref.
-+	 */
-+	set_dax_fsdev(dax_dev, true);
-+	rc = devm_add_action_or_reset(dev, fsdev_clear_dax_fsdev, dax_dev);
-+	if (rc)
-+		return rc;
-+
- 	/*
- 	 * Use MEMORY_DEVICE_FS_DAX without setting vmemmap_shift, leaving
- 	 * folios at order-0. Unlike device.c (MEMORY_DEVICE_GENERIC), this
-@@ -340,26 +369,30 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
- 	pgmap->ops = &fsdev_pagemap_ops;
- 	pgmap->owner = dev_dax;
- 
-+	rc = devm_add_action_or_reset(dev, fsdev_clear_pgmap_state, pgmap);
-+	if (rc)
-+		return rc;
-+
- 	addr = devm_memremap_pages(dev, pgmap);
- 	if (IS_ERR(addr))
- 		return PTR_ERR(addr);
- 
--	/* Drop fsdev's pgmap->ops/owner on unbind so no stale ops survive. */
--	rc = devm_add_action_or_reset(dev, fsdev_clear_pgmap_ops, pgmap);
--	if (rc)
--		return rc;
--
- 	/*
- 	 * Clear any stale compound folio state left over from a previous
--	 * driver (e.g., device_dax with vmemmap_shift). Also register this
--	 * as a devm action so folio state is cleared on unbind, ensuring
--	 * clean pages for subsequent drivers (e.g., kmem for system-ram).
-+	 * driver (e.g., device_dax with vmemmap_shift).  This runs only at
-+	 * probe before publishing PGMAP_FSDEV_DAX or exposing the device;
-+	 * running it on unbind before memunmap_pages() would race with
-+	 * eviction waiting on pinned folios, whereas memunmap_pages() already
-+	 * poisons and unmaps the vmemmap after all pgmap refs drain.
- 	 */
--	fsdev_clear_folio_state(dev_dax);
--	rc = devm_add_action_or_reset(dev, fsdev_clear_folio_state_action,
--				      dev_dax);
--	if (rc)
--		return rc;
-+	fsdev_clear_folio_state(dev_dax, pgmap);
-+
-+	/*
-+	 * Publish PGMAP_FSDEV_DAX after memremap_pages() and the probe sweep
-+	 * have finished initializing all ranges and struct pages.  Pairs with
-+	 * smp_load_acquire() in dax_evict_fsdev_entry().
-+	 */
-+	smp_store_release(&pgmap->flags, pgmap->flags | PGMAP_FSDEV_DAX);
- 
- 	/* Detect whether the data is at a non-zero offset into the memory */
- 	if (pgmap->range.start != dev_dax->ranges[0].range.start) {
-diff --git a/drivers/dax/super.c b/drivers/dax/super.c
-index c35a7a2..8063fae 100644
---- a/drivers/dax/super.c
-+++ b/drivers/dax/super.c
-@@ -232,6 +232,8 @@ enum dax_device_flags {
- 	DAXDEV_NOCACHE,
- 	/* handle CPU fetch exceptions during reads */
- 	DAXDEV_NOMC,
-+	/* device is bound to the fsdev_dax driver */
-+	DAXDEV_FSDEV,
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181..29bb095 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -2072,6 +2072,8 @@ enum {
+ 	EXT4_STATE_DISKSIZE_GROW_PENDING,
+ 					/* Has zeroed EOF block straddles
+ 					 * i_disksize awaiting writeback */
++	EXT4_STATE_DISKSIZE_GROW_FAILED,
++					/* Zeroed EOF block writeback failed */
  };
  
- /**
-@@ -422,6 +424,21 @@ void set_dax_nomc(struct dax_device *dax_dev)
+ #define EXT4_INODE_BIT_FNS(name, field, offset)				\
+@@ -3081,6 +3083,7 @@ extern loff_t ext4_get_htree_eof_test(struct file *filp);
+ 
+ /* fsync.c */
+ extern int ext4_sync_file(struct file *, loff_t, loff_t, int);
++ssize_t ext4_write_sync(struct kiocb *iocb, ssize_t count);
+ 
+ /* hash.c */
+ extern int ext4fs_dirhash(const struct inode *dir, const char *name, int len,
+@@ -3312,11 +3315,16 @@ extern int ext4_chunk_trans_extent(struct inode *inode, int nrblocks);
+ extern int ext4_meta_trans_blocks(struct inode *inode, int lblocks,
+ 				  int pextents, int alloc_extents);
+ void ext4_iomap_clear_disksize_pending(struct inode *inode);
++void ext4_iomap_fail_disksize_pending(struct inode *inode);
++void ext4_iomap_mark_disksize_failed(struct inode *inode);
+ void ext4_iomap_wait_disksize_pending(struct inode *inode);
+ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
+ 						   loff_t *start);
+ extern int ext4_iomap_sync_zeroed_eof(struct inode *inode,
+ 				      loff_t offset, loff_t end);
++int ext4_iomap_recover_zeroed_eof(struct inode *inode);
++int ext4_iomap_failed_affects_range(struct inode *inode, loff_t offset,
++				    loff_t len, bool nowait);
+ extern int ext4_block_zero_eof(struct inode *inode, loff_t from, loff_t end);
+ 
+ #define EXT4_PARTIAL_ZERO_START	0x1
+@@ -3831,6 +3839,23 @@ do {								\
+ #define EXT4_FREECLUSTERS_WATERMARK 0
+ #endif
+ 
++static inline bool ext4_state_disksize_grow_blocked(struct inode *inode)
++{
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++
++	return READ_ONCE(*word) & ((1UL << pbit) | (1UL << fbit));
++}
++
++static inline bool ext4_state_disksize_failed(struct inode *inode)
++{
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++
++	return READ_ONCE(*word) & (1UL << fbit);
++}
++
+ /*
+  * Update i_disksize. Requires i_rwsem to avoid races with truncate.
+  *
+@@ -3846,7 +3871,7 @@ static inline void ext4_update_i_disksize(struct inode *inode, loff_t newsize)
+ 		     !inode_is_locked(inode));
+ 	down_write(&EXT4_I(inode)->i_data_sem);
+ 	if (newsize > EXT4_I(inode)->i_disksize &&
+-	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
++	    !ext4_state_disksize_grow_blocked(inode))
+ 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
+ 	up_write(&EXT4_I(inode)->i_data_sem);
  }
- EXPORT_SYMBOL_GPL(set_dax_nomc);
+@@ -3856,7 +3881,7 @@ static inline void __ext4_set_i_disksize(struct inode *inode, loff_t newsize)
+ 	WARN_ON_ONCE(!rwsem_is_locked(&EXT4_I(inode)->i_data_sem));
  
-+void set_dax_fsdev(struct dax_device *dax_dev, bool fsdev)
-+{
-+	if (fsdev)
-+		set_bit(DAXDEV_FSDEV, &dax_dev->flags);
-+	else
-+		clear_bit(DAXDEV_FSDEV, &dax_dev->flags);
-+}
-+EXPORT_SYMBOL_GPL(set_dax_fsdev);
-+
-+bool dax_is_fsdev(struct dax_device *dax_dev)
-+{
-+	return dax_dev && test_bit(DAXDEV_FSDEV, &dax_dev->flags);
-+}
-+EXPORT_SYMBOL_GPL(dax_is_fsdev);
-+
- /**
-  * dax_set_ops - set the dax_operations for a dax_device
-  * @dax_dev: the dax_device to configure
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7..1d32a1e 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -7,16 +7,23 @@
-  */
+ 	if (newsize < EXT4_I(inode)->i_disksize ||
+-	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
++	    !ext4_state_disksize_grow_blocked(inode))
+ 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
+ }
  
- #include <linux/atomic.h>
-+#include <linux/bits.h>
- #include <linux/blkdev.h>
- #include <linux/buffer_head.h>
-+#include <linux/cache.h>
- #include <linux/dax.h>
+@@ -3887,7 +3912,7 @@ static inline int ext4_update_inode_size(struct inode *inode, loff_t newsize)
+ 		changed = 1;
+ 	}
+ 	if (newsize > EXT4_I(inode)->i_disksize &&
+-	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING)) {
++	    !ext4_state_disksize_grow_blocked(inode)) {
+ 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
+ 		changed |= 2;
+ 	}
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b026..0127170 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4671,6 +4671,14 @@ static int ext4_alloc_file_blocks(struct file *file, loff_t offset, loff_t len,
+ 	credits = ext4_chunk_trans_blocks(inode, len_lblk);
+ 	depth = ext_depth(inode);
+ 
++	if (ext4_state_disksize_failed(inode) &&
++	    (new_size ||
++	     ext4_iomap_failed_affects_range(inode, offset, len, false) > 0)) {
++		ret = ext4_iomap_recover_zeroed_eof(inode);
++		if (ret)
++			return ret;
++	}
++
+ 	/*
+ 	 * Zero to the end of the block containing i_size.
+ 	 * Loading the eof block back before it is converted to unwritten
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index fbe5572..ebbd95b 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -311,6 +311,21 @@ static ssize_t ext4_write_checks(struct kiocb *iocb, struct iov_iter *from)
+ 	if (count <= 0)
+ 		return count;
+ 
++	if (ext4_state_disksize_failed(inode)) {
++		ret = ext4_iomap_failed_affects_range(inode, iocb->ki_pos,
++						      count,
++						      iocb->ki_flags & IOCB_NOWAIT);
++		if (ret < 0)
++			return ret;
++		if (ret > 0) {
++			if (iocb->ki_flags & IOCB_NOWAIT)
++				return -EAGAIN;
++			ret = ext4_iomap_recover_zeroed_eof(inode);
++			if (ret)
++				return ret;
++		}
++	}
++
+ 	ret = kiocb_modified(iocb);
+ 	if (ret)
+ 		return ret;
+@@ -385,7 +400,7 @@ out:
+ 	inode_unlock(inode);
+ 	if (unlikely(ret <= 0))
+ 		return ret;
+-	return generic_write_sync(iocb, ret);
++	return ext4_write_sync(iocb, ret);
+ }
+ 
+ static ssize_t ext4_handle_inode_extension(struct inode *inode, loff_t offset,
+@@ -488,6 +503,7 @@ static int ext4_dio_write_end_io(struct kiocb *iocb, ssize_t size,
+ 
+ static const struct iomap_dio_ops ext4_dio_write_ops = {
+ 	.end_io = ext4_dio_write_end_io,
++	.write_sync = ext4_write_sync,
+ };
+ 
+ /*
+@@ -524,10 +540,13 @@ static ssize_t ext4_dio_write_checks(struct kiocb *iocb, struct iov_iter *from,
+ {
+ 	struct file *file = iocb->ki_filp;
+ 	struct inode *inode = file_inode(file);
+-	loff_t offset;
++	loff_t offset, old_size;
+ 	size_t count;
+ 	ssize_t ret;
+ 	bool needs_zeroing = false;
++	bool blocked_eof = false;
++	bool sync_eof = false;
++	bool zero_eof = false;
+ 
+ restart:
+ 	ret = ext4_generic_write_checks(iocb, from);
+@@ -536,8 +555,27 @@ restart:
+ 
+ 	offset = iocb->ki_pos;
+ 	count = ret;
++	old_size = i_size_read(inode);
+ 
+ 	*extend = ext4_extending_io(inode, offset, count);
++	if (ext4_state_disksize_failed(inode)) {
++		if (*extend || iocb_is_dsync(iocb)) {
++			blocked_eof = true;
++		} else {
++			ret = ext4_iomap_failed_affects_range(inode, offset,
++							      count,
++							      iocb->ki_flags & IOCB_NOWAIT);
++			if (ret < 0)
++				goto out;
++			blocked_eof = ret > 0;
++		}
++	} else {
++		blocked_eof = false;
++	}
++	sync_eof = *extend && ext4_state_disksize_grow_blocked(inode);
++	zero_eof = *extend && ext4_inode_buffered_iomap(inode) &&
++		   !ext4_verity_in_progress(inode) && offset > old_size &&
++		   !IS_ALIGNED(old_size, i_blocksize(inode));
+ 
+ 	/*
+ 	 * For unaligned writes, check whether partial block zeroing will be
+@@ -552,7 +590,7 @@ restart:
+ 
+ 	/* Determine whether we need to upgrade to an exclusive lock. */
+ 	if (*ilock_shared &&
+-	    (!IS_NOSEC(inode) || *extend || needs_zeroing)) {
++	    (!IS_NOSEC(inode) || *extend || needs_zeroing || blocked_eof)) {
+ 		if (iocb->ki_flags & IOCB_NOWAIT) {
+ 			ret = -EAGAIN;
+ 			goto out;
+@@ -587,6 +625,44 @@ restart:
+ 		*dio_flags = IOMAP_DIO_FORCE_WAIT;
+ 	}
+ 
++	if (blocked_eof || sync_eof || zero_eof) {
++		if (iocb->ki_flags & IOCB_NOWAIT) {
++			ret = -EAGAIN;
++			goto out;
++		}
++		if (!needs_zeroing)
++			inode_dio_wait(inode);
++		if (sync_eof) {
++			ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
++			if (ret)
++				goto out;
++		} else if (blocked_eof) {
++			ret = ext4_iomap_recover_zeroed_eof(inode);
++			if (ret)
++				goto out;
++		}
++		if (zero_eof) {
++			unsigned int blocksize = i_blocksize(inode);
++
++			ret = ext4_block_zero_eof(inode, old_size, offset);
++			if (ret)
++				goto out;
++			if (ext4_state_disksize_grow_blocked(inode)) {
++				ret = ext4_iomap_sync_zeroed_eof(inode, 0,
++								 LLONG_MAX);
++			} else {
++				loff_t bstart = round_down(old_size, blocksize);
++				loff_t bend = bstart + blocksize - 1;
++
++				ret = filemap_write_and_wait_range(inode->i_mapping,
++								   bstart,
++								   bend);
++			}
++			if (ret)
++				goto out;
++		}
++	}
++
+ 	ret = kiocb_modified(iocb);
+ 	if (ret < 0)
+ 		goto out;
+@@ -602,6 +678,7 @@ out:
+ 
+ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ {
++	struct iomap_dio *dio = NULL;
+ 	ssize_t ret;
+ 	handle_t *handle;
+ 	struct inode *inode = file_inode(iocb->ki_filp);
+@@ -673,8 +750,26 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 			goto out;
+ 	}
+ 
+-	ret = iomap_dio_rw(iocb, from, ext4_iomap_next, &ext4_dio_write_ops,
+-			   dio_flags, NULL, 0);
++	if (extend) {
++		/*
++		 * Defer O_SYNC/O_DSYNC/IS_SYNC synchronization until after
++		 * i_rwsem is dropped so ext4_sync_file() can take i_rwsem
++		 * without self-deadlocking.
++		 */
++		dio_flags |= IOMAP_DIO_NOSYNC;
++	}
++
++	dio = __iomap_dio_rw(iocb, from, ext4_iomap_next, &ext4_dio_write_ops,
++			     dio_flags, NULL, 0);
++	if (IS_ERR_OR_NULL(dio)) {
++		ret = PTR_ERR_OR_ZERO(dio);
++		dio = NULL;
++	} else if (extend) {
++		ret = iomap_dio_complete(dio);
++		dio = NULL;
++	} else {
++		ret = 0;
++	}
+ 	if (ret == -ENOTBLK)
+ 		ret = 0;
+ 	if (extend) {
+@@ -693,6 +788,14 @@ out:
+ 		inode_unlock_shared(inode);
+ 	else
+ 		inode_unlock(inode);
++	if (extend) {
++		if (ret > 0)
++			ret = ext4_write_sync(iocb, ret);
++	} else if (dio) {
++		ret = iomap_dio_complete(dio);
++		if (ret == -ENOTBLK)
++			ret = 0;
++	}
+ 
+ 	if (ret >= 0 && iov_iter_count(from)) {
+ 		ssize_t err;
+@@ -787,7 +890,7 @@ ext4_dax_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ out:
+ 	inode_unlock(inode);
+ 	if (ret > 0)
+-		ret = generic_write_sync(iocb, ret);
++		ret = ext4_write_sync(iocb, ret);
+ 	return ret;
+ }
+ #endif
+diff --git a/fs/ext4/fsync.c b/fs/ext4/fsync.c
+index 2999c2c..2230390 100644
+--- a/fs/ext4/fsync.c
++++ b/fs/ext4/fsync.c
+@@ -25,6 +25,7 @@
+ 
+ #include <linux/time.h>
  #include <linux/fs.h>
-+#include <linux/hash.h>
- #include <linux/highmem.h>
- #include <linux/memcontrol.h>
-+#include <linux/memremap.h>
- #include <linux/mm.h>
- #include <linux/mutex.h>
-+#include <linux/overflow.h>
-+#include <linux/rcupdate.h>
++#include <linux/mount.h>
  #include <linux/sched.h>
- #include <linux/sched/signal.h>
-+#include <linux/slab.h>
- #include <linux/uio.h>
- #include <linux/vmstat.h>
- #include <linux/sizes.h>
-@@ -377,6 +384,60 @@ static void dax_folio_make_shared(struct folio *folio)
- 	folio->share = 1;
+ #include <linux/writeback.h>
+ #include <linux/blkdev.h>
+@@ -114,18 +115,35 @@ static int ext4_fsync_journal(struct inode *inode, bool datasync,
+ 	return ext4_fc_commit(journal, commit_tid);
  }
  
-+#define DAX_FOLIO_LOCK_BITS	8
-+#define DAX_FOLIO_LOCKS		BIT(DAX_FOLIO_LOCK_BITS)
-+
-+struct dax_folio_lock {
-+	spinlock_t lock;	/* serializes fsdev_dax folio state updates */
-+} ____cacheline_aligned_in_smp;
-+
-+static struct dax_folio_lock dax_folio_state_locks[DAX_FOLIO_LOCKS];
-+
-+static DEFINE_MUTEX(dax_fsdev_evict_mutex);
-+static unsigned int dax_fsdev_evict_users;
-+static bool dax_fsdev_evicting;
-+
-+static int __init init_dax_folio_locks(void)
+-/*
+- * akpm: A new design for ext4_sync_file().
+- *
+- * This is only called from sys_fsync(), sys_fdatasync() and sys_msync().
+- * There cannot be a transaction open by this task.
+- * Another task could have dirtied this inode.  Its data can be in any
+- * state in the journalling system.
+- *
+- * What we do is just kick off a commit and wait on it.  This will snapshot the
+- * inode to disk.
+- */
+-int ext4_sync_file(struct file *file, loff_t start, loff_t end, int datasync)
++static int ext4_sync_recover_zeroed_eof(struct file *file, struct inode *inode,
++					bool sb_write_held)
 +{
-+	int i;
++	int ret;
 +
-+	for (i = 0; i < DAX_FOLIO_LOCKS; i++)
-+		spin_lock_init(&dax_folio_state_locks[i].lock);
-+	return 0;
-+}
-+fs_initcall(init_dax_folio_locks);
-+
-+static spinlock_t *dax_folio_lock_for_pfn(unsigned long pfn)
-+{
-+	return &dax_folio_state_locks[hash_long(pfn >> PMD_ORDER,
-+						DAX_FOLIO_LOCK_BITS)].lock;
-+}
-+
-+/*
-+ * Enable PMD-bucket spinlock serialization for AS_FSDEV_DAX faults and
-+ * disassociations before an fsdev eviction inspects live folios.  While no
-+ * fsdev eviction is active, normal AS_FSDEV_DAX faults only take a local
-+ * rcu_read_lock() and observe dax_fsdev_evicting == false without touching
-+ * dax_folio_state_locks[].
-+ */
-+static void dax_fsdev_evict_enter(void)
-+{
-+	mutex_lock(&dax_fsdev_evict_mutex);
-+	if (++dax_fsdev_evict_users == 1) {
-+		WRITE_ONCE(dax_fsdev_evicting, true);
-+		synchronize_rcu();
++	if (!sb_write_held) {
++		if (!file->f_path.mnt || mnt_want_write_file(file))
++			return -EIO;
 +	}
-+	mutex_unlock(&dax_fsdev_evict_mutex);
++
++	inode_lock(inode);
++	if (!ext4_state_disksize_failed(inode)) {
++		ret = 0;
++	} else if (ext4_emergency_state(inode->i_sb) ||
++		   sb_rdonly(inode->i_sb)) {
++		ret = -EIO;
++	} else {
++		inode_dio_wait(inode);
++		ret = ext4_iomap_recover_zeroed_eof(inode);
++	}
++	inode_unlock(inode);
++
++	if (!sb_write_held)
++		mnt_drop_write_file(file);
++	return ret;
 +}
 +
-+static void dax_fsdev_evict_exit(void)
-+{
-+	mutex_lock(&dax_fsdev_evict_mutex);
-+	if (--dax_fsdev_evict_users == 0)
-+		WRITE_ONCE(dax_fsdev_evicting, false);
-+	mutex_unlock(&dax_fsdev_evict_mutex);
-+}
-+
- /**
-  * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
-  * @folio: The folio to reset
-@@ -414,8 +475,9 @@ int dax_folio_reset_order(struct folio *folio)
- 	}
- 
- 	folio_reset_order(folio);
-+	ClearPageHead(&folio->page);
- 
--	for (int i = 0; i < (1UL << order); i++) {
-+	for (int i = 1; i < (1UL << order); i++) {
- 		struct page *page = folio_page(folio, i);
- 		struct folio *f = (struct folio *)page;
- 
-@@ -478,11 +540,23 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
- 				unsigned long address, bool shared)
++static int __ext4_sync_file(struct file *file, loff_t start, loff_t end,
++			    int datasync, bool sb_write_held)
  {
- 	unsigned long size = dax_entry_size(entry), index;
-+	spinlock_t *lock = NULL;
-+	bool in_rcu = false;
- 	struct folio *folio;
+ 	int ret = 0, err;
+ 	bool needs_barrier = false;
+@@ -142,9 +160,21 @@ int ext4_sync_file(struct file *file, loff_t start, loff_t end, int datasync)
+ 	if (sb_rdonly(inode->i_sb))
+ 		goto out;
  
- 	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
- 		return;
- 
-+	if (unlikely(mapping_fsdev_dax(mapping))) {
-+		lockdep_assert_held(&mapping->i_pages.xa_lock);
-+		rcu_read_lock();
-+		in_rcu = true;
-+		if (unlikely(READ_ONCE(dax_fsdev_evicting))) {
-+			lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
-+			spin_lock(lock);
-+		}
++	if (ext4_inode_buffered_iomap(inode) &&
++	    ext4_state_disksize_failed(inode)) {
++		ret = ext4_sync_recover_zeroed_eof(file, inode, sb_write_held);
++		if (ret)
++			goto out;
 +	}
 +
- 	folio = dax_to_folio(entry);
- 	index = linear_page_index(vma, address & ~(size - 1));
- 	if (shared && (folio->mapping || dax_folio_is_shared(folio))) {
-@@ -499,18 +573,40 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
- 		folio->mapping = mapping;
- 		folio->index = index;
- 	}
-+
-+	if (lock)
-+		spin_unlock(lock);
-+	if (in_rcu)
-+		rcu_read_unlock();
- }
- 
- static void dax_disassociate_entry(void *entry, struct address_space *mapping,
- 				bool trunc)
- {
-+	spinlock_t *lock = NULL;
-+	bool in_rcu = false;
- 	struct folio *folio;
- 
- 	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
- 		return;
- 
-+	if (unlikely(mapping_fsdev_dax(mapping))) {
-+		lockdep_assert_held(&mapping->i_pages.xa_lock);
-+		rcu_read_lock();
-+		in_rcu = true;
-+		if (unlikely(READ_ONCE(dax_fsdev_evicting))) {
-+			lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
-+			spin_lock(lock);
-+		}
+ 	ret = file_write_and_wait_range(file, start, end);
+ 	if (ret)
+ 		goto out;
++	if (unlikely(ext4_inode_buffered_iomap(inode) &&
++		     ext4_state_disksize_failed(inode))) {
++		ret = -EIO;
++		goto out;
 +	}
-+
- 	folio = dax_to_folio(entry);
- 	dax_folio_put(folio);
-+
-+	if (lock)
-+		spin_unlock(lock);
-+	if (in_rcu)
-+		rcu_read_unlock();
- }
  
- static struct page *dax_busy_page(void *entry)
-@@ -995,6 +1091,845 @@ int dax_break_layout(struct inode *inode, loff_t start, loff_t end,
+ 	if (!EXT4_SB(inode->i_sb)->s_journal) {
+ 		ret = ext4_fsync_nojournal(file, start, end, datasync,
+@@ -174,3 +204,45 @@ out:
+ 	trace_ext4_sync_file_exit(inode, ret);
+ 	return ret;
  }
- EXPORT_SYMBOL_GPL(dax_break_layout);
- 
-+#define DAX_PGMAP_CACHE_INLINE	4
-+#define DAX_PGMAP_PUT_BATCH	8
 +
 +/*
-+ * Cached PFN interval [start, end] (inclusive).
-+ * @pgmap != NULL: live validated PGMAP_FSDEV_DAX pagemap (ref held in
-+ *                 cache->pgmaps[] or cache->overflow).
-+ * @pgmap == NULL: rejected/dead range (rebound to non-fsdev, probing,
-+ *                 altmap prefix, or dead subsection).
-+ */
-+struct dax_pfn_range {
-+	unsigned long start;
-+	unsigned long end;
-+	struct dev_pagemap *pgmap;
-+};
-+
-+struct dax_pgmap_cache {
-+	struct dax_pfn_range inline_ranges[DAX_PGMAP_CACHE_INLINE];
-+	struct dax_pfn_range *ranges;
-+	unsigned int nr_ranges;
-+	unsigned int cap_ranges;
-+
-+	struct dev_pagemap *inline_pgmaps[DAX_PGMAP_CACHE_INLINE];
-+	struct dev_pagemap **pgmaps;
-+	unsigned int nr_pgmaps;
-+	unsigned int cap_pgmaps;
-+
-+	struct dax_pfn_range last;
-+	bool last_valid;
-+
-+	struct dax_pfn_range overflow;
-+	bool grow_failed;
-+};
-+
-+struct dax_pgmap_put_batch {
-+	struct dev_pagemap *entries[DAX_PGMAP_PUT_BATCH];
-+	unsigned int nr;
-+};
-+
-+struct dax_evict_defer {
-+	struct dev_pagemap *rej_pgmap;
-+	unsigned long rej_pfn;
-+	bool rej_is_fsdev;
-+	unsigned long dead_start;
-+	unsigned long dead_end;
-+	bool has_dead;
-+};
-+
-+static void dax_pgmap_put_batch_drain(struct dax_pgmap_put_batch *batch)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < batch->nr; i++)
-+		put_dev_pagemap(batch->entries[i]);
-+	batch->nr = 0;
-+}
-+
-+static void dax_pgmap_cache_init(struct dax_pgmap_cache *cache)
-+{
-+	cache->ranges = cache->inline_ranges;
-+	cache->nr_ranges = 0;
-+	cache->cap_ranges = DAX_PGMAP_CACHE_INLINE;
-+
-+	cache->pgmaps = cache->inline_pgmaps;
-+	cache->nr_pgmaps = 0;
-+	cache->cap_pgmaps = DAX_PGMAP_CACHE_INLINE;
-+
-+	cache->last_valid = false;
-+	cache->overflow.pgmap = NULL;
-+	cache->grow_failed = false;
-+}
-+
-+static void dax_pgmap_cache_release(struct dax_pgmap_cache *cache)
-+{
-+	unsigned int i;
-+
-+	if (cache->overflow.pgmap) {
-+		put_dev_pagemap(cache->overflow.pgmap);
-+		cache->overflow.pgmap = NULL;
-+	}
-+	for (i = 0; i < cache->nr_pgmaps; i++)
-+		put_dev_pagemap(cache->pgmaps[i]);
-+	if (cache->pgmaps != cache->inline_pgmaps)
-+		kfree(cache->pgmaps);
-+	if (cache->ranges != cache->inline_ranges)
-+		kfree(cache->ranges);
-+	cache->pgmaps = cache->inline_pgmaps;
-+	cache->ranges = cache->inline_ranges;
-+	cache->last_valid = false;
-+	cache->nr_pgmaps = 0;
-+	cache->cap_pgmaps = DAX_PGMAP_CACHE_INLINE;
-+	cache->nr_ranges = 0;
-+	cache->cap_ranges = DAX_PGMAP_CACHE_INLINE;
-+}
-+
-+static bool dax_pgmap_data_range(struct dev_pagemap *pgmap, int idx,
-+				 unsigned long *start_pfn,
-+				 unsigned long *end_pfn)
-+{
-+	unsigned long start = PHYS_PFN(pgmap->ranges[idx].start);
-+	unsigned long end = PHYS_PFN(pgmap->ranges[idx].end);
-+
-+	if (!idx) {
-+		struct vmem_altmap *altmap = pgmap_altmap(pgmap);
-+
-+		if (altmap)
-+			start += vmem_altmap_offset(altmap);
-+	}
-+	if (start > end)
-+		return false;
-+	*start_pfn = start;
-+	*end_pfn = end;
-+	return true;
-+}
-+
-+static bool dax_pgmap_pfn_range(struct dev_pagemap *pgmap, unsigned long pfn,
-+				unsigned long *start_pfn,
-+				unsigned long *end_pfn)
-+{
-+	int i;
-+
-+	for (i = 0; i < pgmap->nr_range; i++) {
-+		unsigned long start, end;
-+
-+		if (!dax_pgmap_data_range(pgmap, i, &start, &end))
-+			continue;
-+		if (pfn >= start && pfn <= end) {
-+			*start_pfn = start;
-+			*end_pfn = end;
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
-+static bool dax_pgmap_altmap_range(struct dev_pagemap *pgmap,
-+				   unsigned long pfn,
-+				   unsigned long *start_pfn,
-+				   unsigned long *end_pfn)
-+{
-+	struct vmem_altmap *altmap = pgmap_altmap(pgmap);
-+	unsigned long start = PHYS_PFN(pgmap->range.start);
-+
-+	if (!pgmap->nr_range || !altmap)
-+		return false;
-+	if (pfn >= start && pfn < start + vmem_altmap_offset(altmap)) {
-+		*start_pfn = start;
-+		*end_pfn = start + vmem_altmap_offset(altmap) - 1;
-+		return true;
-+	}
-+	return false;
-+}
-+
-+/*
-+ * Insert [@start, @end] -> @pgmap into the sorted, disjoint range array,
-+ * merging adjacent/overlapping NULL (rejected/dead) intervals.  Returns false
-+ * only when inserting a new non-merged interval would exceed cap_ranges.
-+ */
-+static bool dax_pgmap_cache_insert_range(struct dax_pgmap_cache *cache,
-+					 unsigned long start,
-+					 unsigned long end,
-+					 struct dev_pagemap *pgmap)
-+{
-+	unsigned int lo = 0, hi = cache->nr_ranges;
-+	unsigned int pos, del_end;
-+
-+	if (start > end)
-+		return true;
-+
-+	while (lo < hi) {
-+		unsigned int mid = lo + (hi - lo) / 2;
-+		unsigned long r_end = cache->ranges[mid].end;
-+
-+		if (r_end < start &&
-+		    (pgmap || r_end == ULONG_MAX || r_end + 1 < start))
-+			lo = mid + 1;
-+		else
-+			hi = mid;
-+	}
-+	pos = lo;
-+	del_end = pos;
-+
-+	while (del_end < cache->nr_ranges) {
-+		struct dax_pfn_range *r = &cache->ranges[del_end];
-+
-+		if (r->start > end &&
-+		    (pgmap || end == ULONG_MAX || r->start > end + 1))
-+			break;
-+
-+		if (r->pgmap) {
-+			if (r->end < start) {
-+				pos = ++del_end;
-+				continue;
-+			}
-+			if (r->start > end)
-+				break;
-+			WARN_ON_ONCE(1);
-+			return true;
-+		}
-+
-+		if (!pgmap) {
-+			start = min(start, r->start);
-+			end = max(end, r->end);
-+			del_end++;
-+			continue;
-+		}
-+		if (r->start < start) {
-+			if (r->end >= end)
-+				return true;
-+			start = r->end + 1;
-+			pos = ++del_end;
-+			continue;
-+		}
-+		if (r->end > end) {
-+			if (!r->start)
-+				return true;
-+			end = r->start - 1;
-+			break;
-+		}
-+		del_end++;
-+	}
-+
-+	if (start > end)
-+		return true;
-+
-+	if (del_end == pos) {
-+		if (cache->nr_ranges == cache->cap_ranges)
-+			return false;
-+		memmove(&cache->ranges[pos + 1], &cache->ranges[pos],
-+			(cache->nr_ranges - pos) * sizeof(*cache->ranges));
-+		cache->nr_ranges++;
-+	} else if (del_end > pos + 1) {
-+		memmove(&cache->ranges[pos + 1], &cache->ranges[del_end],
-+			(cache->nr_ranges - del_end) * sizeof(*cache->ranges));
-+		cache->nr_ranges -= del_end - (pos + 1);
-+	}
-+
-+	cache->ranges[pos] = (struct dax_pfn_range) {
-+		.start = start,
-+		.end = end,
-+		.pgmap = pgmap,
-+	};
-+	cache->last = cache->ranges[pos];
-+	cache->last_valid = true;
-+	return true;
-+}
-+
-+static int dax_pgmap_cache_grow_ranges(struct dax_pgmap_cache *cache,
-+				       unsigned int needed)
-+{
-+	struct dax_pfn_range *ranges;
-+	unsigned int new_cap = cache->cap_ranges;
-+
-+	if (needed <= cache->cap_ranges - cache->nr_ranges)
-+		return 0;
-+	if (cache->grow_failed || needed > UINT_MAX - cache->nr_ranges)
-+		return -ENOMEM;
-+
-+	while (new_cap - cache->nr_ranges < needed) {
-+		if (check_mul_overflow(new_cap, 2U, &new_cap)) {
-+			cache->grow_failed = true;
-+			return -ENOMEM;
-+		}
-+	}
-+
-+	if (cache->ranges == cache->inline_ranges) {
-+		ranges = kmalloc_array(new_cap, sizeof(*ranges), GFP_KERNEL);
-+		if (!ranges) {
-+			cache->grow_failed = true;
-+			return -ENOMEM;
-+		}
-+		memcpy(ranges, cache->inline_ranges,
-+		       cache->nr_ranges * sizeof(*ranges));
-+	} else {
-+		ranges = krealloc_array(cache->ranges, new_cap,
-+					sizeof(*ranges), GFP_KERNEL);
-+		if (!ranges) {
-+			cache->grow_failed = true;
-+			return -ENOMEM;
-+		}
-+	}
-+
-+	cache->ranges = ranges;
-+	cache->cap_ranges = new_cap;
-+	return 0;
-+}
-+
-+static int dax_pgmap_cache_grow_pgmaps(struct dax_pgmap_cache *cache)
-+{
-+	struct dev_pagemap **pgmaps;
-+	unsigned int new_cap;
-+
-+	if (cache->nr_pgmaps < cache->cap_pgmaps)
-+		return 0;
-+	if (cache->grow_failed ||
-+	    check_mul_overflow(cache->cap_pgmaps, 2U, &new_cap)) {
-+		cache->grow_failed = true;
-+		return -ENOMEM;
-+	}
-+
-+	if (cache->pgmaps == cache->inline_pgmaps) {
-+		pgmaps = kmalloc_array(new_cap, sizeof(*pgmaps), GFP_KERNEL);
-+		if (!pgmaps) {
-+			cache->grow_failed = true;
-+			return -ENOMEM;
-+		}
-+		memcpy(pgmaps, cache->inline_pgmaps,
-+		       cache->nr_pgmaps * sizeof(*pgmaps));
-+	} else {
-+		pgmaps = krealloc_array(cache->pgmaps, new_cap,
-+					sizeof(*pgmaps), GFP_KERNEL);
-+		if (!pgmaps) {
-+			cache->grow_failed = true;
-+			return -ENOMEM;
-+		}
-+	}
-+
-+	cache->pgmaps = pgmaps;
-+	cache->cap_pgmaps = new_cap;
-+	return 0;
-+}
-+
-+static void dax_pgmap_cache_insert_live_ranges(struct dax_pgmap_cache *cache,
-+					       struct dev_pagemap *pgmap,
-+					       unsigned long pfn)
-+{
-+	struct dax_pfn_range matched = {};
-+	bool have_matched = false;
-+	int i;
-+
-+	for (i = 0; i < pgmap->nr_range; i++) {
-+		unsigned long start, end;
-+
-+		if (!dax_pgmap_data_range(pgmap, i, &start, &end))
-+			continue;
-+		if (dax_pgmap_cache_insert_range(cache, start, end, pgmap) &&
-+		    cache->last_valid && cache->last.pgmap == pgmap &&
-+		    pfn >= cache->last.start && pfn <= cache->last.end) {
-+			matched = cache->last;
-+			have_matched = true;
-+		}
-+	}
-+	if (have_matched) {
-+		cache->last = matched;
-+		cache->last_valid = true;
-+	}
-+}
-+
-+static void dax_pgmap_cache_add_live(struct dax_pgmap_cache *cache,
-+				     struct dev_pagemap *pgmap,
-+				     unsigned long pfn)
-+{
-+	unsigned long start, end;
-+
-+	if (pgmap->nr_range > 0 &&
-+	    !dax_pgmap_cache_grow_pgmaps(cache) &&
-+	    !dax_pgmap_cache_grow_ranges(cache,
-+					 (unsigned int)pgmap->nr_range)) {
-+		cache->pgmaps[cache->nr_pgmaps++] = pgmap;
-+		dax_pgmap_cache_insert_live_ranges(cache, pgmap, pfn);
-+		return;
-+	}
-+
-+	/*
-+	 * Under OOM, latch grow_failed and retain @pgmap in the single
-+	 * overflow slot so the current entry (and any busy wait on it) keeps
-+	 * its pagemap reference cleanly.
-+	 */
-+	if (cache->overflow.pgmap) {
-+		if (cache->last_valid &&
-+		    cache->last.pgmap == cache->overflow.pgmap)
-+			cache->last_valid = false;
-+		put_dev_pagemap(cache->overflow.pgmap);
-+	}
-+	if (!dax_pgmap_pfn_range(pgmap, pfn, &start, &end)) {
-+		start = pfn;
-+		end = pfn;
-+	}
-+	cache->overflow = (struct dax_pfn_range) {
-+		.start = start,
-+		.end = end,
-+		.pgmap = pgmap,
-+	};
-+	cache->last = cache->overflow;
-+	cache->last_valid = true;
-+}
-+
-+static void dax_pgmap_cache_add_rejected_range(struct dax_pgmap_cache *cache,
-+					       unsigned long start,
-+					       unsigned long end)
-+{
-+	if (dax_pgmap_cache_insert_range(cache, start, end, NULL))
-+		return;
-+	if (!dax_pgmap_cache_grow_ranges(cache, 1)) {
-+		dax_pgmap_cache_insert_range(cache, start, end, NULL);
-+		return;
-+	}
-+	cache->last = (struct dax_pfn_range) {
-+		.start = start,
-+		.end = end,
-+		.pgmap = NULL,
-+	};
-+	cache->last_valid = true;
-+}
-+
-+static void dax_pgmap_cache_add_rejected_pgmap(struct dax_pgmap_cache *cache,
-+					       struct dev_pagemap *pgmap,
-+					       unsigned long pfn,
-+					       bool is_fsdev)
-+{
-+	unsigned long start, end;
-+	int i, nr_range;
-+
-+	if (is_fsdev) {
-+		if (dax_pgmap_altmap_range(pgmap, pfn, &start, &end))
-+			dax_pgmap_cache_add_rejected_range(cache, start, end);
-+		return;
-+	}
-+
-+	nr_range = READ_ONCE(pgmap->nr_range);
-+	if (nr_range <= 0)
-+		return;
-+
-+	if (!dax_pgmap_cache_grow_ranges(cache, (unsigned int)nr_range)) {
-+		for (i = 0; i < nr_range; i++) {
-+			start = PHYS_PFN(pgmap->ranges[i].start);
-+			end = PHYS_PFN(pgmap->ranges[i].end);
-+			dax_pgmap_cache_insert_range(cache, start, end, NULL);
-+		}
-+		return;
-+	}
-+
-+	for (i = 0; i < nr_range; i++) {
-+		start = PHYS_PFN(pgmap->ranges[i].start);
-+		end = PHYS_PFN(pgmap->ranges[i].end);
-+		if (pfn >= start && pfn <= end) {
-+			cache->last = (struct dax_pfn_range) {
-+				.start = start,
-+				.end = end,
-+				.pgmap = NULL,
-+			};
-+			cache->last_valid = true;
-+			return;
-+		}
-+	}
-+}
-+
-+static bool dax_pgmap_cache_lookup(struct dax_pgmap_cache *cache,
-+				   unsigned long pfn,
-+				   struct dev_pagemap **out_pgmap)
-+{
-+	unsigned int lo = 0, hi = cache->nr_ranges;
-+
-+	if (cache->last_valid &&
-+	    pfn >= cache->last.start && pfn <= cache->last.end) {
-+		*out_pgmap = cache->last.pgmap;
-+		return true;
-+	}
-+
-+	if (cache->overflow.pgmap &&
-+	    pfn >= cache->overflow.start && pfn <= cache->overflow.end) {
-+		cache->last = cache->overflow;
-+		cache->last_valid = true;
-+		*out_pgmap = cache->overflow.pgmap;
-+		return true;
-+	}
-+
-+	while (lo < hi) {
-+		unsigned int mid = lo + (hi - lo) / 2;
-+		const struct dax_pfn_range *r = &cache->ranges[mid];
-+
-+		if (pfn < r->start) {
-+			hi = mid;
-+		} else if (pfn > r->end) {
-+			lo = mid + 1;
-+		} else {
-+			cache->last = *r;
-+			cache->last_valid = true;
-+			*out_pgmap = r->pgmap;
-+			return true;
-+		}
-+	}
-+
-+	return false;
-+}
-+
-+static void dax_evict_record_rejected(struct dax_pgmap_cache *cache,
-+				      struct dax_pgmap_put_batch *put_batch,
-+				      struct dax_evict_defer *defer,
-+				      struct dev_pagemap *pgmap,
-+				      unsigned long pfn, bool is_fsdev)
-+{
-+	unsigned long start, end;
-+	int i, nr_range;
-+
-+	if (is_fsdev) {
-+		if (!dax_pgmap_altmap_range(pgmap, pfn, &start, &end)) {
-+			put_batch->entries[put_batch->nr++] = pgmap;
-+			return;
-+		}
-+		if (dax_pgmap_cache_insert_range(cache, start, end, NULL)) {
-+			put_batch->entries[put_batch->nr++] = pgmap;
-+			return;
-+		}
-+		if (!cache->grow_failed) {
-+			defer->rej_pgmap = pgmap;
-+			defer->rej_pfn = pfn;
-+			defer->rej_is_fsdev = true;
-+			return;
-+		}
-+		cache->last = (struct dax_pfn_range) {
-+			.start = start,
-+			.end = end,
-+			.pgmap = NULL,
-+		};
-+		cache->last_valid = true;
-+		put_batch->entries[put_batch->nr++] = pgmap;
-+		return;
-+	}
-+
-+	nr_range = READ_ONCE(pgmap->nr_range);
-+	if (nr_range <= 0) {
-+		put_batch->entries[put_batch->nr++] = pgmap;
-+		return;
-+	}
-+
-+	if ((unsigned int)nr_range <= cache->cap_ranges - cache->nr_ranges) {
-+		for (i = 0; i < nr_range; i++) {
-+			start = PHYS_PFN(pgmap->ranges[i].start);
-+			end = PHYS_PFN(pgmap->ranges[i].end);
-+			dax_pgmap_cache_insert_range(cache, start, end, NULL);
-+		}
-+		put_batch->entries[put_batch->nr++] = pgmap;
-+		return;
-+	}
-+
-+	if (nr_range == 1) {
-+		start = PHYS_PFN(pgmap->ranges[0].start);
-+		end = PHYS_PFN(pgmap->ranges[0].end);
-+		if (dax_pgmap_cache_insert_range(cache, start, end, NULL)) {
-+			put_batch->entries[put_batch->nr++] = pgmap;
-+			return;
-+		}
-+	}
-+
-+	if (!cache->grow_failed) {
-+		defer->rej_pgmap = pgmap;
-+		defer->rej_pfn = pfn;
-+		defer->rej_is_fsdev = false;
-+		return;
-+	}
-+
-+	for (i = 0; i < nr_range; i++) {
-+		start = PHYS_PFN(pgmap->ranges[i].start);
-+		end = PHYS_PFN(pgmap->ranges[i].end);
-+		if (pfn >= start && pfn <= end) {
-+			cache->last = (struct dax_pfn_range) {
-+				.start = start,
-+				.end = end,
-+				.pgmap = NULL,
-+			};
-+			cache->last_valid = true;
-+			break;
-+		}
-+	}
-+	put_batch->entries[put_batch->nr++] = pgmap;
-+}
-+
-+enum dax_fsdev_evict_status {
-+	DAX_FSDEV_EVICT_DONE,
-+	DAX_FSDEV_EVICT_BUSY,
-+	DAX_FSDEV_EVICT_CACHE_FULL,
-+	DAX_FSDEV_EVICT_NEED_SYNC,
-+};
-+
-+static enum dax_fsdev_evict_status
-+dax_evict_fsdev_entry(struct address_space *mapping,
-+		      struct dax_pgmap_cache *cache,
-+		      struct dax_pgmap_put_batch *put_batch,
-+		      struct dax_evict_defer *defer, void *entry,
-+		      bool evict_entered, struct page **busy_page,
-+		      struct dev_pagemap **pending_pgmap,
-+		      unsigned long *pending_pfn)
-+{
-+	unsigned long pfn = dax_to_pfn(entry);
-+	spinlock_t *lock = dax_folio_lock_for_pfn(pfn);
-+	struct dev_pagemap *pgmap;
-+	struct folio *folio;
-+
-+	if (dax_pgmap_cache_lookup(cache, pfn, &pgmap)) {
-+		if (!pgmap)
-+			return DAX_FSDEV_EVICT_DONE;
-+	} else {
-+		unsigned long start, end;
-+		bool is_fsdev;
-+
-+		pgmap = get_dev_pagemap(pfn);
-+		if (!pgmap) {
-+#ifdef PAGES_PER_SUBSECTION
-+			start = SUBSECTION_ALIGN_DOWN(pfn);
-+			end = start + PAGES_PER_SUBSECTION - 1;
-+			if (!dax_pgmap_cache_insert_range(cache, start, end,
-+							  NULL)) {
-+				if (!cache->grow_failed) {
-+					defer->dead_start = start;
-+					defer->dead_end = end;
-+					defer->has_dead = true;
-+				} else {
-+					cache->last = (struct dax_pfn_range) {
-+						.start = start,
-+						.end = end,
-+						.pgmap = NULL,
-+					};
-+					cache->last_valid = true;
-+				}
-+			}
-+#endif
-+			return DAX_FSDEV_EVICT_DONE;
-+		}
-+		/*
-+		 * Acquire PGMAP_FSDEV_DAX published with smp_store_release()
-+		 * in fsdev_dax_probe() after memremap_pages() and probe-time
-+		 * folio reset have initialized all ranges and struct pages.
-+		 * Defer put_dev_pagemap() until after xas_unlock_irq().
-+		 */
-+		is_fsdev = (smp_load_acquire(&pgmap->flags) & PGMAP_FSDEV_DAX) &&
-+			   READ_ONCE(pgmap->type) == MEMORY_DEVICE_FS_DAX;
-+		if (!is_fsdev || !dax_pgmap_pfn_range(pgmap, pfn, &start, &end)) {
-+			dax_evict_record_rejected(cache, put_batch, defer,
-+						  pgmap, pfn, is_fsdev);
-+			return DAX_FSDEV_EVICT_DONE;
-+		}
-+		if (cache->nr_pgmaps < cache->cap_pgmaps &&
-+		    (unsigned int)pgmap->nr_range <=
-+		    cache->cap_ranges - cache->nr_ranges) {
-+			cache->pgmaps[cache->nr_pgmaps++] = pgmap;
-+			dax_pgmap_cache_insert_live_ranges(cache, pgmap, pfn);
-+		} else {
-+			if (!cache->grow_failed) {
-+				*pending_pgmap = pgmap;
-+				*pending_pfn = pfn;
-+				return DAX_FSDEV_EVICT_CACHE_FULL;
-+			}
-+			/*
-+			 * Under OOM, handle the entry directly via @overflow
-+			 * without restarting the XArray walk, deferring any
-+			 * displaced overflow pgmap ref to @put_batch.
-+			 */
-+			if (cache->overflow.pgmap) {
-+				if (cache->last_valid &&
-+				    cache->last.pgmap == cache->overflow.pgmap)
-+					cache->last_valid = false;
-+				put_batch->entries[put_batch->nr++] =
-+					cache->overflow.pgmap;
-+			}
-+			cache->overflow = (struct dax_pfn_range) {
-+				.start = start,
-+				.end = end,
-+				.pgmap = pgmap,
-+			};
-+			cache->last = cache->overflow;
-+			cache->last_valid = true;
-+		}
-+	}
-+
-+	if (!evict_entered)
-+		return DAX_FSDEV_EVICT_NEED_SYNC;
-+
-+	/*
-+	 * Serialize against concurrent fsdev_dax folio state updates on the
-+	 * same PMD-aligned PFN bucket (e.g. a new owner after rebind).
-+	 * Resolve folio inside the lock so head/tail transitions cannot tear.
-+	 */
-+	lockdep_assert_held(&mapping->i_pages.xa_lock);
-+	spin_lock(lock);
-+	folio = dax_to_folio(entry);
-+	if (page_pgmap(&folio->page) == pgmap && folio->mapping == mapping) {
-+		if (folio_ref_count(folio) - folio_mapcount(folio))
-+			*busy_page = &folio->page;
-+		else
-+			dax_folio_put(folio);
-+	}
-+	spin_unlock(lock);
-+
-+	return *busy_page ? DAX_FSDEV_EVICT_BUSY : DAX_FSDEV_EVICT_DONE;
-+}
-+
-+static void dax_evict_drain_defer(struct dax_pgmap_cache *cache,
-+				  struct dax_evict_defer *defer)
-+{
-+	if (defer->rej_pgmap) {
-+		dax_pgmap_cache_add_rejected_pgmap(cache, defer->rej_pgmap,
-+						   defer->rej_pfn,
-+						   defer->rej_is_fsdev);
-+		put_dev_pagemap(defer->rej_pgmap);
-+		defer->rej_pgmap = NULL;
-+	}
-+	if (defer->has_dead) {
-+		dax_pgmap_cache_add_rejected_range(cache, defer->dead_start,
-+						   defer->dead_end);
-+		defer->has_dead = false;
-+	}
-+}
-+
-+/*
-+ * Remove all DAX entries from an AS_FSDEV_DAX inode, waiting for pinned
-+ * pages to become idle.
++ * akpm: A new design for ext4_sync_file().
 + *
-+ * An fsdev DAX device may have been torn down before the inode is evicted,
-+ * in which case its vmemmap is gone and the pages must not be dereferenced.
-+ * Take a live dev_pagemap reference before looking at a folio: that keeps
-+ * the vmemmap alive, and entries whose pagemap is dead, dying, still being
-+ * initialized, or belongs to another owner after a rebind are removed
-+ * without touching the page.
++ * This is only called from sys_fsync(), sys_fdatasync() and sys_msync().
++ * There cannot be a transaction open by this task.
++ * Another task could have dirtied this inode.  Its data can be in any
++ * state in the journalling system.
++ *
++ * What we do is just kick off a commit and wait on it.  This will snapshot the
++ * inode to disk.
 + */
-+static void dax_break_layout_final_fsdev(struct inode *inode)
++int ext4_sync_file(struct file *file, loff_t start, loff_t end, int datasync)
 +{
-+	struct address_space *mapping = inode->i_mapping;
-+	struct dax_pgmap_put_batch put_batch = {};
-+	struct dax_pgmap_cache cache;
-+	bool evict_entered = false;
-+	pgoff_t index = 0;
-+
-+	unmap_mapping_pages(mapping, 0, 0, 0);
-+	if (mapping_empty(mapping))
-+		return;
-+
-+	dax_pgmap_cache_init(&cache);
-+
-+	for (;;) {
-+		XA_STATE(xas, &mapping->i_pages, index);
-+		struct dev_pagemap *pending_pgmap = NULL;
-+		struct dax_evict_defer defer = {};
-+		unsigned long pending_pfn = 0;
-+		struct page *busy_page = NULL;
-+		bool need_sync = false;
-+		pgoff_t retry_index = 0;
-+		unsigned int scanned = 0;
-+		void *entry;
-+
-+		xas_lock_irq(&xas);
-+		xas_for_each(&xas, entry, ULONG_MAX) {
-+			unsigned int order;
-+
-+			if (WARN_ON_ONCE(!xa_is_value(entry)))
-+				continue;
-+			if (unlikely(dax_is_locked(entry) && put_batch.nr)) {
-+				xas_reset(&xas);
-+				xas_unlock_irq(&xas);
-+				dax_pgmap_put_batch_drain(&put_batch);
-+				xas_lock_irq(&xas);
-+				entry = xas_load(&xas);
-+				if (!entry || xa_is_internal(entry))
-+					continue;
-+				if (WARN_ON_ONCE(!xa_is_value(entry)))
-+					continue;
-+			}
-+			entry = wait_entry_unlocked_exclusive(&xas, entry);
-+			if (!entry || WARN_ON_ONCE(!xa_is_value(entry)))
-+				continue;
-+			order = dax_entry_order(entry);
-+
-+			if (!dax_is_zero_entry(entry) &&
-+			    !dax_is_empty_entry(entry)) {
-+				enum dax_fsdev_evict_status status;
-+
-+				status = dax_evict_fsdev_entry(mapping, &cache,
-+							       &put_batch,
-+							       &defer, entry,
-+							       evict_entered,
-+							       &busy_page,
-+							       &pending_pgmap,
-+							       &pending_pfn);
-+				if (status != DAX_FSDEV_EVICT_DONE) {
-+					if (status == DAX_FSDEV_EVICT_NEED_SYNC)
-+						need_sync = true;
-+					retry_index = xas.xa_index;
-+					put_unlocked_entry(&xas, entry,
-+							   WAKE_NEXT);
-+					break;
-+				}
-+			}
-+
-+			xas_store(&xas, NULL);
-+			mapping->nrpages -= 1UL << order;
-+			put_unlocked_entry(&xas, entry, WAKE_ALL);
-+
-+			scanned++;
-+			if (defer.rej_pgmap || defer.has_dead ||
-+			    put_batch.nr == DAX_PGMAP_PUT_BATCH ||
-+			    !(scanned % XA_CHECK_SCHED)) {
-+				xas_pause(&xas);
-+				xas_unlock_irq(&xas);
-+				if (put_batch.nr)
-+					dax_pgmap_put_batch_drain(&put_batch);
-+				dax_evict_drain_defer(&cache, &defer);
-+				if (!(scanned % XA_CHECK_SCHED))
-+					cond_resched();
-+				xas_lock_irq(&xas);
-+			}
-+		}
-+		xas_unlock_irq(&xas);
-+		if (put_batch.nr)
-+			dax_pgmap_put_batch_drain(&put_batch);
-+
-+		if (pending_pgmap) {
-+			dax_pgmap_cache_add_live(&cache, pending_pgmap,
-+						 pending_pfn);
-+			if (!evict_entered) {
-+				dax_fsdev_evict_enter();
-+				evict_entered = true;
-+			}
-+			index = retry_index;
-+			continue;
-+		}
-+		if (need_sync) {
-+			dax_fsdev_evict_enter();
-+			evict_entered = true;
-+			index = retry_index;
-+			continue;
-+		}
-+		if (!busy_page)
-+			break;
-+
-+		/*
-+		 * Keep all acquired pagemap references in @cache while
-+		 * sleeping so memunmap_pages() cannot free vmemmap for any
-+		 * page of this inode that is still GUP- or DMA-pinned.  Do not
-+		 * hold dax_srcu, so kill_dax() is not blocked on the pin.
-+		 */
-+		wait_page_idle_uninterruptible(busy_page, inode);
-+		index = retry_index;
-+	}
-+
-+	dax_pgmap_cache_release(&cache);
-+	if (evict_entered)
-+		dax_fsdev_evict_exit();
++	return __ext4_sync_file(file, start, end, datasync, false);
 +}
 +
- void dax_break_layout_final(struct inode *inode)
- {
- 	struct page *page;
-@@ -1002,6 +1937,11 @@ void dax_break_layout_final(struct inode *inode)
- 	if (!dax_mapping(inode->i_mapping))
- 		return;
- 
-+	if (unlikely(mapping_fsdev_dax(inode->i_mapping))) {
-+		dax_break_layout_final_fsdev(inode);
-+		return;
++/*
++ * Write-path O_SYNC/O_DSYNC synchronization helper used when VFS or async I/O
++ * already holds SB_FREEZE_WRITE (file_start_write() / kiocb_start_write()),
++ * avoiding recursive SB_FREEZE_WRITE acquisition on recovery.
++ */
++ssize_t ext4_write_sync(struct kiocb *iocb, ssize_t count)
++{
++	if (iocb_is_dsync(iocb)) {
++		struct file *file = iocb->ki_filp;
++		struct inode *inode = file->f_mapping->host;
++		int datasync = (iocb->ki_flags & IOCB_SYNC) ? 0 : 1;
++		int ret;
++
++		if (!datasync && (inode_state_read_once(inode) & I_DIRTY_TIME))
++			mark_inode_dirty_sync(inode);
++		ret = __ext4_sync_file(file, iocb->ki_pos - count,
++				       iocb->ki_pos - 1, datasync, true);
++		if (ret)
++			return ret;
++	} else if (iocb->ki_flags & IOCB_DONTCACHE) {
++		filemap_dontcache_kick_writeback(iocb->ki_filp->f_mapping);
 +	}
 +
- 	do {
- 		page = dax_layout_busy_page_range(inode->i_mapping, 0,
- 						LLONG_MAX);
-@@ -1097,6 +2037,11 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
- 	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
- 		void *old;
++	return count;
++}
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index e15b4b0..7b8568f 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -128,21 +128,118 @@ void ext4_inode_csum_set(struct inode *inode, struct ext4_inode *raw,
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_inode_csum_set);
  
-+		if (unlikely(!dax_is_zero_entry(new_entry) &&
-+			     !mapping_fsdev_dax(mapping) &&
-+			     dax_is_fsdev(iter->iomap.dax_dev)))
-+			mapping_set_fsdev_dax(mapping);
++static inline unsigned long ext4_iomap_disksize_state_mask(void)
++{
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
 +
- 		dax_disassociate_entry(entry, mapping, false);
- 		dax_associate_entry(new_entry, mapping, vmf->vma,
- 					vmf->address, shared);
-diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-index 7d01990..288234e 100644
---- a/fs/fuse/backing.c
-+++ b/fs/fuse/backing.c
-@@ -120,7 +120,7 @@ static int fuse_dax_notify_failure(struct dax_device *daxdev, u64 offset, u64 le
++	return (1UL << pbit) | (1UL << fbit);
++}
++
++static bool ext4_iomap_set_disksize_pending(struct inode *inode)
++{
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	unsigned long mask = ext4_iomap_disksize_state_mask();
++	unsigned long old, new;
++
++	do {
++		old = READ_ONCE(*word);
++		if (old & mask)
++			return false;
++		new = old | (1UL << pbit);
++	} while (cmpxchg(word, old, new) != old);
++
++	return true;
++}
++
++static bool ext4_iomap_start_disksize_recovery(struct inode *inode)
++{
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	unsigned long old, new;
++
++	do {
++		old = READ_ONCE(*word);
++		if (!(old & (1UL << fbit)) || (old & (1UL << pbit)))
++			return false;
++		new = old | (1UL << pbit);
++	} while (cmpxchg(word, old, new) != old);
++
++	return true;
++}
++
+ /*
+- * Clear the disksize-grow-pending state and wake up all waiters.
+- * Called when the pending zeroed EOF block which straddles i_disksize
+- * has completed writeback or its folio is discarded.
++ * Clear the disksize-grow-pending and disksize-grow-failed states and
++ * wake up waiters.  Called after the pending zeroed EOF block has been
++ * written back successfully or its pending range was invalidated.
+  */
+ void ext4_iomap_clear_disksize_pending(struct inode *inode)
+ {
+-	if (!test_and_clear_wake_up_bit(
+-		ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING),
+-		ext4_inode_state_wait_word(inode)))
+-		return;
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	unsigned long mask = ext4_iomap_disksize_state_mask();
++	unsigned long old;
  
- 	fb = dax_holder(daxdev);
- 	if (fb)
--		fb->dax_error = true;
-+		WRITE_ONCE(fb->dax_error, true);
++	for (;;) {
++		old = READ_ONCE(*word);
++		if (!(old & mask))
++			return;
++		if (cmpxchg(word, old, old & ~mask) == old)
++			break;
++	}
++
++	if (old & (1UL << pbit)) {
++		wake_up_bit(word, pbit);
++		trace_ext4_iomap_clear_disksize_pending(inode);
++	}
++}
++
++/*
++ * Atomically transition the pending (or recovering) state to the failed
++ * state and wake up waiters.  If the pending state was already cleared,
++ * for example by a concurrent truncate, do not mark the inode as failed.
++ */
++void ext4_iomap_fail_disksize_pending(struct inode *inode)
++{
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	unsigned long old, new;
++
++	do {
++		old = READ_ONCE(*word);
++		if (!(old & (1UL << pbit)))
++			return;
++		new = (old & ~(1UL << pbit)) | (1UL << fbit);
++	} while (cmpxchg(word, old, new) != old);
++
++	wake_up_bit(word, pbit);
+ 	trace_ext4_iomap_clear_disksize_pending(inode);
+ }
  
++/*
++ * Mark the inode as disksize-grow-failed if neither PENDING nor FAILED is
++ * currently set (never clobbering a newer PENDING state).  Used when a
++ * DISKSIZE_GROW_IO bio completed successfully (clearing PENDING/FAILED)
++ * but metadata completion in ext4_iomap_finish_ioend() subsequently failed.
++ */
++void ext4_iomap_mark_disksize_failed(struct inode *inode)
++{
++	unsigned long *word = ext4_inode_state_wait_word(inode);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	unsigned long mask = ext4_iomap_disksize_state_mask();
++	unsigned long old, new;
++
++	do {
++		old = READ_ONCE(*word);
++		if (old & mask)
++			return;
++		new = old | (1UL << fbit);
++	} while (cmpxchg(word, old, new) != old);
++}
++
+ /*
+  * Wait for the disksize-grow-pending zeroed EOF block which straddles
+  * i_disksize to be written back or cleared.
+@@ -169,6 +266,8 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
+ 						   loff_t *start)
+ {
+ 	unsigned int blocksize = i_blocksize(inode);
++	unsigned long state;
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
+ 	loff_t disksize;
+ 
+ 	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
+@@ -180,8 +279,9 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
+ 	 * and the bit must be cleared when i_disksize is shrunk.
+ 	 */
+ 	down_read(&EXT4_I(inode)->i_data_sem);
+-	disksize = READ_ONCE(EXT4_I(inode)->i_disksize);
+-	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) ||
++	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
++	disksize = EXT4_I(inode)->i_disksize;
++	if (!(state & (1UL << pbit)) ||
+ 	    WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize))) {
+ 		up_read(&EXT4_I(inode)->i_data_sem);
+ 		return 0;
+@@ -192,6 +292,116 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
+ 	return blocksize - (disksize & (blocksize - 1));
+ }
+ 
++static unsigned int ext4_iomap_get_disksize_failed_range(struct inode *inode,
++							 loff_t *start)
++{
++	unsigned int blocksize = i_blocksize(inode);
++	unsigned long state;
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	loff_t disksize;
++
++	if (!ext4_state_disksize_failed(inode))
++		return 0;
++
++	down_read(&EXT4_I(inode)->i_data_sem);
++	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
++	disksize = EXT4_I(inode)->i_disksize;
++	if (!(state & (1UL << fbit)) || IS_ALIGNED(disksize, blocksize)) {
++		up_read(&EXT4_I(inode)->i_data_sem);
++		return 0;
++	}
++	up_read(&EXT4_I(inode)->i_data_sem);
++	*start = disksize;
++	return blocksize - (disksize & (blocksize - 1));
++}
++
++static bool ext4_iomap_failed_range_overlap(struct inode *inode,
++					    loff_t offset, loff_t len)
++{
++	unsigned int blocksize = i_blocksize(inode);
++	loff_t pstart, start, end;
++	unsigned int plen;
++
++	if (!ext4_state_disksize_failed(inode) || len <= 0)
++		return false;
++
++	plen = ext4_iomap_get_disksize_failed_range(inode, &pstart);
++	if (!plen)
++		return false;
++
++	start = round_down(pstart, blocksize);
++	end = pstart + plen;
++	if (offset >= end)
++		return false;
++	if (offset >= start)
++		return true;
++	return len > start - offset;
++}
++
++int ext4_iomap_failed_affects_range(struct inode *inode,
++				    loff_t offset, loff_t len, bool nowait)
++{
++	unsigned int blocksize = i_blocksize(inode);
++	loff_t disksize, start;
++	bool failed;
++
++	if (!ext4_inode_buffered_iomap(inode) || len <= 0 ||
++	    !ext4_state_disksize_failed(inode))
++		return 0;
++
++	if (nowait) {
++		if (!down_read_trylock(&EXT4_I(inode)->i_data_sem))
++			return -EAGAIN;
++	} else {
++		down_read(&EXT4_I(inode)->i_data_sem);
++	}
++
++	failed = ext4_state_disksize_failed(inode);
++	disksize = EXT4_I(inode)->i_disksize;
++	up_read(&EXT4_I(inode)->i_data_sem);
++
++	if (!failed || WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize)))
++		return 0;
++
++	start = round_down(disksize, blocksize);
++	if (offset >= start || len > start - offset)
++		return 1;
++	return 0;
++}
++
++static int ext4_iomap_check_dio_blocked(struct inode *inode, loff_t offset,
++					loff_t length, unsigned int flags)
++{
++	unsigned int blocksize = i_blocksize(inode);
++	loff_t disksize, start, end;
++	bool failed;
++
++	if (!ext4_inode_buffered_iomap(inode) || length <= 0 ||
++	    !ext4_state_disksize_failed(inode))
++		return 0;
++
++	if (flags & IOMAP_NOWAIT) {
++		if (!down_read_trylock(&EXT4_I(inode)->i_data_sem))
++			return -EAGAIN;
++	} else {
++		down_read(&EXT4_I(inode)->i_data_sem);
++	}
++
++	failed = ext4_state_disksize_failed(inode);
++	disksize = EXT4_I(inode)->i_disksize;
++	up_read(&EXT4_I(inode)->i_data_sem);
++
++	if (!failed || WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize)))
++		return 0;
++
++	start = round_down(disksize, blocksize);
++	end = start + blocksize;
++	if (offset >= end || (offset < start && length <= start - offset))
++		return 0;
++
++	return -EIO;
++}
++
+ static inline int ext4_begin_ordered_truncate(struct inode *inode,
+ 					      loff_t new_size)
+ {
+@@ -260,6 +470,13 @@ void ext4_evict_inode(struct inode *inode)
+ 		if (unlikely(!ext4_emergency_state(inode->i_sb) &&
+ 		    mapping_tagged(&inode->i_data, PAGECACHE_TAG_DIRTY)))
+ 			ext4_warning_inode(inode, "data will be lost");
++		if (ext4_inode_buffered_iomap(inode) &&
++		    ext4_state_disksize_failed(inode)) {
++			if (!ext4_emergency_state(inode->i_sb))
++				ext4_warning_inode(inode,
++						   "evicting inode with failed zeroed EOF writeback");
++			ext4_iomap_clear_disksize_pending(inode);
++		}
+ 
+ 		truncate_inode_pages_final(&inode->i_data);
+ 		goto no_delete;
+@@ -4026,6 +4243,13 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
+ 		return -ERANGE;
+ 
++	if (flags & IOMAP_DIRECT) {
++		ret = ext4_iomap_check_dio_blocked(inode, offset, length,
++						   flags);
++		if (ret)
++			return ret;
++	}
++
+ 	/*
+ 	 * Calculate the first and last logical blocks respectively.
+ 	 */
+@@ -4181,6 +4405,8 @@ static int ext4_iomap_buffered_read_begin(struct inode *inode, loff_t offset,
+ 
+ 	if (unlikely(ext4_forced_shutdown(inode->i_sb)))
+ 		return -EIO;
++	if (ext4_iomap_failed_range_overlap(inode, offset, length))
++		return -EIO;
+ 
+ 	/* Inline data support is not yet available. */
+ 	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
+@@ -4207,6 +4433,8 @@ static int ext4_iomap_buffered_do_write_begin(struct inode *inode,
+ 	ret = ext4_emergency_state(inode->i_sb);
+ 	if (unlikely(ret))
+ 		return ret;
++	if (ext4_iomap_failed_range_overlap(inode, offset, length))
++		return -EIO;
+ 
+ 	/* Inline data and non-extent are not supported. */
+ 	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
+@@ -4294,9 +4522,10 @@ static int ext4_iomap_buffered_da_write_end(struct inode *inode, loff_t offset,
  	return 0;
  }
-diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
-index 0c55440..25749a1 100644
---- a/fs/fuse/ext_map.c
-+++ b/fs/fuse/ext_map.c
-@@ -186,7 +186,7 @@ static int fuse_ext_map_iomap_begin(struct inode *inode, loff_t offset, loff_t l
- 	if (WARN_ON(fie->backing->type != FUSE_BACKING_DAXDEV))
- 		return fuse_EIO("wrong type backing for extent");
  
--	if (fie->backing->dax_error) {
-+	if (READ_ONCE(fie->backing->dax_error)) {
- 		fuse_make_bad(inode);
- 		return fuse_EIO("dax error");
- 	}
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index b93a43a..5e348ae 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -481,6 +481,7 @@ static void fuse_init_inode(struct inode *inode, struct fuse_attr *attr,
- 		    (attr->flags & FUSE_ATTR_DAX)) {
- 			inode->i_flags |= S_DAX;
- 			inode->i_data.a_ops = &fuse_dax_aops;
-+			mapping_set_fsdev_dax(&inode->i_data);
- 		}
- 	} else if (S_ISDIR(inode->i_mode))
- 		fuse_init_dir(inode);
-diff --git a/include/linux/dax.h b/include/linux/dax.h
-index 2e0797e..e8ffdde 100644
---- a/include/linux/dax.h
-+++ b/include/linux/dax.h
-@@ -58,6 +58,8 @@ bool dax_synchronous(struct dax_device *dax_dev);
- void set_dax_nocache(struct dax_device *dax_dev);
- void set_dax_nomc(struct dax_device *dax_dev);
- void set_dax_synchronous(struct dax_device *dax_dev);
-+void set_dax_fsdev(struct dax_device *dax_dev, bool fsdev);
-+bool dax_is_fsdev(struct dax_device *dax_dev);
- size_t dax_recovery_write(struct dax_device *dax_dev, pgoff_t pgoff,
- 		void *addr, size_t bytes, struct iov_iter *i);
+-static int ext4_iomap_zero_begin(struct inode *inode,
+-		loff_t offset, loff_t length, unsigned int flags,
+-		struct iomap *iomap, struct iomap *srcmap)
++static int __ext4_iomap_zero_begin(struct inode *inode, loff_t offset,
++				   loff_t length, unsigned int flags,
++				   struct iomap *iomap, struct iomap *srcmap,
++				   bool allow_failed)
+ {
+ 	struct iomap_iter *iter = container_of(iomap, struct iomap_iter, iomap);
+ 	struct ext4_map_blocks map;
+@@ -4307,6 +4536,9 @@ static int ext4_iomap_zero_begin(struct inode *inode,
+ 	ret = ext4_emergency_state(inode->i_sb);
+ 	if (unlikely(ret))
+ 		return ret;
++	if (!allow_failed &&
++	    ext4_iomap_failed_range_overlap(inode, offset, length))
++		return -EIO;
+ 
+ 	if (WARN_ON_ONCE(!(flags & IOMAP_ZERO)))
+ 		return -EINVAL;
+@@ -4350,7 +4582,121 @@ again:
+ 	return 0;
+ }
+ 
++static int ext4_iomap_zero_begin(struct inode *inode, loff_t offset,
++				 loff_t length, unsigned int flags,
++				 struct iomap *iomap, struct iomap *srcmap)
++{
++	return __ext4_iomap_zero_begin(inode, offset, length, flags, iomap,
++				       srcmap, false);
++}
++
++static int ext4_iomap_recover_zero_begin(struct inode *inode, loff_t offset,
++					 loff_t length, unsigned int flags,
++					 struct iomap *iomap,
++					 struct iomap *srcmap)
++{
++	return __ext4_iomap_zero_begin(inode, offset, length, flags, iomap,
++				       srcmap, true);
++}
++
+ static DEFINE_IOMAP_ITER_NEXT(ext4_iomap_zero_next, ext4_iomap_zero_begin);
++static DEFINE_IOMAP_ITER_NEXT(ext4_iomap_recover_zero_next,
++			      ext4_iomap_recover_zero_begin);
++
++static struct folio *ext4_iomap_recover_get_folio(struct iomap_iter *iter,
++						  loff_t pos, unsigned int len)
++{
++	struct inode *inode = iter->inode;
++	unsigned int blocksize = i_blocksize(inode);
++	struct folio *folio;
++
++	folio = filemap_lock_folio(inode->i_mapping, pos >> PAGE_SHIFT);
++	if (IS_ERR(folio))
++		return folio;
++
++	folio_wait_writeback(folio);
++	if (!folio_test_uptodate(folio) &&
++	    !iomap_is_partially_uptodate(folio, offset_in_folio(folio, pos),
++					 blocksize)) {
++		folio_unlock(folio);
++		folio_put(folio);
++		return ERR_PTR(-ENOENT);
++	}
++	return folio;
++}
++
++static struct folio *ext4_iomap_recover_zero_get_folio(struct iomap_iter *iter,
++						       loff_t pos,
++						       unsigned int len)
++{
++	struct folio *folio;
++
++	folio = iomap_get_folio(iter, pos, len);
++	if (IS_ERR(folio))
++		return folio;
++
++	folio_wait_writeback(folio);
++	return folio;
++}
++
++static void ext4_iomap_recover_put_folio(struct inode *inode, loff_t pos,
++					 unsigned int copied,
++					 struct folio *folio)
++{
++	/*
++	 * Arm RECOVERING (PENDING + FAILED) only while holding the folio lock
++	 * after any prior writeback has drained and the failed block itself is
++	 * dirty.  This prevents a sibling block in a multi-block folio from
++	 * entering writeback without DISKSIZE_GROW_IO and blocking the ioend
++	 * worker on PENDING before PG_writeback can clear.
++	 */
++	if (copied > 0 && folio_test_dirty(folio)) {
++		WARN_ON_ONCE(folio_test_writeback(folio));
++		ext4_iomap_start_disksize_recovery(inode);
++	}
++	folio_unlock(folio);
++	folio_put(folio);
++}
++
++static const struct iomap_write_ops ext4_iomap_recover_write_ops = {
++	.get_folio = ext4_iomap_recover_get_folio,
++	.put_folio = ext4_iomap_recover_put_folio,
++	.iomap_valid = ext4_iomap_valid,
++};
++
++static const struct iomap_write_ops ext4_iomap_recover_zero_write_ops = {
++	.get_folio = ext4_iomap_recover_zero_get_folio,
++	.put_folio = ext4_iomap_recover_put_folio,
++	.iomap_valid = ext4_iomap_valid,
++};
++
++static int ext4_iomap_recover_unshare_begin(struct inode *inode, loff_t offset,
++					    loff_t length, unsigned int flags,
++					    struct iomap *iomap,
++					    struct iomap *srcmap)
++{
++	struct ext4_map_blocks map;
++	int ret;
++
++	ret = ext4_emergency_state(inode->i_sb);
++	if (unlikely(ret))
++		return ret;
++
++	ret = ext4_iomap_map_blocks(inode, offset, length, &map, 0);
++	if (ret < 0)
++		return ret;
++
++	ext4_set_iomap(inode, iomap, &map, offset, length, flags);
++	if (iomap->type == IOMAP_HOLE)
++		return -ENODATA;
++	iomap->type = IOMAP_MAPPED;
++	iomap->flags |= IOMAP_F_SHARED;
++	*srcmap = *iomap;
++	return 0;
++}
++
++static DEFINE_IOMAP_ITER_NEXT(ext4_iomap_recover_unshare_next,
++			      ext4_iomap_recover_unshare_begin);
+ 
  /*
-@@ -109,6 +111,15 @@ static inline void set_dax_nomc(struct dax_device *dax_dev)
- static inline void set_dax_synchronous(struct dax_device *dax_dev)
- {
- }
-+
-+static inline void set_dax_fsdev(struct dax_device *dax_dev, bool fsdev)
-+{
-+}
-+
-+static inline bool dax_is_fsdev(struct dax_device *dax_dev)
-+{
-+	return false;
-+}
- static inline bool daxdev_mapping_supported(const struct vm_area_desc *desc,
- 					    const struct inode *inode,
- 					    struct dax_device *dax_dev)
-diff --git a/include/linux/memremap.h b/include/linux/memremap.h
-index e3c2ccf..f671ced 100644
---- a/include/linux/memremap.h
-+++ b/include/linux/memremap.h
-@@ -2,6 +2,7 @@
- #ifndef _LINUX_MEMREMAP_H_
- #define _LINUX_MEMREMAP_H_
+  * Since we always allocate unwritten extents, there is no need for
+@@ -4453,12 +4799,13 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+ 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
  
-+#include <linux/bits.h>
- #include <linux/mmzone.h>
- #include <linux/range.h>
- #include <linux/ioport.h>
-@@ -109,6 +110,7 @@ struct dev_pagemap_ops {
- };
- 
- #define PGMAP_ALTMAP_VALID	(1 << 0)
-+#define PGMAP_FSDEV_DAX		BIT(1)
- 
- /**
-  * struct dev_pagemap - metadata for ZONE_DEVICE mappings
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 73af18a..f4b07f1 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -209,6 +209,7 @@ enum mapping_flags {
- 	AS_WRITEBACK_MAY_DEADLOCK_ON_RECLAIM = 9,
- 	AS_KERNEL_FILE = 10,	/* mapping for a fake kernel file that shouldn't
- 				   account usage to user cgroups */
-+	AS_FSDEV_DAX = 11,	/* mapping backed by an unbindable fsdev_dax */
- 	/* Bits 16-25 are used for FOLIO_ORDER */
- 	AS_FOLIO_ORDER_BITS = 5,
- 	AS_FOLIO_ORDER_MIN = 16,
-@@ -344,6 +345,16 @@ static inline bool mapping_writeback_may_deadlock_on_reclaim(const struct addres
- 	return test_bit(AS_WRITEBACK_MAY_DEADLOCK_ON_RECLAIM, &mapping->flags);
+ 	/*
+-	 * Clear the disksize-grow-pending state if the zeroed EOF block
+-	 * fails to write back and is discarded.
++	 * The zeroed EOF block failed to write back and was discarded:
++	 * keep disksize growth blocked until the range is recovered or
++	 * truncated.
+ 	 */
+ 	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+ 	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+-		ext4_iomap_clear_disksize_pending(inode);
++		ext4_iomap_fail_disksize_pending(inode);
  }
  
-+static inline void mapping_set_fsdev_dax(struct address_space *mapping)
+ static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+@@ -5028,11 +5375,9 @@ static int ext4_iomap_mark_disksize_pending(struct inode *inode, loff_t from)
+ 	 * zeroed pending block has been written back or the dirty folio
+ 	 * has been discarded.
+ 	 */
+-	if (likely(folio_test_dirty(folio) &&
+-		   !ext4_test_inode_state(inode,
+-					  EXT4_STATE_DISKSIZE_GROW_PENDING))) {
+-		trace_ext4_iomap_mark_disksize_pending(inode);
+-		ext4_set_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING);
++	if (likely(folio_test_dirty(folio))) {
++		if (ext4_iomap_set_disksize_pending(inode))
++			trace_ext4_iomap_mark_disksize_pending(inode);
+ 	}
+ out:
+ 	folio_unlock(folio);
+@@ -5040,6 +5385,173 @@ out:
+ 	return 0;
+ }
+ 
++static int ext4_iomap_clear_failed_and_update_disksize(struct inode *inode)
 +{
-+	set_bit(AS_FSDEV_DAX, &mapping->flags);
++	struct ext4_inode_info *ei = EXT4_I(inode);
++	struct ext4_iloc iloc;
++	handle_t *handle;
++	loff_t old_disksize = 0, new_disksize = 0;
++	bool updated = false;
++	int ret = 0, err;
++
++	handle = ext4_journal_start(inode, EXT4_HT_MISC, 1);
++	if (IS_ERR(handle))
++		return PTR_ERR(handle);
++
++	/*
++	 * Reserve the inode buffer before touching i_disksize or FAILED so an
++	 * inode-table read or journal write-access failure leaves both state
++	 * and i_disksize unchanged without holding i_data_sem across I/O.
++	 */
++	ret = ext4_reserve_inode_write(handle, inode, &iloc);
++	if (ret) {
++		ext4_journal_stop(handle);
++		return ret;
++	}
++
++	/*
++	 * Clear FAILED atomically with advancing i_disksize under i_data_sem
++	 * so concurrent readers and page faults never observe FAILED paired
++	 * with the advanced i_disksize.
++	 */
++	down_write(&ei->i_data_sem);
++	if (ext4_state_disksize_failed(inode)) {
++		loff_t isize = i_size_read(inode);
++
++		if (isize > ei->i_disksize) {
++			old_disksize = ei->i_disksize;
++			new_disksize = isize;
++			WRITE_ONCE(ei->i_disksize, new_disksize);
++			updated = true;
++		}
++		ext4_iomap_clear_disksize_pending(inode);
++	}
++	up_write(&ei->i_data_sem);
++
++	if (updated) {
++		ret = ext4_mark_iloc_dirty(handle, inode, &iloc);
++		if (ret)
++			EXT4_ERROR_INODE_ERR(inode, -ret,
++					     "Failed to mark inode dirty");
++	} else {
++		brelse(iloc.bh);
++	}
++
++	err = ext4_journal_stop(handle);
++	if (!ret)
++		ret = err;
++	if (ret && updated) {
++		down_write(&ei->i_data_sem);
++		if (ei->i_disksize == new_disksize &&
++		    !ext4_state_disksize_grow_blocked(inode)) {
++			WRITE_ONCE(ei->i_disksize, old_disksize);
++			ext4_iomap_mark_disksize_failed(inode);
++		}
++		up_write(&ei->i_data_sem);
++	}
++	return ret;
 +}
 +
-+static inline bool mapping_fsdev_dax(const struct address_space *mapping)
++/*
++ * Recover from a failed zeroed EOF block writeback.  Must be called with
++ * exclusive i_rwsem held, outside an active journal handle, and after
++ * draining in-flight DIO.
++ */
++int ext4_iomap_recover_zeroed_eof(struct inode *inode)
 +{
-+	return test_bit(AS_FSDEV_DAX, &mapping->flags);
++	unsigned int blocksize = i_blocksize(inode);
++	loff_t pstart, block_start, block_end;
++	unsigned int plen;
++	bool did_zero = false, need_writeback = false;
++	bool is_hole_or_unwritten = false;
++	struct ext4_map_blocks map;
++	int ret;
++
++	if (!ext4_inode_buffered_iomap(inode) ||
++	    !ext4_state_disksize_failed(inode))
++		return 0;
++	if (WARN_ON_ONCE(!inode_is_locked(inode)))
++		return -EINVAL;
++	if (WARN_ON_ONCE(ext4_handle_valid(journal_current_handle())))
++		return -EINVAL;
++
++	plen = ext4_iomap_get_disksize_failed_range(inode, &pstart);
++	if (!plen)
++		return 0;
++
++	block_start = round_down(pstart, blocksize);
++	block_end = pstart + plen;
++
++	/*
++	 * Wait for any prior writeback on the failed block while PENDING is
++	 * clear so no sibling-block ioend can block waiting for PENDING.
++	 */
++	filemap_fdatawait_range(inode->i_mapping, block_start, block_end - 1);
++	if (!ext4_state_disksize_failed(inode))
++		return 0;
++
++	/*
++	 * If the failed block is still cached and uptodate, dirty only
++	 * that block without re-zeroing [i_disksize, block_end), so valid
++	 * user data written above i_disksize while PENDING was active is
++	 * preserved.  If the block is not cached/uptodate and is a hole or
++	 * unwritten extent on disk, no I/O is needed; otherwise reload and
++	 * zero the stale [pstart, block_end) tail.  ext4_iomap_recover_put_folio()
++	 * arms RECOVERING (PENDING + FAILED) before unlocking the dirty folio.
++	 */
++	ret = iomap_file_unshare(inode, block_start, blocksize,
++				 ext4_iomap_recover_unshare_next,
++				 &ext4_iomap_recover_write_ops);
++	if (ret == 0) {
++		need_writeback = true;
++	} else if (ret == -ENOENT) {
++		map.m_lblk = block_start >> inode->i_blkbits;
++		map.m_len = 1;
++		ret = ext4_map_blocks(NULL, inode, &map, 0);
++		if (ret < 0)
++			return ret;
++		if (ret == 0 || (map.m_flags & EXT4_MAP_UNWRITTEN)) {
++			ret = 0;
++			is_hole_or_unwritten = true;
++		} else {
++			ret = iomap_zero_range(inode, pstart, plen, &did_zero,
++					       ext4_iomap_recover_zero_next,
++					       &ext4_iomap_recover_zero_write_ops,
++					       NULL);
++			need_writeback = did_zero;
++		}
++	} else if (ret == -ENODATA) {
++		ret = 0;
++		is_hole_or_unwritten = true;
++	}
++	if (ret) {
++		ext4_iomap_fail_disksize_pending(inode);
++		return ret;
++	}
++
++	if (need_writeback) {
++		ret = filemap_write_and_wait_range(inode->i_mapping,
++						   block_start, block_end - 1);
++		if (ret) {
++			ext4_iomap_fail_disksize_pending(inode);
++			return ret;
++		}
++		if (!ext4_state_disksize_failed(inode))
++			return 0;
++		ext4_iomap_fail_disksize_pending(inode);
++		return -EIO;
++	}
++
++	/*
++	 * No recovery writeback bio is needed for a hole or clean evicted
++	 * unwritten extent, and PENDING was never armed.
++	 */
++	if (is_hole_or_unwritten)
++		return ext4_iomap_clear_failed_and_update_disksize(inode);
++
++	return -EIO;
 +}
 +
- static inline gfp_t mapping_gfp_mask(const struct address_space *mapping)
+ /*
+  * Submit and wait for the pending zeroed EOF block range to complete
+  * if the given range [@offset, @end) fully covers it.  Must be called
+@@ -5047,29 +5559,47 @@ out:
+  */
+ int ext4_iomap_sync_zeroed_eof(struct inode *inode, loff_t offset, loff_t end)
  {
- 	return mapping->gfp_mask;
+-	loff_t pstart, plen;
++	unsigned int blocksize = i_blocksize(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	unsigned long state;
++	loff_t pstart;
++	unsigned int plen;
++	bool failed, pending;
+ 	int ret;
+ 
+-	if (!ext4_inode_buffered_iomap(inode))
++	if (!ext4_inode_buffered_iomap(inode) ||
++	    !ext4_state_disksize_grow_blocked(inode))
+ 		return 0;
+ 
+-	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+-	if (!plen || offset > pstart || end < pstart + plen)
++	down_read(&EXT4_I(inode)->i_data_sem);
++	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
++	pstart = EXT4_I(inode)->i_disksize;
++	up_read(&EXT4_I(inode)->i_data_sem);
++
++	failed = state & (1UL << fbit);
++	pending = state & (1UL << pbit);
++	if (!failed && !pending)
++		return 0;
++	if (WARN_ON_ONCE(IS_ALIGNED(pstart, blocksize)))
+ 		return 0;
+ 
++	plen = blocksize - (pstart & (blocksize - 1));
++	if (offset > pstart || end < pstart + plen)
++		return 0;
++
++	if (failed)
++		return ext4_iomap_recover_zeroed_eof(inode);
++
+ 	ret = filemap_write_and_wait_range(inode->i_mapping, pstart,
+ 					   pstart + plen - 1);
+ 	if (ret)
+ 		return ret;
+-
+-	/*
+-	 * The pending bit should have been cleared by the ioend worker,
+-	 * which runs before the folio writeback flag is cleared.  The
+-	 * caller holds i_rwsem, so no concurrent ext4_block_zero_eof()
+-	 * can re-set it.
+-	 */
+-	WARN_ON_ONCE(ext4_test_inode_state(inode,
+-				EXT4_STATE_DISKSIZE_GROW_PENDING));
++	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
++	if (state & (1UL << fbit))
++		return ext4_iomap_recover_zeroed_eof(inode);
++	if (state & (1UL << pbit))
++		return -EIO;
+ 	return 0;
+ }
+ 
+@@ -5244,6 +5774,11 @@ int ext4_update_disksize_before_punch(struct inode *inode, loff_t offset,
+ 
+ 	if (offset + len < size)
+ 		size = offset + len;
++	if (ext4_iomap_failed_affects_range(inode, offset, len, false) > 0) {
++		ret = ext4_iomap_recover_zeroed_eof(inode);
++		if (ret)
++			return ret;
++	}
+ 	if (EXT4_I(inode)->i_disksize >= size)
+ 		return 0;
+ 
+@@ -7017,12 +7552,21 @@ static inline void ext4_set_inode_size(struct inode *inode, loff_t newsize)
+ 	up_write(&EXT4_I(inode)->i_data_sem);
+ }
+ 
+-static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t newsize)
++static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t newsize,
++			    bool dio_waited)
+ {
+ 	ext4_lblk_t old_lblk, new_lblk;
+ 	handle_t *handle;
+ 	int ret;
+ 
++	if (ext4_state_disksize_failed(inode)) {
++		if (!dio_waited)
++			return -EAGAIN;
++		ret = ext4_iomap_recover_zeroed_eof(inode);
++		if (ret)
++			return ret;
++	}
++
+ 	if (!IS_ALIGNED(oldsize | newsize, i_blocksize(inode))) {
+ 		ret = ext4_inode_attach_jinode(inode);
+ 		if (ret)
+@@ -7060,11 +7604,26 @@ static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t newsize)
+ }
+ 
+ static int ext4_truncate_down(struct inode *inode, loff_t oldsize,
+-			      loff_t newsize, int *orphan)
++			      loff_t newsize, int *orphan, bool dio_waited)
+ {
+ 	ext4_lblk_t start_lblk;
+ 	handle_t *handle;
+-	int ret;
++	int ret, err;
++
++	if (ext4_state_disksize_failed(inode)) {
++		loff_t disksize;
++
++		down_read(&EXT4_I(inode)->i_data_sem);
++		disksize = EXT4_I(inode)->i_disksize;
++		up_read(&EXT4_I(inode)->i_data_sem);
++		if (newsize == oldsize || newsize > disksize) {
++			if (!dio_waited)
++				return -EAGAIN;
++			ret = ext4_iomap_recover_zeroed_eof(inode);
++			if (ret)
++				return ret;
++		}
++	}
+ 
+ 	/* Do not change i_size. */
+ 	if (newsize == oldsize)
+@@ -7092,7 +7651,7 @@ static int ext4_truncate_down(struct inode *inode, loff_t oldsize,
+ 	 * Truncate the zeroed EOF block invalidates the pending disksize
+ 	 * update, so clear the disksize-grow-pending state.
+ 	 */
+-	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
++	if (ext4_state_disksize_grow_blocked(inode) &&
+ 	    (newsize <= EXT4_I(inode)->i_disksize))
+ 		ext4_iomap_clear_disksize_pending(inode);
+ 
+@@ -7101,9 +7660,11 @@ static int ext4_truncate_down(struct inode *inode, loff_t oldsize,
+ 	up_write(&EXT4_I(inode)->i_data_sem);
+ 
+ 	ret = ext4_mark_inode_dirty(handle, inode);
+-	ext4_journal_stop(handle);
++	err = ext4_journal_stop(handle);
++	if (!ret)
++		ret = err;
+ 	if (ret)
+-		return ret;
++		goto err_restore_failed;
+ 
+ 	if (ext4_should_journal_data(inode))
+ 		ext4_wait_for_tail_page_commit(inode);
+@@ -7114,7 +7675,20 @@ truncate:
+ 	 * i_size didn't change to truncate possible preallocated blocks.
+ 	 */
+ 	truncate_pagecache(inode, newsize);
+-	return ext4_truncate(inode);
++	ret = ext4_truncate(inode);
++	if (ret)
++		goto err_restore_failed;
++	return 0;
++
++err_restore_failed:
++	if (ext4_inode_buffered_iomap(inode) &&
++	    !IS_ALIGNED(newsize, i_blocksize(inode))) {
++		down_write(&EXT4_I(inode)->i_data_sem);
++		if (!IS_ALIGNED(EXT4_I(inode)->i_disksize, i_blocksize(inode)))
++			ext4_iomap_mark_disksize_failed(inode);
++		up_write(&EXT4_I(inode)->i_data_sem);
++	}
++	return ret;
+ }
+ 
+ /*
+@@ -7242,6 +7816,8 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 				return error;
+ 		}
+ 
++		bool dio_waited = false;
++
+ 		if (shrink) {
+ 			if (ext4_should_order_data(inode)) {
+ 				error = ext4_begin_ordered_truncate(inode,
+@@ -7249,13 +7825,18 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 				if (error)
+ 					goto err_out;
+ 			}
++		}
++		if (shrink || ext4_state_disksize_failed(inode)) {
+ 			/*
+-			 * Blocks are going to be removed from the inode. Wait
+-			 * for dio in flight.
++			 * Blocks are going to be removed from the inode, or
++			 * a failed zeroed EOF block needs recovery. Wait for
++			 * dio in flight before taking invalidate_lock.
+ 			 */
+ 			inode_dio_wait(inode);
++			dio_waited = true;
+ 		}
+ 
++retry_truncate:
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 
+ 		rc = ext4_break_layouts(inode);
+@@ -7265,14 +7846,21 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		}
+ 
+ 		if (attr->ia_size > oldsize)
+-			error = ext4_truncate_up(inode, oldsize, attr->ia_size);
++			error = ext4_truncate_up(inode, oldsize, attr->ia_size,
++						 dio_waited);
+ 		else {
+ 			/* Shrink or do not change i_size. */
+ 			error = ext4_truncate_down(inode, oldsize,
+-						   attr->ia_size, &orphan);
++						   attr->ia_size, &orphan,
++						   dio_waited);
+ 		}
+ 
+ 		filemap_invalidate_unlock(inode->i_mapping);
++		if (!dio_waited && error == -EAGAIN) {
++			inode_dio_wait(inode);
++			dio_waited = true;
++			goto retry_truncate;
++		}
+ 	}
+ 
+ 	if (!error) {
+@@ -7847,6 +8435,10 @@ int ext4_change_inode_journal_flag(struct inode *inode, int val)
+ 		filemap_invalidate_unlock(inode->i_mapping);
+ 		return err;
+ 	}
++	if (ext4_state_disksize_grow_blocked(inode)) {
++		filemap_invalidate_unlock(inode->i_mapping);
++		return -EIO;
++	}
+ 	/* Before switch the inode journalling mode evict all the page cache. */
+ 	truncate_pagecache(inode, 0);
+ 
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd..8d34424 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -431,6 +431,12 @@ static long swap_inode_boot_loader(struct super_block *sb,
+ 	inode_dio_wait(inode);
+ 	inode_dio_wait(inode_bl);
+ 
++	if (ext4_state_disksize_grow_blocked(inode) ||
++	    ext4_state_disksize_grow_blocked(inode_bl)) {
++		err = -EIO;
++		goto err_out;
++	}
++
+ 	truncate_inode_pages(&inode->i_data, 0);
+ 	truncate_inode_pages(&inode_bl->i_data, 0);
+ 
+diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+index 059827b..030f8c3 100644
+--- a/fs/ext4/page-io.c
++++ b/fs/ext4/page-io.c
+@@ -565,59 +565,108 @@ void ext4_bio_write_folio(struct ext4_io_submit *io, struct folio *folio,
+ }
+ 
+ /*
+- * If the current writeback range starts beyond the zeroed EOF pending
+- * range that straddles i_disksize, wait for the zeroed data from
+- * ext4_block_zero_eof() to be written out first. Otherwise, extending
+- * i_disksize may expose stale data in the old EOF block.
++ * If the current writeback range extends beyond a pending or failed zeroed
++ * EOF block straddling i_disksize, wait for any pending writeback to finish
++ * and reject further metadata updates if the inode remains failed.
+  */
+-static void ext4_iomap_wb_disksize_pending_wait(struct inode *inode,
++static int ext4_iomap_wb_check_disksize_blocked(struct inode *inode,
+ 						loff_t pos, size_t size)
+ {
+-	loff_t disksize = READ_ONCE(EXT4_I(inode)->i_disksize);
+-	loff_t pstart, plen;
+-
+-	/*
+-	 * Overwrite I/Os and I/Os covering the EOF block do not need to
+-	 * wait: the former do not advance i_disksize past the pending
+-	 * boundary, and the latter are the pending I/O itself (cleared in
+-	 * the bio completion path).
+-	 */
+-	if (pos < round_up(disksize, i_blocksize(inode)))
+-		return;
+-
+-	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+-	if (!plen || pos < pstart + plen)
+-		return;
+-
+-	trace_ext4_iomap_wb_disksize_pending_wait(inode, pos, size);
+-	ext4_iomap_wait_disksize_pending(inode);
++	unsigned int blocksize = i_blocksize(inode);
++	struct ext4_inode_info *ei = EXT4_I(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	loff_t end = pos + size;
++	unsigned long state;
++	loff_t disksize;
++
++	for (;;) {
++		if (!ext4_state_disksize_grow_blocked(inode))
++			return 0;
++
++		down_read(&ei->i_data_sem);
++		state = READ_ONCE(*ext4_inode_state_wait_word(inode));
++		disksize = ei->i_disksize;
++		up_read(&ei->i_data_sem);
++
++		if (!(state & ((1UL << pbit) | (1UL << fbit))))
++			return 0;
++		if (end <= disksize)
++			return 0;
++		if (!(state & (1UL << pbit)))
++			return -EIO;
++		if (pos < round_up(disksize, blocksize))
++			return (state & (1UL << fbit)) ? -EIO : 0;
++
++		trace_ext4_iomap_wb_disksize_pending_wait(inode, pos, size);
++		ext4_iomap_wait_disksize_pending(inode);
++	}
+ }
+ 
+ static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
+-					 loff_t end, bool is_disksize_grow)
++					 loff_t pos, loff_t end,
++					 bool is_disksize_grow,
++					 loff_t *old_disksize,
++					 loff_t *new_disksize)
+ {
+-	loff_t new_disksize, i_size;
++	unsigned int blocksize = i_blocksize(inode);
++	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
++	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
++	loff_t target_disksize, i_size;
+ 	struct ext4_inode_info *ei = EXT4_I(inode);
++	struct ext4_iloc iloc;
++	unsigned long state;
+ 	int ret;
+ 
++	ret = ext4_reserve_inode_write(handle, inode, &iloc);
++	if (ret) {
++		EXT4_ERROR_INODE_ERR(inode, -ret, "Failed to mark inode dirty");
++		return ret;
++	}
++
+ 	/*
+ 	 * Races with truncate are avoided by checking i_size under
+ 	 * i_data_sem.
+ 	 */
+ 	down_write(&ei->i_data_sem);
+-	i_size = i_size_read(inode);
++	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
++	if (state & (1UL << fbit)) {
++		bool beyond_disksize = end > ei->i_disksize;
+ 
+-	/*
+-	 * EXT4_STATE_DISKSIZE_GROW_PENDING is cleared when the pending
+-	 * I/O completes. However, another thread may have re-set the bit
+-	 * between that point and here, meaning i_disksize has already
+-	 * been advanced and a new EOF zeroing has been initiated. In that
+-	 * case, do not advance i_disksize to i_size; leave it to the
+-	 * next pending grow ioend.
+-	 */
+-	if (is_disksize_grow &&
+-	    ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
+-		is_disksize_grow = false;
++		up_write(&ei->i_data_sem);
++		brelse(iloc.bh);
++		/*
++		 * Do not advance i_disksize or allow unwritten extent
++		 * conversion past a failed/recovering i_disksize boundary.
++		 */
++		return beyond_disksize ? -EIO : 0;
++	}
++	if (state & (1UL << pbit)) {
++		if (end <= ei->i_disksize) {
++			up_write(&ei->i_data_sem);
++			brelse(iloc.bh);
++			return 0;
++		}
++		if (pos >= round_up(ei->i_disksize, blocksize)) {
++			/*
++			 * A healthy PENDING started after our pre-handle wait;
++			 * stop the handle, wait for it to finish, and retry.
++			 */
++			up_write(&ei->i_data_sem);
++			brelse(iloc.bh);
++			return -EAGAIN;
++		}
++		/*
++		 * Another thread already advanced i_disksize and started a
++		 * newer healthy PENDING on the block covering pos: leave
++		 * i_disksize to that pending grow ioend without failing this
++		 * ioend spuriously.
++		 */
++		up_write(&ei->i_data_sem);
++		brelse(iloc.bh);
++		return 0;
++	}
++	i_size = i_size_read(inode);
+ 
+ 	/*
+ 	 * Update i_disksize to i_size when EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO
+@@ -632,16 +681,26 @@ static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
+ 	 * This is because the extent is only converted to written state
+ 	 * after the data has been persisted.
+ 	 */
+-	new_disksize = is_disksize_grow ? i_size : min(end, i_size);
+-	if (new_disksize > ei->i_disksize) {
++	*old_disksize = ei->i_disksize;
++	*new_disksize = ei->i_disksize;
++	target_disksize = is_disksize_grow ? i_size : min(end, i_size);
++	if (target_disksize > ei->i_disksize) {
+ 		trace_ext4_iomap_wb_update_disksize(inode, end, i_size,
+-				ei->i_disksize, new_disksize, is_disksize_grow);
+-		WRITE_ONCE(ei->i_disksize, new_disksize);
++				ei->i_disksize, target_disksize,
++				is_disksize_grow);
++		WRITE_ONCE(ei->i_disksize, target_disksize);
++		*new_disksize = target_disksize;
+ 	}
+ 	up_write(&ei->i_data_sem);
+-	ret = ext4_mark_inode_dirty(handle, inode);
+-	if (ret)
+-		EXT4_ERROR_INODE_ERR(inode, -ret, "Failed to mark inode dirty");
++
++	if (*new_disksize > *old_disksize) {
++		ret = ext4_mark_iloc_dirty(handle, inode, &iloc);
++		if (ret)
++			EXT4_ERROR_INODE_ERR(inode, -ret,
++					     "Failed to mark inode dirty");
++	} else {
++		brelse(iloc.bh);
++	}
+ 
+ 	return ret;
+ }
+@@ -653,8 +712,10 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
+ 	loff_t pos = ioend->io_offset;
+ 	size_t size = ioend->io_size;
+ 	loff_t end = pos + size;
++	loff_t old_disksize = 0, new_disksize = 0;
+ 	unsigned long io_mode = (unsigned long)ioend->io_private;
+ 	bool is_disksize_grow = (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO);
++	bool rollback_disksize = false;
+ 	handle_t *handle;
+ 	int credits;
+ 	int ret, err;
+@@ -673,8 +734,11 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
+ 	    end <= READ_ONCE(EXT4_I(inode)->i_disksize) && !is_disksize_grow)
+ 		goto out;
+ 
++retry:
+ 	/* Wait for disksize-pending zeroed data to be written out. */
+-	ext4_iomap_wb_disksize_pending_wait(inode, pos, size);
++	ret = ext4_iomap_wb_check_disksize_blocked(inode, pos, size);
++	if (unlikely(ret))
++		goto out;
+ 
+ 	/*
+ 	 * We may need to convert one extent, update the i_disksize and
+@@ -690,10 +754,22 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
+ 
+ 	/* Update on-disk size after I/O is completed. */
+ 	if (end > READ_ONCE(EXT4_I(inode)->i_disksize) || is_disksize_grow) {
+-		ret = ext4_iomap_wb_update_disksize(handle, inode, end,
+-						    is_disksize_grow);
+-		if (ret)
++		ret = ext4_iomap_wb_update_disksize(handle, inode, pos, end,
++						    is_disksize_grow,
++						    &old_disksize,
++						    &new_disksize);
++		if (ret == -EAGAIN) {
++			err = ext4_journal_stop(handle);
++			if (err) {
++				ret = err;
++				goto out_err;
++			}
++			goto retry;
++		}
++		if (ret) {
++			rollback_disksize = new_disksize > old_disksize;
+ 			goto out_journal;
++		}
+ 	}
+ 
+ 	if (ioend->io_flags & IOMAP_IOEND_UNWRITTEN)
+@@ -702,6 +778,8 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
+ 
+ out_journal:
+ 	err = ext4_journal_stop(handle);
++	if (err < 0 && new_disksize > old_disksize)
++		rollback_disksize = true;
+ 	if (!ret)
+ 		ret = err;
+ out_err:
+@@ -711,6 +789,32 @@ out_err:
+ 			 inode->i_ino, ret);
+ 	}
+ out:
++	/*
++	 * ext4_iomap_end_bio() cleared PENDING/FAILED on a successful data
++	 * bio to avoid workqueue deadlocks.  If metadata completion then
++	 * failed, atomically roll back any uncommitted i_disksize advance and
++	 * re-arm FAILED under i_data_sem before ending folio writeback if
++	 * i_disksize remained unaligned below i_size inside this ioend's
++	 * block.
++	 */
++	if (unlikely(rollback_disksize ||
++		     (!ioend->io_bio.bi_status && is_disksize_grow &&
++		      ret < 0))) {
++		struct ext4_inode_info *ei = EXT4_I(inode);
++		unsigned int blocksize = i_blocksize(inode);
++
++		down_write(&ei->i_data_sem);
++		if (rollback_disksize && ei->i_disksize == new_disksize &&
++		    !ext4_state_disksize_grow_blocked(inode))
++			WRITE_ONCE(ei->i_disksize, old_disksize);
++		if (!ioend->io_bio.bi_status && is_disksize_grow && ret < 0 &&
++		    !IS_ALIGNED(ei->i_disksize, blocksize) &&
++		    round_down(pos, blocksize) <= ei->i_disksize &&
++		    ei->i_disksize < round_up(end, blocksize) &&
++		    ei->i_disksize < i_size_read(inode))
++			ext4_iomap_mark_disksize_failed(inode);
++		up_write(&ei->i_data_sem);
++	}
+ 	iomap_finish_ioends(ioend, ret);
+ }
+ 
+@@ -751,8 +855,12 @@ void ext4_iomap_end_bio(struct bio *bio)
+ 	 * state set in ext4_block_zero_eof() and wake up all waiters
+ 	 * that will update the inode i_disksize.
+ 	 */
+-	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO)
+-		ext4_iomap_clear_disksize_pending(ioend->io_inode);
++	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO) {
++		if (ioend->io_bio.bi_status)
++			ext4_iomap_fail_disksize_pending(ioend->io_inode);
++		else
++			ext4_iomap_clear_disksize_pending(ioend->io_inode);
++	}
+ 
+ 	spin_lock_irqsave(&ei->i_completed_io_lock, flags);
+ 	if (list_empty(&ei->i_rsv_conversion_list))
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index 1326cb0..3f71c12 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -158,8 +158,12 @@ ssize_t iomap_dio_complete(struct iomap_dio *dio)
+ 		 * If this is a DSYNC write, make sure we push it to stable
+ 		 * storage now that we've written data.
+ 		 */
+-		if (dio->flags & IOMAP_DIO_NEED_SYNC)
+-			ret = generic_write_sync(iocb, ret);
++		if (dio->flags & IOMAP_DIO_NEED_SYNC) {
++			if (dops && dops->write_sync)
++				ret = dops->write_sync(iocb, ret);
++			else
++				ret = generic_write_sync(iocb, ret);
++		}
+ 		if (ret > 0)
+ 			ret += dio->done_before;
+ 	}
+@@ -765,7 +769,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 			iomi.flags |= IOMAP_ATOMIC;
+ 
+ 		/* for data sync or sync, we need sync completion processing */
+-		if (iocb_is_dsync(iocb)) {
++		if (iocb_is_dsync(iocb) && !(dio_flags & IOMAP_DIO_NOSYNC)) {
+ 			dio->flags |= IOMAP_DIO_NEED_SYNC;
+ 
+ 		       /*
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b76..d1ac366 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -662,6 +662,7 @@ struct iomap_dio_ops {
+ 		      unsigned flags);
+ 	void (*submit_io)(const struct iomap_iter *iter, struct bio *bio,
+ 		          loff_t file_offset);
++	ssize_t (*write_sync)(struct kiocb *iocb, ssize_t ret);
+ 
+ 	/*
+ 	 * Filesystems wishing to attach private information to a direct io bio
+@@ -712,6 +713,12 @@ struct iomap_dio_ops {
+  */
+ #define IOMAP_DIO_BOUNCE		(1 << 4)
+ 
++/*
++ * Do not invoke generic_write_sync() from iomap_dio_complete(); the caller
++ * handles O_SYNC/O_DSYNC synchronization after dropping its own locks.
++ */
++#define IOMAP_DIO_NOSYNC		BIT(5)
++
+ ssize_t iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 		iomap_iter_next_fn next, const struct iomap_dio_ops *dops,
+ 		unsigned int dio_flags, void *private, size_t done_before);
 -- 
 2.50.1 (Apple Git-155)
 
