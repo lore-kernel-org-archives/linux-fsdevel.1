@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081933;
-	b=LXd8grGiwOUXNGvi5v2x2ZN8hPEFVlQuE/bn1TJbO3LJd7Tdc7TFEgSRxWewsS4ZACbB
-	 7+SbsmHaqRCFMvgpgJy5dqRABPk64sdUxDnMYCp/I/8TAfQiySgIMCWoSeyK6f2YTY2gf
-	 JyDh/z9PDGpwBxbhTCuggOsqtkj94C6PUzQoGlZVSMN9axskZRBr8XRTUlb2PrNBhjJU2
-	 +fnkTSV/nxRnIIP3W4rzisscGXrjg+OSeb6rfAtX1ehkdDDK56xa65z0SSc/aPGxMTBHl
-	 W1plqVp0qCFUUxlpsUMho3id6PzDtQksJtmLUA9V24IsB/cU2eUR16LU+GLMDwHO7WQ==
+	t=1798082334;
+	b=Yf8UQVeLpMQCfAB9276ahokImJVmb40vMr9Fm6Dn6LODxA5yRqwMNdfuYbG4sKhFY8Kh
+	 CdLUFtwU0hlmjDCZHqAqknwwbVKS+3VtYQqti/5ZMYAKUVvdRahLYOnoMCuAWYbJb+zt4
+	 cRvCoMbRMTNLKoA5FQEvUaXJgYc6WxRLyaYsHPNnP4BjcvQUKc6dcS8K4GLkKcYIuEcqs
+	 B/mB0uqOeyxlDImbRHf2g6KqKt4uhs54gG3zy5aeNaBRKWwYLMK4tVPc3rt9+/dGbhbf6
+	 kr+1Uz/q4BiIce/slOGU4I4XPh3V4wPx0dxKXkA0hEtsSgc53+Pi+yZe5KRFb6SU4FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081933;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hzZVnO0TtVMG/Y10/DQrH1piyswtx1y2d8cjCj1zoWs=;
-	b=Vv5o8EVKl8CAcoima9UoKuFf84exeJjV9fY57OSfkvhMPtuHyFGRAZlphY8PQdDMVYqL
-	 z5ocn65YfvyETa7jtwDvX0g4rHWcRyNoPWQdFd5UzeWDESm/9cylI58FwajmYG5Epn6rM
-	 8FwNn7fvQwx7NLL4fJdsPAWSA97vD+bQlnmMFZ6kD8uBS0h3hjlGhbvtbJ6FhZSUER8Yk
-	 fBO2obn+H8t0InM2xsjC8cPHnrZFB1MDJmVSw4A4Uog0VxF5hONeGXxjwxJDxfxiBV+eT
-	 sF6NtyycHryUFizwiHh8FRKNdv8XPqxHm7aYJoAF7Fi/08SoRX0BsCclkfQgSPWk3Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082334;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cXiFQoc5ULYDYBtWBo9mqCxrYcFFpjx7T8wGB3dL4JI=;
+	b=x5NnSKpnZr08zDyUhKSNomlTZGfbCmxWWYw88skhB/5SqDec8CzG1E6wWOawAMHE5lc5
+	 9IVuZkopHLtjR09Im9H2Vdu5YVmhzPUbnnPh3YyjALzWyq+2W8tuv/p8dCLz/CoR07K77
+	 pV9Sxy+cZeHOl6Ry5l0BF7h09x3rWBiEbLccMt2pl8Uv8IkRpu8JTZh/fi0aldrbil91A
+	 OqAJI6Xs0qvdVNhWI1II2drBY5qUbkyWTfQkqyfR5FbdUUtTFFagkQnkqrhKlfU4O5f3G
+	 lhGHWas1oRMDz1dMPAQ/7IHJk8tW2FsmxQHLBYbtJYqkNA56kKUGeCBK3pWwYOkyGYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rT/j70fl";
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DCWkHZ9J;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867D8606A336
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 03:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867D8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30DB606A31F;
+	Thu, 24 Dec 2026 03:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A30DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rT/j70fl
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3457397c88.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 19:12:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798081932; x=1798686732; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hzZVnO0TtVMG/Y10/DQrH1piyswtx1y2d8cjCj1zoWs=;
-        b=rT/j70fl9bRmwKKVuZbTWFqP6NhKkK/UjNByGHXyyELpzrs1JfpfeMtmnAgsZMt4Jh
-         FcqU+kdxlkJJwLwnEpJx0OEW2LLFPeIZqyDM8H0L3jeuLejs2Pu8YEZ9hw+4ZEbnp4VJ
-         xSknSMm4PQ2n5fneqnbEOwoWWBlC3Z639JscXah9Kf0u2QgkMYCHxjaQP3V3/LyvMveI
-         t0defClJbKQqPh1d+0Lwss5lwitjCqlfFdSqAjeK9FmbVa2krgBlx69WQnJgKaD/REZt
-         pJ9vkREfVSudPJnuaq32grUpCLiFV3/gIEczLz1kbQVupbvgoxa/DApEPcKguVewaoR1
-         b3LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798081932; x=1798686732;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hzZVnO0TtVMG/Y10/DQrH1piyswtx1y2d8cjCj1zoWs=;
-        b=TaBWaFzRFpolTrQewAlbs9lxmKrCPUc7oi3NQFJ6cC6XZYtA7Xvh0HjNWsbRrnHD7u
-         vPpax2M0a1XhaGsKxiBMLd8IokpTlgWMVzpPEm3hcS801j0HeSkCXoJxxQwR8rUHQWHM
-         yUDa84Hf6emu7M3iYcEnDJW4/vx1qbh9a/GnQP+JZQJLUgL0iPrhzBR7yiPecgtc3EsF
-         lpW/OOzPKS9Pdaara2RykvGOOJYBkwoMiNBkJouct45FN3g4rY8TFD85zfhEnveRNGbP
-         e8oIVjD3kMcpQwShN52koulaI9hvL9lp5AKCR0sQTOZgvM1kIVLCigV98hJXk+OTWMme
-         0Q1A==
-X-Forwarded-Encrypted: i=1; AL+hErH7BJLBVCVqe8b6QxUAUkNd+ELk7wOXD3qqhDLSDlGD5k9XZ5XIBoLjCF1rLFosH/pirtAyCqKY4oOsbtSb@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZdGPNeVM84yeRMxUuiVtvSgSmzoRtYo8zi54Xjj/H2naocEo6
-	bo07t9LE+cN0Az1um2430hkG6aFW/dIJATX6ffg5veVlYRi7GU6P4RmJ
-X-Gm-Gg: AZFdTZc24Qt5TODisaycYVJ4zA74ih8VHyzsaQfu7OzD7IJ6361QXign0VtdLoUC2FK
-	tIC3NArFo4T9kSKEVYC9eIqvnskF5xmlaYQ9QSDgKcv1a3R9YCbL48or36H9hPTCU1aWBs/b5nM
-	fvRan06QSo8CtVxHsYB3h8UdfuDG42ouzaH62sdzbfzvBibEkIV427rD39xDrFm+wBH8uOFzsNd
-	5WHjfLdd9oaNUps4GzeNwNIzqshhuPRXDxk3f/MzRByy2a8sjkgeZ1wP+Lc/63++YlWHJzGKWe6
-	+VwbryXkw82h/Txa0RUl2d6wE3uW7NpDsodAtb+zIZsHDRhAayRelGucIUMWagnyQ5Tj+cOIUcs
-	9CCIqS5/lrSbpd+Je7NHorllXOIO7HfBDhTF65tmHtCOJRx9k32GtEGJcdok2kgOQNlNSaPRuFJ
-	KXPWm2U8L/jqFfQhBwLxBPc4rDdaaWWLJsYoI+RmYmt5faznq8p/0/FovUGfU5YZZtUstWxdptT
-	FQQ+7UyofazXsPHB0ZmGI3QgN7dYhZD5EoZkhsk2Y9ESzgHreCels6+MAeWDbUgTJ8p1wGfKhE1
-	yLXcSXNrY36SECuNMuBYP/YKSulfESFryC2lZrxkU86h+wXg3iAKZl/DXG6mFQhF/GP2BgMqHZo
-	ans5u+Iqb9XU6z38=
-X-Received: by 2002:a05:7022:b059:10b0:1b6:2e5c:5464 with SMTP id a92af1059eb24-1c9b731bbcfmr7053155c88.18.1798081931442;
-        Wed, 23 Dec 2026 19:12:11 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm45902518c88.1.2026.12.23.19.12.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 19:12:10 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	fuse-devel@lists.linux.dev
-Cc: Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	John Groves <jgroves@micron.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] fuse: avoid touching torn-down DAX pages on inode eviction
-Date: Thu, 24 Dec 2026 11:12:06 +0800
-Message-ID: <20261224031206.81445-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DCWkHZ9J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798082334; x=1829618334;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uGCi2QqTOGmP1tDLXKQMBtvdSvuHQ/wGEXv7MoGTy10=;
+  b=DCWkHZ9JQgOBhS3hni7fQQpxhbCszOZnGAjCChyCI26EeAJ2TJeJvOIc
+   Ihlfm0Kiqid9KwPF5syrll9Tk+vha0+UusZVoodFsCDdfeKVmkDpuFi7Q
+   IKu38VijrFRALpNBfqOnQpM0/cW7AaasRcizBRSHQHdcLkHuV/IXDNBJf
+   on0BF4IasWe23ZSOTFE3D6gD/x1HDSWR/zu8QINtb5wDztFpFfbUYXrjV
+   TACc9jRHER5RFyY74+zLzaUjEsZl1WnC3qJvcyaQqIz076D7CqPwBZKkW
+   sC1lOEtK64RwtgKzZ4D+8/tMpfEIf1AhQvjaoon3V3HQbWZBNY89pTDQu
+   g==;
+X-CSE-ConnectionGUID: UyunxbbhSg2CLOIM9tCteQ==
+X-CSE-MsgGUID: ua/agxwjQEuXR9g/gtlbJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1097916"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="1097916"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 19:18:53 -0800
+X-CSE-ConnectionGUID: DbuMLYvxTtiAdOouZPCp2g==
+X-CSE-MsgGUID: YfNYdB4FS5GuKVBYW43eRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19588211"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 23 Dec 2026 19:18:52 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgZLt-000000001f1-0H4N;
+	Thu, 24 Dec 2026 03:18:49 +0000
+Date: Thu, 24 Dec 2026 04:18:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
+Message-ID: <20261224041201.Sgwnh38K-lkp@intel.com>
+References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,339 +83,45 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 
-When a fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
-with MF_MEM_PRE_REMOVE, while the vmemmap pages backing the device are
-freed.  DAX entries left in an extent-map inode's address_space are
-invalidated later from fuse_evict_inode() via dax_break_layout_final(),
-which walks them with dax_to_folio()/pfn_to_page() and faults on the
-released vmemmap.
+Hi Ruofan,
 
-Make dax_break_layout_final() take a live dev_pagemap reference before
-dereferencing each DAX entry's folio.  The reference keeps the vmemmap
-mapped while the page is inspected or waited for, and the cached pagemap
-is reused across consecutive entries in the same pagemap range.  Verify
-that a newly fetched pagemap has already initialized the entry's range,
-is an FS-DAX pagemap, and owns the folio, so a stale entry that collides
-with a device being rebound is removed without touching the new owner's
-pages.  Each entry is classified from its own page's pagemap, so cyclic
-extent maps with a mix of live and dead devices only drop entries whose
-device is gone, and a live device that reported a hardware memory error is
-still disassociated normally.
+kernel test robot noticed the following build errors:
 
-Serialize folio state updates with dax_folio_state_lock, shared by
-dax_folio_reset_order(), dax_folio_put() and the eviction path, so
-dax_disassociate_entry() cannot race with fsdev_clear_folio_state() or
-read compound state while it is being reset.  fsdev_clear_folio_state()
-runs before the pagemap reference is killed, so entries skipped after
-the pagemap is gone no longer have a folio->mapping pointing at the
-evicted inode.
+[auto build test ERROR on xfs-linux/for-next]
+[also build test ERROR on linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Waiting for pinned pages uses a timeout without holding dax_srcu, so a
-pinned page cannot block kill_dax()'s synchronize_srcu() for any DAX
-device, and the pagemap reference is dropped as soon as the device starts
-tearing down.  Annotate the concurrent FUSE dax_error accesses with
-READ_ONCE() and WRITE_ONCE().
+url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
+base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
+patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
+patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
+config: mips-maltaup_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/reproduce)
 
-Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224041201.Sgwnh38K-lkp@intel.com/
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- fs/dax.c          | 201 +++++++++++++++++++++++++++++++++++++++-------
- fs/fuse/backing.c |   2 +-
- fs/fuse/ext_map.c |   2 +-
- 3 files changed, 174 insertions(+), 31 deletions(-)
+All errors (new ones prefixed by >>):
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7..10c2f8d 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -21,6 +21,7 @@
- #include <linux/vmstat.h>
- #include <linux/sizes.h>
- #include <linux/mmu_notifier.h>
-+#include <linux/memremap.h>
- #include <linux/iomap.h>
- #include <linux/rmap.h>
- #include <linux/pgalloc.h>
-@@ -377,16 +378,9 @@ static void dax_folio_make_shared(struct folio *folio)
- 	folio->share = 1;
- }
- 
--/**
-- * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
-- * @folio: The folio to reset
-- *
-- * Splits a compound folio back into individual order-0 pages,
-- * clearing compound state and restoring pgmap pointers.
-- *
-- * Returns: the original folio order (0 if already order-0)
-- */
--int dax_folio_reset_order(struct folio *folio)
-+static DEFINE_SPINLOCK(dax_folio_state_lock);
-+
-+static int __dax_folio_reset_order(struct folio *folio)
- {
- 	struct dev_pagemap *pgmap = page_pgmap(&folio->page);
- 	int order = folio_order(folio);
-@@ -428,9 +422,29 @@ int dax_folio_reset_order(struct folio *folio)
- 
- 	return order;
- }
-+
-+/**
-+ * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
-+ * @folio: The folio to reset
-+ *
-+ * Splits a compound folio back into individual order-0 pages,
-+ * clearing compound state and restoring pgmap pointers.
-+ *
-+ * Returns: the original folio order (0 if already order-0)
-+ */
-+int dax_folio_reset_order(struct folio *folio)
-+{
-+	unsigned long flags;
-+	int order;
-+
-+	spin_lock_irqsave(&dax_folio_state_lock, flags);
-+	order = __dax_folio_reset_order(folio);
-+	spin_unlock_irqrestore(&dax_folio_state_lock, flags);
-+	return order;
-+}
- EXPORT_SYMBOL_GPL(dax_folio_reset_order);
- 
--static inline unsigned long dax_folio_put(struct folio *folio)
-+static unsigned long __dax_folio_put(struct folio *folio)
- {
- 	unsigned long ref;
- 	int order, i;
-@@ -443,7 +457,7 @@ static inline unsigned long dax_folio_put(struct folio *folio)
- 	if (ref)
- 		return ref;
- 
--	order = dax_folio_reset_order(folio);
-+	order = __dax_folio_reset_order(folio);
- 
- 	/* Debug check: verify refcounts are zero for all sub-folios */
- 	for (i = 0; i < (1UL << order); i++) {
-@@ -455,6 +469,16 @@ static inline unsigned long dax_folio_put(struct folio *folio)
- 	return ref;
- }
- 
-+static inline unsigned long dax_folio_put(struct folio *folio)
-+{
-+	unsigned long flags, ref;
-+
-+	spin_lock_irqsave(&dax_folio_state_lock, flags);
-+	ref = __dax_folio_put(folio);
-+	spin_unlock_irqrestore(&dax_folio_state_lock, flags);
-+	return ref;
-+}
-+
- static void dax_folio_init(void *entry)
- {
- 	struct folio *folio = dax_to_folio(entry);
-@@ -953,12 +977,6 @@ static int wait_page_idle(struct page *page,
- 				TASK_INTERRUPTIBLE, 0, 0, cb(inode));
- }
- 
--static void wait_page_idle_uninterruptible(struct page *page,
--					struct inode *inode)
--{
--	___wait_var_event(page, dax_page_is_idle(page),
--			TASK_UNINTERRUPTIBLE, 0, 0, schedule());
--}
- 
- /*
-  * Unmaps the inode and waits for any DMA to complete prior to deleting the
-@@ -995,24 +1013,149 @@ int dax_break_layout(struct inode *inode, loff_t start, loff_t end,
- }
- EXPORT_SYMBOL_GPL(dax_break_layout);
- 
-+static bool dax_pgmap_contains_pfn(struct dev_pagemap *pgmap,
-+				   unsigned long pfn)
-+{
-+	int i, nr_range = READ_ONCE(pgmap->nr_range);
-+
-+	for (i = 0; i < nr_range; i++) {
-+		if (pfn >= PHYS_PFN(pgmap->ranges[i].start) &&
-+		    pfn <= PHYS_PFN(pgmap->ranges[i].end))
-+			return true;
-+	}
-+	return false;
-+}
-+
-+/*
-+ * Remove all DAX entries from @mapping, waiting for pinned pages to become
-+ * idle.
-+ *
-+ * A backing DAX device may have been torn down before the inode is evicted,
-+ * in which case its vmemmap is gone and the pages must not be dereferenced.
-+ * Take a live dev_pagemap reference before looking at a folio: that keeps
-+ * the vmemmap alive, and entries whose pagemap is already dead, dying, or
-+ * does not belong to this mapping are removed without touching the page.
-+ */
- void dax_break_layout_final(struct inode *inode)
- {
--	struct page *page;
-+	struct address_space *mapping = inode->i_mapping;
-+	pgoff_t index = 0;
- 
--	if (!dax_mapping(inode->i_mapping))
-+	if (!dax_mapping(mapping))
- 		return;
- 
--	do {
--		page = dax_layout_busy_page_range(inode->i_mapping, 0,
--						LLONG_MAX);
--		if (!page)
--			break;
-+	unmap_mapping_pages(mapping, 0, 0, 0);
- 
--		wait_page_idle_uninterruptible(page, inode);
--	} while (true);
-+	for (;;) {
-+		XA_STATE(xas, &mapping->i_pages, index);
-+		struct page *busy_page = NULL;
-+		struct dev_pagemap *busy_pgmap = NULL;
-+		struct dev_pagemap *cached_pgmap = NULL;
-+		pgoff_t busy_index = 0;
-+		unsigned int scanned = 0;
-+		void *entry;
- 
--	if (!page)
--		dax_delete_mapping_range(inode->i_mapping, 0, LLONG_MAX);
-+		xas_lock_irq(&xas);
-+		xas_for_each(&xas, entry, ULONG_MAX) {
-+			unsigned int order;
-+			unsigned long pfn, flags;
-+
-+			if (WARN_ON_ONCE(!xa_is_value(entry)))
-+				continue;
-+			entry = wait_entry_unlocked_exclusive(&xas, entry);
-+			if (!entry)
-+				continue;
-+			order = dax_entry_order(entry);
-+
-+			if (!dax_is_zero_entry(entry) &&
-+			    !dax_is_empty_entry(entry)) {
-+				pfn = dax_to_pfn(entry);
-+				if (!cached_pgmap ||
-+				    !dax_pgmap_contains_pfn(cached_pgmap, pfn)) {
-+					if (cached_pgmap) {
-+						put_dev_pagemap(cached_pgmap);
-+						cached_pgmap = NULL;
-+					}
-+					cached_pgmap = get_dev_pagemap(pfn);
-+					if (cached_pgmap &&
-+					    (READ_ONCE(cached_pgmap->type) !=
-+							MEMORY_DEVICE_FS_DAX ||
-+					     !dax_pgmap_contains_pfn(cached_pgmap,
-+								     pfn))) {
-+						put_dev_pagemap(cached_pgmap);
-+						cached_pgmap = NULL;
-+					}
-+				}
-+				if (cached_pgmap) {
-+					struct folio *folio;
-+
-+					spin_lock_irqsave(&dax_folio_state_lock,
-+							  flags);
-+					folio = dax_to_folio(entry);
-+					if (page_pgmap(&folio->page) ==
-+							cached_pgmap &&
-+					    (folio->mapping == mapping ||
-+					     dax_folio_is_shared(folio))) {
-+						if (folio_ref_count(folio) -
-+						    folio_mapcount(folio)) {
-+							busy_page = &folio->page;
-+							busy_pgmap = cached_pgmap;
-+							cached_pgmap = NULL;
-+							busy_index = xas.xa_index;
-+						} else {
-+							__dax_folio_put(folio);
-+						}
-+					}
-+					spin_unlock_irqrestore(
-+						&dax_folio_state_lock, flags);
-+					if (busy_page) {
-+						put_unlocked_entry(&xas, entry,
-+								   WAKE_NEXT);
-+						break;
-+					}
-+				}
-+				/*
-+				 * If the pagemap is gone or dying, not an
-+				 * FS-DAX pagemap, has not finished
-+				 * initializing its range, or does not own
-+				 * this folio, drop the stale entry without
-+				 * touching the page.
-+				 */
-+			}
-+
-+			xas_store(&xas, NULL);
-+			mapping->nrpages -= 1UL << order;
-+			put_unlocked_entry(&xas, entry, WAKE_ALL);
-+
-+			if (++scanned % XA_CHECK_SCHED)
-+				continue;
-+			if (cached_pgmap) {
-+				put_dev_pagemap(cached_pgmap);
-+				cached_pgmap = NULL;
-+			}
-+			xas_pause(&xas);
-+			xas_unlock_irq(&xas);
-+			cond_resched();
-+			xas_lock_irq(&xas);
-+		}
-+		if (cached_pgmap)
-+			put_dev_pagemap(cached_pgmap);
-+		xas_unlock_irq(&xas);
-+
-+		if (!busy_page)
-+			break;
-+
-+		/*
-+		 * Do not hold dax_srcu while waiting: kill_dax() synchronizes the
-+		 * global SRCU and must not block on a pinned page.  The pagemap
-+		 * reference keeps the vmemmap mapped while we sleep; the periodic
-+		 * timeout lets us notice when get_dev_pagemap() starts failing.
-+		 */
-+		wait_var_event_timeout(busy_page,
-+				       dax_page_is_idle(busy_page), HZ / 10);
-+		put_dev_pagemap(busy_pgmap);
-+		index = busy_index;
-+	}
- }
- EXPORT_SYMBOL_GPL(dax_break_layout_final);
- 
-diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-index 7d01990..288234e 100644
---- a/fs/fuse/backing.c
-+++ b/fs/fuse/backing.c
-@@ -120,7 +120,7 @@ static int fuse_dax_notify_failure(struct dax_device *daxdev, u64 offset, u64 le
- 
- 	fb = dax_holder(daxdev);
- 	if (fb)
--		fb->dax_error = true;
-+		WRITE_ONCE(fb->dax_error, true);
- 
- 	return 0;
- }
-diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
-index 0c55440..25749a1 100644
---- a/fs/fuse/ext_map.c
-+++ b/fs/fuse/ext_map.c
-@@ -186,7 +186,7 @@ static int fuse_ext_map_iomap_begin(struct inode *inode, loff_t offset, loff_t l
- 	if (WARN_ON(fie->backing->type != FUSE_BACKING_DAXDEV))
- 		return fuse_EIO("wrong type backing for extent");
- 
--	if (fie->backing->dax_error) {
-+	if (READ_ONCE(fie->backing->dax_error)) {
- 		fuse_make_bad(inode);
- 		return fuse_EIO("dax error");
- 	}
+>> ld.lld: error: undefined symbol: xfs_zoned_end_io
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+--
+>> ld.lld: error: undefined symbol: xfs_open_zone_put
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+
 -- 
-2.50.1 (Apple Git-155)
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
