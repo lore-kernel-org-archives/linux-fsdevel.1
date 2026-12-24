@@ -1,51 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=71.18.227.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798125934;
-	b=LDlu9VSVE7XcuKN0miX3YdP1GrqRBTua8EAxTq300fFr1bTyFQSPXgQi95KB6s/G5o66
-	 RE8yv7B6ibPJalpyuBcMdq7B8ebEfAHGSOE8yMN3HM3yzHD+wa+035cqgQ70BAK3Nlunp
-	 8ZOVnALFBtcmPm5xP5auKwsgsVw99cMWHEi4Thm8iTA4F6XzQ/sIWPuelU/qHos6GVkS1
-	 r3VQs7SPxJQkUVb5+Trq9OS/kOqoCzyC4mxUlvzWhgMI/KrdMIOAdvgbCzPI54sCSx6ZQ
-	 Wh4ciAKs+2A8ODfcMN0DENDZTlnv1fbRwUQQxSjUjgQVDF1ocFp9Uvg+NZ7a1jCzfRg==
+	t=1798126682;
+	b=uZGyePh0H1bMULqeZdFuHahBWVyIRsag1JeZbkq1gECPcLUMVG8jz8wB9GhUe5Axp4t+
+	 hIKo2ooNa4rHBHkoODNukbhqzp7pamerI2ObwAnh+3U2S7o1qvSPtxenBW5cBkc3u5dRo
+	 8dCk0K+QcC1ylPdwxqe0BnGC5ospHy11ucP/9hcVUD7yPATYdgEqafqOrlriLTfQ/xXdr
+	 TPRnhJLzKTq1HD6KOUq7ViW6G8NHXH+RWq94We9TZJfGD6irS1Rx1EuA3dJUhe/G0Vmas
+	 k2FXimLaKQXjQ6P0DOTpWSLNF511sRM0oqjI/AsTnp/QIEJ8rcJIV3Za1zyl54x1SBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798125934;
-	h=DMARC-Filter:DKIM-Signature:X-Change-Id:X-Mailer:Date:Mime-Version:
-	 X-B4-Tracking:To:Subject:Content-Type:Content-Transfer-Encoding:
-	 Received:X-Lms-Return-Path:X-Original-From:From:Message-Id:Cc;
-	bh=oKAKu/6cnEYNv5pmzHmYiWu6pG4MxdiQTwX2On+5ifA=;
-	b=ESRkABQM4M+rbLCSBo7jSH1ycraEBaR/4lw4xgbufFV6MnawEs9FgLN2matJExrM7DrO
-	 F8nOraIHAIsuJ2EUZ0XCQjwqROHic2VrcIfe24yEm7IQWOC3i4JXMSicsEN/5ytCsS1zC
-	 exafegZ1NHB8gU1oAzOXeK4iuPWW1sNYAh2wh0LXTPKN7Ux2fAyIjkz05OEksa3h2hO61
-	 IFHwclvgcfEkLdk11oYv832wRVyLaWiTJaSxDuMs5ErTOCHmNZRuf+6rFRCPTAZPZgFzf
-	 ZXi5N0RAr6wOv6FLv7K+e32uZrnBfNHT5CuZ4jMxuVfc1DexZavaNUI6+uJ0NjmF32g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126682;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=NsrpxTxlFj5SJmlDna2Z06fXkc40AujstmK7bxQap98=;
+	b=oLqimeIAa+Ngtls4pSKQ1NeG1la3FDiQsI9YzMx6/PxmlORtdY/J+lXdE5wam66GZn5k
+	 k3u4bZ+v50tNnFVa0tM0cgwL2oDPGHmb/yBVsBRv0/fB1DIN8f+xU5E03HsGymEmuxkF/
+	 YcFvNJHBhfAnm4ynmm3MbaPNGwsd9YlPq8rRlXMIQ+rDx0yrs9XaW201WNat5hIRei9YU
+	 dwMLzyOVHGkF5q7XgnoaqoB2HEnQwIscs0Pj7c8hbdxbrSIRy0GBYSveGAUIWbV1B63JX
+	 Kmo9KxQ06cgkkANUXtyRxoEPXpCLD/hR2Ux7hVYZ0h89HpfrSpIs3wKuKdfTObpHAOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cherr.cc;
-	spf=pass smtp.mailfrom=cherr.cc;
-	dkim=pass header.d=cherr.cc header.i=@cherr.cc header.a=rsa-sha256 header.s=feishu2604220257 header.b=frP3dsMc;
-	arc=none smtp.remote-ip=71.18.227.3
-Received: from sg-2-3.ptr.blmpb.com (sg-2-3.ptr.blmpb.com [71.18.227.3])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="Pp8fS2u/";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE609606A31F
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 15:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE609606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cherr.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cherr.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAF1606A321
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 15:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AAF1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cherr.cc header.i=@cherr.cc header.a=rsa-sha256 header.s=feishu2604220257 header.b=frP3dsMc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604220257; d=cherr.cc; t=1798125921; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=oKAKu/6cnEYNv5pmzHmYiWu6pG4MxdiQTwX2On+5ifA=;
- b=frP3dsMcByc63BmLApYoZnZLr8XOMLTiyf4hugu1C+S8MXd2Inxh0vdRSU4jLY29gXfxLk
- bgONzwfL27zO6TwDUkMtKVX/Jr7Xtc9jR2XUJPXJUlDJJ8rVvTz5061zYSUCWkaL/bsbag
- Fpc8Y+UCRB24ICpwsSqSn/yf//wMe9bMFagcBqFY1lxg7yc2OQtj/ehWyGDOHC+YuebfwA
- xZ6IXB9TUOljGfRzqY8FaaEkJoE5r1lt8yNrrSHMSNYm60JI/LtjG65pGCBHhUssZXBB95
- MmbIVvSypi4TnwAtBYR1V55LwlkyerodVRLukJpNeEL7LvuhAkTXjzV+R4/Orw==
-X-Change-Id: 20261224-afs-dir-bad-size-47ce49dc1f30
-X-Mailer: b4 0.16.0
-Date: Thu, 24 Dec 2026 23:25:14 +0800
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Pp8fS2u/
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso5263505eec.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 07:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798126680; x=1798731480; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NsrpxTxlFj5SJmlDna2Z06fXkc40AujstmK7bxQap98=;
+        b=Pp8fS2u/yKOM3Ms0QCRkIqfjTjAs7o9S1kUq6W+bA3niHliUCnI7FSmsd+16ivaB5f
+         hO2ggd6MD9HTgk5ovRZd2JR4evzw0U5pMbXSwHJkPUTezSx27Y/2hQ3rSmkd3zvlYYh+
+         R0/zpOqovhA4dd86tPwShzrUaMbM1ytA4nbg6061j6UuZUHHyYqg0YSuddFvFKBuY8Vx
+         5UcaoDmUvcTG/oDzmSajWELIEV2Mx06wXMctjIcAdvXe7MchPTKEP5c2hZU5NU/FIHdN
+         D2RflusvME/bheK/Fjtez+UGm2d2bEaxMt9p/MLhehqCrvC0/XfI23nuKqJKWNSw2Ev/
+         OYZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798126680; x=1798731480;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NsrpxTxlFj5SJmlDna2Z06fXkc40AujstmK7bxQap98=;
+        b=Joz0tVtlqkxEqPKcmuBACUPz3uWIsKfsiBAZ6NpPHgX2o3p9AesjxTDi3Du4WWiWZ6
+         nZRbxptUTi8YIQWK5d6Fq4SI1yG4zZBsYxGK+pRo1xu3JD0xakyZ77GqqnAWyKvNfrUO
+         /BhDph3piJN7Mx6DDvlDk9IwMwVmC6v43Nt5cjDVuVGKqoL7bjZbHHQ1MDt29VA2xZkq
+         ON1nOQi7y67hgvKBtnKEG4OfudEQwfhupvE9ZVp5I+S3ReJ/s0wkuxZNV/BjZ23yUlWK
+         tbIfnbDy+IFw0UsBaigbxDpGJtNWbq38qRlbTZcvNs+/ZOpG3zyjcMtjsi5Vw0w3oRJB
+         SmoA==
+X-Forwarded-Encrypted: i=1; AL+hErEbxi9Zpt3g1iuUriGv0p4QKjPRkkn6DM/Rp3elRy6btjwx8iElqj3frF16LKayCrMJzDQTSJfDuXnQnu41@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWI/+n9BxWowSeCAKAM8+R1q0JAPhPMEZsmtJQ4bAptxACpWsK
+	G0lnbMp+R+5d2EHuPM3OGDve9lbwV/mzey2H7/onnw8V29wN1PnoBcVACceru4NA3Gs=
+X-Gm-Gg: AZFdTZdod6uIdViBjgUX8Ob/MLciNeK7HHNfPHtXWg2fun2ayI//37/Uy1uJrathFvc
+	n/Cr4JoU0Ylatr0BrVis6ywQfmVkW1lKDlKpnW/f4ZpXTjQUFZvcivWyuHUPVLesRomU0gc4UGL
+	QuBNrLxiwQrLa7IgFgY5Q/77/wmuRqIl72DxglkmmJaakoATt7dYsQHjPA4U+5lbyEQxavj7K4Y
+	AA30xIWMJh6tvOFJ4+l6gA12ocIU1ho2FC1V0Pr15rfFA1Wyf5od90R0loWyWjZKmh8jOoMvbMV
+	lJ7kVNYsu9SzuGvnT4shperXiPHawKFPNSfBGavnXQhbHSWwPot3NPFYbAvb507w7FbQTEVs7Ew
+	Vm6+IJ+KukmZGMtRmmdNfEVya0kI1t3u2xsTtG0Cw4hzm8n0gsISDNLOaOJ1EgRKLbPSUSu7GSK
+	ejiF7eafXdOh6POWEMeQBmfi2MSrCzOJUUiTV803ISY4eOyezrxBnUXpIOcBzKDmyPpGX1WccyS
+	5wOagBUKL2Rl7b2tx3fKtWfvQXVDb3OFv6cg1EpD9xmMDPdhwjFvm3yMDmDQK/eIy9RmNfHQbo3
+	3e7KJMi7ENSV6c3C2SfU7c18zDCFhi5dRctClyhjtVl453miyuqV5ycTC0w+ao0dVV/zkSqUxre
+	PpDhFwGaQJzucAD7G+nyBiB5EXKaQs22aQ6xsc9El6bQc2kLZyWfikaPPeTlzjVCsifgLSUvG
+X-Received: by 2002:a05:7301:e8e:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38b277e6468mr14813650eec.14.1798126680312;
+        Thu, 24 Dec 2026 07:38:00 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm49752770c88.13.2026.12.24.07.37.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:37:59 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: io-uring@vger.kernel.org, Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <179807563564.84257.4255806979003968176@mail.gmail.com>
+References: <179807563564.84257.4255806979003968176@mail.gmail.com>
+Subject: Re: [PATCH v2] io_uring: defer request file release for task
+ completions
+Message-Id: <179812667938.142867.4495705420720438585.b4-ty@b4>
+Date: Thu, 24 Dec 2026 08:37:59 -0700
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,94 +98,33 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAFk5LWsC/yXMTQ7CIBBA4auQWTsJUKKxV2lc8DPouKCGqcZIu HtRl9/ivQZClUlgVg0qvVh4LQPmoCDefLkSchoGq+3RWOvQZ8HEFYNPKPwhdKdI7pyiyZOGkT0 qZX7/lsvlb3mGO8Xt+4Hed5UD1ph0AAAA
-To: "David Howells" <dhowells@redhat.com>, 
-	"Marc Dionne" <marc.dionne@auristor.com>, 
-	"Christian Brauner" <brauner@kernel.org>
-Subject: [PATCH] afs: Fix misaligned directory size handling
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Received: from [127.0.1.1] ([111.40.58.132]) by smtp.feishu.cn with ESMTPS; Thu, 24 Dec 2026 23:25:18 +0800
-X-Lms-Return-Path: <lba+26b2d395f+8791aa+vger.kernel.org+me@cherr.cc>
-X-Original-From: Shengzhuo Wei <me@cherr.cc>
-From: "Shengzhuo Wei" <me@cherr.cc>
-Message-Id: <20261224-afs-dir-bad-size-v1-1-74ca37d99acb@cherr.cc>
-Cc: <linux-afs@lists.infradead.org>, <linux-fsdevel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Shengzhuo Wei" <me@cherr.cc>
+X-Mailer: b4 0.15.2
 
-afs_do_read_single() accepts directory sizes not aligned to
-AFS_DIR_BLOCK_SIZE; a malformed server status can then reach
-afs_dir_dump().  With an unaligned len, afs_dir_dump_step() keeps
-subtracting AFS_DIR_BLOCK_SIZE, underflowing size_t and looping forever;
-iter_base also advances past the current kmapped page boundary and is
-dereferenced in pr_warn(), causing an out-of-bounds read (oops).
+On Thu, 24 Dec 2026 09:27:15 +0800, Ruofan Zhu wrote:
+> __io_submit_flush_completions() holds ctx->uring_lock and calls
+> io_req_put_file(req, true), which can invoke __fput_sync() and block in
+> a file's ->release while still holding uring_lock.  For FUSE with
+> writeback cache, fuse_release() waits for writeback and the FUSE daemon
+> needs uring_lock to process the ring, creating an ABBA deadlock.
+> 
+> Keep the synchronous release for SQPOLL, where deferred task work would
+> delay the release until after the completion is visible to userspace.
+> For task submitters use deferred fput in the completion flush paths so
+> ->release runs after uring_lock is dropped.
+> 
+> [...]
 
-Reject unaligned sizes in afs_do_read_single(), afs_dir_check() and
-afs_dir_iterate_contents(), and only process complete blocks in
-afs_dir_dump_step().
+Applied to io_uring-7.5, thanks!
 
-Fixes: 6dd80936618c ("afs: Use netfslib for directories")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shengzhuo Wei <me@cherr.cc>
----
- fs/afs/dir.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/fs/afs/dir.c b/fs/afs/dir.c
-index 2010e176a83d..6b59dbc497b5 100644
---- a/fs/afs/dir.c
-+++ b/fs/afs/dir.c
-@@ -117,14 +117,14 @@ static void afs_dir_unuse_cookie(struct afs_vnode *dvnode, int ret)
- static size_t afs_dir_dump_step(void *iter_base, size_t progress, size_t len,
- 				void *priv, void *priv2)
- {
--	do {
-+	while (len >= AFS_DIR_BLOCK_SIZE) {
- 		union afs_xdr_dir_block *block = iter_base;
- 
- 		pr_warn("[%05zx] %32phN\n", progress, block);
- 		iter_base += AFS_DIR_BLOCK_SIZE;
- 		progress += AFS_DIR_BLOCK_SIZE;
- 		len -= AFS_DIR_BLOCK_SIZE;
--	} while (len > 0);
-+	}
- 
- 	return len;
- }
-@@ -202,6 +202,8 @@ static int afs_dir_check(struct afs_vnode *dvnode)
- 
- 	if (unlikely(!i_size))
- 		return 0;
-+	if (i_size & (AFS_DIR_BLOCK_SIZE - 1))
-+		return -EIO;
- 
- 	iov_iter_bvec_queue(&iter, ITER_SOURCE, dvnode->directory, 0, 0, i_size);
- 	checked = iterate_bvecq(&iter, iov_iter_count(&iter), dvnode, NULL,
-@@ -245,6 +247,8 @@ static ssize_t afs_do_read_single(struct afs_vnode *dvnode, struct file *file)
- 		trace_afs_file_error(dvnode, -EFBIG, afs_file_error_dir_big);
- 		return -EFBIG;
- 	}
-+	if (i_size & (AFS_DIR_BLOCK_SIZE - 1))
-+		return -EIO;
- 
- 	/* Expand the storage.  TODO: Shrink the storage too. */
- 	if (dvnode->directory_size < i_size) {
-@@ -500,6 +504,9 @@ static int afs_dir_iterate_contents(struct inode *dir, struct dir_context *dir_c
- 	struct iov_iter iter;
- 	unsigned long long i_size = i_size_read(dir);
- 
-+	if (i_size & (AFS_DIR_BLOCK_SIZE - 1))
-+		return -EIO;
-+
- 	/* Round the file position up to the next entry boundary */
- 	dir_ctx->pos = round_up(dir_ctx->pos, sizeof(union afs_xdr_dirent));
- 
-
----
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-change-id: 20261224-afs-dir-bad-size-47ce49dc1f30
+[1/1] io_uring: defer request file release for task completions
+      commit: d8d90e5c1d36b6f92921781642adf3e9986d152a
 
 Best regards,
---  
-Shengzhuo Wei <me@cherr.cc>
+-- 
+Jens Axboe
+
+
+
