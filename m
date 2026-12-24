@@ -1,88 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=71.18.227.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798121807;
-	b=464/HQv2Kj6vSVx1KYxJyfUbQ9mwLVfwMDLGFAdYnSeo6K9G/NftOWwEEZ0GQvKh4rmY
-	 MQRhZpmuODmkM8myD3CWtIm7s+rXSDnuUPjWq7Mv4Ctlp0xdznht3SMUEK6oIqEwXT9xw
-	 pJ2Y0XVmLL9qWw9Sd7ELqEPax20JYYwpdotnRe5QS28ykVDWQRzLSowZgWjXTjCAs28F3
-	 cQXCto6eoQ9QklEV9N9oOzj8pM+TJ0sQjYWvJygbQOxQmr27cD+BJmtpJlUm/rnAaO0O7
-	 Rfp/TY4ZzUSCEJtpu5Z59qlAcgDPKNOet0q2l8/ArUQgz4kA9H6auUB5K+PWw6ONUpA==
+	t=1798125934;
+	b=LDlu9VSVE7XcuKN0miX3YdP1GrqRBTua8EAxTq300fFr1bTyFQSPXgQi95KB6s/G5o66
+	 RE8yv7B6ibPJalpyuBcMdq7B8ebEfAHGSOE8yMN3HM3yzHD+wa+035cqgQ70BAK3Nlunp
+	 8ZOVnALFBtcmPm5xP5auKwsgsVw99cMWHEi4Thm8iTA4F6XzQ/sIWPuelU/qHos6GVkS1
+	 r3VQs7SPxJQkUVb5+Trq9OS/kOqoCzyC4mxUlvzWhgMI/KrdMIOAdvgbCzPI54sCSx6ZQ
+	 Wh4ciAKs+2A8ODfcMN0DENDZTlnv1fbRwUQQxSjUjgQVDF1ocFp9Uvg+NZ7a1jCzfRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121807;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=XrZBZetF9/gTLxklP6IJrnRZKX6TnzTpxsnsbRHnjyk=;
-	b=eYg1oWiz0Jr3DNk8Z65Qsj/qqrGzVBoQabc4HMsp3+qaQS1HRpzS1Dsy783xr0B8+jf2
-	 69Gf7lkehzAr02+6dHzALN558z+fU0F6htpUmkP1iLg8XHQ9mpzl/q0DGsCvzaINL65ta
-	 Aec75aZ1ip/ebMnYTwnxzxZujWhmdKlDPAr90bRm5PNNtvdTGwRQgnODoGEdLdAE6WnBj
-	 X16AqLIUOlFKz5PL18Zuv4WE5lfJ+9HTc4NsOvAt9PO5dmBWhoxTnwkdZZjssmFOcIJue
-	 aununCXFwPcvQnRmpl24qd+nH5ur2j9HKJvxAaf1Ehqg1hW0Ca5RzqvAVhfbsGjREgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798125934;
+	h=DMARC-Filter:DKIM-Signature:X-Change-Id:X-Mailer:Date:Mime-Version:
+	 X-B4-Tracking:To:Subject:Content-Type:Content-Transfer-Encoding:
+	 Received:X-Lms-Return-Path:X-Original-From:From:Message-Id:Cc;
+	bh=oKAKu/6cnEYNv5pmzHmYiWu6pG4MxdiQTwX2On+5ifA=;
+	b=ESRkABQM4M+rbLCSBo7jSH1ycraEBaR/4lw4xgbufFV6MnawEs9FgLN2matJExrM7DrO
+	 F8nOraIHAIsuJ2EUZ0XCQjwqROHic2VrcIfe24yEm7IQWOC3i4JXMSicsEN/5ytCsS1zC
+	 exafegZ1NHB8gU1oAzOXeK4iuPWW1sNYAh2wh0LXTPKN7Ux2fAyIjkz05OEksa3h2hO61
+	 IFHwclvgcfEkLdk11oYv832wRVyLaWiTJaSxDuMs5ErTOCHmNZRuf+6rFRCPTAZPZgFzf
+	 ZXi5N0RAr6wOv6FLv7K+e32uZrnBfNHT5CuZ4jMxuVfc1DexZavaNUI6+uJ0NjmF32g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=zYUncaPw;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cherr.cc;
+	spf=pass smtp.mailfrom=cherr.cc;
+	dkim=pass header.d=cherr.cc header.i=@cherr.cc header.a=rsa-sha256 header.s=feishu2604220257 header.b=frP3dsMc;
+	arc=none smtp.remote-ip=71.18.227.3
+Received: from sg-2-3.ptr.blmpb.com (sg-2-3.ptr.blmpb.com [71.18.227.3])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33D1606A31F;
-	Thu, 24 Dec 2026 14:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F33D1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE609606A31F
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 15:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE609606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cherr.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cherr.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=zYUncaPw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798121803; bh=OGsuwi4BtK2Xl+oMGMb+pF1eOX6bNab0UpBuJF28Y40=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=zYUncaPwciNnHidjYhtXA8Nq4OD3KHNba75Y5lZNh8Ii4aC0yP0qg5YJOUFM8l3iK
-	 SlW/9/3I6Ls2Dz/SXkZ19+Spu8j09DJTFZeB0q7POydPQ85QdAzLJDOlzb+IBC9bSO
-	 idtjfrC64pm2zqQwypK0XZgJTfNZkUWd/ULhmiwFQQqoXCh2YlLrWXTx+msjBPcwLv
-	 Ss5cWut7W78OXGL/uFZc09O0jYoRomA7+13Y86UfUiIRwkq1qvH/XEBuwAz4wKg8L5
-	 N03GsUOWvR93aVmkDeWgKKvFd1KWp9Wv6W8NwugKQj0ng7DUSChZF/V1Oqp/+e/AS8
-	 4oc8aTp2/Uw+Q==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id BB1413FE; Thu, 24 Dec 2026 08:16:43 -0600 (CST)
-Date: Thu, 24 Dec 2026 08:16:43 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <ay0pS3yYavthp5cS@hallyn.com>
-References: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
- <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
- <ayiJ2TSMqSwcV6EK@hallyn.com>
- <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cherr.cc header.i=@cherr.cc header.a=rsa-sha256 header.s=feishu2604220257 header.b=frP3dsMc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2604220257; d=cherr.cc; t=1798125921; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=oKAKu/6cnEYNv5pmzHmYiWu6pG4MxdiQTwX2On+5ifA=;
+ b=frP3dsMcByc63BmLApYoZnZLr8XOMLTiyf4hugu1C+S8MXd2Inxh0vdRSU4jLY29gXfxLk
+ bgONzwfL27zO6TwDUkMtKVX/Jr7Xtc9jR2XUJPXJUlDJJ8rVvTz5061zYSUCWkaL/bsbag
+ Fpc8Y+UCRB24ICpwsSqSn/yf//wMe9bMFagcBqFY1lxg7yc2OQtj/ehWyGDOHC+YuebfwA
+ xZ6IXB9TUOljGfRzqY8FaaEkJoE5r1lt8yNrrSHMSNYm60JI/LtjG65pGCBHhUssZXBB95
+ MmbIVvSypi4TnwAtBYR1V55LwlkyerodVRLukJpNeEL7LvuhAkTXjzV+R4/Orw==
+X-Change-Id: 20261224-afs-dir-bad-size-47ce49dc1f30
+X-Mailer: b4 0.16.0
+Date: Thu, 24 Dec 2026 23:25:14 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,167 +54,94 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAFk5LWsC/yXMTQ7CIBBA4auQWTsJUKKxV2lc8DPouKCGqcZIu HtRl9/ivQZClUlgVg0qvVh4LQPmoCDefLkSchoGq+3RWOvQZ8HEFYNPKPwhdKdI7pyiyZOGkT0 qZX7/lsvlb3mGO8Xt+4Hed5UD1ph0AAAA
+To: "David Howells" <dhowells@redhat.com>, 
+	"Marc Dionne" <marc.dionne@auristor.com>, 
+	"Christian Brauner" <brauner@kernel.org>
+Subject: [PATCH] afs: Fix misaligned directory size handling
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Received: from [127.0.1.1] ([111.40.58.132]) by smtp.feishu.cn with ESMTPS; Thu, 24 Dec 2026 23:25:18 +0800
+X-Lms-Return-Path: <lba+26b2d395f+8791aa+vger.kernel.org+me@cherr.cc>
+X-Original-From: Shengzhuo Wei <me@cherr.cc>
+From: "Shengzhuo Wei" <me@cherr.cc>
+Message-Id: <20261224-afs-dir-bad-size-v1-1-74ca37d99acb@cherr.cc>
+Cc: <linux-afs@lists.infradead.org>, <linux-fsdevel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Shengzhuo Wei" <me@cherr.cc>
 
-On Mon, Dec 21, 2026 at 09:23:22AM -0800, Andy Lutomirski wrote:
-> On Sun, Dec 20, 2026 at 6:07 PM Serge E. Hallyn <serge@hallyn.com> wrote:
-> >
-> > On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> > > On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
-> > > >
-> > > > I think you're right about the hooks. NNP needs them because an LSM policy
-> > > > may rely on it, but nobody can rely on a new flag that's documented to
-> > > > go away with the next user namespace.
-> > > >
-> > > > I'd want two things from it:
-> > > >
-> > > > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> > > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> > > >   would keep reporting only NNP.
-> > > > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
-> > > >   and io_uring.
-> > >
-> > > I think this latter one may almost completely defeat the purpose.
-> > >
-> > > I thought about all this yesterday and overnight, and here's a sort of
-> > > philosophical answer in the form of a counterfactual scenario:
-> > >
-> > > Suppose we we back in time (or had enormous staffing or, um, enormous
-> > > LLM resources) and we designed a spiritually Linux-like system from
-> > > scratch.  And we wanted to get the security model right, remembering
-> > > all the lessons from the last few decades.  I bet we would settle on
-> > > something where exec (or spawn) just starts a process and does nothing
-> > > that that a process couldn't do itself.  The evolution of a task's
-> >
-> > I haven't read this thread in enough detail, but felt I should point out
-> > that this idea flies in the face of "type enforcement" in systems like
-> > selinux, a well thought out and studied system where the new execution
-> > domain very much is dependant on what is being executed.  Exec is in
-> > fact the main place where auto transitions happen.
-> >
-> > Can you be a bit more precise about what you do propose as the
-> > credential or privilege switching mechanism?  It sounds like you are
-> > suggesting that new privilege only comes in a VM or a container?  So
-> > once init launches something, it can never change privilege again?
-> 
-> No, that's not what I'm trying to say.
-> 
-> In my idealized model, processes/tasks would have a tree (just like in
-> most OSes including Linux).  But there would be two rules that Linux
-> does not have:
-> 
-> 1. The ordinary spawn API never grants privilege: if task A directly
-> spawns task B, then task B cannot do anything that task A could not
-> have done.
-> 
-> 2. The ordinary spawn API grants complete control over the child: if
-> task A directly spawns task B, then task A may fully control task B.
-> 
-> and there would be a couple features that Linux makes somewhat
-> awkward.  First, there would be real capability passing.  Second, the
-> process tree would be less entangled with terminals and such -- it
-> should be completely non-awkward for task C to ask task I to spawn D
-> where D lives in C's terminal.  And third, I'm fine with having tasks
-> have types, labels, etc, and even a way to attest to their labels (but
-> labels need to have an appropriately transitive definition here: a
-> task should not be able to arbitrarily label its children).
-> 
-> In this model, no_new_privs is basically implicit.
-> 
-> But I think that TE works even better than it does in Linux.  It just
-> feels a little different.  Let's suppose that we want to use TE to
-> make some rules: let's make it so that /home/user/.ssh can only be
-> accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
-> ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
-> tricky.
-> 
-> In Linux, if I'm in bash and I do:
-> 
-> $ ssh host
-> 
-> then, with SELinux running, a transition rule gets evaluated
-> implicitly as part of the execve() call and, if no_new_privs is not
-> set, then ssh gets labeled ssh_t:user. [0]
-> 
-> In my hypothetical system, that doesn't work at all.  If bash is
-> labeled user:user/bash, then at best ssh can get labeled
-> user:user/bash/ssh, and user:user/bash/ssh can only do things that
-> user:user/bash can do, which had better not include accessing
-> /home/user/.ssh.
-> 
-> So instead bash doesn't directly spawn ssh.  Bash observes that the
-> user wants to run ssh and calls out to the user's service manager,
-> which is part of the user's TCB.  So bash says:
-> 
-> "Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
-> terminal.  Here's the capability to launch into my terminal."
-> 
-> the service manager runs its AAA code and decides that this is okay.
-> It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
-> MAC policy grants the appopriate access.
-> 
-> sshd, in contrast, can probably get its label directly as
-> systemd/service:sshd or something.
-> 
-> Notably, bash is free to set seccomp and io_uring task restrictions,
-> but those restrictions are not inherited by ssh, because ssh is not
-> actually bash's direct child.
-> 
-> 
-> Now we run a Linux container.  Per #2 above, it's completely fine for
-> a task (whatever unprivileged program decided to run the container) to
-> start the container tasks under completely different rules, so long as
-> the container itself can't do anything that the parent can't do.  If
-> that means that no_new_privs=0 inside the container, that's fine --
-> nothing in the container will ever gain a privilege that the parent
-> didn't have unless the container convinces an outside service to grant
-> a privilege.  (And the container can't even *talk to* outside services
-> without permission from the manager.)
-> 
-> 
-> 
-> [0] I'm pretending that ssh_t:user is the label for this particular
-> user's ssh client.  I imagine that selinux can do this, possibly with
-> extreme awkwardness.  I try to never write selinux policies.
-> 
-> >
-> > There's a strong push right now to use large centralized network
-> > services to hand out credentials and resources (like user namespace
-> > ranges) and ban setuid (or filecap) executables entirely.  I've also
-> > previously submitted p9auth patches, but centralized services have
-> > their downsides (for instance challenge in providing separation that
-> > TE provides) and completely lose their advantage when they become
-> > large, complicated, consolidated, and frequently updated.  So I'm
-> > curious what you're envisioning.
-> 
-> Did the above answer the question?
+afs_do_read_single() accepts directory sizes not aligned to
+AFS_DIR_BLOCK_SIZE; a malformed server status can then reach
+afs_dir_dump().  With an unaligned len, afs_dir_dump_step() keeps
+subtracting AFS_DIR_BLOCK_SIZE, underflowing size_t and looping forever;
+iter_base also advances past the current kmapped page boundary and is
+dereferenced in pr_warn(), causing an out-of-bounds read (oops).
 
-Yes, thank you.
+Reject unaligned sizes in afs_do_read_single(), afs_dir_check() and
+afs_dir_iterate_contents(), and only process complete blocks in
+afs_dir_dump_step().
 
-The "task A asks task C to start task D in A's terminal" is scary
-given that A may be able to greatly control D through the terminal,
-but I'm sure that's solvable.
+Fixes: 6dd80936618c ("afs: Use netfslib for directories")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shengzhuo Wei <me@cherr.cc>
+---
+ fs/afs/dir.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-> (FWIW, I really really dislike selinux, primarily because it does not
-> work the way
-> 
-> 
-> In any case, I'm not actually advocating that Linux fully implement my
-> dream, although I think it would be nice.  But I am trying to argue
-> that no_new_privs=1 is a bit like my dream, and this sort of
-> interpretation of no_new_privs=1 is fully compatible with running a
-> container that has no_new_privs=0 inside.  And Linux could spell that
-> CLONE_CLEAR_NNP | CLONE_NEWUSER.
+diff --git a/fs/afs/dir.c b/fs/afs/dir.c
+index 2010e176a83d..6b59dbc497b5 100644
+--- a/fs/afs/dir.c
++++ b/fs/afs/dir.c
+@@ -117,14 +117,14 @@ static void afs_dir_unuse_cookie(struct afs_vnode *dvnode, int ret)
+ static size_t afs_dir_dump_step(void *iter_base, size_t progress, size_t len,
+ 				void *priv, void *priv2)
+ {
+-	do {
++	while (len >= AFS_DIR_BLOCK_SIZE) {
+ 		union afs_xdr_dir_block *block = iter_base;
+ 
+ 		pr_warn("[%05zx] %32phN\n", progress, block);
+ 		iter_base += AFS_DIR_BLOCK_SIZE;
+ 		progress += AFS_DIR_BLOCK_SIZE;
+ 		len -= AFS_DIR_BLOCK_SIZE;
+-	} while (len > 0);
++	}
+ 
+ 	return len;
+ }
+@@ -202,6 +202,8 @@ static int afs_dir_check(struct afs_vnode *dvnode)
+ 
+ 	if (unlikely(!i_size))
+ 		return 0;
++	if (i_size & (AFS_DIR_BLOCK_SIZE - 1))
++		return -EIO;
+ 
+ 	iov_iter_bvec_queue(&iter, ITER_SOURCE, dvnode->directory, 0, 0, i_size);
+ 	checked = iterate_bvecq(&iter, iov_iter_count(&iter), dvnode, NULL,
+@@ -245,6 +247,8 @@ static ssize_t afs_do_read_single(struct afs_vnode *dvnode, struct file *file)
+ 		trace_afs_file_error(dvnode, -EFBIG, afs_file_error_dir_big);
+ 		return -EFBIG;
+ 	}
++	if (i_size & (AFS_DIR_BLOCK_SIZE - 1))
++		return -EIO;
+ 
+ 	/* Expand the storage.  TODO: Shrink the storage too. */
+ 	if (dvnode->directory_size < i_size) {
+@@ -500,6 +504,9 @@ static int afs_dir_iterate_contents(struct inode *dir, struct dir_context *dir_c
+ 	struct iov_iter iter;
+ 	unsigned long long i_size = i_size_read(dir);
+ 
++	if (i_size & (AFS_DIR_BLOCK_SIZE - 1))
++		return -EIO;
++
+ 	/* Round the file position up to the next entry boundary */
+ 	dir_ctx->pos = round_up(dir_ctx->pos, sizeof(union afs_xdr_dirent));
+ 
 
-I'm not a big NNP user, but I'd have two comments,
+---
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+change-id: 20261224-afs-dir-bad-size-47ce49dc1f30
 
-1. If you do CLONE_CLEAR_NNP | CLONE_NEWUSER, then you should not be
-   allowed to map uid 0 into the container, right?
-2. If people use NNP with the expectation that it prevent exercising
-   less-trusted kernel code, then I guess this would not be ok unless
-   the new user namespace continues to have no capabilities.  If that's
-   not the case, then that's no problem.
+Best regards,
+--  
+Shengzhuo Wei <me@cherr.cc>
