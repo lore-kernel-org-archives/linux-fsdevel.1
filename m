@@ -1,94 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078417;
-	b=y/EyMmWtDyaU8l94SQ/NZbSjn91iFBB3bJsnGJSCLgUbQylQlyG5lhGUf4ETI0Ni6nWk
-	 WiLYFJH9bLZIZdQEsYq/qJuJKtuxD8ou14Uv+wX+rIX1SOsIpMAJ6OGPx+k6orQrTX8CN
-	 xSxQdRfYKjzmboW21dtYSuGPRMHjANVsXD2rNJQdRx1yLvTeoI2BI1cbksmZyaR5S8EFQ
-	 xXzn5X3NosC3B1tG57OiQcwo1y6AXZ4bYxgEAEce2om6oHYFbHTdhuNl4CXXyi2H5nL3P
-	 k2A+aLKkZaP3FIHd6GN2bvGK+l1P5EbDEJ1ff8w8jHd37B9WvZNnbxaApzhm/Sberog==
+	t=1798078443;
+	b=VCAnnSf02miQPu0uakBZqzzaY/Ar/W3oWaADO8O3933pM/YSv6Esu+IDR+V3GiU253Fk
+	 S4EhfQbyEWWMKZ5CXIuPeX7dtVIBxvFUGDaGaP2eBaccLdWYj5Dm3J5vqqq1jIf2T3j8h
+	 pi2+cWQozARgwlBbiAbIWpPIJsfxGNxiUxIyrfM0UTFL1KSwPxFDnb7GtJqs9PRM8W5sU
+	 UrBXufuC1wo8QVcWC9XS4kaxxp9i0F/pAQobLXVeMmxSuKUwjcUOPxLVS8SSIolz+IhH4
+	 BB4vwuG9Rbsh3s4xepNPpBmEZ33X1ygmOhy4Ky2H6xw4WgbkIntW2DrPoDvOQ/+o0Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ffBaSexbb4tyoKPI5CVebbUZrvdFgdLYUbPPQy+Rj2o=;
-	b=WL02JmTNg7VgaJlpAFt63qDt+FYY3TKYLEOabHWDdxRJQavY3o1W7zXubObRmJkEF1FX
-	 Rbe+IoG2dcNvetDbkQXyvfxlu1xylBE2Pnj+3LuOPdGY5AhZzgQuVu/XLX0Ax54D+L9li
-	 Nv9e4nNqsNeHbM7eKTHKoJvndm6NFGaizc+RsdlTM0SUnT/AzmKr/a2YxSMGuXHXF8Mi3
-	 BbhKJXf1SDoHBAjacAp5jDX5OJHzVIMMj6wfPQTMm9CvsSttZPNW9wxJBLto0UEjpuH7u
-	 MtYarNoSmM+DHN8U+q2FTOa5beLmiD0w84FAG77JWhOSWljRAhkn8Tfzpz17xkAvsLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078443;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=jfiX5bDPdi9uvYwcdsrMLX+EiQmbg5JfKxuieDGEcEE=;
+	b=JW2VweICyWXpt09RbxZKRM2tDq73s+baxT2A2uODz7qaXaCktOvJSIN8xxfwD2VpqhPY
+	 pzfc/pxZ2B3DGZL4LzsjUZaJPVX6d84zWimALT4jVh8cpncGuRsaxSX7nh2A1oJHmbYrl
+	 87FojxQhaAmiJrpAcAT9chCiSDBjrDRJEC93tpWXAO7oWW0HPJTu4tD8R34Z2kedPOTeX
+	 1+ZXqks3t7bYrN/OP2tvVSIORfP9OfVJRYcpsacYhBDVNxjQ3wWJR6hM1CmMDGT1XwBuR
+	 UYEGMWZ3DQ5LLW64WiMDOSiiVl1EL9GX3wlUG2glQ9kYU/lSXvrUKMUx2l9/P7rIzaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAoeSLm5;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N29WHBW1;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17937606A338
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17937606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F16D606A31A
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F16D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAoeSLm5
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso4057267eec.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 18:13:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798078415; x=1798683215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ffBaSexbb4tyoKPI5CVebbUZrvdFgdLYUbPPQy+Rj2o=;
-        b=wAoeSLm50XotsfOAIc10UeCv06tfxZY0CCCHsdmPzmx9yabBD2/ZS2JB30/3hyt0wF
-         MFRtyOi7c9QvGrpu273N2bZ3sYCd+Yh8MsYY8lddpDIeMV6m1uUOfm3Y4sEL3SZry6Sf
-         yQwbqk2HviY7av3uEs1jR2vQz5bT35799mYW1L+il+Wh/BKvqOqrVbCUM/Y6Li6g5JPr
-         g/z2b3MeFZRvPA0J2S+34h5cwO+YlRWpKhNlBWiSsfeBbzfIgmFsDFPkwhMQKwgGiMyu
-         1+q9I05rqiQpas1iFn5W/HL/ItgSHlkVcJy2yCPPEdJPBQ8MPCjUvLryLYxNFDXVCyHS
-         R+WA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798078415; x=1798683215;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ffBaSexbb4tyoKPI5CVebbUZrvdFgdLYUbPPQy+Rj2o=;
-        b=Pg6ZKbnrgABLbVryaq5IshE4mG5Orkm0r5DRN9conglY82XTTu+V9mDkHAVrukspon
-         ElogQG4sglX68PsdmOb7tMSGdfIm6B1LQh3inbLlr8R0rBLmvchUEgxpCi5ZlLsUpVF1
-         Vz4w758qUX7xc6yNGEPa9ksludMrBYjdjSO11KpQnYj/jUUWWVY4ufR41RVoqGyPUAvK
-         qKzaLD2AIPZ8yNuhrm//OEw86qRqYeItYQZ9gJtqr8DhEFwdqRZ6CIw4cEFAnDjxgMW4
-         GL8WT52GXGpoVsOSeOgFHqPeuooukK3tTwg0/dXP2oWgWCJHrPI/k/KnZpQO/LkwT5R2
-         6brg==
-X-Forwarded-Encrypted: i=1; AL+hErEpSkuvtFd1a93PxsfW/cN6MtreZN/6NBVkgc4VWpD3GZG8vvL4q6Vb+gPEy+QvdU2zoPfj1bvrx6uS7kgJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uHk+ue+xAKldW/LTRaPIxc+eRFAwlAdJ8PmO1veomWceQpb5diU
-	MWUJ31GUiM70h+auKgcgt3SRTw0h65Hu0rzsP5Sk1ZyW+At/UyLm2NF5
-X-Gm-Gg: AZFdTZfnMHLaqa0f9squpnkNl5dvG8Qjfp3Xud+RT/iXcgXJNWoxeboDByPN8Rzmwiz
-	dtMx2L6cTQDdW87k9p25FUuUGk2Yu0LSBZhu1elP3z/pknkKZ1hA2qjZffIhuYG0zdLkcyBnGPE
-	PNmwpUT6ILpkkLCLCjCr5CmSKWDaxJbNIn0L5gQ5xeFDCjSU4HSkmaQbuZmp1lMbMbGLYuxKMOk
-	qBflqc1USFSIFdLuSto1dqHsgdip5c2RmEW8g0eziTDNw6y/aJW1nhQ1tK7pxMQRocwwCyqzG+s
-	LqNKOdpKa+p+c4y57Jg0bOC8TwKvhBu4nQkfZnBMUlG5cn5e6Wd96RW/ZehNmFOmD/akV8yJPJx
-	RzPihBHrLkNMUZBqT+hgMLMQjRNnFGHQYtisEFIKKDbbbQ78pq4NbBhH9WYPtiCDv8et5UmjU5J
-	ttd65uMufxrPKPJEaxxv9+eA3h4+fjoB5PbkkE2yTGeo+OLWA4/82WvPmCgv5uiwIpHJLslMjUE
-	4jNryXFEcQQ23JeNOZ2K0jueN+3v06K7glPMi765PQr1KlXRzP++AIV0MyEnfZEAbCXd5LvDNQL
-	/eEvGTtAQwLSIUo8ApJazL6CztkVYIZ71jAGgRiuJHtFSqFuZB8TkJOSTqO2tUKWkGl+ZFxC4VJ
-	XYjxkNri2uCJShEY=
-X-Received: by 2002:a05:693c:a8d2:10b0:38d:5c0:9b1b with SMTP id 5a478bee46e88-38d05c09cefmr5240455eec.29.1798078414962;
-        Wed, 23 Dec 2026 18:13:34 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.133])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm1821671eec.20.2026.12.23.18.13.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 18:13:34 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] ext4: keep disksize grow pending until zeroed EOF write succeeds
-Date: Thu, 24 Dec 2026 10:13:30 +0800
-Message-ID: <20261224021330.57902-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N29WHBW1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=jfiX5bDPdi9uvYwcdsrMLX+EiQmbg5JfKxuieDGEcEE=;
+	b=N29WHBW1MJkMiR6Dp2vfrRCAMjEeBSVJVgSO4TS5YOm6XnkuU8tel+Pw9pOjjJ
+	9H06/qm28Ukhb8pv+sVsTsy+/3IPOpuJbLtNFglc+1+2vy+1DQz19twNjJwJ2AVv
+	p0aqbyPED+35YHcB9V6tRWKqs+BFX41rN0+Ix1d/+4nD8=
+Received: from [IPV6:2409:8951:626:808:1275:8386:cc7d:4ff5] (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnp3_YfyxramUHRQ--.48201S2;
+	Thu, 24 Dec 2026 10:13:45 +0800 (CST)
+Message-ID: <97259636-d403-4cec-8d1f-b4305b93b22b@163.com>
+Date: Thu, 24 Dec 2026 10:13:44 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -98,440 +54,160 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/5] ntfs: factor the size trim out of
+ ntfs_write_rollback()
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ liubaolin@kylinos.cn, zhongling0719@126.com
+References: <20261223062110.1942113-1-zenghongling@kylinos.cn>
+ <20261223062110.1942113-5-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261223062110.1942113-5-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnp3_YfyxramUHRQ--.48201S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WFWfAFyrZw1fXryUZrWrZrb_yoW7CF1DpF
+	y2kF1ftwsrJrnrKwnakr1UX3WFgws7Wr1jgFy7XF12yas5Kw1xtF1Ut3y0gFWxt3ykJwn0
+	qrWqgrWxXry3Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UhIDcUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Rn7xmssf9m9WQAA3I
 
-ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_PENDING before
-checking the bio status, and ext4_iomap_discard_folio() clears it when
-the zeroed folio is discarded.  If the write of the zeroed EOF block
-fails, i_disksize can subsequently be extended and crash recovery
-exposes the stale contents of the block.
 
-Only clear the pending state when the write succeeds, and atomically
-record a persistent failed state when the pending write fails or its
-folio is discarded.  Wake up waiters immediately so deferred ioends
-and the single-thread rsv_conversion_wq cannot deadlock, while keeping
-all i_disksize growth checks blocked until the pending zeroed EOF range
-is completely zeroed and successfully written back again.
 
-Keep the failed state recoverable: preserve the pending range tracking
-for both states, zero the full pending range when re-zeroing a failed
-block, retry or fail extending operations before they can drop the
-orphan list, leave unwritten extent conversion running when the size
-update is skipped, and clear both states on truncate below the pending
-EOF or eviction.  Reject changing the journal data flag or swapping the
-bootloader inode while either state is set.
+在 2026/12/23 14:21, Hongling Zeng 写道:
+> ntfs_write_rollback() frees only the clusters the failed or short write
+> allocated, preserving the allocation that predates it, then sets the data
+> size back.  Neither step is obvious from the code, and the preconditions
+> they rely on are stated nowhere.  Factor them into ntfs_attr_trim_size()
+> and spell out which record lock the caller holds and which folios it has
+> already dropped.
+> 
+> ntfs_attr_set_data_size() has no other user once the rollback goes through
+> the helper, so make it static and drop it from attrib.h.  A follow-up size
+> rollback needs the same rules, which is one more reason to state them here.
+> 
+> Refactor only, no functional change.
+> 
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+> ---
+>   fs/ntfs/attrib.c | 28 +++++++++++++++++++++++++++-
+>   fs/ntfs/attrib.h |  3 ++-
+>   fs/ntfs/file.c   | 21 ++++-----------------
+>   3 files changed, 33 insertions(+), 19 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index b5a0f4114ab7..41a890f779dc 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -2468,7 +2468,7 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+>    * The caller holds mrec_lock.  @new_size must not be below the initialized
+>    * size or above the allocated size.
+>    */
+> -int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+> +static int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+>   {
+>   	struct ntfs_attr_search_ctx *ctx;
+>   	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+> @@ -5397,6 +5397,32 @@ int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni, const s64 newsize,
+>   	return err;
+>   }
+>   
+> +/*
+> + * ntfs_attr_trim_size - trim a non-resident attribute without freeing the
+> + * allocation that predates the update
+> + *
+> + * Free only the clusters allocated beyond @old_alloc_size, then set the
+> + * data size to @new_data_size.
+> + *
+> + * The caller holds the mft record lock of the record that owns the attribute,
+> + * and has dropped the folios at and beyond max(@new_data_size,
+> + * @old_alloc_size), since __ntfs_attr_truncate_vfs() is called with the page
+> + * cache already truncated.  Not for a compressed attribute, and
+> + * @new_data_size must not be below ni->initialized_size.
+> + */
+> +int ntfs_attr_trim_size(struct ntfs_inode *ni, loff_t new_data_size,
+> +			loff_t old_alloc_size)
+> +{
+> +	loff_t keep = max(new_data_size, old_alloc_size);
+> +	int err = 0;
+> +
+> +	if (ni->allocated_size > keep)
+> +		err = __ntfs_attr_truncate_vfs(ni, keep, keep);
+> +	if (!err && ni->data_size != new_data_size)
+> +		err = ntfs_attr_set_data_size(ni, new_data_size);
+> +	return err;
+> +}
+> +
+>   int ntfs_attr_expand_locked(struct ntfs_inode *ni, const s64 newsize,
+>   			    const s64 prealloc_size,
+>   			   struct ntfs_inode *locked_ni)
+> diff --git a/fs/ntfs/attrib.h b/fs/ntfs/attrib.h
+> index 0415f817dcf5..11c5b1cc410e 100644
+> --- a/fs/ntfs/attrib.h
+> +++ b/fs/ntfs/attrib.h
+> @@ -102,7 +102,8 @@ int ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_size);
+>   int ntfs_attr_set(struct ntfs_inode *ni, const s64 ofs, const s64 cnt,
+>   		const u8 val);
+>   int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size);
+> -int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size);
+> +int ntfs_attr_trim_size(struct ntfs_inode *ni, loff_t new_data_size,
+> +			loff_t old_alloc_size);
+>   int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
+>   		__le16 *name, u32 name_len);
+>   void ntfs_attr_close(struct ntfs_inode *n);
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index b5b851b35364..b815ccf53d7a 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1041,25 +1041,12 @@ static void ntfs_write_rollback(struct kiocb *iocb, ssize_t written,
+>   
+>   		truncate_setsize(vi, new_data_size);
+>   		mutex_lock(&mrec_ni->mrec_lock);
+> -		if (NInoNonResident(ni) && !NInoCompressed(ni)) {
+> -			/*
+> -			 * Only free what the write allocated, not clusters that
+> -			 * were there before, such as space reserved with
+> -			 * FALLOC_FL_KEEP_SIZE.
+> -			 */
+> -			loff_t keep = max(new_data_size,
+> -					  old_alloc_size);
+> -
+> -			if (ni->allocated_size > keep)
+> -				data_err = __ntfs_attr_truncate_vfs(ni,
+> -						keep, keep);
+> -			if (!data_err && ni->data_size != new_data_size)
+> -				data_err = ntfs_attr_set_data_size(ni,
+> -						new_data_size);
+> -		} else {
+> +		if (NInoNonResident(ni) && !NInoCompressed(ni))
+> +			data_err = ntfs_attr_trim_size(ni, new_data_size,
+> +						       old_alloc_size);
+> +		else
+>   			data_err = __ntfs_attr_truncate_vfs(ni,
+>   					new_data_size, new_data_size);
+> -		}
+>   		mutex_unlock(&mrec_ni->mrec_lock);
+>   		/* Like ntfs_setattr_size(): stay on the durable size. */
+>   		if (data_err)
 
-Fixes: 53fe71a6bcad ("ext4: submit and wait for pending disksize-grow I/O on writeback")
-Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
+Hi Hongling,
+    Thanks for the patch.
+    Apart from the fix suggested by the sashiko-bot review, I found no
+problem in the code. I compared ntfs_attr_trim_size() with the inline
+code it replaces and found no difference. Tested on d2faffaa16da
+(4 KiB clusters, QEMU) against ntfs-next with short writes whose
+source buffer faults halfway, on a new file, on a file with
+FALLOC_FL_KEEP_SIZE preallocation and on a resident file: size, block
+count and contents are the same, also after a remount.
+    If the next version only changes the fix and not the code, please
+feel free to add:
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- fs/ext4/ext4.h    |  12 +++--
- fs/ext4/extents.c |   6 +++
- fs/ext4/file.c    |  17 ++++++-
- fs/ext4/inode.c   | 119 ++++++++++++++++++++++++++++++++++++----------
- fs/ext4/ioctl.c   |   8 ++++
- fs/ext4/page-io.c |  20 ++++++--
- 6 files changed, 149 insertions(+), 33 deletions(-)
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181..5b6ff67 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2072,6 +2072,8 @@ enum {
- 	EXT4_STATE_DISKSIZE_GROW_PENDING,
- 					/* Has zeroed EOF block straddles
- 					 * i_disksize awaiting writeback */
-+	EXT4_STATE_DISKSIZE_GROW_FAILED,
-+					/* Zeroed EOF block writeback failed */
- };
- 
- #define EXT4_INODE_BIT_FNS(name, field, offset)				\
-@@ -3312,6 +3314,7 @@ extern int ext4_chunk_trans_extent(struct inode *inode, int nrblocks);
- extern int ext4_meta_trans_blocks(struct inode *inode, int lblocks,
- 				  int pextents, int alloc_extents);
- void ext4_iomap_clear_disksize_pending(struct inode *inode);
-+void ext4_iomap_fail_disksize_pending(struct inode *inode);
- void ext4_iomap_wait_disksize_pending(struct inode *inode);
- unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 						   loff_t *start);
-@@ -3846,7 +3849,8 @@ static inline void ext4_update_i_disksize(struct inode *inode, loff_t newsize)
- 		     !inode_is_locked(inode));
- 	down_write(&EXT4_I(inode)->i_data_sem);
- 	if (newsize > EXT4_I(inode)->i_disksize &&
--	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
-+	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED))
- 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
- 	up_write(&EXT4_I(inode)->i_data_sem);
- }
-@@ -3856,7 +3860,8 @@ static inline void __ext4_set_i_disksize(struct inode *inode, loff_t newsize)
- 	WARN_ON_ONCE(!rwsem_is_locked(&EXT4_I(inode)->i_data_sem));
- 
- 	if (newsize < EXT4_I(inode)->i_disksize ||
--	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
-+	    (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	     !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)))
- 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
- }
- 
-@@ -3887,7 +3892,8 @@ static inline int ext4_update_inode_size(struct inode *inode, loff_t newsize)
- 		changed = 1;
- 	}
- 	if (newsize > EXT4_I(inode)->i_disksize &&
--	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING)) {
-+	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
- 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
- 		changed |= 2;
- 	}
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index b65b026..2d7e3fa 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4644,6 +4644,12 @@ static int ext4_alloc_file_blocks(struct file *file, loff_t offset, loff_t len,
- 	bool orphan = false;
- 
- 	BUG_ON(!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS));
-+	if (unlikely(ext4_test_inode_state(inode,
-+					   EXT4_STATE_DISKSIZE_GROW_FAILED))) {
-+		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-+		if (ret)
-+			return ret;
-+	}
- 	map.m_lblk = offset >> blkbits;
- 	map.m_len = len_lblk = EXT4_MAX_BLOCKS(len, offset, blkbits);
- 	/*
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index fbe5572..57f7538 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -315,6 +315,13 @@ static ssize_t ext4_write_checks(struct kiocb *iocb, struct iov_iter *from)
- 	if (ret)
- 		return ret;
- 
-+	if (unlikely(ext4_test_inode_state(inode,
-+					   EXT4_STATE_DISKSIZE_GROW_FAILED))) {
-+		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/*
- 	 * If the position is beyond the EOF, it is necessary to zero out the
- 	 * partial block that beyond the existing EOF, as it may contains
-@@ -528,6 +535,7 @@ static ssize_t ext4_dio_write_checks(struct kiocb *iocb, struct iov_iter *from,
- 	size_t count;
- 	ssize_t ret;
- 	bool needs_zeroing = false;
-+	bool failed;
- 
- restart:
- 	ret = ext4_generic_write_checks(iocb, from);
-@@ -537,6 +545,7 @@ restart:
- 	offset = iocb->ki_pos;
- 	count = ret;
- 
-+	failed = ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED);
- 	*extend = ext4_extending_io(inode, offset, count);
- 
- 	/*
-@@ -552,7 +561,7 @@ restart:
- 
- 	/* Determine whether we need to upgrade to an exclusive lock. */
- 	if (*ilock_shared &&
--	    (!IS_NOSEC(inode) || *extend || needs_zeroing)) {
-+	    (!IS_NOSEC(inode) || *extend || needs_zeroing || failed)) {
- 		if (iocb->ki_flags & IOCB_NOWAIT) {
- 			ret = -EAGAIN;
- 			goto out;
-@@ -587,6 +596,12 @@ restart:
- 		*dio_flags = IOMAP_DIO_FORCE_WAIT;
- 	}
- 
-+	if (unlikely(failed)) {
-+		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-+		if (ret)
-+			goto out;
-+	}
-+
- 	ret = kiocb_modified(iocb);
- 	if (ret < 0)
- 		goto out;
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e15b4b0..a7d4268 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -128,18 +128,45 @@ void ext4_inode_csum_set(struct inode *inode, struct ext4_inode *raw,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_inode_csum_set);
- 
-+static void __ext4_iomap_clear_disksize_pending(struct inode *inode)
-+{
-+	if (test_and_clear_wake_up_bit(
-+		ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING),
-+		ext4_inode_state_wait_word(inode)))
-+		trace_ext4_iomap_clear_disksize_pending(inode);
-+}
-+
- /*
-- * Clear the disksize-grow-pending state and wake up all waiters.
-- * Called when the pending zeroed EOF block which straddles i_disksize
-- * has completed writeback or its folio is discarded.
-+ * Clear the disksize-grow-pending and disksize-grow-failed states and
-+ * wake up all waiters.  Called after the pending zeroed EOF block has
-+ * been written back successfully or its pending range was invalidated.
-  */
- void ext4_iomap_clear_disksize_pending(struct inode *inode)
- {
--	if (!test_and_clear_wake_up_bit(
--		ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING),
--		ext4_inode_state_wait_word(inode)))
--		return;
-+	__ext4_iomap_clear_disksize_pending(inode);
-+	ext4_clear_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED);
-+}
- 
-+/*
-+ * Atomically transition the pending state to the failed state and wake
-+ * up waiters.  If the pending state was already cleared, for example by a
-+ * concurrent truncate, do not mark the inode as failed.
-+ */
-+void ext4_iomap_fail_disksize_pending(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	unsigned long old, new;
-+
-+	do {
-+		old = READ_ONCE(*word);
-+		if (!(old & (1UL << pbit)) || (old & (1UL << fbit)))
-+			return;
-+		new = (old & ~(1UL << pbit)) | (1UL << fbit);
-+	} while (cmpxchg(word, old, new) != old);
-+
-+	wake_up_bit(word, pbit);
- 	trace_ext4_iomap_clear_disksize_pending(inode);
- }
- 
-@@ -171,7 +198,8 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 	unsigned int blocksize = i_blocksize(inode);
- 	loff_t disksize;
- 
--	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
-+	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED))
- 		return 0;
- 
- 	/*
-@@ -181,7 +209,8 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 	 */
- 	down_read(&EXT4_I(inode)->i_data_sem);
- 	disksize = READ_ONCE(EXT4_I(inode)->i_disksize);
--	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) ||
-+	if ((!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	     !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) ||
- 	    WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize))) {
- 		up_read(&EXT4_I(inode)->i_data_sem);
- 		return 0;
-@@ -4453,12 +4482,13 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
- 
- 	/*
--	 * Clear the disksize-grow-pending state if the zeroed EOF block
--	 * fails to write back and is discarded.
-+	 * The zeroed EOF block failed to write back and was discarded:
-+	 * keep disksize growth blocked until it is zeroed and written
-+	 * again.
- 	 */
- 	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
- 	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
--		ext4_iomap_clear_disksize_pending(inode);
-+		ext4_iomap_fail_disksize_pending(inode);
- }
- 
- static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-@@ -5057,19 +5087,18 @@ int ext4_iomap_sync_zeroed_eof(struct inode *inode, loff_t offset, loff_t end)
- 	if (!plen || offset > pstart || end < pstart + plen)
- 		return 0;
- 
-+	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
-+		ret = ext4_block_zero_eof(inode, pstart, pstart + plen);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = filemap_write_and_wait_range(inode->i_mapping, pstart,
- 					   pstart + plen - 1);
--	if (ret)
--		return ret;
- 
--	/*
--	 * The pending bit should have been cleared by the ioend worker,
--	 * which runs before the folio writeback flag is cleared.  The
--	 * caller holds i_rwsem, so no concurrent ext4_block_zero_eof()
--	 * can re-set it.
--	 */
--	WARN_ON_ONCE(ext4_test_inode_state(inode,
--				EXT4_STATE_DISKSIZE_GROW_PENDING));
-+	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) ||
-+	    ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED))
-+		return ret ? ret : -EIO;
- 	return 0;
- }
- 
-@@ -5085,8 +5114,12 @@ int ext4_block_zero_eof(struct inode *inode, loff_t from, loff_t end)
- 	unsigned int blocksize = i_blocksize(inode);
- 	unsigned int offset;
- 	loff_t length = end - from;
-+	loff_t pstart;
- 	bool did_zero = false;
- 	bool zero_written = false;
-+	bool failed = false;
-+	bool recover_failed = false;
-+	unsigned int plen;
- 	int err;
- 
- 	offset = from & (blocksize - 1);
-@@ -5104,6 +5137,24 @@ int ext4_block_zero_eof(struct inode *inode, loff_t from, loff_t end)
- 	if (IS_ENCRYPTED(inode) && !fscrypt_has_encryption_key(inode))
- 		return 0;
- 
-+	failed = ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	if (failed) {
-+		plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
-+		if (plen && from >= pstart && from < pstart + plen) {
-+			from = pstart;
-+			if (end < pstart + plen)
-+				end = pstart + plen;
-+			length = end - from;
-+			offset = from & (blocksize - 1);
-+			recover_failed = true;
-+		} else if (plen && from < pstart &&
-+			   (from >> inode->i_blkbits) ==
-+				   (pstart >> inode->i_blkbits) &&
-+			   end >= pstart + plen) {
-+			recover_failed = true;
-+		}
-+	}
-+
- 	if (length > blocksize - offset)
- 		length = blocksize - offset;
- 
-@@ -5128,10 +5179,17 @@ int ext4_block_zero_eof(struct inode *inode, loff_t from, loff_t end)
- 			err = ext4_jbd2_inode_add_write(handle, inode, from,
- 							length);
- 			ext4_journal_stop(handle);
--		} else if (ext4_inode_buffered_iomap(inode))
-+		} else if (ext4_inode_buffered_iomap(inode) &&
-+			   (!failed || recover_failed))
- 			err = ext4_iomap_mark_disksize_pending(inode, from);
- 		if (err)
- 			return err;
-+		if (failed && recover_failed &&
-+		    ext4_inode_buffered_iomap(inode) &&
-+		    ext4_test_inode_state(inode,
-+					  EXT4_STATE_DISKSIZE_GROW_PENDING))
-+			ext4_clear_inode_state(inode,
-+					EXT4_STATE_DISKSIZE_GROW_FAILED);
- 	}
- 
- 	trace_ext4_block_zero_eof(inode, from, length, did_zero, zero_written);
-@@ -7023,6 +7081,12 @@ static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t newsize)
- 	handle_t *handle;
- 	int ret;
- 
-+	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
-+		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (!IS_ALIGNED(oldsize | newsize, i_blocksize(inode))) {
- 		ret = ext4_inode_attach_jinode(inode);
- 		if (ret)
-@@ -7092,7 +7156,10 @@ static int ext4_truncate_down(struct inode *inode, loff_t oldsize,
- 	 * Truncate the zeroed EOF block invalidates the pending disksize
- 	 * update, so clear the disksize-grow-pending state.
- 	 */
--	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	if ((ext4_test_inode_state(inode,
-+				   EXT4_STATE_DISKSIZE_GROW_PENDING) ||
-+	     ext4_test_inode_state(inode,
-+				   EXT4_STATE_DISKSIZE_GROW_FAILED)) &&
- 	    (newsize <= EXT4_I(inode)->i_disksize))
- 		ext4_iomap_clear_disksize_pending(inode);
- 
-@@ -7847,6 +7914,10 @@ int ext4_change_inode_journal_flag(struct inode *inode, int val)
- 		filemap_invalidate_unlock(inode->i_mapping);
- 		return err;
- 	}
-+	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
-+		filemap_invalidate_unlock(inode->i_mapping);
-+		return -EIO;
-+	}
- 	/* Before switch the inode journalling mode evict all the page cache. */
- 	truncate_pagecache(inode, 0);
- 
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd..d6e0ce0 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -431,6 +431,14 @@ static long swap_inode_boot_loader(struct super_block *sb,
- 	inode_dio_wait(inode);
- 	inode_dio_wait(inode_bl);
- 
-+	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) ||
-+	    ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED) ||
-+	    ext4_test_inode_state(inode_bl, EXT4_STATE_DISKSIZE_GROW_PENDING) ||
-+	    ext4_test_inode_state(inode_bl, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
-+		err = -EIO;
-+		goto err_out;
-+	}
-+
- 	truncate_inode_pages(&inode->i_data, 0);
- 	truncate_inode_pages(&inode_bl->i_data, 0);
- 
-diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-index 059827b..274edd4 100644
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -605,6 +605,10 @@ static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
- 	 * i_data_sem.
- 	 */
- 	down_write(&ei->i_data_sem);
-+	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
-+		up_write(&ei->i_data_sem);
-+		return 0;
-+	}
- 	i_size = i_size_read(inode);
- 
- 	/*
-@@ -747,12 +751,18 @@ void ext4_iomap_end_bio(struct bio *bio)
- 	unsigned long flags;
- 
- 	/*
--	 * This is a disksize-pending I/O: clear the disksize-pending
--	 * state set in ext4_block_zero_eof() and wake up all waiters
--	 * that will update the inode i_disksize.
-+	 * This is a disksize-pending I/O.  On success, clear the
-+	 * disksize-pending state and wake up all waiters; on failure,
-+	 * remember the failure and keep i_disksize growth blocked until
-+	 * the zeroed EOF block is written again.
- 	 */
--	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO)
--		ext4_iomap_clear_disksize_pending(ioend->io_inode);
-+	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO) {
-+		if (ioend->io_bio.bi_status)
-+			ext4_iomap_fail_disksize_pending(ioend->io_inode);
-+		else if (!ext4_test_inode_state(ioend->io_inode,
-+						EXT4_STATE_DISKSIZE_GROW_FAILED))
-+			ext4_iomap_clear_disksize_pending(ioend->io_inode);
-+	}
- 
- 	spin_lock_irqsave(&ei->i_completed_io_lock, flags);
- 	if (list_empty(&ei->i_rsv_conversion_list))
--- 
-2.50.1 (Apple Git-155)
+Thanks,
+Baolin.
 
