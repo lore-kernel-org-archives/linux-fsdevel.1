@@ -1,115 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106978;
-	b=uZ6IHh270g//F8WJC9kWX1sHLeDBRTKI+eb+oVzfzDg1972d9pVb3v39O3ZWa2cM9BxB
-	 FLJAmoE/7HQOXxVGZ1H2dYW/FJYPUAyUqNseOc/1K68fgwLUNreRdor/utvkqglPMNlEW
-	 qJXNkVvS1BJ36FSHn/dNncT9XVMu44/+lE2wRtYCHvwSXVjgbEmKRSXrbx+9U6pZpa/SO
-	 JXNoeeXeJau3NqqhgjQbLZJOOZWOK/tfq1ysYkXsICDSKifjqDhiDeTuMGDsxvfD9hfBN
-	 fo5kIdSXDTIbo25EUmpepnXg6koTgYxAw/dwb2I5HSXIDGSEvPeS1GFVTCCW1Ugz1dw==
+	t=1798107116;
+	b=RBFZBPnu79jd09ts6hcbD5iUw2/Liw51EkLmvATMnbX8HtoedD+XeobCZRz+LDAbv2VX
+	 BQL2rM+INK3PDnAEnEfrN0De1hgIW6YQq1IuqmbQPTFkIzr+b+hbR72hAm6uxRhQeWNFl
+	 B7zJxVASv90Dd+RelpFFqitN4wkU4x+wXOjjpgb1PebFABMY+6I/Cl4hw5Nl+eiJ/4Xam
+	 eEz0IoFJgaKA6klTC+juZ+onIwU3nZiYKo4bhySxT+BhZbGkQNBbXtkQ0DvHevlUDBVc8
+	 +3mTNIOmk8LfJw7dCxmLkEAPLnvnGRbbY0pH+VtfTFG0oSoUOEy6F4tvW0ZNoaYTQwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
-	b=lEUUGXJzTdCOFQruPC1qm9egmRpAgHyO80Vy7iW++jqT8b+oOxaK0pfcSN5swm59Xsxw
-	 rSS0uKn3RcP3nJgfuvQ5MTc6QbLa4R4pRz1HL+yyC/FgabR8lh8VCktOgkE7bYrs+eSeX
-	 fOG2fCFQrwVswHhPw94xlu+H7bFWGGs+IgTcC+HdSC0M42p2isHPVLD09g+nBQBC/MdeR
-	 cIY+ElI7jP8DQr5T6gjwxpe5I2zd26Wum7kCeS52YVFZ4XwXAsWrn3EccFljyibpNB6Nn
-	 9Id+2DEe0mo5tfKEYF/56wfzHUVUJqMa+YGpXP9w5YQKrMyKaUHWHGkFI29t08u40SQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XWXWPhaFQxRP6oyaVgBA+BOpE67+hXVzIZVEEPLm5+o=;
+	b=wvEo9FmIx+eYA9021WjwdaGYeEsbvPgZ748Ke4k7tixGENlwBw7y9hwhgsN5weB6tl8j
+	 SEppHCB7g4uUO71fmhTIuG03A2qhuqQHAuC5xZOy4DarDGBvM9NEKcPrys4sbR/zlcygt
+	 nwUXVMVWYAuTfiJEg5J+BgfaWAU4vVGtNihOiNySm7dLDU/VLqriU7d5aqvxuz9I5XBne
+	 5ZVJxLf/2PUeOV5UswN9C5ztrQDheSHJ93QUA0U+yVKQ07NYQ46c7DMcWaaG9R7LkoeRt
+	 urSwbgGFrBfhMBnD6GTUVjN8In2V9K+Rjb0QBhL/ApkvOONrZZZzCRIcxmL2triQ/wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL5ovXRh;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2zVTKOi;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5809E606A322
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 10:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5809E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCC2606A31A
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 10:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DCC2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL5ovXRh
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb68461a86so374222a91.2
-        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:09:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2zVTKOi
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1780608c88.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798106978; x=1798711778; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
-        b=YL5ovXRhhqea7b2UjO0GojEfr83L/qJzZOIN43lJuxWby56hPHAaNidvOhXAnAGXYt
-         h8Y6ety0xerALLSK0mG6KWuWu0jEJRWCYb8GgLVQ70mxJlWvqT3NwtSR3O/ywLLqKx6T
-         fHofy+TrhMMmprHEE12AOlU091bRbAJztUEYFO0w5spTfRJFov3EBi6+c2c9m9VlNSAj
-         sdnlYmqRlYXbBnvvA81090Snbnj6fExvAp/kzJB47myfSUiDFo+mJK0fvEqMdft9OArY
-         4FUTyah+0XbLcDl7JilpNBa7/p3f7+E2/JPxRns8jubOHTGYO1SRaZNJYTOUx0C2ZRFN
-         7lcA==
+        d=gmail.com; s=20260707; t=1798107115; x=1798711915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XWXWPhaFQxRP6oyaVgBA+BOpE67+hXVzIZVEEPLm5+o=;
+        b=A2zVTKOiazaTp4CIDT4oHYQqrR/9uFZexcEwiRGSRBQw50P0qb6jFNwwQQ+Y2anbPW
+         Xn4HPwP0i6eE/5rEWHDRgKCCx7XuYI1AGfTue44XunxSNtObT0mxkNqmLHl79vfV64H6
+         X4Q8HfSUXRtXT03BZ4mMhSQdhTW67jHq0HytNuJejpbAL3qtSqdPrxXxXfeRe3YCNTTX
+         +6Pdhg3TCMeZdWx9EywjzQ6Is4InV3O7VMkb1eELLWnOTAgVOA/4Vjy5R9Qw5hP1+oAz
+         +JYZ04PmqRBFi6x7bCKGPQ0661GrXMkfl2czOeyFIbKxTxi2Ox/cFtdadt+6Zawt07E0
+         2fkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798106978; x=1798711778;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
-        b=zB27oV43QSrxwa/V/q993XxMr3eVLzIdfe6gp6IoA8GdfyXTWWW4jfasa5SlkI1asH
-         ro0OwQXoKTDzazz9/u/VdU2ywm/ncTQp8gcWu6qD+xMnZu6BYTBPv0Bwc0Wcqbg+raHF
-         HarBCvRvgxEPTjVpF8nUqxxqx9VFCexOGmUfqQlBg9upK4pKsOkbD6MSZCewlIfmQzu4
-         FwraapHrArAefCJDBtFbPEaTO0W98S9bT0PglYpHY2JHDRltLyKMxvdPQJDmh2hHSpzZ
-         JVZAbUNyFSzjNTBwWuNDoZDQMzUnnnozP8V5Pie1Sws3yj0A6icquoEePlr4f+59i5ID
-         tRcw==
-X-Forwarded-Encrypted: i=1; AL+hErFPtdqFSUR6P3oy6E26j35Fc26kckaTgzKolk2wIXxhpTkPMQ/VRZ1zPkj+7dhPVygjw7RMfuuB903IWbO4@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxPkYQMhadum+Ozn4u9gSZPdgAGbAnTUs6V9EU7Jn3TYdRIWPg
-	dNZrBA3vNUs0Okk4ft2SbjW+MV+rgodSthgdRzh++pObFTbaFXWEjIvi
-X-Gm-Gg: AZFdTZd+pD7WrPq+eXppUaHhFfcz1U3OC/aUVbMvknE3Oxcr/mJdRo+G0bDzhZXDinN
-	QweDltZWKJeqvSuoU07ubucFH4zDEgnuJxVhKQ07R5v/zuHLjM2HFr1coVu7czJ9qHPxYKGoawM
-	Xnb2nbS2ihMkfBRdPd7wcn1RUaCIHzeWHcSh4E2SfYyIQyakPWBihDpKjtp/yOLkda5BOxT1iRX
-	rU5+keQctIIoIxkQKA25ullg0ilIfc+0sSNVFw6dVZvQClQ5C1RXxl/YHxUMbG9usFRVZItXOU7
-	XLQi1OZVJ1gG69lRr1qityCZtt1KAn/KJyCo9QzoiQK+7e2R+IyKGbafeG/Pw9ZY8GS47BnlPxG
-	GTpHav9G9G5o1Mt9XvKl6CimDRjZpF5VfeNJoWngB+6CMEUy5V6jDEXk/hN3OGWTzuq9H0668VS
-	k5LyShH2Q8lxKpsJVxYpgvwycShPJNj66TyEhuS6aaLneuuEbMfWc+i/NHvvmX/A4s8r2KHLOnF
-	za9MP3aZNR3q9sjZ/CsOkge0U5RjosQ5p7kFriwaISQddQFlRrSFjBTdiHJ/43VOJ9Dn0vx1Kcr
-	emTwhryq+Hg168hVInSwhHwjU3l39eR1OxfQQ5pWZc2+cVp2+QTe9rVwM3EBX6p8K4aS8BYmfaa
-	q82axyIAu8Hha5Ht3ltCKOr/PkCzMufGRYxlEyAS9YcQ+xxcSqsqRo+2qTBPGx9glivmJpCPCTN
-	bmSRnybQ==
-X-Received: by 2002:a17:90b:3c02:b0:3bb:7067:14ba with SMTP id 98e67ed59e1d1-3bbbadf4261mr11906983a91.0.1798106977527;
-        Thu, 24 Dec 2026 02:09:37 -0800 (PST)
-Received: from lima-ssd.tail011d47.ts.net (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm22247812a91.17.2026.12.24.02.09.33
+        d=1e100.net; s=20260707; t=1798107115; x=1798711915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XWXWPhaFQxRP6oyaVgBA+BOpE67+hXVzIZVEEPLm5+o=;
+        b=NCW54EUFf/r+xHh8bg1g/OoWXTU7VrEtRE0XD5TOQVuuMjC6zkyKLACauaS/AxZhlG
+         mj82ybvGith8xnUTZx2OXNeko3BnQGH4QV86IkQkaaD16PFmkJIutqAcvLVS/jBgUyLf
+         w3CXWGhUBfCLYl7F4B9U0PghPgCcMlxgmfrcEcb+rAblGAqLDLblAus/1Ed15+y4jDdv
+         0OBOiDInLbMh3NPYdIbW3xddnD94Jo8fe04dk0CCftzAQkfQDmmTtuvD7hCgI8SZ686d
+         RGiptX02qFyrVgGeloBKPJRxcPb9keeRt4q/WHo0ECx/8EBIQdczzNdG0MwceTJh3dKP
+         kNMg==
+X-Forwarded-Encrypted: i=1; AL+hErGPdtgd1a29n+Jh5ddhEH7VKqPILSf7jsEkwsq9GjsYUvZjmVGxA8IlUKaZx2sy1TUYm7CugXmV3VTGqf/P@vger.kernel.org
+X-Gm-Message-State: AB4q+uHE1ayDJgK5j9YpuXQ3p+NN6saiizPYDE1GkB3+pM7vdT88OdF2
+	8JOSP4UXqxBgXA9F0a1DgVpdbmvqIS375Rf+O7f97yS4Zh6CmhTy5EIg
+X-Gm-Gg: AZFdTZfGONoLj4FgNTYw2vPBOJ9QK8XQKrZ32CzvNiGPqhH8w86rSjtDJOPiVmuGcJe
+	S+XE4tS9g3Cd5CgdOof+dO1aLN7zDISsLptPjrjdHo8C6XGg+J4+HFGcQDal2Sn9A86uoPypXSW
+	1Yd6xjL/8JBdITG4ho+tOk5UCwuEGfWzcdxEaks73Ou9XDmypM5st1ddRMcSqZPC1ye5ECOcs/1
+	7oSe6bsTnJZueGxhkYaebJjbgd4HtFH3zW/hHoQRpWGEyBvZ8uXgDTMDZ7RoCm8QjgTbivOq1ri
+	/FGk2P4cVz74JoY7cN5gqqyHoqBZOule+/khvm67ULl16R7mA2QhmqoaBVuyexb7h/JXxF/1maH
+	kJjfyY+xtw12TdpyNcjinc1yRi1hsA5PN6/D9fod8s7hNmPKQK87ZY8i8O1j8YiLRoAh+Qw3NTm
+	Zs9t3aQodmiUcwEVXiSb74v/Lw1B78cMmMojbsXixF4vkC+RpARJRTXY1W+sIbaOOKaUXe1P4Yi
+	EB+k+iY3HvPOhFzCr3bdI6E3TNk7smmqKKPJX4Qnr6EybLQpR42r4+898OQBDzNkj8WZKI5Rd8C
+	+VgrTCrchN+QuJTVPP0MO2SXPZ9EJKZDg7onYddpkH1S55eMl1K+n0/VJUDKCNNl0WdZ+5u1PD2
+	oG7hPI7X3z0w=
+X-Received: by 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1c9b8187e34mr7875816c88.12.1798107115165;
+        Thu, 24 Dec 2026 02:11:55 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm38260543c88.4.2026.12.24.02.11.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:09:36 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	Keith Busch <kbusch@kernel.org>,
-	David Sterba <dsterba@suse.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	linux-fsdevel@vger.kernel.org,
-	exfat@lists.linux.dev,
-	linux-ext4@vger.kernel.org,
-	jfs-discussion@lists.sourceforge.net,
-	linux-nilfs@vger.kernel.org,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 01/11] fs: add generic_fill_statx_dioalign()
-Date: Thu, 24 Dec 2026 18:08:59 +0800
-Message-ID: <20261224100859.7555-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222073038.GA9118@lst.de>
-References: <20261218101202.241119-1-zwwe1f@gmail.com> <20261218101202.241119-2-zwwe1f@gmail.com> <20261222073038.GA9118@lst.de>
+        Thu, 24 Dec 2026 02:11:54 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: shuah@kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] selftests/epoll: Check nested wakeups on EPOLLONESHOT rearm
+Date: Thu, 24 Dec 2026 10:11:51 +0000
+Message-ID: <20261224101151.744981-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -121,33 +97,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 08:30:38AM +0100, Christoph Hellwig wrote:
-> > +	if (inode->i_mapping->a_ops->direct_IO)
-> > +		stat->dio_mem_align = max(stat->dio_mem_align,
-> > +					  stat->dio_offset_align);
-> > +}
-> > +EXPORT_SYMBOL_GPL(generic_fill_statx_dioalign);
->
-> This is wrong.  __blockdev_direct_IO and the ->direct_IO not quite method
-> are deprecated.  I'm also not sure what the check is supposed to do in
-> a function that should only be called on inodes that are supposed to
-> support direct I/O anyway.
+When EPOLL_CTL_MOD rearms a one-shot watch on a readable file,
+ep_modify() has to notify any epoll instance watching the inner
+epoll as well as make the file available to the inner waiter.
 
-You're right, v2 drops the check. It was meant to tell the two paths
-apart: __blockdev_direct_IO() needs memory aligned to the logical block
-size, iomap only to the DMA alignment. A generic helper shouldn't care
-about the old path.
+Watch a pipe with EPOLLONESHOT and monitor the inner epoll with
+EPOLLET so the outer watch is not continually requeued. Consume the
+first notification at both levels but leave the byte in the pipe.
+Check that both levels become idle and rearming the inner watch
+produces a new notification at both levels without another write.
 
-In v2 the helper only reports what iomap needs, and only file systems
-that use iomap call it. That leaves out the six from your July mail [1]
-that still use blockdev_direct_IO(): affs, fat, hfs, hfsplus, jfs and
-udf.
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+ .../filesystems/epoll/epoll_wakeup_test.c     | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-Should those six wait until they move to iomap, or report the logical
-block size in their own ->getattr until then? If you have no
-preference, they wait, and v2 only covers exfat, ext2, nilfs2 and
-ntfs3.
+diff --git a/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c b/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c
+index b4dcbcd79..d453fd4b6 100644
+--- a/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c
++++ b/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c
+@@ -3573,4 +3573,37 @@ TEST(epoll66)
+ 	close(efd);
+ }
+ 
++/* Rearming a still-readable one-shot watch must notify the outer epoll. */
++TEST(epoll67)
++{
++	struct epoll_event watch = { .events = EPOLLIN | EPOLLONESHOT };
++	struct epoll_event event = { .events = EPOLLIN | EPOLLET };
++	int inner, outer, pfd[2];
++
++	ASSERT_EQ(pipe(pfd), 0);
++	inner = epoll_create1(0);
++	ASSERT_GE(inner, 0);
++	outer = epoll_create1(0);
++	ASSERT_GE(outer, 0);
++	ASSERT_EQ(epoll_ctl(inner, EPOLL_CTL_ADD, pfd[0], &watch), 0);
++	ASSERT_EQ(epoll_ctl(outer, EPOLL_CTL_ADD, inner, &event), 0);
++
++	ASSERT_EQ(write(pfd[1], "x", 1), 1);
++	ASSERT_EQ(epoll_wait(outer, &event, 1, 0), 1);
++	ASSERT_EQ(epoll_wait(inner, &event, 1, 0), 1);
++	ASSERT_EQ(epoll_wait(inner, &event, 1, 0), 0);
++	ASSERT_EQ(epoll_wait(outer, &event, 1, 0), 0);
++
++	/* Leave the byte in the pipe: only EPOLL_CTL_MOD can wake outer. */
++	ASSERT_EQ(epoll_ctl(inner, EPOLL_CTL_MOD, pfd[0], &watch), 0);
++	EXPECT_EQ(epoll_wait(outer, &event, 1, 0), 1);
++	EXPECT_EQ(epoll_wait(inner, &event, 1, 0), 1);
++	EXPECT_EQ(epoll_wait(inner, &event, 1, 0), 0);
++
++	close(outer);
++	close(inner);
++	close(pfd[0]);
++	close(pfd[1]);
++}
++
+ TEST_HARNESS_MAIN
+-- 
+2.47.3
 
-[1] https://lore.kernel.org/r/20260710050744.GA6720@lst.de
-
-Chung-Wei
