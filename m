@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081578;
-	b=pUomfg3i6BO605bm/cWapALxRMhyQhiDAKCBW4CuyFGdOO3AIdHipn3ZCmsQ56xgdYo7
-	 bqtPQYqRnZ8ai8tkGvXZJtctk2UPyq7hEchbW7YcS2BEnCP+PMNuMye71v4wBfSg9xOae
-	 mqcXU633eKvn/6Coq0hgGmelq/00SitGPmFF8QzoZ3meMldVc80wFRou4r41+fNDodZof
-	 6u5Juy6avol8yAV8WNOcmREBygha0+361cL+CyzT36KScLOjKKZfGtUG2SM9w1tQSt/Dy
-	 SzykffseWwfzIWXEoaWjVemBrqvAU60gdhVDlBo9Gv0gvwQfOyS5sCNdMo1rqa5yrpQ==
+	t=1798081680;
+	b=KlXLuFRJwXW+6QJhRlgTDd8X0wQxZnJvfgGMi4vsaMfjS/2rjFb4DZ2tETjr7HRctVuj
+	 v/PVb2d13fNu+R1eHdkbGkPwuAVHvFvhwLh0CwCt8JFjS3t9EMtYan2SHMdiflpSbAdyF
+	 cqc9PVUfg+Y7kp+T6nse9TJx25GXttIYDdXo1p7nRUXz+BPhq1jvggu5w2ei9weNSNmxF
+	 Jbs7Eyj4Va43W/2AyI7bHOvMKR0SbziDVy5OM3oFphwZSb9BrXljs2CZ5FMTBYlHoqZBK
+	 6Ia33PXpsqZUtXXgiJuU5WR65LVX8ayAEojdzsx9eIr02Zf4I8LIXl6+fuus814+7+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+U5tdX4Enx2LgzH5yb2RuSrscXj9xWataorLiPMxjuY=;
-	b=znIWw1tKjTUSRvkOvsUmMM4lNmPltvbv1nKDsfULqhNedBGyEYcHGdy9FVIxScqi+0Mp
-	 1Fvx+4vmALUmWZzcwJwsI+oBtexL3Vk2Ha46LLnaq9pGpdZBmvdmSLmsbKhkNWtXuVmxv
-	 TPxvRKn1Yl7OGw7p3QgoZA2vdzpYp5jZgs95ASFYy7xdkd8AQFLYjUTYdqH7sTwMaFPsO
-	 EeA9SNvBuImD50LE+rSEq1BBjUlG8/9kZB5t7M6Gt75a3LgFUPCw0bxw/n5fpT8YLc+3s
-	 VKs+f3uBSqsYjHHqcA2WJ+faDORC9VhA286f5YJ3rFxBb1clOmSWR879vszeHdzaVsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081680;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2ZVMbpW5vtd+cFBMV05OjMU3lOgqVoRopzBTn7agtQ8=;
+	b=BqxzKqeWo2BXIAgivriFmcLPgaKZ+fVntfgUo8TxRIc6OJg9PBqKes0yhQTnzVawTxK4
+	 Xn3KeLLEvBPczBh5EkkZ9/W/cFmzM4+hQMcfjR7bhlmACGJRJI2mthLWVLiqPB0/3VluY
+	 LwW2/L+kAYYXnQvbUnQ3mSp1S9IEMF7v3YQmBUi+dzG2LkA9xbcr1k6RIAxvYcs0uBoAr
+	 4UO1rhEvPcBrftKioHQ3p7lJocIHH8i1bDvwx90B5hiWFTRDVBfi+tcuEW0AqSPSaxSx6
+	 o6x8nQOZ+p8ruAAZnNhY6nR3/QDVrnRCY0l6TQkNHRL3btFwM/OwySIBPxv92H1//rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwBVme3D;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zsgcceNr;
+	arc=none smtp.remote-ip=203.205.221.240
+Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F85606A31F
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 03:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F85606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF42E606A31A;
+	Thu, 24 Dec 2026 03:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF42E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwBVme3D
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so1452197eec.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 19:06:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798081576; x=1798686376; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+U5tdX4Enx2LgzH5yb2RuSrscXj9xWataorLiPMxjuY=;
-        b=NwBVme3Di5s4avQwqmsbvs4pMI+WSG+n4q7lgcvUximKAoT8AiCxZmamqv65hAcZX5
-         SgWXYw2mRNENE6RVLi4l3Kxit0YwEL0saseOlpqxfb80HDBMAzu9zBnRtVpuS5wIOFjr
-         ZdgezeoEsf2WWK6rU/WZ/7h4USaQqX9X14mttkbrqx3LA1lo3rRt0Bdj6Vf+kALLH7CA
-         NZsDF4yIS9Xq1g4PiY6M353Rt1OTD7xtsIeScWRMlsFzp2mc47ibapWtTcC7rNvYdfke
-         vi696F2G7diqbrbETRCz5Z/m9GhyxP/HW0urElVUabyyexrC77LNOlqrcEIpK1sNOR4y
-         Y4rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798081576; x=1798686376;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+U5tdX4Enx2LgzH5yb2RuSrscXj9xWataorLiPMxjuY=;
-        b=kHepRajWcbdGXHgjjGnBu8GdyFRczkbVa8ska533kdIl55ff9l5jiZwxzP7ILWvDB9
-         arUwqgULiW0vAjZtxsPVQAyzB3Jz4vJawNUWfGY5U6BRUd868Dw9UX6RvWvk4VUs91b+
-         P0e/xedsT++JhDvi3D0EW1FbUm2PjBRC2laS2VupRyOHkOhgKaJ3rRjZuGq+uM32THf4
-         Mz6PIbUZgh7BN83bMwCpN7xRR0nUdve4j0/Mov711MaLbsqFZnR5/iyJJsmUZNvn+WYS
-         QN8DJGWNg1wxCXtd7awxbeyivKoK1ziy28x9cyhWG+5MsfxDu6oN/gTe5IUDWjJ7FiYE
-         E+0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFSDuJoD5Ggg447jERF2lXL5/B0Db32zSL+OPYcc3v7MWhGiFvGYHg6f6wnIAVcJk32AjkwEfSyxuzeTTUO@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlKAC4TLfVZNaHWc97FBee9BgUWWcjRfz4fliv/Twhh8C35xon
-	/l23gLbFIF34qzUWegC45wzRDf47bb/y085tZV0QCg1BWSQ3/f1yVcVl
-X-Gm-Gg: AZFdTZe6SnK7PXEYdq10WapCltEbs5XBbcSkUWZryEPvqrT3l5W5h4ApIi4Z6EUNo+8
-	jwILoHJbVHpeYaE+rjMEhmGYaSizRI613qxbzMfAkd8yj0/+OIvzYtckj/RWLKi/+ZYzU7CF+IR
-	ew+5BcOv03ZHTh6rP4UlElJlGmFhm1XcozYCr6rNOGKXfsFWO6Q4tqCIiOYzvAJjPKBk4E0Qdgg
-	mZhAg9THuT+RulcUKaOtDYvqzliaJKk1uTLHmpkX4UhoKV0kXKWAfmCNO9V4bqc1s8zgcHT1RwV
-	BAn/t8UWlh1iQaNfdVaSOLo8oJwkHLrGvvTegsixlZ2avAEni6Bsfn1sCasnGZ8HWaVdZE6Mxgt
-	4Bk7Bi93fG+vCsd+Gb100qqJmahWAppndbP2UQv7TtizD8jx64oYCK+LBStcP6PFM00Hw/luOmJ
-	jJNmP6Zkc2ht2h2WP3H89WzlMbTaL4UqcXirkmME2M/Hyj99Othz+iQtsXwayIL8H+pml20T3o2
-	VBaNWlj8nzAmMLPKe6v2lXx9v6fKhS1QO1ES4ww9e8vCATha/xTcHV4b/AMnfLZoBRVVDaZZiku
-	F4t5EbxZxJZ7qkN3qvPZ5USC5Zc9wHzrq/kAi0mK6y7vlmnccLmNtvtbjSk6Vg3CwigSYv2RyzQ
-	d2IncFfciiwBn8hyM
-X-Received: by 2002:a05:7300:d70b:b0:38a:6aa7:1523 with SMTP id 5a478bee46e88-38b278d06afmr11202240eec.8.1798081576466;
-        Wed, 23 Dec 2026 19:06:16 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm49079970c88.10.2026.12.23.19.06.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 19:06:16 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org,
-	linux-fsdevel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zsgcceNr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798081675; bh=2ZVMbpW5vtd+cFBMV05OjMU3lOgqVoRopzBTn7agtQ8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=zsgcceNrc0pUnOuYi7HzI24jG9IophQk7SDfwjHrLUxyQ9sU2Nihb5x+4/oBdB4/o
+	 A9vnI3gaku45gV3I7JNOCeqcUzdxwKd++lMwzLqAnRmcGrFq7IoWSn0JcmtyIC9+yL
+	 DETDjnykn8eD7Pgdwe2AjCeZgLXjP/i3qnrS8BcM=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 1F4382AC; Thu, 24 Dec 2026 11:07:52 +0800
+X-QQ-mid: xmsmtpt1798081672tlcinwdad
+Message-ID: <tencent_5B9FC54A7EA1A90AB74D2C6DA2D67D503A05@qq.com>
+X-QQ-XMAILINFO: OIJV+wUmQOUAppuvKFS5bUoThPtw7AFpGYzKBAbsDeUHvOMSUSVnyoJ9lQpWsy
+	 Po3AKi76QwM96DXrhDPsrqBOMQKGAdMq93Uzj933D1qtQW7D0TSK+A0ogv9XswRtXBHnvblhRT54
+	 Qq481g1OVS1vmoObKs1bwVsZeobxd2LICFI7utEMXpXQET+yCd6SYz2nkhDzai4tiOVwq/9fK17P
+	 HaUCg+Y/wBUxH5y4nhOmjQSs1OO0OvgPmUHy5dyk2i9O+0+Tjp1iRsMmkDAABSa/en53KE5aZUVR
+	 rtXdltQHUAlphOtXxBnM/8N6K8CGXj4qLI2FViV/BCtVD22UA5Yfl4m1uJ8fO2shqyWXb7XhYBPg
+	 fx+yahiQFWmTIR/JQHHBZpMPPsjPjjaevbc8dEji5gXaNPiBUAtE7SUMnOnsPMPVr4hpelosd4oL
+	 ZAkG6WCmE94PJPwDnU+w/I0wSBu9P0K4pQjIYmWvud/HsoYoNRAOQxuznWjRjhFH12BAU/H11/lT
+	 xUvB8zqNww89i1hqK8rD0EHHuJn9nabaZrfDM5/zdGjSDOlnFEt42UUwFCcjf4YxbfGZ/iBfO+gW
+	 sIjLrxHpZZRqTLRO8YghpQxhYtpzZV54DdB28x6kM38hTUfDmXqcOtcTORijG2dKJwOYz5PnetHc
+	 floCFoXv/H7qx/Qv+fAd/0U18CMC0iOpaUsBj+Mae02LJIjxvCfFmecfco/Hzpqdeqr48aeKs1t7
+	 pxR9N03FhAqYBNkrhYCdK12KGNs495sjGqcUrGEtgIOpBIWAMfNzSv74NqOx+Gv2Bc998VtBVdPP
+	 zvCs51PZ97ysEjXJexYw+8hACJGco4YHYvXY1QvYRILxKS8rWPF2VS8Q8sjS55j9Wz7CSq0npOPG
+	 2ZzMffuv+alt+3V/Tx8xiHab0My79Py/vyHXeiIdSMRkHBXPMKp5irk9byp9fEBprjWLxltdw7WJ
+	 qlzzNhjJCBAMJ+qEklEu/WW3iYaFuAMVf0Bn1aNSgc7P9gXZQhIClSrsQoyPRkJgO+QnRIg9Ugwq
+	 RzevK2wS6s4CvpwKWtp6vOTtqyD5L5T/kCku4uq+WJLsGDOTHazZxwnyeeU1CHAuFC2tZsYg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Shuai Liu <847807867@qq.com>
+To: linux-fsdevel@vger.kernel.org
+Cc: slava@dubeyko.com,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5] cifs: reject large encrypted READ response for sync mids
-Date: Thu, 24 Dec 2026 11:06:12 +0800
-Message-ID: <20261224030612.63253-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH] hfsplus: do not extend the allocation file from its own writeback
+Date: Thu, 24 Dec 2026 11:07:52 +0800
+X-OQ-MSGID: <20261224030752.1300246-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b2bbe01.17e21be8.380889.04b4.GAE@google.com>
+References: <6b2bbe01.17e21be8.380889.04b4.GAE@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,107 +84,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-receive_encrypted_read() assumes a large (> CIFSMaxBufSize) encrypted
-READ response belongs to an async netfs read and passes mid->callback_data
-to handle_read_data() as a struct cifs_io_subrequest.  For synchronous
-READs such as the related READ in smb2_query_mf_symlink(), callback_data
-is the waiting task_struct, so a malicious server can make
-handle_read_data() write I/O vector fields into task_struct and corrupt
-scheduler state.
+A crafted catalog record can expose the allocation file (cnid 6) to
+userspace: hfsplus_lookup() passes the recorded cnid to hfsplus_iget()
+without checking that it is a user cnid.  The resulting inode gets
+i_mode = S_IFREG with empty_iops, so a truncate() falls back to
+simple_setattr() and grows i_size without touching hip->fs_blocks.
 
-Only route the response to handle_read_data() when the mid has an async
-receive callback.  For a synchronous READ mid, complete it as malformed
-and return an error to the waiter.  Apply the same check in the
-decryption offload worker smb2_decrypt_offload(), which dequeues the mid
-before calling handle_read_data().  Keep other commands such as echo
-and write on the existing handle_read_data() path, which rejects them
-without invoking their callbacks with a NULL resp_buf.
+Commit 34ee5f8c2198 ("hfsplus: take the bitmap page lock for
+allocate/free") made hfsplus_block_allocate() lock the bitmap page.
+The allocation file holds the bitmap itself, so when a dirty bitmap
+folio beyond hip->fs_blocks is written back, __block_write_full_folio()
+calls hfsplus_get_block() with create = 1 on the allocation file inode.
+That path calls hfsplus_file_extend() and hfsplus_block_allocate()
+before the i_ino switch rejects HFSPLUS_ALLOC_CNID, and the scan then
+does read_mapping_page() on the very folio the writeback holds locked.
+The folio is uptodate, so read_mapping_page() returns it locked and
+lock_page() deadlocks against the writeback thread itself.  The
+delayed sync work hangs forever and blocks all writeback of the device.
 
-Record the header credits on the mid so the compound callback accounts
-for them with the normal clamp and in-flight decrement, run the mid
-callback before waking the waiter, and wake only the mid waiter instead
-of all response waiters.
+hfsplus_file_extend() never grows the allocation file in practice: the
+bitmap-full check returns -ENOSPC before any real work, so extending
+the allocation file through get_block() is not a supported operation.
+Reject it with -EIO in hfsplus_get_block().
 
-Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
+Also reject catalog records pointing at system cnids in
+hfsplus_lookup(), so metadata files are not exposed to userspace in
+the first place.
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+Verified with QEMU: syzbot's C reproducer hangs the kernel on a stock
+build (task stuck in hfsplus_block_allocate() -> lock_page() from
+delayed_sync_fs -> hfsplus_sync_fs -> hfsplus_get_block(), matching the
+reported stack), and runs ~1900 iterations with no warnings and a clean
+poweroff with this patch.
+
+Reported-by: syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0bd31fddddb14dd36714
+Fixes: 34ee5f8c2198 ("hfsplus: take the bitmap page lock for allocate/free")
+Signed-off-by: Shuai Liu <847807867@qq.com>
 ---
- fs/smb/client/cifsproto.h |  1 +
- fs/smb/client/connect.c   |  2 +-
- fs/smb/client/smb2ops.c   | 28 ++++++++++++++++++++++++++++
- 3 files changed, 30 insertions(+), 1 deletion(-)
+ fs/hfsplus/dir.c     | 5 +++++
+ fs/hfsplus/extents.c | 2 ++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 15123c7..b9e98cf 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -133,6 +133,7 @@ void cifs_mark_tcp_ses_conns_for_reconnect(struct TCP_Server_Info *server,
- 					   bool mark_smb_session);
- int cifs_reconnect(struct TCP_Server_Info *server, bool mark_smb_session);
- void smb2_add_credits_from_hdr(char *buffer, struct TCP_Server_Info *server);
-+unsigned int smb2_get_credits_from_hdr(char *buffer, struct TCP_Server_Info *server);
- bool backup_cred(struct cifs_sb_info *cifs_sb);
- bool is_size_safe_to_change(struct cifsInodeInfo *cifsInode, __u64 end_of_file,
- 			    bool from_readdir);
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 064b70b..77648d4 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1003,7 +1003,7 @@ dequeue_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid, bool malfor
+diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
+index b3a1193a491f..a760d2bd1bce 100644
+--- a/fs/hfsplus/dir.c
++++ b/fs/hfsplus/dir.c
+@@ -114,6 +114,11 @@ static struct dentry *hfsplus_lookup(struct inode *dir, struct dentry *dentry,
+ 		err = -EIO;
+ 		goto fail;
  	}
- }
- 
--static unsigned int
-+unsigned int
- smb2_get_credits_from_hdr(char *buffer, struct TCP_Server_Info *server)
- {
- 	struct smb2_hdr *shdr = (struct smb2_hdr *)buffer;
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 54f6d54..8a9c703 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5389,6 +5389,22 @@ static void smb2_decrypt_offload(struct work_struct *work)
- 	if (mid == NULL) {
- 		cifs_dbg(FYI, "mid not found\n");
- 		smb2_add_credits_from_hdr(dw->buf, dw->server);
-+	} else if (!mid->receive &&
-+		   ((struct smb2_hdr *)dw->buf)->Command == SMB2_READ) {
-+		cifs_dbg(VFS,
-+			 "Unexpected large encrypted read for sync mid %llu\n",
-+			mid->mid);
-+		mid->credits_received =
-+			smb2_get_credits_from_hdr(dw->buf, dw->server);
-+#ifdef CONFIG_CIFS_STATS2
-+		mid->when_received = jiffies;
-+#endif
-+		spin_lock(&dw->server->mid_queue_lock);
-+		mid->mid_state = MID_RESPONSE_MALFORMED;
-+		spin_unlock(&dw->server->mid_queue_lock);
-+		mid_execute_callback(dw->server, mid);
-+		cifs_wake_up_task(dw->server, mid);
-+		release_mid(dw->server, mid);
- 	} else {
- 		mid->decrypted = true;
- 		rc = handle_read_data(dw->server, mid, dw->buf,
-@@ -5522,6 +5538,18 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
- 		cifs_dbg(FYI, "mid not found\n");
- 		smb2_add_credits_from_hdr(buf, server);
- 		rc = -1;
-+	} else if (!(*mid)->receive &&
-+		   ((struct smb2_hdr *)buf)->Command == SMB2_READ) {
-+		cifs_server_dbg(VFS,
-+				"Unexpected large encrypted read for sync mid %llu\n",
-+			(*mid)->mid);
-+		(*mid)->credits_received = smb2_get_credits_from_hdr(buf, server);
-+		dequeue_mid(server, *mid, true);
-+		mid_execute_callback(server, *mid);
-+		cifs_wake_up_task(server, *mid);
-+		server->lstrp = jiffies;
-+		rc = -1;
-+		goto free_pages;
- 	} else {
- 		cifs_dbg(FYI, "mid found\n");
- 		(*mid)->decrypted = true;
++	if (cnid < HFSPLUS_FIRSTUSER_CNID) {
++		pr_err("invalid catalog entry id %u in lookup\n", cnid);
++		err = -EIO;
++		goto fail;
++	}
+ 	hfs_find_exit(&fd);
+ 	inode = hfsplus_iget(dir->i_sb, cnid);
+ 	if (IS_ERR(inode))
+diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
+index eb7c11524d18..da76e5407ead 100644
+--- a/fs/hfsplus/extents.c
++++ b/fs/hfsplus/extents.c
+@@ -245,6 +245,8 @@ int hfsplus_get_block(struct inode *inode, sector_t iblock,
+ 			return 0;
+ 		if (iblock > hip->fs_blocks)
+ 			return -EIO;
++		if (inode->i_ino == HFSPLUS_ALLOC_CNID)
++			return -EIO;
+ 		if (ablock >= hip->alloc_blocks) {
+ 			res = hfsplus_file_extend(inode, false);
+ 			if (res)
 -- 
-2.50.1 (Apple Git-155)
+2.43.0
 
