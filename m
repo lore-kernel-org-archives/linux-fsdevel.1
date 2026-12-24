@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078989;
-	b=VAGczDIFd0jhV+sDKVbhidmTQA+GnAeNNk49X1/ecP32aFtuEIGyWNBBS0XRG68lL8o5
-	 Hk+vtOhcZesu3akU66TS/xDbx3GlQvJD9ry3YszxP2W2SVPx01m5FTSxWMrjyO7Dv3nIL
-	 JYXer0LURxeBgLKKRWdhpESV9+DZ/FUVb8DvSAGtU9UOGLwyK+aRQjeaoJRqeG1qMvLr4
-	 9oZt1ukbHrASKvUYUKdvfmcl4+jFhDu4YJ3cxPp/6U2QaOEeSocfHQvRWgnkdVSKSnImt
-	 8joAxVX0DCDZBIuFnR3VvFWDeKS6F6IKLYbi6qiwoO9EGC+Xh9jAX/cnLHUzNxPIrmQ==
+	t=1798079638;
+	b=nGJuUmUlfW2OePQBHvnqcBAOM14+h4mfRAGlu7PwTfldwlYOJ3Ur75u72I6BE0iPeex1
+	 viZh/nnsN2FWsulQSAjsgezzuPWzWY1QA208K2bqS1VG2NiVDAj8ImHQIRksa4sC6/Iry
+	 PsvhngXrVG1SWroR+XsqB43cUKD76H7IOvByFndQ6Hm0jEdc7+xqY9UzVjdJirZ93aDq0
+	 4p/PcZP9wN4HpviEHAkVLr06kxoZlt5O8yBYqqMCyPZ2gwgdz+Q3jl47/lx8unCQUdGXz
+	 8mELyRc9ZW6E4LXHhJCGF2pS5p10zrTZcJq6l4U/VNn7T0+fPGgvEpN9V/RrBvGkDoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DSORxt3afw/emCC5gEcn26buj76sfn+dxj3zQ/ropVA=;
-	b=EMnhvQDbw1OQitDGK9G7/qCaVmDbyp44e1du41/3NEzrgbC+ZVWbX5nkT3fJynbC+rfe
-	 Kjxbd2yJ8hzIAm5iwnYh+IknxpWdFZv7NSInvGQbZ/YLukHBdhqvV/bg2ku8p/xsk6pkU
-	 FRipkiHWXxIVcbJfJaYSA0L/yzIxGnu0JpLvXupNiDQPxNa1YFt53ebsGkg2BvE57WD0O
-	 zLpmUhlEr4z+YpnfPIevOoZRRyCwodpWNXXxNZS7CtOxMiBgWYgQ/D39FYBf4ukduPOGu
-	 VwBamakC4XI0QLr/ru9pFeCTPZVMyahvCMZJF2XL+TyXcxW4H7rvyDvfjTLINbGWnVg==
+	bh=eWsKD+R69z0aQYoKoo3nyfcC24crfY9XPJesgOX8UFk=;
+	b=XNHimXRUo8jp4BFjsPn8eeR/BPrMkXUaIOgJ+XYySdnQ+CbXc5OOoNHCDBtFA9wCV20Z
+	 Wup4buE1VW1BZkIO/a2Ol1MY4stdSbK3Z5hf+EhdAfjgD1AHMJ5YPdcjmpDA/Vo8Ftryp
+	 yJk/HyrPHO4vH2jomfY5bQ3IJWiEKTn2eV+5E7Izx8qpGXDj1NksSj2kBBbCJNUzQGTFt
+	 DV0VfAfU+rxIGl9DuueU9DqlB0/ikVBITl7CTnkDZ5gBIRuz4Ge7FaRFOIPasjQEjB44P
+	 aluuyt1KUVhkvc8zZb/8pT8CwUTTxWP0it9wVeJAuSknaALYWDpDthpkKNBV/gant+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TN7JMJFq;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tOtMYE6w;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD887606A33E
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD887606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260CD606A333
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 02:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 260CD606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TN7JMJFq
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so1270542a12.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 18:23:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tOtMYE6w
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38abd922fc3so3822497eec.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 23 Dec 2026 18:33:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798078988; x=1798683788; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DSORxt3afw/emCC5gEcn26buj76sfn+dxj3zQ/ropVA=;
-        b=TN7JMJFqif+TkQ4x3GMA3QFggG4dPTxs6CSivw4cNm4nrrTYtNqheSsaZKfn+nV/5F
-         chl8AIojvJS+IPSejm2gebI0K2wpRWhuVwgUlsqxfka+/t1g1/axOZci3znCN/DWoJc8
-         E8M0hxyM/TdwvhqMNb9OmtbyLlTq+TLewfC2K6Y6xJoU47lnbM6wPbWU63ipemLpGnYS
-         cTBwXf0JYougvm+/lZ0vWuRge75A9Wo183K3hReQwT7AvJPuoGw9vhmm1YyAMIdLAgcC
-         HSFrubiQeQSm07LpZU2Q8e/rjuYpnaGUcmFIqbeTjDoWlxmPsfSBGM/AIeoqPY/79fdx
-         ZhGQ==
+        d=gmail.com; s=20260707; t=1798079637; x=1798684437; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eWsKD+R69z0aQYoKoo3nyfcC24crfY9XPJesgOX8UFk=;
+        b=tOtMYE6wwSs3ZB2wEkqwmvyTeyGzjsnZg5GSyWlF4U0yD09J6TkZ5jQItzMBJZoXEq
+         dLeHJMoEe2tvKhC7S/qT9lcIGCfEwj+iJ6G/ry/BD16ks2RiaF3PHRKSxDWqzGxKpmly
+         D8ul24q+Eq11xHMBemMKG1FLCZRnA3pH2BPJZq8DKw80FT20IlAbVlmTfhTV81MwVej7
+         NVlJ3cbXv/ivmBP9IxfvufK2yhYRoSpV0qzD98rUkvGwMmkG5xf9OUIwlmfXE7NW6yB5
+         16dVmWFbg1Ix1YDYxGoWyQNFa0ImEMQs9G94FGwtl87fdlpOyBNZRYqxfVI9qwtNZIns
+         S6QA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798078988; x=1798683788;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DSORxt3afw/emCC5gEcn26buj76sfn+dxj3zQ/ropVA=;
-        b=snyGCS+i8tweVsXwtHRfaQolSV9ZCxj0iHhaxt5PZT2HdB69mjsg6AVqOV10EMXpFJ
-         mrgd8N+TgOfvfWtJPde9N7hTgJjiqhSjB4PMLSclf976irymbLEmOfKI/3K6FSwfM+g9
-         Sam7hMtQl2RuSMac/e47ZzyQUeGIClJfZa7DjgFIYkDwSbdrfRXmQa78uA6nj3OkFDXy
-         6rgsGKmdbidbDw8zAOvb+FEYAb5P+dDtiymTp9NCMQMkcq0l9OVIyg3v9B0LAVYE96oe
-         oixURLjjkI1G5Mlxk+rkcfwKvIl3iF7QO6uV1SvsnlKkycoe+u1IFagx1nQq2ocQTYUD
-         Rz6A==
-X-Forwarded-Encrypted: i=1; AL+hErEtEf/sk9Jc4lY95NuH7RI/F6K1Fmh39yxpehw3j5AkLLzPC2+0orEbC7JedbJMW6MHn9sWY3fKcnRA0p8F@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4xrLBSmIkUjbcn7aw/EX6d2m6gPxhLbgOLO241x16+JZ7+wki
-	Wn4KmLQ6Eu691oS1SyQMHLttFY7EHDo08lKoTSXB8LLVw8qOd84xFfRu
-X-Gm-Gg: AZFdTZccGEzlkQ0fb6XeFdQIW5E9US1WEnj4mNBdDeGNOTHRBDzq5OL1wRck1ZY1EAm
-	Y1I92xsnyMRDUgb7HfJ51ULTcYV6QsYwYSRZZnmlags5WuNh+NBfkxRymd0RZN4mGCojDHSCtQu
-	GVHgU+YORLK97Cs04IR7iFsiGU8blqJheHHw8UKrO/2h0zsIy7c8cfebztlebRHaMIeHRUGULGp
-	JysJl8zzte4AjKQDctc5jlC96zhONt75HNklrqtYK5P+RoU2KqAMeJKMsO/fGZ2CrNskuLIV3bg
-	+d21qLjdUqE4BcyX+6gZ69f1sYfbLMaOY7HMnXTkmvTN3x83zCk/09LUQzB4eny5HeiU0q/5Lcp
-	4e3cy0F30rgiMTAWOyPEAk0McoFLsKhbrQOK2BiTbxyuCSuqECRpuLshtobXKEowQyB3eITw8EO
-	6v94YE1Z6TKAlq4DodleHJjVkUupX36suZgf1Ee0kD4SkLZDsQ4S14YqBxjU/NfCM2zgg5S3Xcs
-	SIFEdJsXA/U9r1a2FjC7vnNh7lv+uWoT01yQhyrpgPR+xaAjfLMlwe1uisp41+xjNM9HZ92X20S
-	q3ilp4FJzvIn5Ni0PugRxvE1ElPK86OMNWZgVd4qBsYGnG6+2Mlb1zOgWeRtkQNTLPIdH74V4EY
-	sdIwjbDkQ
-X-Received: by 2002:a17:90b:2641:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3bbbb487c6emr5507176a91.20.1798078988193;
-        Wed, 23 Dec 2026 18:23:08 -0800 (PST)
-Received: from localhost.localdomain ([14.22.11.167])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.23.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 18:23:07 -0800 (PST)
-From: Ziheng Zhang <zyhengzhang@gmail.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
+        d=1e100.net; s=20260707; t=1798079637; x=1798684437;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eWsKD+R69z0aQYoKoo3nyfcC24crfY9XPJesgOX8UFk=;
+        b=dIOVutnnrw/vZzUGIJrkp2Dwu60L3EfDKtbwslAZZpwdeqGVycbiRZxGT3vPDXYfoM
+         h+2DUS38U98TtEIz5Y3AavQa2QgKHtpcmg/XdPH7lU3zHYa4S08LkYOiG3tKkRCLvQpf
+         yL3r9iyup/IEpGZwqysSi7WVaSlqBpu5hninMCLcJ3NBekWd0+beM9jCmPZUMXQQK7Jy
+         tKQCWiJQOadh+E4cvOpxVc5pgl3FUvzGjDOdxQWUy/ZABslunWjr7v/5U4ekHCV8ER/O
+         gABGqWRzMh3oMcBwT/foDXqB6MKjQ01t/70V9SiITMxwnC0jbiwIaVyUdwvyxrlV34bT
+         1xng==
+X-Forwarded-Encrypted: i=1; AL+hErFLJTDT9qoSkiR7TBtHE1aIO76sMrDpzQm0v72SmFYlAYMCcRiCKsCRkbSSKtIRJIRg8vdDRReBREcunzLi@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfHNCViTnVhdNp8vBms5R4pRxiWwLoW9NEbi4UYiFtYS1Hd63N
+	aWNXay4THWXXi8xoCLOcp75rj6CcKZOPKusKijW/JUBwHHneEu0Zl1y5
+X-Gm-Gg: AZFdTZfB8aIT7zuRKwndZca+P3msTao704pu3m/2glbPMOJW0QjruQJaGzVihuoaE62
+	Jkk793m+O46fHUgkX2/yycErm4eSRO7stc7O1xaTtCgnj/kShknyygsq4/7y8rt3h/q2t6WadaF
+	qvOyGlUgDliPtTGbdQhRVK/twsUbfwtwuWxqpyzmUcCicyYFJcJ6Yox91sJXcrI9ndT10r7WVcq
+	RZQ8iq84ILI15ohqTGLfVoIPQ4yEb1J7XsG5hCB7o7G1OELRxmZl0EMKH6gNUaggx0nez5xzP79
+	lewdOk9MCSgh7kfhyQvuODT/wxRd3C8A9m/ynuSSEVaEhzgPJSFj4UdN2yEEiS7bocbOlbArBwz
+	O430ldvdonJOrKicsiFd/VxZ16COWrd2e+JJ96MJLkwB4lwl0XdQu8tR9PedWDyI+z4Pazw3JRk
+	wT9ro0sfKqOJ9EThRtFLNcU1beLudyNsF4sljLPgOdMilL2nwOgMIA+lDEeuc+6x8Q11z11J56M
+	4aW0Pl/pwCzXnqwFCF9izlQUG0+z7iDo/tRXLEul9f8BaG2MBF4a4WABJd9oOMhytBfr32L5RYY
+	2lxCnhT28kqLje2+nYqZqJMX/lrtj0G1dKQxv+dfqrfgYFUcsGhYt4i2OPYAk8lxzforQOKwxO8
+	jC72w/yvsAQrAoTtC9hesO8WVHLUyJyOeM6Vt
+X-Received: by 2002:a05:7300:1157:10b0:38d:1dbc:97ef with SMTP id 5a478bee46e88-38d1dbcad07mr687458eec.16.1798079637083;
+        Wed, 23 Dec 2026 18:33:57 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm1352653eec.12.2026.12.23.18.33.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 18:33:56 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	fuse-devel@lists.linux.dev
+Cc: Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	John Groves <jgroves@micron.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	Pavel Zun <pavel.zun@gmail.com>,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Ziheng Zhang <zyhengzhang@tencent.com>
-Subject: [PATCH 4/4] fs/ntfs3: remove unreachable reserved_bitmap MFT fallback
-Date: Thu, 24 Dec 2026 10:22:42 +0800
-Message-ID: <74a01e0147e54b29ee1afe0098ee61b01e4c47a2.1798077277.git.zyhengzhang@tencent.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <cover.1798077277.git.zyhengzhang@tencent.com>
-References: <cover.1798077277.git.zyhengzhang@tencent.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] fuse: avoid touching torn-down DAX pages on inode eviction
+Date: Thu, 24 Dec 2026 10:33:52 +0800
+Message-ID: <20261224023352.97985-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,232 +109,203 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ziheng Zhang <zyhengzhang@tencent.com>
+When a fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
+with MF_MEM_PRE_REMOVE, while the vmemmap pages backing the device are
+freed.  DAX entries left in an extent-map inode's address_space are
+invalidated later from fuse_evict_inode() via dax_break_layout_final(),
+which walks them with dax_to_folio()/pfn_to_page() and faults on the
+released vmemmap.
 
-Because ntfs_look_free_mft() now returns -ENOSPC immediately when
-mft=true and wnd_find() finds no free record, the reserved_bitmap
-fallback for records [MFT_REC_RESERVED, MFT_REC_FREE) is unreachable.
+Make dax_break_layout_final() take a live dev_pagemap reference before
+dereferencing each DAX entry's folio.  The reference keeps the vmemmap
+mapped while the page is inspected or waited for.  If the pagemap is gone
+or starts dying, remove the stale entry without touching its page.  Each
+entry is classified from its own page's pagemap, so cyclic extent maps
+with a mix of live and dead devices only drop entries whose device is
+gone, and a live device that reported a hardware memory error is still
+disassociated normally.
 
-Remove the dead fallback branch, the corresponding bookkeeping in
-ntfs_look_free_mft() and ntfs_mark_rec_free(), and the unused
-reserved_bitmap, next_reserved, and reserved_bitmap_inited fields from
-struct ntfs_sb_info.  Also update the stale comment above
-ntfs_extend_mft() to reflect that nested mft=true allocations (such as
-$MFT::$DATA) no longer recurse into ntfs_extend_mft().
+Waiting for pinned pages uses a timeout and does not hold dax_srcu, so a
+pinned page cannot block kill_dax()'s synchronize_srcu() for any DAX
+device, and the pagemap reference is dropped as soon as the device starts
+tearing down.  Annotate the concurrent FUSE dax_error accesses with
+READ_ONCE() and WRITE_ONCE().
 
-Signed-off-by: Ziheng Zhang <zyhengzhang@tencent.com>
+Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
+
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
-Note: Removing the unused reserved_bitmap fields in struct ntfs_sb_info
-overlaps in context with Sasha Levin's pending MFT bitmap lock patch
-(https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/)
-and requires a small conflict resolution when applied together.
+ fs/dax.c          | 107 +++++++++++++++++++++++++++++++++++++++-------
+ fs/fuse/backing.c |   2 +-
+ fs/fuse/ext_map.c |   2 +-
+ 3 files changed, 94 insertions(+), 17 deletions(-)
 
- fs/ntfs3/fsntfs.c  | 129 +++++++++------------------------------------
- fs/ntfs3/ntfs_fs.h |   8 ---
- 2 files changed, 25 insertions(+), 112 deletions(-)
-
-diff --git a/fs/ntfs3/fsntfs.c b/fs/ntfs3/fsntfs.c
-index b1d4e18f5f9c..264b13490ac0 100644
---- a/fs/ntfs3/fsntfs.c
-+++ b/fs/ntfs3/fsntfs.c
-@@ -515,18 +515,19 @@ static int __ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from,
-  *
-  * sbi->mft.bitmap is locked for write.
-  *
-- * NOTE: recursive:
-- *	ntfs_look_free_mft ->
-+ * NOTE: nested $MFT::$DATA allocation path:
-+ *	ntfs_look_free_mft(mft=false) ->
-  *	ntfs_extend_mft ->
-- *	attr_set_size ->
-+ *	attr_set_size_ex ->
-  *	ni_insert_nonresident ->
-  *	ni_insert_attr ->
-  *	ni_ins_attr_ext ->
-- *	ntfs_look_free_mft ->
-- *	ntfs_extend_mft
-+ *	ntfs_look_free_mft(mft=true)
-  *
-- * To avoid recursive always allocate space for two new MFT records
-- * see attrib.c: "at least two MFT to avoid recursive loop".
-+ * Nested mft=true calls allocate from the MFT reservation zone (or an
-+ * existing free record) and return -ENOSPC rather than recursing into
-+ * ntfs_extend_mft().  See also attrib.c: "at least two MFT to avoid
-+ * recursive loop".
-  */
- static int ntfs_extend_mft(struct ntfs_sb_info *sbi)
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7..41b0284 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -21,6 +21,7 @@
+ #include <linux/vmstat.h>
+ #include <linux/sizes.h>
+ #include <linux/mmu_notifier.h>
++#include <linux/memremap.h>
+ #include <linux/iomap.h>
+ #include <linux/rmap.h>
+ #include <linux/pgalloc.h>
+@@ -953,11 +954,10 @@ static int wait_page_idle(struct page *page,
+ 				TASK_INTERRUPTIBLE, 0, 0, cb(inode));
+ }
+ 
+-static void wait_page_idle_uninterruptible(struct page *page,
+-					struct inode *inode)
++static bool dax_page_idle_or_dying(struct page *page,
++				   struct dev_pagemap *pgmap)
  {
-@@ -592,13 +593,7 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
- 	int err = 0;
- 	size_t zbit, zlen, from, to, fr;
- 	size_t mft_total;
--	struct MFT_REF ref;
--	struct super_block *sb = sbi->sb;
- 	struct wnd_bitmap *wnd = &sbi->mft.bitmap;
--	u32 ir;
--
--	static_assert(sizeof(sbi->mft.reserved_bitmap) * 8 >=
--		      MFT_REC_FREE - MFT_REC_RESERVED);
+-	___wait_var_event(page, dax_page_is_idle(page),
+-			TASK_UNINTERRUPTIBLE, 0, 0, schedule());
++	return dax_page_is_idle(page) || percpu_ref_is_dying(&pgmap->ref);
+ }
  
- 	if (!mft)
- 		down_write_nested(&wnd->rw_lock, BITMAP_MUTEX_MFT);
-@@ -645,99 +640,29 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
- 		mft_total = wnd->nbits;
+ /*
+@@ -995,24 +995,101 @@ int dax_break_layout(struct inode *inode, loff_t start, loff_t end,
+ }
+ EXPORT_SYMBOL_GPL(dax_break_layout);
  
- 		err = ntfs_extend_mft(sbi);
--		if (!err) {
--			zbit = mft_total;
--			goto reserve_mft;
--		}
--
--		if (!mft || MFT_REC_FREE == sbi->mft.next_reserved)
-+		if (err)
- 			goto out;
++/*
++ * Remove all DAX entries from @mapping, waiting for pinned pages to become
++ * idle.
++ *
++ * A backing DAX device may have been torn down before the inode is evicted,
++ * in which case its vmemmap is gone and the pages must not be dereferenced.
++ * Take a live dev_pagemap reference before looking at a folio: that keeps
++ * the vmemmap alive, and entries whose pagemap is already dead or dying are
++ * removed without touching the page.
++ */
+ void dax_break_layout_final(struct inode *inode)
+ {
+-	struct page *page;
++	struct address_space *mapping = inode->i_mapping;
++	pgoff_t index = 0;
  
--		err = 0;
--
--		/*
--		 * Look for free record reserved area [11-16) ==
--		 * [MFT_REC_RESERVED, MFT_REC_FREE ) MFT bitmap always
--		 * marks it as used.
--		 */
--		if (!sbi->mft.reserved_bitmap) {
--			/* Once per session create internal bitmap for 5 bits. */
--			sbi->mft.reserved_bitmap = 0xFF;
--
--			ref.high = 0;
--			for (ir = MFT_REC_RESERVED; ir < MFT_REC_FREE; ir++) {
--				struct inode *i;
--				struct ntfs_inode *ni;
--				struct MFT_REC *mrec;
--
--				ref.low = cpu_to_le32(ir);
--				ref.seq = cpu_to_le16(ir);
--
--				i = ntfs_iget5(sb, &ref, NULL);
--				if (IS_ERR(i)) {
--next:
--					ntfs_notice(
--						sb,
--						"Invalid reserved record %x",
--						ref.low);
--					continue;
--				}
--				if (is_bad_inode(i)) {
--					iput(i);
--					goto next;
--				}
--
--				ni = ntfs_i(i);
--
--				mrec = ni->mi.mrec;
--
--				if (!is_rec_base(mrec))
--					goto next;
--
--				if (mrec->hard_links)
--					goto next;
--
--				if (!ni_std(ni))
--					goto next;
-+		zbit = mft_total;
+-	if (!dax_mapping(inode->i_mapping))
++	if (!dax_mapping(mapping))
+ 		return;
+ 
+-	do {
+-		page = dax_layout_busy_page_range(inode->i_mapping, 0,
+-						LLONG_MAX);
+-		if (!page)
+-			break;
++	unmap_mapping_pages(mapping, 0, 0, 0);
+ 
+-		wait_page_idle_uninterruptible(page, inode);
+-	} while (true);
++	for (;;) {
++		XA_STATE(xas, &mapping->i_pages, index);
++		struct page *busy_page = NULL;
++		struct dev_pagemap *busy_pgmap = NULL;
++		pgoff_t busy_index = 0;
++		unsigned int scanned = 0;
++		void *entry;
+ 
+-	if (!page)
+-		dax_delete_mapping_range(inode->i_mapping, 0, LLONG_MAX);
++		xas_lock_irq(&xas);
++		xas_for_each(&xas, entry, ULONG_MAX) {
++			struct dev_pagemap *pgmap = NULL;
++			struct folio *folio;
++			unsigned int order;
++
++			if (WARN_ON_ONCE(!xa_is_value(entry)))
++				continue;
++			entry = wait_entry_unlocked_exclusive(&xas, entry);
++			if (!entry)
++				continue;
++			order = dax_entry_order(entry);
++
++			if (!dax_is_zero_entry(entry) &&
++			    !dax_is_empty_entry(entry)) {
++				pgmap = get_dev_pagemap(dax_to_pfn(entry));
++				if (pgmap) {
++					folio = dax_to_folio(entry);
++					if (folio_ref_count(folio) -
++					    folio_mapcount(folio)) {
++						busy_page = &folio->page;
++						busy_pgmap = pgmap;
++						busy_index = xas.xa_index;
++						put_unlocked_entry(&xas, entry,
++								   WAKE_NEXT);
++						break;
++					}
++					dax_disassociate_entry(entry, mapping,
++							       true);
++				}
++				/*
++				 * If the pagemap is gone or dying, its pages may
++				 * already be unmapped: drop the stale entry without
++				 * dereferencing the page.
++				 */
++			}
++
++			xas_store(&xas, NULL);
++			mapping->nrpages -= 1UL << order;
++			put_unlocked_entry(&xas, entry, WAKE_ALL);
++			if (pgmap)
++				put_dev_pagemap(pgmap);
++
++			if (++scanned % XA_CHECK_SCHED)
++				continue;
++			xas_pause(&xas);
++			xas_unlock_irq(&xas);
++			cond_resched();
++			xas_lock_irq(&xas);
++		}
++		xas_unlock_irq(&xas);
++
++		if (!busy_page)
++			break;
++
++		/*
++		 * Do not hold dax_srcu while waiting: kill_dax() synchronizes the
++		 * global SRCU and must not block on a pinned page.  The pagemap
++		 * reference keeps the vmemmap mapped while we sleep; the timeout
++		 * lets us notice when the pagemap starts dying.
++		 */
++		wait_var_event_timeout(busy_page,
++				       dax_page_idle_or_dying(busy_page, busy_pgmap),
++				       HZ / 10);
++		put_dev_pagemap(busy_pgmap);
++		index = busy_index;
 +	}
+ }
+ EXPORT_SYMBOL_GPL(dax_break_layout_final);
  
--				if (ni_find_attr(ni, NULL, NULL, ATTR_NAME,
--						 NULL, 0, NULL, NULL))
--					goto next;
-+reserve_mft:
-+	zlen = zbit == MFT_REC_FREE ? (MFT_REC_USER - MFT_REC_FREE) : 4;
-+	if (zbit + zlen > wnd->nbits)
-+		zlen = wnd->nbits - zbit;
+diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
+index 7d01990..288234e 100644
+--- a/fs/fuse/backing.c
++++ b/fs/fuse/backing.c
+@@ -120,7 +120,7 @@ static int fuse_dax_notify_failure(struct dax_device *daxdev, u64 offset, u64 le
  
--				__clear_bit(ir - MFT_REC_RESERVED,
--					    &sbi->mft.reserved_bitmap);
--			}
--		}
-+	while (zlen > 1 && !wnd_is_free(wnd, zbit, zlen))
-+		zlen -= 1;
+ 	fb = dax_holder(daxdev);
+ 	if (fb)
+-		fb->dax_error = true;
++		WRITE_ONCE(fb->dax_error, true);
  
--		/* Scan 5 bits for zero. Bit 0 == MFT_REC_RESERVED */
--		zbit = find_next_zero_bit(&sbi->mft.reserved_bitmap,
--					  MFT_REC_FREE, MFT_REC_RESERVED);
--		if (zbit >= MFT_REC_FREE) {
--			sbi->mft.next_reserved = MFT_REC_FREE;
-+	/* [zbit, zbit + zlen) will be used for MFT itself. */
-+	from = sbi->mft.used;
-+	if (from < zbit)
-+		from = zbit;
-+	to = zbit + zlen;
-+	if (from < to) {
-+		err = __ntfs_clear_mft_tail(sbi, from, to, !mft);
-+		if (err)
- 			goto out;
--		}
--
--		zlen = 1;
--		sbi->mft.next_reserved = zbit;
--	} else {
--reserve_mft:
--		zlen = zbit == MFT_REC_FREE ? (MFT_REC_USER - MFT_REC_FREE) : 4;
--		if (zbit + zlen > wnd->nbits)
--			zlen = wnd->nbits - zbit;
--
--		while (zlen > 1 && !wnd_is_free(wnd, zbit, zlen))
--			zlen -= 1;
--
--		/* [zbit, zbit + zlen) will be used for MFT itself. */
--		from = sbi->mft.used;
--		if (from < zbit)
--			from = zbit;
--		to = zbit + zlen;
--		if (from < to) {
--			err = __ntfs_clear_mft_tail(sbi, from, to, !mft);
--			if (err)
--				goto out;
--		}
+ 	return 0;
+ }
+diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
+index 0c55440..25749a1 100644
+--- a/fs/fuse/ext_map.c
++++ b/fs/fuse/ext_map.c
+@@ -186,7 +186,7 @@ static int fuse_ext_map_iomap_begin(struct inode *inode, loff_t offset, loff_t l
+ 	if (WARN_ON(fie->backing->type != FUSE_BACKING_DAXDEV))
+ 		return fuse_EIO("wrong type backing for extent");
+ 
+-	if (fie->backing->dax_error) {
++	if (READ_ONCE(fie->backing->dax_error)) {
+ 		fuse_make_bad(inode);
+ 		return fuse_EIO("dax error");
  	}
- 
- 	if (mft) {
-@@ -796,8 +721,6 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
- 			}
- 			goto out;
- 		}
--	} else if (*rno >= MFT_REC_RESERVED && sbi->mft.reserved_bitmap_inited) {
--		__set_bit(*rno - MFT_REC_RESERVED, &sbi->mft.reserved_bitmap);
- 	}
- 
- out:
-@@ -825,8 +748,6 @@ void ntfs_mark_rec_free(struct ntfs_sb_info *sbi, CLST rno, bool is_mft)
- 			ntfs_set_state(sbi, NTFS_DIRTY_ERROR);
- 		else
- 			wnd_set_free(wnd, rno, 1);
--	} else if (rno >= MFT_REC_RESERVED && sbi->mft.reserved_bitmap_inited) {
--		__clear_bit(rno - MFT_REC_RESERVED, &sbi->mft.reserved_bitmap);
- 	}
- 
- 	if (rno < wnd_zone_bit(wnd))
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index f400cf94d05b..80892df8eecf 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -261,17 +261,9 @@ struct ntfs_sb_info {
- 		u64 lbo, lbo2;
- 		struct ntfs_inode *ni;
- 		struct wnd_bitmap bitmap; // $MFT::Bitmap
--		/*
--		 * MFT records [11-24) used to expand MFT itself.
--		 * They always marked as used in $MFT::Bitmap
--		 * 'reserved_bitmap' contains real bitmap of these records.
--		 */
--		ulong reserved_bitmap; // Bitmap of used records [11 - 24)
- 		size_t next_free; // The next record to allocate from
- 		size_t used; // MFT valid size in records.
- 		u32 recs_mirr; // Number of records in MFTMirr
--		u8 next_reserved;
--		u8 reserved_bitmap_inited;
- 	} mft;
- 
- 	struct {
 -- 
-2.43.7
+2.50.1 (Apple Git-155)
 
