@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115696;
-	b=2IwwtWIN9UZUtNA0ddU2lYYSeVzaJil3X9jUPQKVoYCGb0DzXxTzmHP4SPy50MIDlD41
-	 14uWutwi0VcGgI8bexSg/ldW06HMSh2LuguL5Q7xK5gOw1Rf+noawVP2CAjxBCnl/g0GZ
-	 ZOKWp11eF9BjKuQNgg3hGkvdtHPK6/kwubs20+i7zX5Ti1ZCYGl+3mYNEOWLnfa+pITJx
-	 kaPNK4SSxAXv4INXPVxrFk2eXtDDWPsISl0O7/P3A2KTxCTHT/OQ+VVcH7mpiOYWZlbP8
-	 xG+QaPatGOSI8mmM+XM0Yh/f9OjFV/t7rIgaU6kN8eEW/YuQAtXQsxPlLTBW0tN/Q+w==
+	t=1798116982;
+	b=CABbm1GAvMupZpSLexqzwt5tXlBpnf0ez9pW10zyF0w8S0z0YjSc+QRZnPuVLsckcauv
+	 3IdzkwmZ0xY+mgxlrfhcwfR8xHoaivwmjC9WjA/NHLbOzgcCsJE/OHE2TfbE2MfYcIV56
+	 4wQ5/jYUF1t169rSAYXpnl0JXe6AksgT5GdFh/qgUHtwkG3JyS9obGd0cRQAb9etmery9
+	 DUuQptLfKywEoM9yj++iqacULhI5C9wyx+w2iHQsdBc7tndeuOt95o9xbb7AUEDGIvhsl
+	 TMq+j8RWU6hn0VeOp+4z7W35XwZjaEmpUa4BtORnBn96JQ/cr5KTN01ELkaYWWZK2eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115696;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=xeV7NOHRpD3cdX1kaFUbQEWiQV71a67J0u3fMcSkLMw=;
-	b=yIAcSh5dRG8zZR0ShSH3PMesftttD8QI52W2RZxaJJkM0OTOZy80Mn37hnLdWXoAyU06
-	 r9ilGfVo0W95H+gvBuSM56V+0gdvtquFiFvgLaHygx/xoEYVnTbrPUPE+AgqdPcTIpRTK
-	 B0IIIXevGoGZMa+o1tuWjd59jDmx0NL3ORAWEXCoxXTQ8304AmoHrT0IBLc0IUg3jGRIP
-	 kv6LvnDYOlsFQpy2sNfn3U0pc7JytWZKmaZ0uRlr5Nh0qJDmOL86yEHQEV5B1Q3BfZOxJ
-	 XGFJtWG7QdIBvrxTQQoI0Hn3B3FPy7XzB9ZKiv0iCHEROXbee/FI1C3RXWaSJ3joFrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116982;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SVCSeV8NGkJMvexEmJyq7g7PdRnqWgHFopRems6f/U4=;
+	b=qRZtJmliLbNtqNdNeIAffBdQW0bd4xQZiOcF+fvimEQ+T+Q7YOwx2beQVTQpuWmVPXeC
+	 mNAVwjVu0DtLJPL8QWLmD9s/TzjBZNdYGVeTJBYN2BDa3o22Chf6Xufy+Gu6ftoJMaSbV
+	 zw7GXbtM3zxw6/f1zRVfYBiZdn5g9Brjkh1R6qI07rkyOmAdljgXYMWKqJkSAVYMVh5wu
+	 nH9S/PJGN9B9K0ktrW7UHbjDiQsrDX85Q+bcV7rYNNVA4Q8/yAS3RrunM8OoEE8bpw5yc
+	 yQuzTJ3cX0bKU/gayNZ9P7FAbGaI0UX07xHEA/LX03btY2tq0496ML77LVV7I6uM6iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vU5D4WiO;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTzMse+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95083606A320
-	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 12:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95083606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BEC606A320
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 12:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vU5D4WiO
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38aa699ce1cso4806441eec.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 04:34:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798115696; x=1798720496; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xeV7NOHRpD3cdX1kaFUbQEWiQV71a67J0u3fMcSkLMw=;
-        b=vU5D4WiOXsPO/im4in7Cbaf1Ms6gPtmCXWTTwIee0g4s4py6WCeNxKfjB2ow1PHxh6
-         dzU3S9hKSwWiP1eFLlAyZNuGDjAJSchTCIumrlc32Rk0dQyYuJUSiGeEyeVWTh71mTzf
-         4A+56YNMeB5+7vMWmjJXDwUVMNMzLQItX5oFV63vLeBW1DXP7QEEIL6gYzg8vQWXO9BC
-         utYmUE3bnlBBAMha16z7rAerBT84LxJfZJGyhncQOLlbBMSoJqPYAuiakbdeR66tz9i0
-         j4Uw+dbtkueNEU9uROT4jHipoT8pj3BQsWtlICQQ5d1+w4XbLLSfiiBDLWlWuVH8KcVo
-         hZtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115696; x=1798720496;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xeV7NOHRpD3cdX1kaFUbQEWiQV71a67J0u3fMcSkLMw=;
-        b=1HYRDWshKJFeBqRmT/DqWYWySMDyve1jVNNg28Fp8DrA81zSEazqcqN2DD5ZCyKLT0
-         h+h2oBDTwKLTM/ZM09Od+6/MSMxXX9T63zV7kARkPN10fBbinx7/SSppDffOo6JJDqN+
-         oVIK6AdQWcUN+ahaMA7a6nzdyJh/r4WzQtApNX76qywreHe6S3raKP77mQcIkkxbovT0
-         hgeYTsNxjMOwVpHul6+Biqdcu5tgYa9Is7VsGJ1ybEm4JzMaLids5fZs+fqPW/lN4c1S
-         nyrr8n33IUUVRfJZoecLpKQlJnGl3EwzO03t1/DKiPlnT0bk55VVBaD7p6PZ6hj8tlsP
-         aZww==
-X-Forwarded-Encrypted: i=1; AL+hErGZdxq0/gB9OjIshw9wytkXHkzjxOHQqiVBrrgeRADjlO2HRcNBc1FaAoLnFDTQP1TZpdoyIQIrl1GEGgaT@vger.kernel.org
-X-Gm-Message-State: AB4q+uHk6xBzM0xvo0NU7sMlG9eYHMfjwRTGocrvhhHwjjxfMpRmRIvC
-	7jmnwvemHYGeTppgOqdPbsiZgNjTM/yqeuW9SoSpbZm7KAN88J7JfvW8
-X-Gm-Gg: AZFdTZf3yepYc0LQVnwbEDuJhXF66k69nXOBAMTdO1r7ythF1lW8xeDqcWwEYI1hg6P
-	fwLXwXcn12rGOt8wOqU/b2J6jx8YvDvPCi25jq06OmOLa/WFRJZBwwyH+EvmsVjbWcE8oGwoavk
-	My19bz42mBAm2hQTHHVbW2DuAgjkpB3MH0j3E90yAnhJykagY41FBBWXuYGYtkEA9KppubC4TUo
-	WfQBbJAuKFUuZZqfUi4FN2bJAkBznAtVNDBIYh5eVleswEl3ZJFYicim/xpYDZ73CFlcyLpvbcb
-	j2KPOl/Jiov8OI32JR10kdHtX99Wm0w5AoOt2lQESrSCvk7oSwxCfh5qVqa5o0BUnMgVLNjlIQg
-	bPQlnLiyFbV7T5mTSXgQNVmIv5k9cNDQB0wwXZz2UWFEQBiTM1qkOoWry0DEDgrvgELkt+mRaEr
-	oJT5NedVUt/kIbFtcDJMkRSPxAcgqRZu8ARxfJDkiQOgCPvvfzboj/6tSP7b05cFpWl/8TPHUcX
-	s3SkfKqQOhdfD1/M0FNbh3rN94qIvtUKLAbYBGDRc7FxXKpIUnQ65BO3YaxBALmAP2tI/bUz+GR
-	gN8BbJaKGiD6UfQBXAGTspH33/AuYQUOiPh6j2XZmWgklI2rrxxttLwGL6GXx7guKRVbPqtk6se
-	X2q88kw==
-X-Received: by 2002:a05:7300:cd94:b0:389:abd8:9f87 with SMTP id 5a478bee46e88-38b27905a8emr12617785eec.29.1798115695596;
-        Thu, 24 Dec 2026 04:34:55 -0800 (PST)
-Received: from U-209MVH74-1929.local ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm6202239eec.20.2026.12.24.04.34.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:34:55 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-To: yangerkun <yangerkun@huawei.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
- linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v11] ext4: keep disksize grow blocked on failed zeroed EOF
- writeback
-Date: Thu, 24 Dec 2026 20:34:52 +0800
-Message-ID: <179811569264.3109.7791015358800507925@gmail.com>
-In-Reply-To: <b8f39ca8-f700-4a4d-91ea-8a2e004b8ea9@huawei.com>
-References: <20261224115958.92752-1-zhuruofan.zrf@alibaba-inc.com>
- <b8f39ca8-f700-4a4d-91ea-8a2e004b8ea9@huawei.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTzMse+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A391F000DA
+	for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 12:56:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798116982;
+	bh=SVCSeV8NGkJMvexEmJyq7g7PdRnqWgHFopRems6f/U4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FZTzMse+7tk6V9n8X3svBOHYC/Cls5T2xTnyzBqzUlMD7K1xb3xjgqM0W45OxnFqg
+	 n/XvpqOfyQVr95b8OA0oqcAEBVSRub1eIUXx4PbIXsdjYMY+t+Ixa371dhtw9NQuOa
+	 kznQhuXbfPS7a4E83fO5R27E1sSWynWU3EVt1s0KuDr7NxtZvIt8m1evnaT7vV/DXJ
+	 jVc78bZBJtoemhOIm/7BYtpMQ9SHrurQJ2qxL26u3upPgq4f0sRZAFWbQ2M2ax0vuc
+	 AyVyWSDCYf086wt8gY3mn22omaqDHeJd21dvH+ocxwKUsGSKCww8gV88GyeOrGuDRO
+	 ifNUIwBRJKzRw==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso4220352a12.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 24 Dec 2026 04:56:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFJZcx+PRf0lq2OfYDUTds0hyI5UhUSdDKjmC6YuNkWouAS4TlDngfPx8i79JOZj6d5QUOM+mAhZsaVJbwA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGyrJI1lpMwUbkSr0+u4af0nulpv3kV61M89VfTFj01gN6zSli
+	CDZbYFpjWvzI5dsHGzBpBKamJHY6b5ZZsN40mokO8Kiiof99/LzwGvu7zZOzi+SEGqiAfaj2BFs
+	j8K1KBrUG7kDZNSH3F8R0UlTwCKVgfxc=
+X-Received: by 2002:a17:907:6c17:b0:c55:7331:add1 with SMTP id
+ a640c23a62f3a-c59e139e0f0mr680192166b.28.1798116981110; Thu, 24 Dec 2026
+ 04:56:21 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,25 +59,36 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+In-Reply-To: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 24 Dec 2026 21:56:06 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-uQZ9hCJqV_qvNXpoaa9cOfr2TRANngEwSs5WVSPybyQ@mail.gmail.com>
+X-Gm-Features: Aa3M54odzMrF5U1xfF5fAxhIr_HxmFbi2cfp7_uGDkcD1J6AIer7AsDiyQK6tbc
+Message-ID: <CAKYAXd-uQZ9hCJqV_qvNXpoaa9cOfr2TRANngEwSs5WVSPybyQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: check attribute header length before reading length
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Erkun,
-
-You are completely right, and I sincerely apologize to you and everyone
-on the mailing lists for the noise.
-
-I was experimenting with an automated bug-finding workflow, found a few
-bugs, and asked an agent to help write patches so I could report them
-upstream.  I mistakenly let it keep iterating directly on the public
-mailing lists based on Sashiko feedback without stepping in to review
-and simplify the patches myself, which led to way too many rapid
-revisions.
-
-I have stopped all automated patch updates and submissions right away.
-Going forward, I will not use the mailing lists as an iteration loop,
-and I will review, understand, and verify any changes carefully myself
-offline before sending anything further.
-
-Thank you for calling this out, and sorry again for the spam.
-
-Best regards,
-Ruofan
+On Thu, Dec 24, 2026 at 2:59=E2=80=AFAM Ruofan Zhu <zhuzhuzhuzai@gmail.com>=
+ wrote:
+>
+> The do_next_attr_loop label in ntfs_external_attr_find() only verifies
+> that four bytes remain before reading a->type, then unconditionally
+> reads a->length at offset 4.  A malformed attribute record with only
+> four bytes left before bytes_in_use reaches past the end of the
+> resident MFT record and triggers a slab-out-of-bounds read in
+> ntfs_external_attr_find().
+>
+> Require the full fixed attribute header (type and length) before reading
+> a->length, while keeping the existing early AT_END handling.
+>
+> Fixes: a198a0c4b898 ("ntfs: add bound checking to ntfs_external_attr_find=
+")
+>
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+Applied it to #ntfs-next.
+Thanks!
