@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.125.139.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194966;
-	b=BZBy+cQCzrwW2oxDPlcZS/a3DaovKWgOB89vjVxQgbHFKLrzi0LxX2QlfKGr3ypE1H6w
-	 Mud3hoXIZKC5bxkId9/0aAaDIOaNdlbWhOhBh51MmWuErNa7+fpc831mWkIzAEHbJYMhd
-	 zn2qQgATpUnl+etnn+TIeLn8e3x9CqxZbLRc2tH63rrLN6L3SdU8H4UKfN9gEUjXrVpay
-	 L2xPRV9Fw29EWeSZo9pzk6I7apnUcz8TNMofIw5lK5c8JOlb3SYEUoCQY2JlBAKCa6Ru4
-	 ZkejtQX0/j97vLqlRSKAKjjFVn/rWzDB4rnAH95OXc0+HLR4WOjFtTtynY3xxp/Hx/w==
+	t=1798195164;
+	b=ejYVnMnl3v5qCaeEhXc5xza1cRTz/s+Oa2NTihvcm+JNpsVGb7BazrNMGsU76gyuOucC
+	 UzNAByIp2lHOWpuYXjjzBVVU/L8XH1rn9dkPvoqUS76wV/aL2ppXaZZS7kM4lcxBFg4AQ
+	 E2PnmhLvTxXHmvA3jF51zPMrlaTvYEB1nFH9MzDHO6waRzddGQZDgn7L+zS7ehCxlayjK
+	 4w9Ak8WEOqyyyHSzgGnCpAshDAiRTHKMfxuE/F1Z79FJvkONtslPQZKPLxTorshHdpWZn
+	 4CfudSZ3O/sC1Mu/OUCjL3Ztr0uXWWH5fg0gQ2isWQAzVUlNCfU2+3KvKpyH7itqivw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194966;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HJWj5Q/xw9cKWKrjV38C5cprtYC8s4qnRW/maBft/Hk=;
-	b=nXF9mcsBoPMkmYUwMsMK96CBysrDmK+ezRhyRhxNNXz9v8em1iCESsAM1zRkxSX41XsK
-	 gxPuzPrSrNlDXlVREixo1Tjkph2HcMHvtKFVvLhyX11dw9Kxfwm9OSChTi6oujrVd4GU8
-	 YG6p9XmbFH6Vrkkm8W41GXC8JLpqInQGbw8DqNQJbms9IVIWb0Q33IiYife102iU6lTQk
-	 wWV5aNLuOENox2ElhoRxbHNwOblYElsw84sK0RgP+FoiVhN9ehAGvwGvSIg9bv4p2BBnU
-	 k+GXfddpJt7e8byihZ+oz/fTCgUE/o5KmSFX7l+n42csE2lGHuerNDamQH4fR4yGGiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195164;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vxA3XkZoT1TvMKRoqGwV1N9ySJ2uIGazvWcRXdKb868=;
+	b=ZfPWDO0sLgYk4l0ubftp+PEF2PRgCHskdq9fvdqdrfJ0AKO0aFSnvkh9qx58+6tsFgy6
+	 NTVTgM2VSIRZQqBltHv60HgyZ75PtqY1oZe0td/1Njte87F8aky2cVfjPizh+3H2VyG6C
+	 PisGP4lNVFX/LFohQTtQEXo3eUGLku2l7VnMB+00BZ+o4YSfsDgu/8gJ0o6zT9mvytH8c
+	 yS6Oq8wfurF2bAz7c1HcSy2YfdMMDAGypEnUKZq6upYqAwtTpf4vOk9OLaSWp7sBr+6bv
+	 /QedsDfaj9zpQY1H488qrb1JX7lZ+7xCLEWp8VnKejdSPeT/zRYXgRVbIjvY3zSaaBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sony.com;
-	spf=fail smtp.mailfrom=sony.com;
-	dkim=pass header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=s1jp header.b="aTRCe/DP";
-	arc=none smtp.remote-ip=211.125.139.72
-Received: from jpms-ob02-os7.noc.sony.co.jp (jpms-ob02-os7.noc.sony.co.jp [211.125.139.72])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="do/UuXCx";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7490F606A31F
-	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 10:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7490F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sony.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=sony.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04F4606A31A;
+	Fri, 25 Dec 2026 10:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04F4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=s1jp header.b=aTRCe/DP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=sony.com; s=s1jp; t=1798194965; x=1829730965;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=HJWj5Q/xw9cKWKrjV38C5cprtYC8s4qnRW/maBft/Hk=;
-  b=aTRCe/DPYLH74nyf+CzcXp/PaonPQtHSI+r82DbEpQO4+2Pwe0Wr0OQ2
-   GCJy293fIUKxyE8OiFZLFWeancjT9K+H0/hEPApcR2ERwwB1az3RPKB7f
-   KK2sGm2f5Oec8HW8ImKbz69R7PIdBuX8glDsiO9hdhuJ75xFyRW1vfjbp
-   81tmpQKlSjasbzvTO87fOd/cUsBetI1vqdWLRfQlwMrnfPNObMfIl+3eb
-   pVn0s+iAKHwd0f9wKVenX3BLeNpnC0GzD7jSM8ZqlG8ta3LHmcsN5XSYQ
-   72IyIgSHpXS8t4IRzhitmjz84TWDdtU7SO5ocFDfcYeYTblBfDAjtsSiY
-   Q==;
-X-CSE-ConnectionGUID: Hts+zGndRMi0Pxmm19/4YQ==
-X-CSE-MsgGUID: EM5eYvDfQMmUkSNQaxqmYQ==
-Received: from unknown (HELO jpmta-ob02-os7.noc.sony.co.jp) ([IPv6:2001:cf8:acf:1104::7])
-  by jpms-ob02-os7.noc.sony.co.jp with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 25 Dec 2026 19:35:57 +0900
-X-CSE-ConnectionGUID: BplcChTtS76quT9TQ/rNgA==
-X-CSE-MsgGUID: lQ6f6AanQ9+4OjPMjBrniw==
-X-IronPort-AV: E=Sophos;i="6.27,166,1786978800"; 
-   d="scan'208";a="82288091"
-Received: from unknown (HELO cscsh-5109200313..) ([43.82.111.223])
-  by jpmta-ob02-os7.noc.sony.co.jp with ESMTP; 25 Dec 2026 19:35:55 +0900
-From: Friendy Su <friendy.su@sony.com>
-To: Alistair Popple <apopple@nvidia.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev,
-	linux-mm@kvack.org,
-	Friendy Su <friendy.su@sony.com>
-Subject: [PATCH v1] mm/truncate: drop inodes cache for dax inodes
-Date: Fri, 25 Dec 2026 18:32:47 +0800
-Message-Id: <20261225103247.917402-1-friendy.su@sony.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=do/UuXCx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vx
+	A3XkZoT1TvMKRoqGwV1N9ySJ2uIGazvWcRXdKb868=; b=do/UuXCxn7IvMU4Tud
+	SkSrzu6VuPxzJWsD0IGxTPA/9pXbGvKSkGYwvL12Q8+6ALRRsg1dwXvkyDv0y4GB
+	66VkSbD2iTp/Cg8l/6hsCr2/+W5RpJdE698lVVJ7ug8WvWlWmKho5Rv/0Ra/6HBN
+	8zU9tkIDV4kDGyXFLp7lYreh8=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgA3NTzORy5r+vspOA--.4657S2;
+	Fri, 25 Dec 2026 18:39:10 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: fstests@vger.kernel.org
+Cc: ebiggers@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev
+Subject: [PATCH v3] generic/574: test mixed sparse-hole fs-verity reads
+Date: Fri, 25 Dec 2026 10:39:10 +0000
+Message-Id: <20261225103910.2552752-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -81,99 +62,100 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgA3NTzORy5r+vspOA--.4657S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrWfWFyDtw13Kr1UAFy7ZFb_yoW5Zrykpa
+	4v9r10krn7G3W2qay7CF18Xrs8Gw4DCF1jqryDX343AryDJFnrC34kKryrWayjgwn3XF4S
+	vF4kKrWxKr1vy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UM89_UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Q5reWsuR85SPgAA3N
 
-Though dax has no page cache to drop, dax inodes are still in slab
-memory. Current mapping_try_invalidate() does not invalidate mapping
-entries in address space, which results in dax inodes will never be
-dropped. In the test below, erofs_inode count is still 3 even positively
-drop cache.
+Add mixed sparse-hole layouts to generic/574. A leading data block followed
+by a hole tests ext4's mapped-prefix path, and a later data block exercises
+the generic fallback for an interior hole.
 
-mount -o dax,device=/dev/pmem0 /dev/pmem2 /mnt/test
-
- # ./slabinfo -DA | grep erofs
- erofs_inode                  2       1297       1295   0   0     0 1    0    0
- # xfs_io -r -c "mmap -r 0 4096" /mnt/test/file
- # ./slabinfo -DA | grep erofs
- erofs_inode                  3       1298       1295   0   0     0 1    0    0
- # echo 3 > /proc/sys/vm/drop_caches
- # ./slabinfo -DA | grep erofs
- erofs_inode                  3       1298       1295   0   0     0 1    0    0
-
-with huge amount inodes are remain in slab, observed OOM was triggered.
-
-This patch invalidates dax mapping entries in address space, then dax
-inodes can be evicted from slab.
-
-Signed-off-by: Friendy Su <friendy.su@sony.com>
+Corrupt the Merkle leaf hash for the hole and require reading that block to
+fail with EIO. Use the digest length and supported fs-verity block size to
+locate the hash.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- fs/dax.c            | 11 +++++++++++
- include/linux/dax.h |  1 +
- mm/truncate.c       | 21 +++++++++++++++++++++
- 3 files changed, 33 insertions(+)
+Changes in v3:
+- Write directly to the verity file instead of creating and copying an
+  unused original file.
+- Strip the algorithm prefix from fsverity's digest output before deriving
+  the hash size, corrupt five bytes, and update generic/574.out.
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7ef3ef..b1748f6c3576 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -2273,3 +2273,14 @@ int dax_remap_file_range_prep(struct file *file_in, loff_t pos_in,
- 					       next);
+Tested: xfstests generic/574 passed all 1 tests on ext4 in x86_64 QEMU
+with the v4 kernel patch diffs applied.
+diff --git a/tests/generic/574 b/tests/generic/574
+index ebe081e..093293b 100755
+--- a/tests/generic/574
++++ b/tests/generic/574
+@@ -191,6 +191,47 @@ test_block_size()
+ 	corruption_test $block_size 200000 100 10 true true
  }
- EXPORT_SYMBOL_GPL(dax_remap_file_range_prep);
-+
-+bool dax_check_entry_invalidatable(void *entry)
-+{
-+	struct folio *folio = dax_to_folio(entry);
-+
-+	if (folio_ref_count(folio) > 0)
-+		return false;
-+
-+	return true;
-+}
-+EXPORT_SYMBOL_GPL(dax_check_entry_invalidatable);
-diff --git a/include/linux/dax.h b/include/linux/dax.h
-index 2e0797e4d408..4907397d8b24 100644
---- a/include/linux/dax.h
-+++ b/include/linux/dax.h
-@@ -260,6 +260,7 @@ vm_fault_t dax_finish_sync_fault(struct vm_fault *vmf,
- int dax_delete_mapping_entry(struct address_space *mapping, pgoff_t index);
- void dax_delete_mapping_range(struct address_space *mapping,
- 				loff_t start, loff_t end);
-+bool dax_check_entry_invalidatable(void *entry);
- int dax_invalidate_mapping_entry_sync(struct address_space *mapping,
- 				      pgoff_t index);
- int __must_check dax_break_layout(struct inode *inode, loff_t start,
-diff --git a/mm/truncate.c b/mm/truncate.c
-index d79ab40dfcd0..e0a6f3032192 100644
---- a/mm/truncate.c
-+++ b/mm/truncate.c
-@@ -599,6 +599,27 @@ unsigned long mapping_try_invalidate(struct address_space *mapping,
- 			if (xa_is_value(folio)) {
- 				xa_has_values = true;
- 				count++;
-+
-+				if (dax_mapping(mapping)) {
-+
-+					if (!dax_check_entry_invalidatable(folio))
-+						continue;
-+					/*
-+					 * dax_invalidate_mapping_entry_sync() invalidates
-+					 * entry if entry is 'clean'.
-+					 * 'clean' means neithor PAGECACHE_TAG_DIRTY nor
-+					 * PAGECACHE_TAG_TOWRITE is set.
-+					 * Do not call dax_delete_mapping_entry() since it
-+					 * invalidates entry unconditionally.
-+					 */
-+					if (dax_invalidate_mapping_entry_sync(mapping, indices[i])) {
-+						spin_lock(&mapping->host->i_lock);
-+						if (mapping_shrinkable(mapping))
-+							inode_lru_list_add(mapping->host);
-+						spin_unlock(&mapping->host->i_lock);
-+					}
-+				}
-+
- 				continue;
- 			}
  
--- 
-2.34.1
++mixed_sparse_hole_test()
++{
++	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
++	local verity_block_size=$FSV_BLOCK_SIZE
++	local file_len=$((fs_block_size * 4))
++	local hole_block=1
++	local hash_size
++	local hash_offset
++	local digest
++	local layout
++
++	for layout in tail interior; do
++		rm -rf "${SCRATCH_MNT:?}"/*
++		echo "Testing $layout hole verification" >> "$seqres.full"
++		truncate -s "$file_len" "$fsv_file"
++		dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
++			seek=0 conv=notrunc status=none
++		if [[ $layout == interior ]]; then
++			dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
++				seek=2 conv=notrunc status=none
++		fi
++		_fsv_enable "$fsv_file" --block-size=$verity_block_size
++		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
++		digest=${digest#*:}
++		hash_size=$((${#digest} / 2))
++		hash_offset=$((hole_block * fs_block_size / verity_block_size *
++			    hash_size))
++
++		# Four data blocks fit in one Merkle block; corrupt block 1's hash.
++		printf XXXXX | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
++			$hash_offset
++		if dd if="$fsv_file" bs=$fs_block_size skip=$hole_block count=1 \
++			status=none of=/dev/null 2>$tmp.err; then
++			echo "Unexpectedly read corrupted $layout hole"
++		elif ! grep -q 'Input/output error' "$tmp.err"; then
++			echo "Wrong error reading corrupted $layout hole:"
++			cat "$tmp.err"
++		fi
++	done
++}
++
+ # Always test FSV_BLOCK_SIZE.  Also test some other block sizes if they happen
+ # to be supported.
+ _fsv_scratch_begin_subtest "Testing block_size=FSV_BLOCK_SIZE"
+@@ -207,6 +248,9 @@ for block_size in 1024 4096 16384 65536; do
+ 	test_block_size $block_size
+ done
+ 
++_fsv_scratch_begin_subtest "Testing mixed sparse-hole reads"
++mixed_sparse_hole_test
++
+ # success, all done
+ status=0
+ exit
+diff --git a/tests/generic/574.out b/tests/generic/574.out
+index 3ed57f1..d5f9fd8 100644
+--- a/tests/generic/574.out
++++ b/tests/generic/574.out
+@@ -9,3 +9,5 @@ QA output created by 574
+ # Testing block_size=16384 if supported
+ 
+ # Testing block_size=65536 if supported
++
++# Testing mixed sparse-hole reads
 
