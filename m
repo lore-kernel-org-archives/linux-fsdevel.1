@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798235377;
-	b=XGsPIPBYa/nRF4Ep9ScZESu/Xpp91bfCGK0TpP8NEpnEJWFG0LNJO6pQVFOKKZqOZzsT
-	 jiAsVtq6BrOa3+20AcgoY/kh1DJ6kkTKSz/U6+zwFhTrSTQ5Gcnu4rVNd+OXBjnFJiv6A
-	 LJ0jQ8Y2h6tXNW+aGzSu/GxrDsVFlyo2JMgqw5id34Ng7/2TIf8G1vNX7QTpPofo+KFrv
-	 VuJUSHjgQ/gxCd88bTVt02Rbk5mFp8S5SlaXQExGK+4xZDTg36mK9+P4iHTZmsGHrwRbZ
-	 nT0EjnOWWyKGxslDbC6XTNju8p++/n9zFXiZvms36CMUzykNb5yIVFTF0SoffAdLdSw==
+	t=1798235378;
+	b=JtrzLNZbP4XeC2fm5HG2LEjlMszlmrATi7y9kcrYkX4R4BP8+12UUH1ChfzN0or5xCYG
+	 1/QTGFavCi8uS7zbGlk4KLyRCHJ3o52R2IDaWOYKiZF5jwcgzke6P/f7IYvRoXvsQm5Dh
+	 /REr8vmHw2LXE6gXsGvg4Z2K1rGogYhSFanE5i6OuLOQ1jxX2vO1SlOGhwQDiVeaSo9DU
+	 DZGGtIec/gEGtBoWVrJV2s2Ca+PQ/FkptM4sTxx1RLaRB63pkOEcAKckXtZkmaGJ0U8ew
+	 TfIiKBMBlWu6VxWdoA5isHuwo4du+PjGcxjW/n0DVDk0gmWGA+otmBq7692r65SfE+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798235377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235378;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EzDyoKnAmRaezGQVVpVwaORUvakx5Aqluy8OAiUcuBg=;
-	b=ZV3c5wK9mY/ezDnx2V6Dy+VtUXHVEF/Jqc/qg7fwTd89gRhcYOoQQx95qZanP4m4bXw2
-	 kLEWjOehinX+OmzNZAV9z3uROoubZ6hJxqDt2J/2VPjMKlGbSV5f01zpFz+gzzRXDFBXo
-	 tfw/naeCljVp0C3KJKCx867zg8Sa56Hbw/8p63Jld7728pfNg0NAJNf5KLAz6/X1vj24L
-	 ZK42VzH0yFZsU57FpuTmTDIIqUPspnwXg54VDjhA2EurInokWy05UTwYCXHspZ4rcmFB3
-	 AxzrQ11plbmeNRUbKKUN0nvYrvFCSI2vSqPH8VGST0uNk+LeaG5dzouf0b+9wWqapUg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qMeQDqfLN1FyWwIPokMTZC1op8178GaWgJJRh2Vf8Yw=;
+	b=041sC3W9In4FTIvsYWI64vVIAM6v/tFN+0l+Uq4fL7k1ysKjonJPA2x4Dw6jkosCyiPt
+	 AIEI6r55XU/szhP+9WD/ed5TUwAQqRM8PX/pgkPl6xG+5nFY68Ow3+smaUZhqhuU6Ul8e
+	 IAq9gy1zxM3ehyBWNrSuccTD7KKs4x64X5o9gmQNRT2fBSSZNMdtXfwueHanwxO6DxnJy
+	 w2Xyvj0igRjIxQ/9YxjaxeY9xn87JGp37ucxeOOYhjvZFkfrcRhV62zU3e6GYpW7pjgXE
+	 uxkSksWOZIvDrTuNBohGP0gRbAq2W/tvRMC53KB7iMp7C8Kx4cmcFaQ8Wp8s33OVYWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=modal.com;
 	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=QHA9G08T;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=ZIeq7guy;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9A5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F81606A324
 	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 21:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B9A5606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F81606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=QHA9G08T
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9248f394562so39457396d6.1
+	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=ZIeq7guy
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5607935b21cso49479321cf.1
         for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 13:49:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1798235376; x=1798840176; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EzDyoKnAmRaezGQVVpVwaORUvakx5Aqluy8OAiUcuBg=;
-        b=QHA9G08TWsSWY7HbGWW8gmx7wlyK5kxEGv6bhU0d2dUt/Mc8j5enasluYh0jLTZe2C
-         8MVS2jYsIzZ126vri2NBD6/yow9Np6wi5W39NhNLzF3tJ+SmPf5ea3xf8ja+hSqL5xul
-         BHl/v5dbEHe0pF4jXsIhrWwNcQZ7aVpxnFGSWAbI0kj3hFU+wafxuFv6vNPc18ihaH6X
-         +WOhpMeG6xD/vHXqdf7BlcZRDxe1MddXDB4e80DGSou6464Tdmnz+tZA5DNCT/NYjaee
-         egCc/bsMqAyzVOYYWb+N0kfkeJn4wD9L/ZSzbErCEmCtJOejhElfDJqxApOVh6daWm8m
-         hFRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798235376; x=1798840176;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=modal.com; s=google; t=1798235377; x=1798840177; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EzDyoKnAmRaezGQVVpVwaORUvakx5Aqluy8OAiUcuBg=;
-        b=TdQNnSD9tuthIcziPKTG4HYcr5YBY3zxDUS69Ao1KTFgWg+bs97wkPXz0skTPAO+8l
-         YRdp06AD79j/2GVkA40RZ1NHC6w7zulechkrs1rdpwrai0HAEgEMD7sIyN9F8qzdGAsO
-         /id1hgcVJAGR3tTP4mamXD7+C6DmQUxUJD0KDmGtxhmirrPNL6r/O0bR/ZOvuprJIvkC
-         qYMf9yBU343CaMOY7pTXgYtuaNkAlRlU7RMfH31PcvGsz5+Kr0AgeShfLYheeOId1kfY
-         bvG14is2FNwr99dfDAhazY+/8z7xScAPU8IPzJwuFp/EEIfLDmA7tcBvkVQikzm7f1Ru
-         aA3w==
-X-Forwarded-Encrypted: i=1; AL+hErFbsiRtzh/CskmKcX4TYN6SW9he0a49/NAx5BaReLdI32y5bxG3FwsRfayX2WaWOcPlGdDMMccQk9I5fjvU@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJIKbG6c9gY4xMpAawtJiMq+l11SFw+uTqjU2oMHAKfAc4PF0h
-	0pR3/UXOL2W5wQbWBJpWwV/FuA315N2D1SI0r4LI92nuYKkbDUMnuJ55GhhV+1y3/Uk=
-X-Gm-Gg: AZFdTZcQTILKsmjmyLIirSTppiHn7IpIyv5a+kuPvw6N9RIOp5fORvK6YH4TIfl+NP6
-	H3s0jzRR4zJdYv4XxvPKqQziyCdDX/bfuqc9EaK44DdJ+lvWpmZFrczI6HlUf8I9N2Y68UEgNKf
-	UenWhBGKAieYKdVQ7OH5G0ymiRC0BSLZsFBgQiqAEuftd+Cx5gGwVjb7D9D1MnFubJ/4Un6Xu2r
-	Mv4HwQ+du/5l6tKkp0FMNhY8NHNgFuUAq+wDkFbCU1BJFD9V+wcQYOx1RypEyPVJVvogvLbB1gf
-	ZfMsMYM8p/yM6hev7cJKsYC6y3JZq2wYoX/S1/1X1rqO6MiOhmqNN/x6Nsf8PruUHnsuF3gWzt4
-	ShYPa/4bBuoDtuisUly1E41mSfJu5foYknaa9AqTgvR1wbxu/X3fELwzu4lHFHyk11zF8C8dR54
-	iJTs5kiNCWt/7Qmgvg/9GU9qUOxvPhAaHM94VS7bjqK9ivi/UHTOXnv/Lo/jZV3TR12nNwH1FmQ
-	RmP6uFWyynj7COiZ2If9ksb1VXSQwXK8l2hMPgmn/DiAfxNMc41/96Hju+kHdHw6q9BcaHQPNyF
-	nSsZR3GqmkPMN4iqUZaGeSL9bfjkKYGZeO1NyMkFO4a2z5wu3je5jpMbl6J+hDUznu1jkR77JvS
-	aNv+gIDxqMvZ7durN7gmsUEXvO6rc2BZF6G4ZIuI=
-X-Received: by 2002:a05:6214:418a:b0:924:97d7:693e with SMTP id 6a1803df08f44-9249fdb3e82mr222717636d6.50.1798235376133;
+        bh=qMeQDqfLN1FyWwIPokMTZC1op8178GaWgJJRh2Vf8Yw=;
+        b=ZIeq7guyDZvshUlW7x5ytgCn/z8GW9YCHdE6z+gMXO9rn01pg4QPBhLyqztuLFr66R
+         uJH0zKpubmom1X4mVYdRkmsUH//UbVuIRqMRmEdLpJYSrqWnW4W8VPKSeB57l7jgVhkQ
+         MGFaRhEnayiY8NGe221haABaNP8uBdDDE0olPp4AMMiz4WFtlZZYNjyVfRAsG/JpsKh5
+         NPjVtW5Kbfg/8nCZMPSZ9T+SYM8aqh2m2OyuNSEwE/dNgx2wBaky54qAU2owVCOOZx1v
+         20pCHeUPc4NIp990kgFwT041LT8Dy6wTJUhUqVeFSaHZWfLcMzYLrOt/hjZZtzl1+C9Z
+         WxmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798235377; x=1798840177;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qMeQDqfLN1FyWwIPokMTZC1op8178GaWgJJRh2Vf8Yw=;
+        b=csEXp0BLoqLbiOYDNMLCUV8rNAQpVCk7P+c57bD9YBjSYtvFiFJaamSBw83RVRD7XE
+         ibvSASpggSIlUPTyaRNfdG4XdIkLiYPBfdZdpVjqISRUcLwd5nmavBHBsNz+3hUS7Tva
+         er/giyvO626xV8cU13AaQmoyoTjpiXaVRU3p100CO3lHZIK2XcvFcrePkV8+bHjgWLIP
+         G1dEZpwcBzfOZFIul74femCZArkTdaRMWS+C5Tf3NXHau9Jmx3jcHm//3ZhyY3w8to2L
+         6MmAMrPAsHWgCsUGz6jYNJVDUELHjdIOQUdWs86ORB8Q+Lfkb2Jx+FaXs9YVw78SmG1t
+         8VBw==
+X-Forwarded-Encrypted: i=1; AL+hErFLJPO4WkMvnhPDwY40I/rahXShhHDVVHnAduy2CqwYE9gpXyDZ+Rty4OS6e788qraxbmF2POjZAFCxOz6Y@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3apH/rh5x1Nns9XjbOfIpXCc6O9Hh6ImR3MDiFqffRxIFLxEA
+	i5lqRXEaNCm8ykRTsSL5CnG97A6b5sgAdRgzLJk0sKt7b45cz1VOcuqLYQOxVed3ygo=
+X-Gm-Gg: AZFdTZf/U7OznE2dPesaDAzAOLqC2ePWK2Uc8O7Q6w1d8TKPfeZNvg5TlHozA0VVTCI
+	Vuf6vupaPFIafIRJzaBF6cTDgbKJRMwhnxF+ffRxjOJr2yWdNYpOC+pgoEvFwTqLJaY2IkAF0mj
+	wZ7elVMrVtmn3cHOEhtTXn6FWSJU9A5tETdTGm/Fqg0trBhPkt0UKuvgvON+J2bbv0/+kYsUONh
+	nfuBl2Gxsl9pmkl9w8RV78oFqjc3ZR5XCLTpbcJdz9yynSma8qdXeE8gNnhfSggfdDt0OlNyecw
+	BG2A5P0HkYaXzn8pjflkD8qGCk5WpSgzxsPHy0mhXGN32e07DSPfKVDahLkw8AaiiqY9M3rn7Cn
+	W85dTKwFS7uBzuXBYKaPjuAH7VD6C3kJqPl4FQ5fY4jF9AIYGmpgO5w1al65iPsRe45HBewYo3i
+	rQ5dQ1pcOoKJ794rB6Dd6u9mcmZtXwCjvuEsqp3pPcThyVOGnydceVR7+EikBGCQSrCVdbwnoqC
+	xCXhJliIjRcqknajBZrCbOSQ3+zul2qn0TwTj057cTkUSq9BH0HBpIDpR18Pq7At2oMmnG6MJBo
+	foAjt8VytJ+nTij5dsBO6x5SDrlZgAO5WCRgujMzczwsiZ/hbMjg50H4Oqa9Uu+2bB5IUMNZomS
+	tlnF1Ma0IoIIntb9vDFf/PAAyJSOIM7sh0bUExHw=
+X-Received: by 2002:ac8:5987:0:b0:560:3be7:b4ff with SMTP id d75a77b69052e-5608f4a0c16mr192818211cf.61.1798235376993;
         Fri, 25 Dec 2026 13:49:36 -0800 (PST)
 Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264d17a024sm92901536d6.34.2026.12.25.13.49.35
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264d17a024sm92901536d6.34.2026.12.25.13.49.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:49:35 -0800 (PST)
+        Fri, 25 Dec 2026 13:49:36 -0800 (PST)
 From: Amit Prasad <amit@modal.com>
 To: apopple@nvidia.com,
 	brauner@kernel.org,
@@ -88,11 +89,14 @@ Cc: jack@suse.cz,
 	alison.schofield@intel.com,
 	nvdimm@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	Amit Prasad <amit@modal.com>
-Subject: [PATCH v3 0/2] fsdax: handle short dax_direct_access() ranges
-Date: Fri, 25 Dec 2026 21:49:04 +0000
-Message-ID: <20261225214906.860966-1-amit@modal.com>
+	Amit Prasad <amit@modal.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] fsdax: check the mapped length for all dax_iomap_direct_access() callers
+Date: Fri, 25 Dec 2026 21:49:05 +0000
+Message-ID: <20261225214906.860966-2-amit@modal.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225214906.860966-1-amit@modal.com>
+References: <20261225214906.860966-1-amit@modal.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,65 +108,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dax_direct_access() can map fewer pages than asked for. Earlier changes
-caused fsdax's copy-on-write, unshare, and dedupe paths to skip a check
-of the returned length, which can result in reads and writes outside
-the mapped range.
+dax_direct_access() may map fewer pages than asked for, e.g. when a
+device-mapper target ends the range early. dax_iomap_direct_access()
+checks the length only for callers that also ask for a pfn, so the
+dax_iomap_copy_around(), dax_unshare_iter(), and
+dax_range_compare_iter() methods may use memory outside the device's
+returned range. Additionally, dax_iomap_iter() passes
+dax_iomap_copy_around() the remaining length of the write instead of the
+length the device mapped.
 
-For example, dm-stripe ends each range at a chunk boundary, so
-dax_direct_access() returns a shorter length than requested. On a
-filesystem with both DAX and reflinks (e.g. XFS) mounted on the striped
-device, fsdax doesn't respect the size of the mapped range, and can
-read/write outside of it.
+Thus, unshare, dedupe, and copy-on-write writes which cross these
+boundaries can read/write to out-of-range data and corrupt it.
 
-The first patch minimally fixes this and explicitly returns an error.
-A copy-on-write PMD fault whose copy fails now falls back to PTEs.
-The second patch makes the above scenario work properly across such
-short device boundaries.
+Check the length in dax_iomap_direct_access() for every caller, and
+limit the length that dax_iomap_iter() passes to dax_iomap_copy_around()
+to the mapped range, so that these out-of-range operations fail with an
+error instead.
 
-Tested against v7.4-rc5 in a VM with two pmem devices, beneath a
-dm-stripe target with 64 KiB chunks, XFS with reflink=1 and dax=always:
+Also, if dax_iomap_copy_around() fails in a CoW fault,
+dax_fault_iter() has already inserted the new entry, and a PMD fault
+still reports the range as written. This results in XFS remapping file
+ranges to unfilled blocks.
 
-- unpatched: funshare of a reflinked file corrupts it, and a dedupe of
-  two identical files reports them as different. Additionally, PMD
-  write faults across a dm-linear device boundary copy the wrong data.
-- patch 1: funshare fails with EINVAL without corrupting the file, and
-  PMD write faults fall back to PTEs with correct data.
-- patches 1-2: funshare succeeds and dedupe returns a valid result.
+Copy before inserting the entry, and fall back to PTEs if a PMD copy
+fails. Unmap the range before the copy, as dax_insert_entry() did, so
+that stores through other mappings are not lost.
 
-Reproducer (needs a 1 GiB pmem device, e.g. memmap=1G!4G):
+Fixes: e28cd3e50f30 ("fsdax: output address in dax_iomap_pfn() and rename it")
+Fixes: ff17b8df224b ("fsdax: introduce dax_iomap_cow_copy()")
+Cc: stable@vger.kernel.org
+Suggested-by: Alistair Popple <apopple@nvidia.com>
+Signed-off-by: Amit Prasad <amit@modal.com>
+---
+ fs/dax.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-  dmsetup create stripe \
-    --table "0 2097152 striped 2 128 /dev/pmem0 0 /dev/pmem0 1048576"
-  mkfs.xfs -f -m reflink=1 /dev/mapper/stripe
-  mount -o dax=always /dev/mapper/stripe /mnt
-  head -c 1M /dev/urandom > /mnt/a
-  cp --reflink=always /mnt/a /mnt/b
-  xfs_io -c "funshare 0 1m" /mnt/b
-  cmp /mnt/a /mnt/b
-
-Creates a dm-stripe across two chunks of a pmem device. Unpatched, cmp
-reports differences. With patch 1, funshare fails with EINVAL, and
-with both patches cmp shows the files are identical.
-
-The bug was reproduced and fixed with the help of an AI coding
-assistant (Claude Opus 5.5).
-
-Changes since v2:
-- Patch 1: incorporate Alistair's suggestion to copy before inserting
-  the entry in dax_fault_iter() and fall back to PTEs if a PMD copy
-  fails. Also unmap the range before the copy.
-
-v2: https://lore.kernel.org/nvdimm/20261203022139.1022927-1-amit@modal.com/
-
-Amit Prasad (2):
-  fsdax: check the mapped length for all dax_iomap_direct_access()
-    callers
-  fsdax: iterate over short dax_direct_access() ranges
-
- fs/dax.c | 127 +++++++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 91 insertions(+), 36 deletions(-)
-
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..cd8c2969d9db 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -1281,11 +1281,13 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
+ 		rc = length;
+ 		goto out;
+ 	}
+-	if (!pfnp)
+-		goto out_check_addr;
+ 	rc = -EINVAL;
+ 	if (PFN_PHYS(length) < size)
+ 		goto out;
++	if (!pfnp) {
++		rc = 0;
++		goto out_check_addr;
++	}
+ 	if (*pfnp & (PHYS_PFN(size)-1))
+ 		goto out;
+ 
+@@ -1688,18 +1690,19 @@ static int dax_iomap_iter(struct iomap_iter *iomi, struct iov_iter *iter)
+ 			break;
+ 		}
+ 
++		map_len = PFN_PHYS(map_len);
++		map_len -= offset;
++		if (map_len > end - pos)
++			map_len = end - pos;
++
+ 		if (cow) {
+-			ret = dax_iomap_copy_around(pos, length, PAGE_SIZE,
++			ret = dax_iomap_copy_around(pos, map_len, PAGE_SIZE,
+ 						    srcmap, kaddr);
+ 			if (ret)
+ 				break;
+ 		}
+ 
+-		map_len = PFN_PHYS(map_len);
+ 		kaddr += offset;
+-		map_len -= offset;
+-		if (map_len > end - pos)
+-			map_len = end - pos;
+ 
+ 		if (recovery)
+ 			xfer = dax_recovery_write(dax_dev, pgoff, kaddr,
+@@ -1868,14 +1871,17 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+ 	if (err)
+ 		return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
+ 
+-	*entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
+-
+ 	if (write && iomap->flags & IOMAP_F_SHARED) {
++		/* Stop stores to the source through other mappings. */
++		unmap_mapping_pages(vmf->vma->vm_file->f_mapping, xas->xa_index,
++				    size >> PAGE_SHIFT, false);
+ 		err = dax_iomap_copy_around(pos, size, size, srcmap, kaddr);
+ 		if (err)
+-			return dax_fault_return(err);
++			return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
+ 	}
+ 
++	*entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
++
+ 	folio = dax_to_folio(*entry);
+ 	if (dax_fault_is_synchronous(iter, vmf->vma))
+ 		return dax_fault_synchronous_pfnp(pfnp, pfn);
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
