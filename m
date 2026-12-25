@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798231330;
-	b=DiM66IuUGL8tyU03riTU93egJjOQm0PCGG+6y+bLVSov+IfT7wm5sOdlD9LNEpk7u8Ir
-	 ZMAnpXp5QMISeFHcwKC43llCiTgnNxpDinabnLxSynG/2RFCkSaNXpTX3TnYUaf5Wff19
-	 2E7W1MhKVOPZhA2kzQd6SCWBzh6xmXihcnq1b0dsaUB6sVtagFWnzCaxCe1NYC/+XBQ1m
-	 mQdRS3zQkMTdZwdvwkuThafDpy/I4GmOcnqrFbgqyAaKJBMatAjoUif+Rcs2tZF5YdmCd
-	 9xB/yM2/DBdMi1OhQHVFzbLLb90+S8KPDazO8RZQZPfzwUs6VzDxU5/5Jv30pw1chgw==
+	t=1798234324;
+	b=g6dfCzraaHvvIos4RD97oVa1sEBu46FA7tTXaAfP0tGNspPo6Zld9K2nOSohurUDSI1o
+	 7t68bede0mAUFJwXnRr1EgR14Av9PCoo8FQje2ya/IdIwPW/gL9sRQh7P9gv1YJJpi12W
+	 WDX9JW5a3Zxlka3A5S1TIn4Dl2HSykIkTPHp9GDpu8UmX3oV/qmuq6Nat9MXh8om7ld7X
+	 3oKPEHmqPyiHmlqmBW812aFBsLfJlZtcF0cnFe5uRTw3OkOGd5Rbz8JgOrH47iyiwiStC
+	 Hy/yTfh2jv+eK1RTiZU7m0RMDE/LxAMeM3YDlEKxjnfvAmFbomJVj+fFC3lUK0pp9Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798231330;
-	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
-	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer;
-	bh=8jw1OEVB7ZgMkB4z1hmsn//QrZkpxaOMWowTQ6Pyt/s=;
-	b=A6tUrzoFNmBVM5Z90et0o5/upUGAiS1P3rQnyiJjpEFCDtAuVqWakNgxccCuo5XgeaBl
-	 wdfAdrQ9MB1NAN5lTJDbZ23rB4bcDfqtr9RK3vK5DsLaYrrLR/0U77I8ictgyqk96VSOE
-	 SpbGG65mlbO5Ygt4xzAmhLW3nuhWiLtHOp/f+oq6GLbuyqkMgFuM2vALM5HGmlv9TjkVq
-	 Ql9ipJsLV3OUSwhptCEnwctOgzcoYTrqCgLbhIFqhf7hOTohwRZ5Z7J9vIXCmX8zmKFxH
-	 v4ce19jDmzVPe5fLtV7M0aWXBZJJNUnB0hy6v89DeY4lIYS/1OuKtyDoB9QOrwSeUdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798234324;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yWuGw6uGYfaGy1oaqfroz4gfrQvfvGF4SZEbFKT4zgE=;
+	b=n62BHkPDUEenj3NK8dFRCxZ8yv3NIAitoXuv+METP8Oef0calLJcDgIOyrFRIx+V86GU
+	 D8+psIZD/r6m/9nbckmqbf1SB9RtyznVWQfxZKwLvqt/CDfX8s2MGjb5lYDvHJTUJYqx7
+	 ZztBEFW9Q3amhg5vflm4xMYS6hjK38ovaIn7couOn4NaDMHQDTs0T/xxDz0Lz0Vzlk4XJ
+	 h95Kh7VZTaTiFqQwevkCfKGa5SPVqeYREXnZf3wBUUtnTGVrUGylFEqQY1Db5xivQFNc/
+	 DYSkf0mVqnLQzfnYSF1iVRz3Xgh5fZ7r9IdinM1xcbgROClkKN6GWkx4m3IH/PYLFdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b="l9/dZqkM";
-	arc=none smtp.remote-ip=195.121.94.186
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.186])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F6F606A31F
-	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 20:42:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F6F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0ehO1uTK;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E675E606A31F;
+	Fri, 25 Dec 2026 21:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E675E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=l9/dZqkM
-X-KPN-MessageId: a28242e2-00a3-11f2-b88d-00505699b430
-Received: from smtp.kpnmail.nl (unknown [10.31.155.7])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id a28242e2-00a3-11f2-b88d-00505699b430;
-	Fri, 25 Dec 2026 21:42:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=message-id:date:to:from:subject:content-type:mime-version;
-	bh=8jw1OEVB7ZgMkB4z1hmsn//QrZkpxaOMWowTQ6Pyt/s=;
-	b=l9/dZqkMRIwULNnALLLRNVCsGR2TptJ/K4Cen2Qbsc9HtN+D8oSOk3Qq06HeUVbqJOKcOh/sqtQhn
-	 twAD6jW4R/vagD9RdMpi0D13dZIBPJRA4na2Z8MvYWAZxOV45XAa5N9CbW7xk+gDhVsLmQ6BE/b1j1
-	 ImLB5HLO54KTcLGoZ39M1TzCo5svhy/L46Ai8qLymtTnxycn8haXVTkmqYkl0pcqt9rjhS7WWCsC82
-	 Uh3YGMZmf1ZWC2EzWM3WTL4KZHxC9lLLaxbSk85B9083lWjJ2Q2sH4f4NfWx4XsF8kxm57PIAQOvIW
-	 U9Twip3oZZBqQvDIFZ6ELWXmRh0tesw==
-X-KPN-MID: 33|In75qgsWeSeql4gKPx+DoaKCGvuvfNPiPtWr2crkeyEgBec1+6+FdoQjqCxULIk
- G7AOK/++2Oixlk+tsqQIuOLzc+Wii82OwnzLUFLgnJeg=
-X-KPN-VerifiedSender: Yes
-X-CMASSUN: 33|ToL1EPJqKo9eFNm/vx8HvRHLXF5l+BuHVCaA88bqMOnpAWdClxTG4wsrKd4W+uT
- JKpIq2KPLTDDwHvhJKODkmg==
-Received: from [192.168.122.1] (unknown [178.226.154.85])
-	by smtp.xs4all.nl (Halon) with ESMTPSA
-	id a01fc02e-00a3-11f2-92e1-005056998788;
-	Fri, 25 Dec 2026 21:42:00 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0ehO1uTK
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 2707AC9358; Sat, 26 Dec 2026 06:32:03 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798234323;
+	bh=v/3C5TdhtjkBJIoe0Paa5F8kofFxW5fJ+/jZoLm5gnI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=0ehO1uTKSYY8Q5s1Bx7VyxDkojYI0FW3YEuyMWbR0cNsXVroYcUnDJjLfTfU18340
+	 919EcorG3l8lRlUqnJ1Zy8Rl44ahR8SDJJ2hAjJDDVm/psW2nRJDalebI1LqaWBnEM
+	 /f9yEa5LFcG7Maj5YZHpanLRQXls6n0bBuOYx5dpv5BiyqTB/Mm10Ml2c0J4qzLxmQ
+	 OQhLLcwDejezmc2rqohcxYcQ97a5mm4zoCo3IGvW4GC40lDBD+S86kJffnZtggVU8D
+	 nsnefkWs/XORucBcvhCz3uCA8N6QSFKMYGyBU6CK1inReHC7qGBn35R6IRMAuE71iw
+	 aDfidrDGiEd0A==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Ali Ahmet Memis <ali@iusegentoo.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH v3 0/6] ufs: fs_clean and fs_mtime of a 44bsd filesystem that is read-write
+Message-ID: <20261226-ufs-suj-0-v3@snowrabbit.org>
+Date: Sat, 26 Dec 2026 06:21:22 +0900
+In-Reply-To: <20261223-ufs-suj-0-v2@snowrabbit.org>
+References: <20261127-ufs-suj-0-v1@snowrabbit.org>
+	<20261223-ufs-suj-0-v2@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,87 +65,67 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] fs: only set MAY_APPEND for writable opens
-From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-To: Forest Huang <foresthhys@163.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org, 
- "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-In-Reply-To: <20261225025644.1429379-1-foresthhys@163.com>
-References: <20261225025644.1429379-1-foresthhys@163.com>
-Date: Fri, 25 Dec 2026 21:41:54 +0100
-Message-Id: <179823131445.17952.11775095514365435534.b4-review@b4>
-X-Mailer: b4 0.17-dev
 
-@Christian, that contract line in inode_permission() ("When checking for
-MAY_APPEND, MAY_WRITE must also be set in @mask.") Shall we just remove
-that line?
+After Linux crashes with a FreeBSD UFS mounted read-write, fsck_ffs -p
+of FreeBSD 15.0 takes the filesystem for clean and skips it, and
+fsck_ffs -fn then finds many errors in it.  ufs leaves fs_clean at 1
+while the filesystem is read-write.  The v1 cover letter has the
+details and the numbers.
 
-> build_open_flags() adds MAY_APPEND whenever O_APPEND is specified,
-> even when the requested access mode does not include MAY_WRITE.  This
-> allows an O_RDONLY | O_APPEND open to reach inode_permission() without
-> a write permission check, but passes MAY_READ | MAY_APPEND to later
-> LSM hooks.  In particular, IMA rules matching the exact MAY_READ mask
-> no longer match, so measurement or appraisal can be skipped.  It also
-> violates the inode_permission() contract that MAY_APPEND must be
-> accompanied by MAY_WRITE.
+sashiko had more comments on v2, and they were a great help: v2 still
+marked a filesystem clean in several cases where it should not.  I could
+see each of these with v2:
 
-Is this a real problem you encountered or did you just let an LLM loose
-to find hypothetical issues?
+ - after SysRq-u, with an unlinked file open.  fsck_ffs -p skips the
+   filesystem and fsck_ffs -fn finds the lost file.
+ - after a failed write that an earlier sync had already reported.
+ - when a reader finds a bad directory during the remount to read-only.
+   This one was worse than without the patches: fs_clean became 1 where
+   it had been 0xff, and the next mount was read-write.
+ - when the superblock could not be written at mount.  It went on
+   read-write with fs_clean still 1 on the disk.
+ - fs_clean went out without a flush, so that a power loss could keep
+   the 1 and lose the writes before it.
+ - fs_mtime went back to the time of the journal after a remount within
+   the same second.
 
-I guess the semantics are that if you do O_APPEND you are indicating
-that whatever you write, you will append. Then if you don't write
-anything, that's fine. What there is in the man page:
+v3 leaves fs_clean at 0 in the first three, refuses the mount in the
+fourth, flushes around fs_clean, and always moves fs_mtime forward.
+Patch 3 is new, for blocks that could not be read; I found those while
+looking at the write errors.
 
-  The file is opened in append mode. Before each write(2), the file offset
-  is positioned at the end of the file, as if with lseek(2). 
+I ran all of these on next-20261221 as it is, with v2 and with v3, with
+KASAN and lockdep, on UFS1 and UFS2 made by FreeBSD 15.0 (with journaled
+soft updates, the check hashes turned off) and by NetBSD 11.0 (without a
+log), and looked at the results with the fsck_ffs of each.  With v3
+fsck_ffs -p skips none in which fsck_ffs -fn finds an error, and it
+still skips the filesystem after an ordinary unmount or remount to read-
+only, where there is nothing to find.  The tests of v1 give the same
+results as before.
 
-does not contradict this view either. Note that there's no real bug
-here, the acl_permission_check() does not care about MAY_APPEND. What
-you describe sounds more like an LSM bug to me.
+v2: https://lore.kernel.org/all/20261223-ufs-suj-0-v2@snowrabbit.org/
+v1: https://lore.kernel.org/all/20261127-ufs-suj-0-v1@snowrabbit.org/
 
-> 
-> For O_TRUNC | O_APPEND, treating the access as append is also
-> incorrect: truncation requires general write access, and LSMs can
-> consequently check only append permission before the later truncate
-> operation fails.
-> 
-> Set MAY_APPEND only for write-capable opens that do not truncate.
-> This keeps append-only LSM checks for the operations that actually
-> append, while read-only opens retain their original access mask and
-> truncating opens are checked as writes.
-> 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Forest Huang <foresthhys@163.com>
-> ---
-> Environment:
-> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-> - Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-> - Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
-> 
-> Testing:
-> - The verifier uses two distinct files so IMA's inode measurement cache
->   cannot suppress the second observation.  A child process drops to
->   uid/gid 65534 before reading either file.
-> - Unmodified kernel: With a MAY_READ IMA measurement rule, the ordinary
->   O_RDONLY open added a measurement (3->4), while the independent
->   O_RDONLY|O_APPEND file added none (4->4).
-> - Patched kernel: Using the same configuration and initramfs, the
->   ordinary O_RDONLY open added a measurement (3->4), and the independent
->   O_RDONLY|O_APPEND file also added one (4->5).
-> - Both KVM runs used the same verified configuration and frozen
->   initramfs, passed the IMA policy-interface preflight check, and
->   completed without a KASAN report or kernel BUG/oops.
-> - git apply --check: PASS.
-> - checkpatch --strict: no code-style or diff errors.  It only warns that
->   the stable@vger.kernel.org request suggests a Fixes: tag.  None is
->   added because the relevant permission logic predates the available
->   Git history.
+Showta Ishizaki (6):
+  ufs: do not leave the superblock work running at unmount and remount
+  ufs: clear fs_clean of a 44bsd filesystem while it is read-write
+  ufs: leave fs_clean at 0 when an inode or an indirect block cannot be
+    read
+  ufs: do not take a filesystem NetBSD has mounted for clean
+  ufs: let FreeBSD see that its soft updates journal is out of date
+  ufs: leave fs_clean of a 44bsd filesystem at 0 after an error
 
-Yeah, OK, definitely an LLM. We don't need this info, thanks.
+ fs/ufs/dir.c    |   3 +
+ fs/ufs/inode.c  |   7 +-
+ fs/ufs/super.c  | 192 +++++++++++++++++++++++++++++++++++++++++-------
+ fs/ufs/ufs.h    |   3 +
+ fs/ufs/ufs_fs.h |   4 +-
+ fs/ufs/util.c   |  10 ++-
+ fs/ufs/util.h   |   2 +-
+ 7 files changed, 190 insertions(+), 31 deletions(-)
 
 -- 
-Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+2.54.0 (Apple Git-157)
+
