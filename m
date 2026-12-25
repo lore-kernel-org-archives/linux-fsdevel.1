@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798210834;
-	b=g+QIXi8EO7Q3+rUQSE8E3FYRFe5s9J4bJqTlEq5e75cn6s/8ji5QnYhtdayudY6seGtE
-	 R2ofKJfqREHf2AXczD+i11ieDspc+9Dp3wZbFTfM+1ny8YYY0GEXEH/JFPf6ckW14YVKp
-	 1BYEhmTP/gkaNA0aUlZwvOr9BwOY/wEa/il+KaOQ/BWQITlJmME6mp5oOlr74uWHht5qV
-	 xg/t5oPMjuKTchNmAAzWsSzpDgimobgR/OdzZhumTga2D4ak+zv6zSc39hBOfrlHWX3oq
-	 0coQ7Bj8P/2mF8kruvz6PwbAw8QpVxiQF1zq8wnvMxiahApyqP34gGAkBhvGZfKSNOQ==
+	t=1798210934;
+	b=NefPw1fu4NVYzUwFt+X+ubD8GRuLBiw367YGohamRRuJDUCh4Y0i/4czEPUArl5htaZa
+	 Be80BC/aoqbApnD+oqj/I68nO5lItY629x45FfU+uIHWzuG7PSGtd+2E6mpGPzk3qPGj1
+	 lxau2PQhEy/EBkkenfRLGEAvg9vBWveo+xD2z6/yeydhf0csgNwTmg+q0f0fy4DQYbVu4
+	 nMCBoygTpCr5DlmuJS+rpG2jwQRJQ6FTPQVL653DqP0POdoHWaOwa+2LdJrPLYAjWCXPp
+	 1AU8qCbot6NSc8mTEJn4zKUW4JMXV6+Zi+EUlKhuk6DiDUTg+5a0bfPDvSvw7notgBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798210834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hzBVC5m6UyAxAr+e0Gh40prLJzjiSMiRx+0Zaxtlwew=;
-	b=TCq9gY808fyv6TWHzgn+Ec4t4HLsmovNQsgh8Nfbo1v0yHHdeisc1HK4WGRYqg5yjpXc
-	 xpQSBvINwMnPVK9Bxruan1Db+JeiVdTyJn3NgUsm9nGA5jBFyttYlX9D1oa9K1qfmuz03
-	 jFOL6y5UcRNbUreQ7+kWYGkSmt70a1FJOB7ZIP3G7hESb6+tZFGMHbyiWySuKMBC0Cz4a
-	 Sk0tHuvVIV1+jl6JQhnx1Vgptnc/7aMSCPAqNJ0wPrxQ+wmpoloBAOlDUv5RxSPSFeJo+
-	 Jj2774ofUZisllrHjK0KCB05UpAVMnFhKEI6ABDdNMRxSuql3f4OryuMC1CDjr/5qLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798210934;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=/68LQWfqLrfOm2ssdBMsskcdFEZVPRa7lR6tx6CqZ08=;
+	b=Nlyz1SLcfYLp1GPQDnHG/AssEbWVSbi38KGWEbbtW57XMp2r+6PQhovA2YlFnl2vkmTb
+	 6Q9NF6CXyQK+R7z6wZF/np54XluvmzQYbTdOqYKMboyL4d2vOxRKwVaWgrH0ITbaCSqwJ
+	 LpZHsLRuR3KFrx4ujAso/sCwGnd0xyr2WqbhUt1aM/FzR2pdIvWGZHI9nYvqtAx4txQLQ
+	 jk+uEuSpwX4Fx2wvak9hFOj5d8+7NjtKBAbVNYeI8JtDhugn7tMkfSqCXxzKmLjs0JNGf
+	 wYTI7iqFL5RNd8FLS3oF1cfDkHefq5sWZ2UgQGFVv46Anmir+0Zw2Vyti4ahJbFXvUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGKZ7Wwx;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=p4doUY1g;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E40606A321
-	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 15:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E40606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAE8606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 15:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EAE8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGKZ7Wwx
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c565597922so2787488e87.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 07:00:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798210832; x=1798815632; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hzBVC5m6UyAxAr+e0Gh40prLJzjiSMiRx+0Zaxtlwew=;
-        b=KGKZ7Wwx1uuCDrJWfUC+r4/6WVskCaQE8clY2dvu3F90bs6ff/vDszhV7SM8L+UYPc
-         mRV2O9bsl9sAafCLpYpHgDysyWLtIgNyFWrTUgFZLvtaCgLN7oD8YBUUiAhVVGV0S4oI
-         WaUWQNDZL6pdNNQwE+7JrjwB9SsJSCK/WL9phL7wPOHFOeplkaAs8YvgDTHhafD72RjD
-         DTn13Yb40hcYv2BXLGtUbGmkONNlHinTHOjI2clUjO0Nt7qL5G5sAUUucPUxlrOnBZUs
-         kIROO7E5fwrB2nV6KCVyMej5ACnpblgAR3D35fljKn30y9UlEc6Qz/WmSE7nwLWZ0lBq
-         dPdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798210832; x=1798815632;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hzBVC5m6UyAxAr+e0Gh40prLJzjiSMiRx+0Zaxtlwew=;
-        b=hcsoaexJzdBUrZ9yHzZ1f2ouzsMjgv3UIxWKkynwcfp6aOmxb0VgUJsfys5Zu8OxE7
-         gXAXiFOppKPpBdfbj/5OnzUnr475VXPGMzLXzZiVDvNLb9Y32y+anEYgHkn50E6Yi4XL
-         2egPK0FZeIOTMFXLH6JSRYK8NvdtshhPOzMFv44+ycs5iuuHsgPbGGYWQ047nlTDM691
-         SUWYyPs2/NvyIuNc4QhpXGSKPF6Xkz6czXxb2kUXre0Dxa2pAEMnvg0A8i1rByyYs/Nq
-         JvI4mQBOEeaeLD3SPZIV1SGyxuESQZHzfCQAcgc2LKicdtiWNTUYUMti+7lKN7+TnfBa
-         eRLQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8cdAfGx53xAVI8OtV6xZ5T5EcwEZnRjbHRbMSVktkcBwNxABfDsNweaopd+ARm2f2IWLTTEmA0NcwU+vY@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyUduALvioD5mSlftzcUzW2QnfH103UDLf0WGqgyTDruXKecda
-	v2CooSQi+IoN0pkZZ0jpIVfrSIzt5FjAE9IYZoRVSJkKB9GCf/5h0o/q
-X-Gm-Gg: AZFdTZeWdUAno5kI1an/hW/hE0fUs0stHANfVbAyim1mlUVH3LWENoYAQjKKIMCNl5W
-	v6LIcNK8xp+xPvvILs+G2ZoItUJ3+0Le3hDdgyL/0HFznuPGOE7Lv0ZK5GMhN7mELSPb50LxvLE
-	1uLYJLF4wWWsZ2o27ztNf5xjVhn+M08a8KK1jv8rmIpfNMOE6Zaq35lMZAKvJpYkI3cTooADYq3
-	oDzR0USKIqxmbH2e2HGeh54rPLW2RJHvjhLoNR1+dTTX/4CfQvHcZQAMit4XFQ55zgfAqc+kxxs
-	5LxqIJ4uWoyyoyR0lxPVLahtKGAb1uMjU/qA24qwDCbQ0FutY7EL4CPcRaW1LPrFS8kZC4kbG2V
-	bfxFPUVShO59ls5sNVjJPGzuoQxPZFX+SHQvew3wkEsCWTVtZK9/OljyZ3e8HR5yNzVgwpnl7Iu
-	GGe/oxIr8+oVyoOZtmJFbXuudt7U4O7wxGQjs4B4KDREiA6noZm/IDOBBFIqmQSe01Tvgj79STN
-	WaBIJEwCRH1OsNDEA0LEJ5Wd3Qr+263hdhwRRWrfP+UUIxy77Qdjl6eUd3H6glBOJeW1CSqfdu8
-	Qjrf8reYhgPtOEb13o+HevacRB5aWTlerUfJNJTM09Z7RdkeJvvMhIG6x7vFh3wk4ONajAQx/Uu
-	TJzLA
-X-Received: by 2002:a05:6512:130b:b0:5bf:b7d8:dc0c with SMTP id 2adb3069b0e04-5c5a3d2be47mr2972061e87.56.1798210831513;
-        Fri, 25 Dec 2026 07:00:31 -0800 (PST)
-Received: from xen ([2a03:ec00:b989:e414:8e0:afff:fea1:4b57])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d220dc1fsm854316e87.43.2026.12.25.07.00.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 07:00:31 -0800 (PST)
-From: Mark Shishlov <marks.sislovs@gmail.com>
-To: shaggy@kernel.org
-Cc: brauner@kernel.org,
-	sandeen@redhat.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	jfs-discussion@lists.sourceforge.net,
-	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mark Shishlov <marks.sislovs@gmail.com>
-Subject: [PATCH v2] jfs: refuse to change nointegrity on a read-write mount
-Date: Fri, 25 Dec 2026 17:00:26 +0200
-Message-ID: <20261225150026.84885-1-marks.sislovs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=p4doUY1g
+DKIM2-Signature:  i=1; m=1; t=1798210931;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+ d=web.de;
+ s=s29768273:rsa-sha256:voKLn04tAK3iXwuV8RnKild/E8w2
+   5Ifrw3ttPS8/EGBuAoOENlvSHwWPkf5k+hF/j71IKLvcB60wAcah12hlU7AOKoZuFqPIuRPA9tU
+   v92Sf1NfSKqfwq+/HtZqOTWg5ytU0GjMnfiH7JqqxxVY8mD+X/7KTuzaqfbLSu08Nq1Go+xPfO/
+   MEGpPZDWTpkCzB7W8pzIgbc3HGAbWstFlJMrxNd7xASj0V118NVMpMLiAC2+UqcX7/gqc1m8Clz
+   oVPyMR+WiVirHviXhJ91hyX9WLtIFwKD7DhpnRhGalgrXj+OdSCugWr2VdjtmAbaAWIscGMGunl
+   /FLGCisQhD9LhQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   s8wL3znxgKolFGlxIoXI70JmCmR0aqcBL6/nYSRBSkQ=:
+   wR/mvXq9ndJtKnECDX/NzKgitOK8emZDTNp3xejrLbs=,
+  sha512:
+   rAGla/SqPaUpEgqm6gwrG+SJ62RKGatiqxqvvQ9CvcNHByaGVu7cGQNwSIVV8L4re/8XMvoXz4CUCUHO3qUzMQ==:
+   xo4QhAZbsQVJ9wlOnlDLvAaO1jVaPdB0G2tlOuqnAHKKTZox1YEu03Ky3hwqZ6fe6Qhvs9qmD5RQamEkRQkrkg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798210908; x=1798815708; i=markus.elfring@web.de;
+	bh=/68LQWfqLrfOm2ssdBMsskcdFEZVPRa7lR6tx6CqZ08=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=p4doUY1gGD6Qm/EG7jFFkA8QQJ56lz61wK/pO1z7BuMO9l3c2ZZATwRF6w8RfMvz
+	 RgAg0e/MOzmxYE7nflkOb3V+7/3aN1lkePvYXB6qKR7u6QgBVCYqznlpP+LvM+QgF
+	 GkiBE1qX2PHJtJ6Tbfe3qIUL9uE6shF7cxsqa5FzSyv0YNeQJB4fKrF8FvL1ZhPCd
+	 WqUtSW2xI+FEyZR45MUmxtIkMEpYxHN4fXBwrgMsr0BR03cYZWARRJwbTLgaMOTBf
+	 BFhsSWE5lcXmxK1gC/IV2qZhBI0Y/hSx48cqxzzlh+QCtgv4FTB6LP0WCctYaGIxc
+	 wMPyNcXM2yaPgxIoLQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MgzeZ-1yHZ4g3WXt-00ao8i; Fri, 25
+ Dec 2026 16:01:47 +0100
+Message-ID: <64119745-8718-4cbf-892b-346a4de317a9@web.de>
+Date: Fri, 25 Dec 2026 16:01:46 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,135 +79,142 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Xiubo Li <xiubo.li@clyso.com>, ceph-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, netfs@lists.linux.dev,
+ Christian Brauner <brauner@kernel.org>, David Howells <dhowells@redhat.com>,
+ Paulo Alcantara <pc@manguebit.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
+References: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
+Subject: Re: [PATCH 00/11] cachefiles, fscache, netfs: fix wrong data read
+ back from the cache
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:EcyKczHGQKR+0P8xiz3R4Wv4vAvr8bpFlvu4G/lI1DXJJm3ZVbQ
+ A2G0g3fcDHocJ0XPTbjEhNL/NzhzGOpEUMeBGngrudJKRaB/rl484GeOc1F9HVOCwswUkUs
+ 9rbKohxWID0qVPl3nQjzZkUym2eRoYDZs4ipoNNZppeM9ihePQ45hGxWTnGD59XJAX3ROIW
+ NjwOxRs6X5zTQZnAGMc4Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:HpEmhonGdTk=;YdBIOro9ZYX2R4udO48pAu7yjM2
+ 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
 
-Since commit 945be8ca819e ("jfs: convert jfs to use the new mount api"),
-jfs_reconfigure() copies the parsed flags into sbi->flag before it
-compares the old and new JFS_NOINTEGRITY settings.  They are always
-equal, so a read-write remount that changes nointegrity no longer
-switches between the real log and the dummy log.  /proc/mounts reports
-the new option, but the filesystem keeps using the old log.
+=E2=80=A6
+> ---
+> Xiubo Li (11):
+=E2=80=A6
+>       cachefiles: fix the accounting of parallel copies of read data
+>       fscache: mark an object dirty that is opened for writing during lo=
+okup
+>       cachefiles: record on disk that the backing file got a hole
+>       fscache: report that a write to the cache failed for lack of memor=
+y
+>       netfs: read from the server if the cache can't be queried
+=E2=80=A6
 
-updateSuper() looks at sbi->flag too and can write the wrong state:
+How do you think about to sort (and group) desired adjustments by subsyste=
+m specifications?
 
- - After remounting a nointegrity mount with integrity or ro,integrity,
-   a clean unmount leaves the superblock marked FM_DIRTY and the next
-   read-write mount fails:
-
-     jfs_mount: Mount Failure: File System Dirty.
-
- - After an error, remounting with nointegrity makes the unmount mark
-   the superblock FM_CLEAN in spite of the error.
-
-Dropping the early assignment alone would bring the log switch back, but
-that isn't safe on a mount that is in use.  Nothing keeps writers out
-while jfs_umount_rw() closes the log and jfs_mount_rw() opens the other
-one.  With a single process writing to a file, the switch hits
-
-  BUG at jfs_logmgr.c:1585 assert(list_empty(&log->cqueue))
-
-in jfs_flush_journal().  It also can't work after an error, when the
-superblock is dirty and jfs_mount_rw() fails with the log closed.
-
-So refuse to change nointegrity if the filesystem is read-write and
-stays read-write, before any other option is applied, and remove the log
-switch.  The option can still be changed together with a remount to
-read-only or from read-only to read-write, where the log is closed or
-opened anyway and the VFS keeps writers out.
-
-Drop the early assignment as well, so that a remount to read-only closes
-the log with the flags it was opened with.  sbi->flag is then set where
-the code before the conversion set it.  The exception is a remount to
-read-only after an error, which returns early and now leaves sbi->flag
-alone, so the unmount doesn't mark the superblock clean.
-
-Tested in QEMU with KASAN and lockdep: changing the option on rw to rw,
-rw to ro and ro to rw remounts, with concurrent writers for rw to rw,
-and after an error caused by a corrupted directory page.  The on-disk
-s_state was checked after each step.
-
-Fixes: 945be8ca819e ("jfs: convert jfs to use the new mount api")
-Assisted-by: Claude:claude-opus-5-5
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Mark Shishlov <marks.sislovs@gmail.com>
----
-Changes in v2:
- - Refuse the change on a read-write mount instead of making the log
-   switch work again.  v1 crashes if files are being written during the
-   remount, please don't apply it.
- - This also covers remounts after an error, which no longer set
-   SB_RDONLY in mainline.
- - Update the documentation, new subject and commit message.
- - Correct the spelling of my name.
-
-A read-write remount that changes nointegrity now fails with -EINVAL.
-Since v6.13 it returned success without switching the log.
-
-v1: https://lore.kernel.org/r/20261202210912.3437967-1-marks.sislovs@gmail.com
-
- Documentation/admin-guide/jfs.rst |  2 ++
- fs/jfs/super.c                    | 24 +++++++++++-------------
- 2 files changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/Documentation/admin-guide/jfs.rst b/Documentation/admin-guide/jfs.rst
-index 9e12d936bc90..bbbd7cf1137e 100644
---- a/Documentation/admin-guide/jfs.rst
-+++ b/Documentation/admin-guide/jfs.rst
-@@ -32,6 +32,8 @@ integrity(*)
-                 Commit metadata changes to the journal.  Use this option to
- 		remount a volume where the nointegrity option was
- 		previously specified in order to restore normal behavior.
-+		A volume mounted read-write has to be remounted read-only
-+		first, e.g. with remount,ro,integrity and then remount,rw.
- 
- errors=continue
-                         Keep going on a filesystem error.
-diff --git a/fs/jfs/super.c b/fs/jfs/super.c
-index e7b43c2860a3..faef7593b3fc 100644
---- a/fs/jfs/super.c
-+++ b/fs/jfs/super.c
-@@ -372,10 +372,19 @@ static int jfs_reconfigure(struct fs_context *fc)
- 	if (ctx->resize && sb_emergency_ro(sb))
- 		return -EROFS;
- 
-+	/* The log can't be switched while the filesystem is in use. */
-+	if (!sb_rdonly(sb) && !readonly &&
-+	    (JFS_SBI(sb)->flag & JFS_NOINTEGRITY) != (flag & JFS_NOINTEGRITY)) {
-+		pr_err("JFS: can't change nointegrity on a read-write mount\n");
-+		return -EINVAL;
-+	}
-+
- 	sync_filesystem(sb);
- 
--	/* Transfer results of parsing to the sbi */
--	JFS_SBI(sb)->flag = ctx->flag;
-+	/*
-+	 * Transfer results of parsing to the sbi.  sbi->flag is updated
-+	 * below, as the log has to be closed with the old flags.
-+	 */
- 	JFS_SBI(sb)->uid = ctx->uid;
- 	JFS_SBI(sb)->gid = ctx->gid;
- 	JFS_SBI(sb)->umask = ctx->umask;
-@@ -431,17 +440,6 @@ static int jfs_reconfigure(struct fs_context *fc)
- 		JFS_SBI(sb)->flag = flag;
- 		return rc;
- 	}
--	if ((JFS_SBI(sb)->flag & JFS_NOINTEGRITY) != (flag & JFS_NOINTEGRITY)) {
--		if (!sb_rdonly(sb)) {
--			rc = jfs_umount_rw(sb);
--			if (rc)
--				return rc;
--
--			JFS_SBI(sb)->flag = flag;
--			ret = jfs_mount_rw(sb, 1);
--			return ret;
--		}
--	}
- 	JFS_SBI(sb)->flag = flag;
- 
- 	return 0;
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.56.1
-
+Regards,
+Markus
