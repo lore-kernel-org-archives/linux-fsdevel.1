@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167421;
-	b=mN0xm88hZa1InBQa9+mkbUUqXxogZiuFY+yYYQW6u0h18h6/ok7Q8y+99vqaq/wNM587
-	 29X6aIiE/PWZNnjxWmzx7XIpF/KHVZ2h6BKCwqhJnLot7QLHgeuh1Pa9k/9McGLQRwt9G
-	 Ex2ktK8tR+P8qfEmJAYdCRxodMrn7Ln6RkeuBItKHqeIWDXwH44+XxUiWyr2DC1fsUnG3
-	 o9sC/65uQNdATWpQ0TQj5RlnLCvWjP5XdmyraMAxhxzDVODnB4RpqFEKypGJwHGGfbDim
-	 kU7ExU+i9y1MCnlN4tVf7a6C6Ytk/rRmPOeSVaaRcfIHRybFeKQZdUBLU8Zh7wAxiTQ==
+	t=1798175509;
+	b=wNzOJ70FK9EdAsO8dUHX+HXqlEiM55npJcEWgEZFdYHOUUnbQ2pqLbq9bD032PR/jEL+
+	 T8Tx4Uvst9452mzic9lh2/eLuUjBOo8b/zgS56tMKLyM6QchhE/EJFwcBaKk5OwHOLTr9
+	 C4o5+eT78W2eECnufRx9GWWusAUwwjD/YHJKbWirOcGgWz9gmU20QpXbEnyn778rcZfdl
+	 1uA1MNjXnAk0MEdaEeO9i39CkIq6CUNUs7W0eldwtxZhyjJ7IjNy5Berx7v7HceAs2aIz
+	 5P/pyeU2ulmMSSvsSEybq4WmxTnvLqOeAo9HE+Y/65NiQM3Q76zqFmYA4bRTiK1b4EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175509;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3pmxnoqmzurpYkgXhWPMdGKEr3l9drkZowu1ZKS22BA=;
-	b=j5A/UORIrjz9lmTevx63i4EGwuOrxN9sqJ3YnPEP51TzzbjPeq73HUnYwuZFqE80BfO+
-	 lGABQ3qDExNs0J7ns0GxTJUKYbi3UgRel4eKRJYwHH8AL/OfhaylPSri6RO92qX3yQnUN
-	 e9/7Slb6mdrS1KkcK2RtI4q1NCOiOKh1bz4TYDuHbAH0Lfrg1mgSSKujYFqeAi+4tEtSx
-	 CJipQ1ynyg9Plp2vNskYeVMV6B5P1T4xLZJH9PqE3PamEOfVtt8kw4pPwAhrcVYz3dS1S
-	 lcJtO+123siVRGlBHysVjdnFX9YtapWmPBL0VU3m2F0VrvYXzu8+82nPYRbQFvdMquQ==
+	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/sq1hPGKEIxrxFpPvdr/ew1jWNfVVI+w5c57AVE5X+w=;
+	b=uXCKEV/Z7uJPnkcP9E41PD/ycNvon2cxH1Kd7RiT+GRQfdRR9hNBjIwgJcZ8azeknPW3
+	 tmHTL1URXeIgPla4ICHtRO7HDj1kdSq62v11c+exOzr1SDff2w8u5VfuR4vkbQjK7+Mn6
+	 V18QdwZ+CuEpdQBxyUZxWAEkgXs+o9YfexTzOw01DeUSPn93/RJ+kP+OHrIUqBX46j5XA
+	 ByLF5rJMjny8Xt9rHhpUuy6CDRgHmtQhzhlpEIhQkC51/0sCJ1+W+chUFwG8f5JJDNKcx
+	 34BzpaO0jXxhIzP2+cY4CXVMPpXRUCLEIfceGbkSq8lbYRtpu6gTzDeDTcWoXEtXU4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AOSvGVie;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC7A606A324;
-	Fri, 25 Dec 2026 02:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC7A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nYVwsuqh;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36179606A31A;
+	Fri, 25 Dec 2026 05:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36179606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AOSvGVie
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3p
-	mxnoqmzurpYkgXhWPMdGKEr3l9drkZowu1ZKS22BA=; b=AOSvGVieaMrGqITLJ2
-	jNd2kIWkVdOPGVELeGF2i2PqQ9SdIwtb+ge9oTA8KQgiouGMuRWrEJSBMs03bCXG
-	IKjlU9thT7esdkGYG5wVQOHUlsqahPigRf5efNMM8DIYsleQGEwBlEijZMzQXgPC
-	CQW10ql+L3FiCoonrr6mGxIXs=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3_8xs2y1rcnSTRA--.42988S2;
-	Fri, 25 Dec 2026 10:56:45 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] fs: only set MAY_APPEND for writable opens
-Date: Fri, 25 Dec 2026 10:56:44 +0800
-Message-ID: <20261225025644.1429379-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nYVwsuqh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=/sq1hPGKEIxrxFpPvdr/ew1jWNfVVI+w5c57AVE5X+w=;
+	b=nYVwsuqh9DOQ6mosZSQNkRdzGH9xV6FWt+IS2fO+rzFMvxDGOC/IcO76VVLtFO
+	UznHt2LjkEmBfKoa8Kywv0+OfO6sKJd93iiPWKJTyG67lm55BMlXt6+McNQimAbK
+	wTU7zM7Hp1YtA1BEMmQA8L5dlKJ9JzFua0SN7gpX5dWcU=
+Received: from [127.0.1.1] (unknown [114.214.189.190])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3w0cA+y1rEjCaAQ--.3610S2;
+	Fri, 25 Dec 2026 13:11:28 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Kees Cook <kees@kernel.org>
+Cc: Tony Luck <tony.luck@intel.com>,
+ Guilherme G. Piccoli <gpiccoli@igalia.com>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] pstore/ram: refuse zones overlapping the initrd
+Date: Fri, 25 Dec 2026 13:11:28 +0800
+Message-ID: <179817548819.2753143.2141894663996874486@mail.ustc.edu.cn>
+In-Reply-To: <20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,79 +62,57 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_8xs2y1rcnSTRA--.42988S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXryxtr4fZr48uF1UuryxuFg_yoW5Ar15pa
-	95GFyYkFsYgFyUCwn29a4I9ay09an7Gr4xWw1qgryjyr1Y9r1DKr92gr12g3y2qr93tw1a
-	qr42q34DJw48WFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmbyAUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8g44P2st22765wAA3V
+X-CM-TRANSID:3pYKCgA3w0cA+y1rEjCaAQ--.3610S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uw4xJFy5ArWrGw1fGFW3KFg_yoW8Gr18pF
+	ZrtFyYvr4DJa4rAw48Gr4Iqw1Fy3yfCay5XFyUGryUAa45GF1xArW2ga13uryUCrsag3Wj
+	vFsIg3ZrZF4qyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
+	z4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07bOcT
+	dUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2ssWadj6QBGsp
 
-build_open_flags() adds MAY_APPEND whenever O_APPEND is specified,
-even when the requested access mode does not include MAY_WRITE.  This
-allows an O_RDONLY | O_APPEND open to reach inode_permission() without
-a write permission check, but passes MAY_READ | MAY_APPEND to later
-LSM hooks.  In particular, IMA rules matching the exact MAY_READ mask
-no longer match, so measurement or appraisal can be skipped.  It also
-violates the inode_permission() contract that MAY_APPEND must be
-accompanied by MAY_WRITE.
+Hello Kees,
 
-For O_TRUNC | O_APPEND, treating the access as append is also
-incorrect: truncation requires general write access, and LSMs can
-consequently check only append permission before the later truncate
-operation fails.
+A second and last ping on this series.  The thread has four messages, all
+from me, and no reply; I will drop it after this one unless someone wants
+it.
 
-Set MAY_APPEND only for write-capable opens that do not truncate.
-This keeps append-only LSM checks for the operations that actually
-append, while read-only opens retain their original access mask and
-truncating opens are checked as writes.
+The state is unchanged: initrd_phys_range() is not in linux-next and
+fs/pstore/ram.c has no initrd handling.  I refreshed the two patches
+onto current master; the diff is unchanged, only initrd.h context moved.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Forest Huang <foresthhys@163.com>
----
+I am adding linux-fsdevel and the VFS maintainers this time, because 1/2
+touches init/initramfs.c; they were missing from the original posting.
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
+The three questions from my first ping are still the ones I would like
+answered:
 
-Testing:
-- The verifier uses two distinct files so IMA's inode measurement cache
-  cannot suppress the second observation.  A child process drops to
-  uid/gid 65534 before reading either file.
-- Unmodified kernel: With a MAY_READ IMA measurement rule, the ordinary
-  O_RDONLY open added a measurement (3->4), while the independent
-  O_RDONLY|O_APPEND file added none (4->4).
-- Patched kernel: Using the same configuration and initramfs, the
-  ordinary O_RDONLY open added a measurement (3->4), and the independent
-  O_RDONLY|O_APPEND file also added one (4->5).
-- Both KVM runs used the same verified configuration and frozen
-  initramfs, passed the IMA policy-interface preflight check, and
-  completed without a KASAN report or kernel BUG/oops.
-- git apply --check: PASS.
-- checkpatch --strict: no code-style or diff errors.  It only warns that
-  the stable@vger.kernel.org request suggests a Fixes: tag.  None is
-  added because the relevant permission logic predates the available
-  Git history.
+- Layer: the check lives in the ramoops probe because that is where the
+  zone becomes dangerous.  If you would prefer it at the memblock or
+  reservation level instead, I will move it.
 
-Reproducer and logs:
-https://gist.github.com/ForestHYS/563510f35fb13e898b570d3e8a65f1d2
+- Cc: stable: I left it out, because it needs a bootloader and a device
+  tree that disagree about memory.  Say the word if it belongs there.
 
- fs/open.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Limitation: a module loaded after the initrd is gone cannot see the
+  overlap and gets no protection.  This is documented in the code; if you
+  would rather refuse that configuration outright, I can do that instead.
 
-diff --git a/fs/open.c b/fs/open.c
-index 56371de4d2b4..32ef4bc3b042 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -1330,6 +1330,6 @@ inline int build_open_flags(const struct open_how *how, struct open_flags *op)
- 	/* Allow the LSM permission hook to distinguish append
- 	   access from general write access. */
--	if (flags & O_APPEND)
-+	if ((acc_mode & MAY_WRITE) && !(flags & O_TRUNC) && (flags & O_APPEND))
- 		acc_mode |= MAY_APPEND;
- 
- 	op->acc_mode = acc_mode;
--- 
-2.43.0
+Happy to resend as v2 with whatever you ask for.
+
+(AI-assisted; I wrote the patches, built the kernel and reproduced the
+failure on the hardware.  The decision to post is mine.)
+
+Best regards,
+Qianhui Xu
 
