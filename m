@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798235379;
-	b=J8C6vChSEg0X+/rHXH2nd1ZkV7JxIY7Nq4b9qmOANa8VmWZf8Pmvkeer/p/6Y7aWZ+tZ
-	 8yadOpMOUbQ+7OD3WDsmP3ALLnzOeXHNHQsOSDJ3d/5pGeOikth2XWFXtlwSslJQ7FH+Y
-	 kQHHzHPZyU0qpWJJM7FDHcH6oeZvmL0Ola2p0EN9sqYG6Oes9F5NXWtdfYKqQz3M08eMg
-	 ibvGZnmSMLegBC83+aOkXpd24bxraRbDm5m8UgHIH1ekH3eP1kMEW86XqvmglgwzejmEy
-	 QkZU7IdILAcnJXEfp/lPzQ/qeXcXSNv6BgMWNrUE6Yfm/uRT88KMHIvbWHyRACLNdhQ==
+	t=1798235884;
+	b=1WgU6TT0GTGOEClmLuMODZpJLZwtaxg1MnPsjpS1+Jqjo19Y2gEErZ2/aueowIxZebAs
+	 Yxx7gVhmpJu0Q2RBPKzobLU1+AkK5KvyHR0V/fcPP6NuxEWjrIOw6kdzqvDwmH/WVMs6H
+	 H03fEMWBoBnKL+w0JSpe5+2wiJiClfozsf+fuPSH+BCEYCCsLgjSpRcu4Hk/0S8J9DoI4
+	 CS3zA0PEIXhlMEbk5EHAmQlxSjI0Jl55jgNyh8aJxfQxiDFLgOVqDmRz0rP31Spfe5mFw
+	 37cxeByT7nUT8KlEv+sxasLezLj2NuzyYvclmttl8mScVOW0uF8aHdfFzywyQwjnN1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798235379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ADXCB8bJMj7OprhpcTtyhMpP6fdydVlQNlDUu8J9/7w=;
-	b=Mu7SCj0/RytOlMz3MWZp4DV0ox/7+dTlBUCBiGAgA1USMWksNubKziimncVig3/Dzlmn
-	 uMkt90nDJXzKy57qU2wydXwcgUJljzn69wVERf5Hkbsi/OeYekSyZOcUCFw41jhf4Ahe6
-	 XHUwW2ZgpuaFclTAUihGU4sibJ1La0e/xGuAhd158qYxsVlMiDI9CXeedt8TJZfDoRP7p
-	 +902iPMpYbYtNla4l7R9krAgGtdNXcY5HDKehfch+tsiV44hRUhO44dVsxovkjgj17IWW
-	 Fw1ro+uG7KzsjTaYd0dvOZJeeT+e/DIILeVpYlk62HEcd0WbSfAJ+tuCXE9eQSacVCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235884;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-JNJ;
+	bh=cDJvgwuTSUETBRaIzgGrXUfXKRhM+9jYAHaMNl5aXEE=;
+	b=k8+ZIeTKdO+nzFz8mHEyPe4KqYkp4Ktmqjxom/IgbOl7np13wxTXG32FDNi7PtmmAdxx
+	 RBLRfG5uBIFZVUxXDqE9G5d6lA9Ay0slbwyLY0vl89gUf3XJoqaa/lNI7ddnAyGz7KTHd
+	 Fl25dFI9tvR/S8MZfon36sThmRINYI2iimMborfQUzy2LzEEmoeeaVQ49zqMOKHNY2hG7
+	 JwO/0qRlQWcDiu/2oB/GlVvA5lRjsbLjew9Hq0U8EJF+Ss8kndIhXCtsJuLutEcmVkOVZ
+	 xe/+GnTKA+orr8srufBhU42CHkqaL0WSQhVYtbQKW0dHRGgjJX4/fbh6J4saJwF54DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=P50zSzL3;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0u2erZAL;
+	arc=none smtp.remote-ip=57.103.66.237
+Received: from outbound.pv.icloud.com (pv-2005g-snip4-6.eps.apple.com [57.103.66.237])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4094606A323
-	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 21:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4094606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8774E606A32A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 21:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8774E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=P50zSzL3
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9266fa1334fso796316d6.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 13:49:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1798235378; x=1798840178; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ADXCB8bJMj7OprhpcTtyhMpP6fdydVlQNlDUu8J9/7w=;
-        b=P50zSzL3Zsx+wjvs+jticpnApdeCxgurA9noLVEgDvg5yml7tvSaeeRf4FAK8ojH0/
-         dDim4/eA1g4bMWGJimYqpyFN+fNuELO5+cuI+JZ3SoOlu94qoyXgLivrMwAcu9Doa4gX
-         NjQ1pEX11RAFDybE9BYAvMf45/QysnQZh9Mt7xouML48esUtgciDnmae1Jn1N5gRFL8A
-         vjnaEZUImWz9oLdkek00wmtKaJqYZtgrSyIU8m3H1stBFeN4K5UaDzolJ6+3Gbb2abT0
-         ZotxX7KHH5Tny3Ony8wW0ho+x/qmKUfk0YwO8WG4ATFrP0HxZdd4xf1aNjEfBz8vpCvv
-         x3yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798235378; x=1798840178;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ADXCB8bJMj7OprhpcTtyhMpP6fdydVlQNlDUu8J9/7w=;
-        b=Gds+yYEDG5Y61uuYlz0IFp/7Ql1lh4Stx/zK3/GWagermY5NCqL0lq04QGRimJaDfj
-         Dbrgd0YjV78lnW3GdUl1tmBhN+sLKvFrkoUOfaiHMNQ2Ke0nmHHePRZEfKa6uPUALJO0
-         e+QzGeo8jPWw5c/tBXHex5b0HcM9ddM3l5owU5ApxvyhcyYpq+rivlfD2j/y6OYHE3PK
-         dfzJEgjhzdBliYD50p5WaCSCX7YvibJ43Blw+dqPi+UM7B+kcSJFru8cPa/fsIeZKhm4
-         IrUr4Ko/Vn2sxKBeueVTWvyLgbiXTbq8Bh2rNhA26Sar8W5VpgUDcpRSb+5YwJlUwdFP
-         Ei0A==
-X-Forwarded-Encrypted: i=1; AL+hErH5uOQaZm9Xa5Sug5ahQU5a2s4C66Gabmss1xk02qfMC+/ujiecfxAupWS0N056CIBNqPJpeB4jxACihSPS@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTKwYbWA8XNPpUDWZj1bMKI0i2xHDSaP83oGNH9VLR5vBFbhcz
-	EPVYiIKnkHHrVuAyCpI9yJ7QbvYm3ocPewwjzfVSkvvEqkUyfbjK9sBnGIxZHkDFDFA=
-X-Gm-Gg: AZFdTZfagjlDInfpq6NApWpJi1llN2vofSM1FiZxAIEl13GfmFTKlDqP4g0jPdnhZr3
-	vZcdlceZfy+axR6ZXhjzXNhXuhzkCM16gFydQGYUGA9ImyDO8NipTlPBEWWpsz52uhhJHbeVQRY
-	Z4ZLgcKLaJ/27gz5TmCubuynZbRsNILBAS8o+mky2rOHk1VjUe6WaKUUqWeE6NovVovIZgktftm
-	UzDg2sd/VT8b+o93ilhM0WDxe6uwaUKMWgdXe0dRIMWfxcHkddWRFnPEMmy/1D+H5wU5+HGJoK0
-	HqhhR8Ti26rbl9PsODq/zpawudVSG1H02kwf3aW2lhn0X7q4Eu2eRrB2EXicWZgwpWaHcVoD53T
-	8GsD4IscS5ZBdrZ57c54x12CVCKbytWXzju6TGwOqmRTb4Oeu7PrLFX+nmjm5XiRGwLx3kf6vud
-	yLWZcLCvEQv79UJsyl5X1OA+hksjjPBBvVFA25QLKQWQA/c5MEl/qFVFcjmWGbFwRvaAmPX2nbY
-	R0ESo1Q/CMFXrcPUK00wX9B9xCwABoORQLXPRFstfZrqFRQqmbaj2jUW0AZAUazaQYsaX+vrAob
-	RmhfXzz1/nya7kBHNP7ILAe7Pt5EdAiAcTdOZw+mYGDZ7vkW61ZRK2F/WJVPqzgrAfF3Gf66qrX
-	6aL2M2UYi7QmhvsJkWKgJ8HpQdQPo5cNhnTXgEUk=
-X-Received: by 2002:a05:6214:590f:b0:923:c864:7dce with SMTP id 6a1803df08f44-9249fc6840cmr231649526d6.17.1798235377750;
-        Fri, 25 Dec 2026 13:49:37 -0800 (PST)
-Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264d17a024sm92901536d6.34.2026.12.25.13.49.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:49:37 -0800 (PST)
-From: Amit Prasad <amit@modal.com>
-To: apopple@nvidia.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk
-Cc: jack@suse.cz,
-	willy@infradead.org,
-	djwong@kernel.org,
-	alison.schofield@intel.com,
-	nvdimm@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0u2erZAL
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-0 (Postfix) with ESMTPS id EEBFC18000BB;
+	Fri, 25 Dec 2026 21:58:00 +0000 (UTC)
+X-ICL-RepId: 01a2af35-fd8c-7b84-97cf-4d5c89dac66a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798235884; x=1829771884; bh=cDJvgwuTSUETBRaIzgGrXUfXKRhM+9jYAHaMNl5aXEE=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=0u2erZALt6P3BoTYD28s2eg40EnYe/innxq33m5aghRZN09RBD7aP2XwGBiMTpJGJSbpdsu7swbkycDS4OBDilZrIkX1G9ZUXLFEgrobsYHjwdyMjLzF9tA5T/oMgq22C+JI0o3TDl7LNetozjsIwDIl/lzOJgrFjwVdqJs/tEXGxhEcDUCj02b9f4taf37g2Ss+ODUZInqriPblS2qc3zu16QjV3c9AOepbs+qMNNPGZhzep9q2TZgXLL4mX3ouQp+2nfzvEO7w4O91aQlH5Qj17svaCaRq0896ssuT8BatNjxTuGY5z1mdJjQ13RijXcqzj6fY+LaXtUls+LxQww==
+Received: from hackintosh.tailea7ccd.ts.net (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-0 (Postfix) with ESMTPSA id C963618000AE;
+	Fri, 25 Dec 2026 21:57:57 +0000 (UTC)
+From: Rui Yu <ruiyu2020@icloud.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
 	linux-fsdevel@vger.kernel.org,
-	Amit Prasad <amit@modal.com>
-Subject: [PATCH v3 2/2] fsdax: iterate over short dax_direct_access() ranges
-Date: Fri, 25 Dec 2026 21:49:06 +0000
-Message-ID: <20261225214906.860966-3-amit@modal.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261225214906.860966-1-amit@modal.com>
-References: <20261225214906.860966-1-amit@modal.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Mikael Heino <mikael@tuxera.com>,
+	Anton Altaparmakov <anton@tuxera.com>
+Subject: [PATCH v2] hfsplus: fix 32-bit integer overflow in statfs()
+Date: Fri, 25 Dec 2026 22:57:38 +0100
+Message-ID: <20261225215738.3144-1-ruiyu2020@icloud.com>
+X-Mailer: git-send-email 2.51.2
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -106,214 +66,115 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA4NyBTYWx0ZWRfX2NP/DfjxTw6m
+ X2SkFD5YKPO6zEBEB5SpbzLMcLwBUNY+h+oG4CYx6MVAh8iyAeDBRNj+dhWSxV/ArCDdzSy89Zb
+ XhfqWzuUsrVvqF9z4TPYCx7gsjDjXMk=
+X-Proofpoint-ORIG-GUID: bcPCtFOoVw7vCN6KYfqITvgCSHmE5-l9
+X-Authority-Info-Out: v=2.4 cv=PsAG/AM3 c=1 sm=1 tr=0 ts=6b2ee6ea
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=tHhTUXV8K-UA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
+ a=1eZBntpQQtp-Twv6SD3W:22 a=VwQbUJbxAAAA:8 a=3DfWnJiXAAAA:8 a=v3ZZPjhaAAAA:8
+ a=E7l8HL93O-Hijt4Kqy8A:9 a=fbZbCd7XTi_oNd1tYRxB:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA4NyBTYWx0ZWRfX7NinZYTJPAcA
+ CwKiGfbZmX/jb6vF8/wleItSXrKeD9m8zBCflHCiR2PR5scoPAWNfP7yVYoXTfKG6ma9h6NfuWP
+ zzLB7uHnCvf5PBajuuSFFCKXVpzoslJzGdZ9GyHqa8pt6AkpI0gPeaeLCDbPpZ+IbP7twHzA6dv
+ TkuMFVqL52q6SzJCzObrp75yNQQarKU1NMbnLjzwJ9l7TrMfLzTGgT0d6gFP4K9PnNisnqTnyEg
+ GlPS4D2ieaqLV7O3S9Kuhy2QCQy33qR/aNvfdWU5CGwXkGmPb+fJAjFAi9pNcYEFj1zhZW9Vn7R
+ xJs/d1MqmVbIB2ljZeUO7X09p0H80YnMNjyCcuJOosDbcplqYEkEmdUP6HO7Sg=
+X-Proofpoint-GUID: bcPCtFOoVw7vCN6KYfqITvgCSHmE5-l9
+X-JNJ: AAAAAAAB8COEumMEYc/1fSLY6zdlFm5nldvC+k4Wj3L70DqAGIiekNE+70X+xp4uC/Hxmm
+ lWH5fTrUmNE6DdJbkCQ2rpBWWT35uZGiS+a921YdfeBajl8Y+NlBMXUdTQIJtmmlDam/k1
+ WURPHyiYiLheZsy31V4hM0rkoSsrcOCaI/foBlRajuqB7CgfErl5zTTxPWfToFYQ9mnau4
+ MYLh6FDnge0LPpoPfNXddpl1NCYc/b5zs0RsWpKFbnZ9H+wROCIAZgaf9j+wJfM9n01I/H
+ Vi9ARYMl9n94+YxpDuhIpRHcWJ2gA1ZE6+KgUAXWXy/qYatqjyod/S3MvFcmejmXGkQCaF
+ KqfubOR6l2QFXnh12SItDPCs/zG0RkePrlB0Q1JJddtlJyKmBsY6hdrhV3VdEEbtVOzPkH
+ wrh3KCHPKLwo/Fjc2lhXcgjhBfEOCkNSQsIMQAnmXnwuBm4jcz4Cw56v006iW8Q7eaPBzF
+ lSJYuRqA9Rh0LBz/vo2GADL2I0+nR37fKwZq65JQnYpVQ4OtlA50tleoNsPoG2Fyc7eHLV
+ LObi6SB2NNGrjUQXTrQahAhEgOqWqmeuNj4v5xCWKHfaa6EQp6K+ijIA9JTUvG6BNk87Aw
+ Sh2yj0UQcvGS0ZKH6LjnggD3IiQW5JjEWVTR6pW+kZo53Y/cWJwV3vmVQH6F7sI13BpnHw
+ uhuUERaKWpk7Fxgfx5qLXsEsf79/662G73BMNdjjEn6rusQ+fEUQSQD2EnUaYAOhvHHg+F
+ XBAeC44aGPeAouizhjuvHI65KgKJ8xWE2AeLRtQomZuh4nqQCrO6Okas09d/cq5jnJRO0B
+ vBtR3EwDcLv6S1ui2Z8E4SpsA+FfHNa51hWAvr2+6rktIwdv5SBIe2lYEx2xnMlqUBj5+k
+ burBPMPgAGeBHqICkqJFj/npq8rwYt9/6Bhc9ZsA1S4QJYODz3PGHRfhx+LLcARlbyEI+I
+ iRccME7cUdpm38yJ+CCMqCHRivEL+R+bePSWR+M1sF/mkjTmvAyaWiAVOHFWc2642Q0BP0
+ JENq7MSJTUZ6wibUGWcIsfQLeVR0MyvvQ+FOTsmTZ7V/xZKhKk280MmzvQ8SiaWXjc1A3F
+ j1/SQ9CovZv4nRMmHrgKERbLQZ679VhLEhglWUERXmCQlP2kZx+nknMPUSIZFJsLzMmJ5+
+ BQJkspLQHD82ETA87ClQrykQErPzF8glfR725IqiCBX8owVz3NxBUN7x6vFWh/dqUq7tlk
+ kS92s6dF2owEYc2QpGEw5fmn1T3JZYMlPYKhOZF6sv0s9VFdYw==
 
-After the previous patch, unshare, copy-on-write writes and dedupe fail
-with an error when their range crosses a point where the device ends a
-mapped range. Handle such ranges iteratively in pieces instead.
+From: Mikael Heino <mikael@tuxera.com>
 
-Add dax_iomap_kaddr(), which maps a byte range of an iomap and returns
-the number of bytes mapped. Use it in a new helper,
-dax_iomap_copy_from(), which copies the copy-on-write source for
-dax_iomap_copy_around() one mapped range at a time. In each step,
-unshare and compare now handle only as many bytes as both the source and
-the destination map; the iomap iterator continues with the rest.
+Very large volumes (20TB) would cause an integer overflow in statfs()
+and display incorrect block counts.
 
-Acked-by: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Amit Prasad <amit@modal.com>
+Statfs structure's f_blocks, f_bfree and f_bavail are stored as a u64,
+but the promotion to 64-bit happens after the shift has been done.
+Fix this issue by promoting the value before shifting.
+
+The problem can be reproduced by creating a 20TB volume for HFS+,
+mounting and running statfs() on the mounted volume.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: c6d5f5fa658f ("hfsplus: lift the 2TB size limit")
+Cc: stable@vger.kernel.org
+Reviewed-by: Anton Altaparmakov <anton@tuxera.com>
+Signed-off-by: Mikael Heino <mikael@tuxera.com>
+[Rui: add Fixes tags. On a 26 TB volume with 8 KiB allocation blocks,
+ f_blocks is 2052765680 instead of 6347732976, so df shows a size of
+ 7.7T and a negative "Used". Cause found and fix tested with the help
+ of an AI assistant, Claude Code (claude-opus-5-6).]
+Signed-off-by: Rui Yu <ruiyu2020@icloud.com>
 ---
- fs/dax.c | 101 +++++++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 75 insertions(+), 26 deletions(-)
 
-diff --git a/fs/dax.c b/fs/dax.c
-index cd8c2969d9db..aaa7caa581d7 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1303,6 +1303,57 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
- 	return rc;
- }
+Notes:
+    v2: Resend of Mikael's patch, code unchanged. v1 went to Andrew Morton and
+        stable@, not to the HFS+ maintainers, and I found no reply to it.
+        Added Fixes tags, dropped the Cc: linux-fsdevel tag, rebased on
+        hfs.git for-next.
+    v1: https://lore.kernel.org/all/20250228094133.4755-1-mikael@tuxera.com/
+    
+    I see this on two 26 TB disks formatted by macOS, on 7.4. Only the
+    reported numbers are wrong: hfsplus_get_block() already widens the block
+    number before shifting.
+    
+    Tested in QEMU on for-next (2c73838e66db) with and without the patch, on
+    sparse images with 8 KiB allocation blocks. f_blocks, in 4 KiB units:
+    
+      volume   correct      without      with
+       8 TB    1953125000   1953125000   1953125000
+      20 TB    4882812500    587845204   4882812500
+      26 TB    6347732976   2052765680   6347732976
+    
+    f_bfree is wrong in the same way when more than 16 TiB is free (20 TB
+    image, nearly empty) and correct with the patch. On the 26 TB images,
+    also wrote a file starting below and one starting above the 16 TiB mark:
+    the data read back identical after a remount, and sat at the expected
+    offset in the image. No new warnings with W=1; checkpatch is clean.
+    
+    The tests were written and run by the AI assistant (Claude Code), after I
+    asked it why df still showed the wrong size.
+
+ fs/hfsplus/super.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
+index 61d518559..1d34080d7 100644
+--- a/fs/hfsplus/super.c
++++ b/fs/hfsplus/super.c
+@@ -439,8 +439,8 @@ static int hfsplus_statfs(struct dentry *dentry, struct kstatfs *buf)
  
-+/*
-+ * Map @size bytes at @pos of @iomap at *@kaddr, under dax_read_lock().  Return
-+ * how many of those bytes are mapped, which may be fewer than @size.
-+ */
-+static long dax_iomap_kaddr(const struct iomap *iomap, loff_t pos, size_t size,
-+		void **kaddr)
-+{
-+	size_t off = offset_in_page(pos);
-+	long nr = dax_direct_access(iomap->dax_dev, dax_iomap_pgoff(iomap, pos),
-+			PHYS_PFN(ALIGN(off + size, PAGE_SIZE)), DAX_ACCESS,
-+			kaddr, NULL);
-+
-+	if (nr < 0)
-+		return nr;
-+	*kaddr += off;
-+	return min_t(size_t, PFN_PHYS(nr) - off, size);
-+}
-+
-+/*
-+ * Copy @len bytes at @pos of @srcmap to @dst.
-+ *
-+ * One dax_direct_access() call can map fewer bytes than asked for, because
-+ * the device may end the range early.  So copy in as many steps as it takes to
-+ * cover @len.
-+ */
-+static int dax_iomap_copy_from(const struct iomap *srcmap, loff_t pos,
-+		void *dst, size_t len)
-+{
-+	int id = dax_read_lock();
-+	int ret = 0;
-+
-+	while (len) {
-+		void *saddr;
-+		long n = dax_iomap_kaddr(srcmap, pos, len, &saddr);
-+
-+		if (n < 0) {
-+			ret = dax_mem2blk_err(n);
-+			break;
-+		}
-+		if (copy_mc_to_kernel(dst, saddr, n)) {
-+			ret = -EIO;
-+			break;
-+		}
-+		pos += n;
-+		dst += n;
-+		len -= n;
-+	}
-+	dax_read_unlock(id);
-+	return ret;
-+}
-+
- /**
-  * dax_iomap_copy_around - Prepare for an unaligned write to a shared/cow page
-  * by copying the data before and after the range to be written.
-@@ -1332,20 +1383,13 @@ static int dax_iomap_copy_around(loff_t pos, uint64_t length, size_t align_size,
- 	/* zero the edges if srcmap is a HOLE or IOMAP_UNWRITTEN */
- 	bool zero_edge = srcmap->flags & IOMAP_F_SHARED ||
- 			 srcmap->type == IOMAP_UNWRITTEN;
--	void *saddr = NULL;
- 	int ret = 0;
- 
--	if (!zero_edge) {
--		ret = dax_iomap_direct_access(srcmap, pos, size, &saddr, NULL);
--		if (ret)
--			return dax_mem2blk_err(ret);
--	}
--
- 	if (copy_all) {
- 		if (zero_edge)
- 			memset(daddr, 0, size);
- 		else
--			ret = copy_mc_to_kernel(daddr, saddr, length);
-+			ret = dax_iomap_copy_from(srcmap, pos, daddr, length);
- 		goto out;
- 	}
- 
-@@ -1354,9 +1398,10 @@ static int dax_iomap_copy_around(loff_t pos, uint64_t length, size_t align_size,
- 		if (zero_edge)
- 			memset(daddr, 0, head_off);
- 		else {
--			ret = copy_mc_to_kernel(daddr, saddr, head_off);
-+			ret = dax_iomap_copy_from(srcmap, pos - head_off, daddr,
-+						  head_off);
- 			if (ret)
--				return -EIO;
-+				return ret;
- 		}
- 	}
- 
-@@ -1368,16 +1413,16 @@ static int dax_iomap_copy_around(loff_t pos, uint64_t length, size_t align_size,
- 		if (zero_edge)
- 			memset(daddr + tail_off, 0, tail_len);
- 		else {
--			ret = copy_mc_to_kernel(daddr + tail_off,
--						saddr + tail_off, tail_len);
-+			ret = dax_iomap_copy_from(srcmap, end, daddr + tail_off,
-+						  tail_len);
- 			if (ret)
--				return -EIO;
-+				return ret;
- 		}
- 	}
- out:
- 	if (zero_edge)
- 		dax_flush(srcmap->dax_dev, daddr, size);
--	return ret ? -EIO : 0;
-+	return ret;
- }
- 
- /*
-@@ -1443,6 +1488,7 @@ static int dax_unshare_iter(struct iomap_iter *iter)
- 	u32 mod;
- 	int id = 0;
- 	s64 ret;
-+	u64 len;
- 	void *daddr = NULL, *saddr = NULL;
- 
- 	if (!iomap_want_unshare_iter(iter))
-@@ -1468,21 +1514,25 @@ static int dax_unshare_iter(struct iomap_iter *iter)
- 				      (copy_pos + copy_len - 1) >> PAGE_SHIFT);
- 
- 	id = dax_read_lock();
--	ret = dax_iomap_direct_access(iomap, copy_pos, copy_len, &daddr, NULL);
-+	ret = dax_iomap_kaddr(iomap, copy_pos, copy_len, &daddr);
- 	if (ret < 0)
- 		goto out_unlock;
- 
--	ret = dax_iomap_direct_access(srcmap, copy_pos, copy_len, &saddr, NULL);
-+	/* Copy what both devices map; the iterator maps the rest. */
-+	ret = dax_iomap_kaddr(srcmap, copy_pos, ret, &saddr);
- 	if (ret < 0)
- 		goto out_unlock;
- 
--	if (copy_mc_to_kernel(daddr, saddr, copy_len) != 0)
-+	len = ret;
-+	if (copy_mc_to_kernel(daddr, saddr, len) != 0)
- 		ret = -EIO;
- 
- out_unlock:
- 	dax_read_unlock(id);
- 	if (ret < 0)
- 		return dax_mem2blk_err(ret);
-+	if (len < copy_len)
-+		return iomap_iter_advance(iter, copy_pos + len - iter->pos);
- 	return iomap_iter_advance_full(iter);
- }
- 
-@@ -2197,7 +2247,7 @@ static int dax_range_compare_iter(struct iomap_iter *it_src,
- 	const struct iomap *dmap = &it_dest->iomap;
- 	loff_t pos1 = it_src->pos, pos2 = it_dest->pos;
- 	void *saddr, *daddr;
--	size_t size1, size2;
-+	long n;
- 	int id, ret;
- 
- 	len = min(len, min(smap->length, dmap->length));
-@@ -2213,18 +2263,17 @@ static int dax_range_compare_iter(struct iomap_iter *it_src,
- 	}
- 
- 	id = dax_read_lock();
--	size1 = ALIGN(len + offset_in_page(pos1), PAGE_SIZE);
--	ret = dax_iomap_direct_access(smap, pos1, size1, &saddr, NULL);
--	if (ret < 0)
-+	n = dax_iomap_kaddr(smap, pos1, len, &saddr);
-+	if (n < 0)
- 		goto out_unlock;
- 
--	size2 = ALIGN(len + offset_in_page(pos2), PAGE_SIZE);
--	ret = dax_iomap_direct_access(dmap, pos2, size2, &daddr, NULL);
--	if (ret < 0)
-+	/* Compare what both devices map; the iterators map the rest. */
-+	n = dax_iomap_kaddr(dmap, pos2, n, &daddr);
-+	if (n < 0)
- 		goto out_unlock;
- 
--	*same = !memcmp(saddr + offset_in_page(pos1),
--			daddr + offset_in_page(pos2), len);
-+	len = n;
-+	*same = !memcmp(saddr, daddr, len);
- 	if (!*same)
- 		len = 0;
- 	dax_read_unlock(id);
+ 	buf->f_type = HFSPLUS_SUPER_MAGIC;
+ 	buf->f_bsize = sb->s_blocksize;
+-	buf->f_blocks = sbi->total_blocks << sbi->fs_shift;
+-	buf->f_bfree = sbi->free_blocks << sbi->fs_shift;
++	buf->f_blocks = (u64)sbi->total_blocks << sbi->fs_shift;
++	buf->f_bfree = (u64)sbi->free_blocks << sbi->fs_shift;
+ 	buf->f_bavail = buf->f_bfree;
+ 	buf->f_files = 0xFFFFFFFF;
+ 	buf->f_ffree = 0xFFFFFFFF - sbi->next_cnid;
+
+base-commit: 2c73838e66db9c6fd50f85cda6d1b1fc26b7ae83
 -- 
-2.54.0
+2.98.0
 
