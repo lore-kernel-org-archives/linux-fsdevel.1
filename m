@@ -1,101 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798194534;
-	b=Gc7GX8tyV1YxZtDz+SoBic4bdPC4rCzUAD9gbNfl2dbn1WJOCK8LasG+q4lQhYiIxfHv
-	 3Yjy5KjV9I9RqVfOOqEtbNv4B57Hdc9h7Lm2uRbU0Wc/2EApa6DTRw8c6Eu1YeKW9C1FO
-	 OGeFfhFGu6czsjWi2NgQ4x3OPJaWD3DwlXcy2FDv2+GCLsVf3xXgt6l+fPBrp8LQLshJL
-	 A6snZBffecZFein5ayDuuKAm+BN6DXjsxLWK5Lfec7w66R3aR1m0jVQ9Q7+8PDkd2k+3T
-	 gglAwqQ6INvtIzlwdCUrPnU+EvjK6EBiJwJ+9gZ1+HOz3tuvBdxe93ABo0kjkH1qR1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=nf5+k+XznJFWbaP5ROKJ8pkZ05IEcAZKZVGeHseZosg=;
-	b=e7scoFdFQQy06JJPRwsVh0hRMPBJbzHFQsixvf8mXfPkrny1svZakmY34IV9tap8l9bz
-	 9T2GsRPu7y/4KuXn6ItDx6kL9rK4fy72S6HYcIO/goyzoqLuB9o0kg/xjJDQlLuenc+6n
-	 ESBSlOcpbdgn34ELJni/dNXHzkRUXwz324vn0idO3Vqm+bayfbYiUiPj+WxBATvmXy5nS
-	 GKonYbyuQ2m//XMCBJs1Imat3SFzSEwnr928XEBhew/jZdxm6lR4sVPTbFuYo6z9pnkL4
-	 H+ArYreDYa+TwKFbQH1qNmjbpWYBnFFA5tDXvX/HmHlKTPHBHoidJAE8Ol6n17T8hvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfi795Pq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.125.139.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798194966;
+	b=BZBy+cQCzrwW2oxDPlcZS/a3DaovKWgOB89vjVxQgbHFKLrzi0LxX2QlfKGr3ypE1H6w
+	 Mud3hoXIZKC5bxkId9/0aAaDIOaNdlbWhOhBh51MmWuErNa7+fpc831mWkIzAEHbJYMhd
+	 zn2qQgATpUnl+etnn+TIeLn8e3x9CqxZbLRc2tH63rrLN6L3SdU8H4UKfN9gEUjXrVpay
+	 L2xPRV9Fw29EWeSZo9pzk6I7apnUcz8TNMofIw5lK5c8JOlb3SYEUoCQY2JlBAKCa6Ru4
+	 ZkejtQX0/j97vLqlRSKAKjjFVn/rWzDB4rnAH95OXc0+HLR4WOjFtTtynY3xxp/Hx/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194966;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HJWj5Q/xw9cKWKrjV38C5cprtYC8s4qnRW/maBft/Hk=;
+	b=nXF9mcsBoPMkmYUwMsMK96CBysrDmK+ezRhyRhxNNXz9v8em1iCESsAM1zRkxSX41XsK
+	 gxPuzPrSrNlDXlVREixo1Tjkph2HcMHvtKFVvLhyX11dw9Kxfwm9OSChTi6oujrVd4GU8
+	 YG6p9XmbFH6Vrkkm8W41GXC8JLpqInQGbw8DqNQJbms9IVIWb0Q33IiYife102iU6lTQk
+	 wWV5aNLuOENox2ElhoRxbHNwOblYElsw84sK0RgP+FoiVhN9ehAGvwGvSIg9bv4p2BBnU
+	 k+GXfddpJt7e8byihZ+oz/fTCgUE/o5KmSFX7l+n42csE2lGHuerNDamQH4fR4yGGiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sony.com;
+	spf=fail smtp.mailfrom=sony.com;
+	dkim=pass header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=s1jp header.b="aTRCe/DP";
+	arc=none smtp.remote-ip=211.125.139.72
+Received: from jpms-ob02-os7.noc.sony.co.jp (jpms-ob02-os7.noc.sony.co.jp [211.125.139.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011CD606A31A
-	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 10:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 011CD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7490F606A31F
+	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 10:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7490F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sony.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=sony.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfi795Pq
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ace304021eso32343771fa.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 02:28:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798194532; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bBH6neU61hqm1k6LiQWlJODQVLAEp94A7J0Emhl9FutqTumd8MgijhzXkUlNg6XLOM
-         e0x8gVDC0gzYuA5aqZ9eyZERdgIyKImqghWYXBetTXKIbPAVFcqbI3/hB2f5BqDz4CPc
-         And5HfgTaiB0IZuDpxiaqmnS7nrJPdvmtd43CNSW/zdZwj4iRPwmZxXl/MYMA7AR402g
-         lX8SSBtnaPUJcd693P0pUGA3RwRbtYoIAOvHzDZpxFP8F+m4Zbivei0XnpB+wNSWwiat
-         Kf3xzY1F2Iw3fklnVPCf7lD3bEy1NMFChJi33t77+lsS+CxRjUWgiHkLokPQp7yjrFel
-         t9rg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=nf5+k+XznJFWbaP5ROKJ8pkZ05IEcAZKZVGeHseZosg=;
-        fh=Jxmy4UH7UH1rmUM/XdQHh/goJD4jzvkchPclXRbmlFg=;
-        b=U0vo6WEctvsweMZi/xZBHqDUDJMRN6b/WTsQJllHnsVDitBne5XdKzurC7nwhhwLg+
-         HoVVc4JV9HbsofCmA+59sa3A86ckYRdDWvn7JR1UBiZkKNs7QEJspepKLIk637t5h11E
-         tqJdUooMdFQ3yCGL0otiXX4ls1W97rXhevloTbIBwUb2AtCZu7J2DUj1q8oT6nZzXnrP
-         hfkVx+ZlVBo+DmcoEPSTiVc64Y8eCv1ZqOdN9RSOYoy8/oq5YesnSFZpsNjXpyQvSbFJ
-         jhPCkUyOChJ0RiJ+zTfQ2aAtmhWA8O9Y+MDjZcbD322SEclwQ8o8Pm+XLDx/v2A+FX2S
-         PKfw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=s1jp header.b=aTRCe/DP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798194532; x=1798799332; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nf5+k+XznJFWbaP5ROKJ8pkZ05IEcAZKZVGeHseZosg=;
-        b=bfi795PqUSHnPZUprtnxoJoSCZwEQkv2zPMAzxA8jc59Brrw8lMtSkEjuk6Qbb/V5s
-         +sCWA8nwLtOlOZHrNc9yhYm/y3DTJ+z7PAQVHUY6HdrG4JJKXRec86ca1TgY/08tTiiF
-         IZyjdF75SVBXAZYvaKLE0Ma4ZCT2MGgwJvsF0256R/ecBMWWt/1CBle/XslqKLfvr49B
-         GGv/4PxdbJQKKeh5u0/KkATWpcecUnyDC9N79/Ixdt2DpGJrz6fPd9k/yAEJecozJjkv
-         kg3mI2CLKgirU3eALYu+/dEAZOTTEmZWdDbld2IG4K7pg3oMU4xztWhB/2eJ5K6GtW3Y
-         Xf3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798194532; x=1798799332;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=nf5+k+XznJFWbaP5ROKJ8pkZ05IEcAZKZVGeHseZosg=;
-        b=WtxeZeKpPYVesEsRzCZgcK3uAG5AULYyqj99extr1KYZcCJLj+plFNJHWTb+L4FCeU
-         R2pY4PCBkIxva7RvILlE6YyV4Usj9rBPedJdbchFXtjIlO+8B4aFmk1miKbC96cvNhjh
-         9fqWgZb+NjcEfMOKJJ2q2cXor6ZvL4QbGhgqgDO7gv1LpGj97gfcmjpqW2Gw75c7wJZT
-         NuNl6Mg7cO8VoRFEQPycfgyMnxbRiCxicZh8R8YD5ENjrt5oodhvh/ZJFacfwWTzNyGa
-         uEUWSfQcWk1YIllZEfCf1G+BgCoUXpJ45PeM+oimXYqipa6brfIvk1GlOso76qJgOaBK
-         3NUA==
-X-Forwarded-Encrypted: i=1; AL+hErH9FMDIA7zJSUt7ndqjfrVgFx+rmH6spriLEiLOHqyXBc+QRVKJkfU/AKu+eNiIdw6jlPp6LKEGiqOipfC3@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgiGOQd8cdMyjXLPRkYlnVZfGnHQxUsxLcDmmPlsSTZSY9qTX5
-	Z4jzVpGVA/8ZNqfyyWMmYEuWywGW0sbDA4nMtgWqy92yVKbGgJpWllMUAIRX2uUWZ5Fb80WsM3F
-	BRjOzRskAY248NU83fGqODxD3TZAMikAtRw==
-X-Gm-Gg: AZFdTZeBL+Vn9+OUKjeIZAB/vpwjVO6FrTwwo7oxon213h0rSrVJWt1yeNIkUXu7rzd
-	GfV/5sQvu8pL4wfICuUpSWwt48RMWPNcfWovqm6oVOUqAaLzptwQvL6HThQHG0nrr5jhVnDK0A3
-	S594xcFbE+Dqsi49RA3dZiSpOeJqZ1xenVRvwkfLfRdgVDQF+qMbZfoUzexLPtIK5iURu9ujRbO
-	PDoUfCB5nmVm3yeWfVvmKyvrkktWu9ejdzJYsi5zv9g/omc1dmxoT+wAJW4cL8y/snamWJddtin
-	1fLyj2rcKaraP7I6Q4IlMIj7ovrJgfrBZR7cjUKXN092/92l5B/j3K6SHFfVQOW20O1+wvNriuD
-	7SaAYkBt/TX/EoNlzXMc9ATX0xrg3u4UtAm7y5iGXvi92uBk5KKG7ZFlE24AgDaasWSge5FkwI/
-	JSnV+ZgXX2pOoOXHxFVkOYofft8D9eF0LQDiNII0fUzUK8nE6uUmvB2ZdXnaFjLnE3Izcr0wYfJ
-	g==
-X-Received: by 2002:a2e:b8c3:0:b0:3c5:33f5:e74c with SMTP id
- 38308e7fff4ca-3c533f5ea5emr10615641fa.18.1798194531986; Fri, 25 Dec 2026
- 02:28:51 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 25 Dec 2026 05:28:49 -0500
+  d=sony.com; s=s1jp; t=1798194965; x=1829730965;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=HJWj5Q/xw9cKWKrjV38C5cprtYC8s4qnRW/maBft/Hk=;
+  b=aTRCe/DPYLH74nyf+CzcXp/PaonPQtHSI+r82DbEpQO4+2Pwe0Wr0OQ2
+   GCJy293fIUKxyE8OiFZLFWeancjT9K+H0/hEPApcR2ERwwB1az3RPKB7f
+   KK2sGm2f5Oec8HW8ImKbz69R7PIdBuX8glDsiO9hdhuJ75xFyRW1vfjbp
+   81tmpQKlSjasbzvTO87fOd/cUsBetI1vqdWLRfQlwMrnfPNObMfIl+3eb
+   pVn0s+iAKHwd0f9wKVenX3BLeNpnC0GzD7jSM8ZqlG8ta3LHmcsN5XSYQ
+   72IyIgSHpXS8t4IRzhitmjz84TWDdtU7SO5ocFDfcYeYTblBfDAjtsSiY
+   Q==;
+X-CSE-ConnectionGUID: Hts+zGndRMi0Pxmm19/4YQ==
+X-CSE-MsgGUID: EM5eYvDfQMmUkSNQaxqmYQ==
+Received: from unknown (HELO jpmta-ob02-os7.noc.sony.co.jp) ([IPv6:2001:cf8:acf:1104::7])
+  by jpms-ob02-os7.noc.sony.co.jp with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 25 Dec 2026 19:35:57 +0900
+X-CSE-ConnectionGUID: BplcChTtS76quT9TQ/rNgA==
+X-CSE-MsgGUID: lQ6f6AanQ9+4OjPMjBrniw==
+X-IronPort-AV: E=Sophos;i="6.27,166,1786978800"; 
+   d="scan'208";a="82288091"
+Received: from unknown (HELO cscsh-5109200313..) ([43.82.111.223])
+  by jpmta-ob02-os7.noc.sony.co.jp with ESMTP; 25 Dec 2026 19:35:55 +0900
+From: Friendy Su <friendy.su@sony.com>
+To: Alistair Popple <apopple@nvidia.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mm@kvack.org,
+	Friendy Su <friendy.su@sony.com>
+Subject: [PATCH v1] mm/truncate: drop inodes cache for dax inodes
+Date: Fri, 25 Dec 2026 18:32:47 +0800
+Message-Id: <20261225103247.917402-1-friendy.su@sony.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,28 +80,100 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: RM <r.manov@gmail.com>
-Date: Fri, 25 Dec 2026 05:28:49 -0500
-X-Gm-Features: Aa3M54riRGL8pjmRm-aObPclqvZdYmzOiwVF-_FdkGaKAw84N91IbgpK_wcKQTI
-Message-ID: <CAH4KD_YzMRTdLLB0XNe=rf+4p2=bMKJmm8+8UCefmS3_ZxU4oQ@mail.gmail.com>
-Subject: Follow-up: [PATCH v2] fat: flush with new writeback_inode() helper
- that sets I_SYNC
-To: bryannamarihugh@manhattantech.edu
-Cc: hirofumi@mail.parknet.co.jp, linux-fsdevel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for the writeback improvement. The merged code still uses
-the HZ/10 wait on writable release with -o flush, deliberately
-retained in 9bb56d5. In the 1,000-file tests, PNY improved from 5.40
-to 5.68 MB/s on average while SATA was unchanged. Have you measured
-the time spent in that wait separately from data and metadata
-writeback, including the final sync/unmount? If it dominates, would an
-experiment comparing a completion-aware bounded wait with the existing
-behavior be useful, without weakening best-effort flush semantics? I
-have reviewed the sources with AI assistance; I have not run a kernel
-benchmark.
+Though dax has no page cache to drop, dax inodes are still in slab
+memory. Current mapping_try_invalidate() does not invalidate mapping
+entries in address space, which results in dax inodes will never be
+dropped. In the test below, erofs_inode count is still 3 even positively
+drop cache.
 
-Original v2 discussion: https://lkml.iu.edu/2612.1/00310.html
+mount -o dax,device=/dev/pmem0 /dev/pmem2 /mnt/test
 
-Best regards,
-Ruslan Manov
+ # ./slabinfo -DA | grep erofs
+ erofs_inode                  2       1297       1295   0   0     0 1    0    0
+ # xfs_io -r -c "mmap -r 0 4096" /mnt/test/file
+ # ./slabinfo -DA | grep erofs
+ erofs_inode                  3       1298       1295   0   0     0 1    0    0
+ # echo 3 > /proc/sys/vm/drop_caches
+ # ./slabinfo -DA | grep erofs
+ erofs_inode                  3       1298       1295   0   0     0 1    0    0
+
+with huge amount inodes are remain in slab, observed OOM was triggered.
+
+This patch invalidates dax mapping entries in address space, then dax
+inodes can be evicted from slab.
+
+Signed-off-by: Friendy Su <friendy.su@sony.com>
+---
+ fs/dax.c            | 11 +++++++++++
+ include/linux/dax.h |  1 +
+ mm/truncate.c       | 21 +++++++++++++++++++++
+ 3 files changed, 33 insertions(+)
+
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..b1748f6c3576 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -2273,3 +2273,14 @@ int dax_remap_file_range_prep(struct file *file_in, loff_t pos_in,
+ 					       next);
+ }
+ EXPORT_SYMBOL_GPL(dax_remap_file_range_prep);
++
++bool dax_check_entry_invalidatable(void *entry)
++{
++	struct folio *folio = dax_to_folio(entry);
++
++	if (folio_ref_count(folio) > 0)
++		return false;
++
++	return true;
++}
++EXPORT_SYMBOL_GPL(dax_check_entry_invalidatable);
+diff --git a/include/linux/dax.h b/include/linux/dax.h
+index 2e0797e4d408..4907397d8b24 100644
+--- a/include/linux/dax.h
++++ b/include/linux/dax.h
+@@ -260,6 +260,7 @@ vm_fault_t dax_finish_sync_fault(struct vm_fault *vmf,
+ int dax_delete_mapping_entry(struct address_space *mapping, pgoff_t index);
+ void dax_delete_mapping_range(struct address_space *mapping,
+ 				loff_t start, loff_t end);
++bool dax_check_entry_invalidatable(void *entry);
+ int dax_invalidate_mapping_entry_sync(struct address_space *mapping,
+ 				      pgoff_t index);
+ int __must_check dax_break_layout(struct inode *inode, loff_t start,
+diff --git a/mm/truncate.c b/mm/truncate.c
+index d79ab40dfcd0..e0a6f3032192 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -599,6 +599,27 @@ unsigned long mapping_try_invalidate(struct address_space *mapping,
+ 			if (xa_is_value(folio)) {
+ 				xa_has_values = true;
+ 				count++;
++
++				if (dax_mapping(mapping)) {
++
++					if (!dax_check_entry_invalidatable(folio))
++						continue;
++					/*
++					 * dax_invalidate_mapping_entry_sync() invalidates
++					 * entry if entry is 'clean'.
++					 * 'clean' means neithor PAGECACHE_TAG_DIRTY nor
++					 * PAGECACHE_TAG_TOWRITE is set.
++					 * Do not call dax_delete_mapping_entry() since it
++					 * invalidates entry unconditionally.
++					 */
++					if (dax_invalidate_mapping_entry_sync(mapping, indices[i])) {
++						spin_lock(&mapping->host->i_lock);
++						if (mapping_shrinkable(mapping))
++							inode_lru_list_add(mapping->host);
++						spin_unlock(&mapping->host->i_lock);
++					}
++				}
++
+ 				continue;
+ 			}
+ 
+-- 
+2.34.1
+
