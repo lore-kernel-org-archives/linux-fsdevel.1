@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798248252;
-	b=gRQDSiwNIt7BmbEEEql5yAwgLjGMAz+nbS9O6iweh+oSGQdAZ2DVFLq6GLL5RocayTDN
-	 yqHpPYnHEj8ze53EPE3FUSwFwl1/gJazBoIgaUfYdNLFCFNTmyvQYyycC3E+nLwdto24/
-	 yNDPnVbhPlmrzlmZUN20zsaY1Mnc7nTIHz4m6vq+CTb5GWBbKDZ4/Xvct4QKM3DjZO7ER
-	 SsMWdo3YpXAdtXJ6o6Kv/FyYYJKH+vJ3aN6zzFbjgAau4SFzu+flYzdHdSY3JihRbl0io
-	 MxMl5lgXEvuEE/lf1tPH8c6UVAxyeNl7ZuogE+VGZ/RLwHcoGI5j/ij2BytotV0ncEw==
+	t=1798249294;
+	b=iAL4u6sa4mAmfyB2rUFbeQ907M6t4TqiX/Zskw4cebh2Ho1NKkKxALuEY7GXMSMZW4iu
+	 evtY0iINDoMeo+1v+yp9/weFc4r55aSAH1rmS8VGN1VV+RoCZy2sFTwKl1TVlYFZJ4usX
+	 OubLEgPKehYVU08xkkMlWmotAoBdhFvjzBSYo42VA3UTIy1mjQXx/oHzP+8zCsWnXl7dg
+	 G/JyhxZJKBMBbXT+MUN+hB/0nE+ythe2GZhlE3BtPS+aGg8F8uLZxSuG/Q+2SKlWe0FQF
+	 3AMfYNNGaUGZdy5Dxg4nAbcubVx7qobxgydoUpLcdO3qr4DYyB8BA40Up/zGcegSBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798248252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C4/zaCDkTIdX6E0hWno2R+oUJnmAbtrikrhS/7TmwPQ=;
-	b=agp6sKgZqP/hvivEJ3qwlmPcL3TUDCd8Y5/omFADZu2W6rzXDy58z7z5cj5pBv94jLjW
-	 dOasHUvLn7bZhVntGrNqysWhd7cj3gjmFlW2i5d1DPbPWJQ4Ix5TSS34AehE4bWVhO4Lt
-	 uBOxv8ZLhEikyDhj3Iw0cxSrThTMvNM5Zw9//NndMVLS4QkB2DlI63XLxs+j+R8hLbmEI
-	 GFakXLxx+65TkdgzEtz0Tlzpbnq9yA7/IbNL4RySZS0s53Rx07r66Ro5en32Yvn7WVE9W
-	 Da8DdsP9BXxa5AuRGRB0XGp+nnYbY7AfJO+uN0yiY2anBJ36N1Zgwrg7lJeRX1izKPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798249294;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3Bh2uAROxvO8VIXZ0x9hsnmGfm2EHiWkt30L9SZFpWQ=;
+	b=FA3SttpD8l/H4e200kRr1RTQDDtjeoBnJ4t39fr4vj79Tk8BwR9IBE17pa5y7OjdEWc+
+	 H5jCdVDaOzAEkW1yF4gKex+iH88nx3zDupyoli3vYrTG28WrTYnAf4fTAapkTKBGvngM7
+	 Xj5zKS5kT/K2+yw9USYa+jgBpUgf7kab3FFbjM7jXGew9eyNR6+f/egJUSJMfzOuqsyXG
+	 JMnzQ+J5iFJYsJaIfninzeo7NoiWasK5seLuvb3Tk+bn4n7RCNnLKHSMTaLtwDTZQY/D/
+	 IEMQpSj8p3w5BoRZoMjw0BcMocxODLMyB8y5xVUPMH6N0uSDwKs3zwCX1xiqtT9b2VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=B3+uMcX7;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvsihFMh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB63606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 01:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB63606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819EF606A31A
+	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 01:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=B3+uMcX7
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd84544573so26301805e9.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 17:24:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798248250; x=1798853050; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C4/zaCDkTIdX6E0hWno2R+oUJnmAbtrikrhS/7TmwPQ=;
-        b=B3+uMcX74hheWZEyB98bt5kygiRTvQ/j3x1Zk6oRU5ElZo1HIgiRAvFh3f5xSRT811
-         MZVgU8blBHGjaM+XL6lmOHDO4kVmCbIKMuNqAv+47bwaNeTFXJa8m4TbGUqrNcOwoBCV
-         KPAdI26Jcv1ftOYMXvZVXhE//YN//aSdymeOcWd+hyMqxejWhQEPv+NeXPU6qS7W7bql
-         lvjL/rLI5f3L5vB8IatcQl2FWmMwTw9z3AfUGW/dIO/6OLYa9UKNfC3LaFhezyJDuK2Q
-         MP0sc0IjXugbPVVTLoYuVkEUQwBGtvyUHuIg84OmGhUVSdukqAhkykALuJ/Pkxpr2k5Z
-         5JPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798248250; x=1798853050;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C4/zaCDkTIdX6E0hWno2R+oUJnmAbtrikrhS/7TmwPQ=;
-        b=U+rOHanoHh4TNmoXgDpB7fZbiLLNg6Nn0CQlxnxGG7AvfYKkbczHGg4RheiNA83Gog
-         r8S+uXEfYe9bN2bLRtha68vh9/TQm41zZ3O2YqHxTbrLAdS7x3+z2KfSQ2Wau9udb3xa
-         qG3FPP+NdxMy23fEY1rUddCHqannLem5JRFUYV3raMKdNV92bFRFzwmNFlXRDO24WDNK
-         O6Urr3gY5feZCvmkB5d9fg0rEUbEf2oy/lsjpUmtXC9leGDlvYbuLzQ4urtnEZxwa6FP
-         ppLrY9lhy0L8miDexDHIWt6dhkJi+0mCfemeT3f8HW4XnVTpHejiU/u1QVLcqRfTOy1I
-         DoaA==
-X-Forwarded-Encrypted: i=1; AL+hErFMzMDc0XwJ6dE3dgyTm4mIABfV1DfJRgO8O+0tvDaZIV37UdPotE/eprGR9b17tF6VMZrXwI/lt7SntrQ4@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMdfuXulBgualYgJe6Zsh5j4+rvWqgILjFwc4rm5WQVvs1aM1/
-	OFCUm/5weMQ5jTBoImt/0Ufn7giHmdm0Q3WdzaKhrBUSFNsd4KmQ8UXRNh23ipn6rGo=
-X-Gm-Gg: AZFdTZftOkB4o9ZrvQgxJ3G3xukIcP6CO44/wuvSAN2E1hXMpbkBrHbjn++yziEObJo
-	N5iL0hdJ9TP8vreGbrcMhNiWTgVCANbQL/YAjL4uDn4vMtUz0iMbFZFbx9sX0LJ4t1RTBwwN8DD
-	c0xyUUxIHtA4JpT1YXtCoZcbfmsEwbS2S8tN3IVK9x3rdqa2sC0AvlMyokG9R05pLIzKGcxtKWO
-	EaTAmynf+I5iI0FvlDIjB0gUXANU8UhK6GvEn+bJ/0Vm6NKBY0J4C1W2tRffQcn26KNDOWSh/Or
-	V9U7lqZkkE+OwX8qEYm88OqFcb0CjAAxmOwgSyuyP843UquNqjVo1Lm55g8p+ymVSVGi/CrK8OZ
-	2Ic5BwxG8rjZSVFheLC8UxGJ9HY26wAQOcVCr6zM1NUOF7Uz9qtVzdjRGKYVUI29I+PUCenLjPZ
-	ZPFNRyiZ9TBKcLB5/70ku5vEISl0aoechPKAzto6Oul+HCwmeXOe4YF9fbhDkSG8zJ/4nOzgM2X
-	fD5Y117C1GY2u0l2QEHOlveLO8UQf6fHn6H/Q6ZD4ASL7pOSwUArp2f2SNYrIfiEdHpAhoMcjHF
-	P62evd53NNtLiu6qh87KhsNGpxOkCanvxRMn40Yh7fpbWOwIYaJ7FpIx53n3lECT6Nk56kC4m0D
-	MvXMYfBm1zbNukgRveKBiZ9+G0MRVO5Gi2RGg3DuxodoxyrSv9E6vLp3vgZFSC9odKfzWF2uj6x
-	ta+/Hz71Gb7KV59BHzlfcW4a4kDw==
-X-Received: by 2002:a05:600c:3b8b:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bdcf8913cdmr198171125e9.5.1798248249995;
-        Fri, 25 Dec 2026 17:24:09 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm17714248a91.1.2026.12.25.17.24.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 17:24:09 -0800 (PST)
-Message-ID: <69879eb5-ab69-407f-a128-a84eea71c4d8@clyso.com>
-Date: Sat, 26 Dec 2026 02:24:02 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvsihFMh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6997C1F000D9;
+	Sat, 26 Dec 2026 01:41:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798249294;
+	bh=3Bh2uAROxvO8VIXZ0x9hsnmGfm2EHiWkt30L9SZFpWQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZvsihFMhJ/HXrPIQ+CzEeMbKP/+4XysiscQcTg2FDqPNchoi9qsMBPAq4h920Bp1X
+	 Z6f8Ma5pYSrd4WGccSazEvd31X3SCbsnogHImU+YLiSNXuwBujACX5v/ptvu/vtM10
+	 hw2Gb/TdmiN5CvOPATwFrvEOMuBYuMyx9v7+bqbzf+C4Ou9aYbIw0FFD/f8awufSwd
+	 IPlCWeg29TVj8Zo5YC6cDPLjH5lex2XiIBnaxDOycMdqcLxqwLolZQVp1YBquuucFw
+	 FZuQWCee0Ac8hMDPElNHDYaCEPAC8Tlg6F51NF+9FLPhTHgFNNkV5skZ+xJYV3lo84
+	 kEnQREjrYArcw==
+Date: Sat, 26 Dec 2026 02:41:28 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Peng Hao <flyingpenghao@gmail.com>
+Cc: xiang@kernel.org, chao@kernel.org, hongbohbli@tencent.com,
+	linux-erofs@lists.ozlabs.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] erofs: support DAX for FLAT_INLINE inodes except the
+ inline tail
+Message-ID: <ay8bSJtXMj0sMXvS@MacBookPro.fritz.box>
+Mail-Followup-To: Peng Hao <flyingpenghao@gmail.com>, xiang@kernel.org,
+	chao@kernel.org, hongbohbli@tencent.com,
+	linux-erofs@lists.ozlabs.org, linux-fsdevel@vger.kernel.org
+References: <20261225024347.10973-1-flyingpeng@tencent.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,64 +61,108 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/11] cachefiles: record on disk that the backing file
- got a hole
-To: Markus Elfring <Markus.Elfring@web.de>, ceph-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, netfs@lists.linux.dev,
- Christian Brauner <brauner@kernel.org>, David Howells <dhowells@redhat.com>,
- Paulo Alcantara <pc@manguebit.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
- <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225024347.10973-1-flyingpeng@tencent.com>
 
-Hi Markus,
+Hi Hao,
 
-Thanks for your feedback so quickly.
-
-On 12/25/26 3:10 PM, Markus Elfring wrote:
-> …
->> +++ b/fs/cachefiles/xattr.c
-> …
->> @@ -264,14 +265,20 @@ void cachefiles_prepare_to_write(struct fscache_cookie *cookie)
-> …
->>   	_enter("c=%08x", object->cookie->debug_id);
->>   
->> +	/* Don't let cachefiles_note_hole() replace the marker. */
->> +	nofs_flags = memalloc_nofs_save();
->> +	mutex_lock(&object->size_lock);
->>   	if (!test_bit(CACHEFILES_OBJECT_USING_TMPFILE, &object->flags)) {
-> …
->>   	}
->> +	mutex_unlock(&object->size_lock);
->> +	memalloc_nofs_restore(nofs_flags);
->> +}
-> …
+On Fri, Dec 25, 2026 at 10:43:47AM +0800, Peng Hao wrote:
+> mkfs.erofs without -E noinline_data packs the last partial block of every
+> file (up to 4032 bytes) inline into the inode's metadata block, so over
+> 98% of files in a typical image are EROFS_INODE_FLAT_INLINE.  Currently
+> only FLAT_PLAIN/CHUNK_BASED inodes get S_DAX, so flipping an existing
+> image to virtio-pmem + dax=always only accelerates the remaining ~2%.
 > 
-> Would you become interested to apply a macro call like “scoped_guard(mutex, &object->size_lock)”?
-> https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+> All full data blocks of a FLAT_INLINE inode are stored in plain data
+> blocks just like FLAT_PLAIN; only the tail block (< blocksize, at a page
+> boundary since DAX requires blkszbits == PAGE_SHIFT) lives in metadata
+> and cannot be mapped directly.
+
+Thanks for the patch.
+
+Yes, in principle, this is both possible and useful. Honestly, I've been
+planning this feature for a while (see also my comment in this thread:)
+https://github.com/gvisor/gvisor/pull/17772#issuecomment-6991215116
+
+However, the issue is that the changes aren't simple enough to be
+contained entirely within the EROFS codebase.
+
 > 
+> Enable S_DAX for FLAT_INLINE inodes that have at least one full data
+> block, keep everything below the tail on the DAX path and handle the
+> tail page separately:
+> 
+>  - erofs_iomap_begin(): never hand an EROFS_MAP_META (IOMAP_INLINE)
+>    extent to the DAX path.
+> 
+>  - erofs_file_read_iter(): DAX-read up to the tail offset and copy the
+>    inline tail straight from the metadata block (erofs_dax_read_inline()),
+>    so read(), O_DIRECT and splice never instantiate page cache for it.
+> 
+>  - erofs_dax_huge_fault(): a PTE fault on the tail page maps a single
+>    page cache folio via erofs_dax_tail_fault().  filemap_fault() must
+>    not be used here: its mmap readahead (backward read-around, or 2 MiB
+>    aligned under VM_HUGEPAGE) would insert folios at indices < tail and
+>    collide with the DAX entries in i_pages, and page_cache_ra_unbounded()
+>    does not skip DAX value entries.  PMD/PUD faults that overlap the tail
+>    return VM_FAULT_FALLBACK; a PTE fault never does, as VM_FAULT_FALLBACK
+>    is part of VM_FAULT_ERROR and would hit BUG() in mm_fault_error().
+> 
+>  - Inodes of other layouts keep the plain dax_iomap_rw()/dax_iomap_fault()
+>    paths, and DAX inodes no longer get large folio support so that the
+>    tail page is always a single order-0 folio.
+> 
+>  - erofs_evict_inode(): truncate the tail page before
+>    dax_break_layout_final(), which only expects DAX entries in i_pages.
+> 
+> A file of at most one block stays entirely in the page cache (no S_DAX).
 
-I'd rather keep it as it is.  cachefiles_prepare_to_write() has a single
-exit, so there is no unlock path that a guard would save, and the
-memalloc_nofs_save()/memalloc_nofs_restore() pair around the mutex stays
-open-coded either way.  fs/cachefiles and fs/netfs don't use guard() or
-scoped_guard() anywhere today, and the other four users of size_lock
-take it with mutex_lock()/mutex_unlock(); a fix that is meant for stable
-shouldn't be the place to start a different style.
+The main problem is that this approach is somewhat unclean and maybe
+buggy to handle DAX page fault directly within EROFS itself.
 
-What do you think ?
+I think what we should do are
+
+ 1) Improve fs/dax.c so that we could insert a non-DAX page/folio (and
+    possibly not page cache) to the DAX mapping for tail inline mmap
+    usage (but it may be necessary for buffer I/Os);
+
+ 2) adapt iomap and EROFS to use fs/dax.c new APIs.
+
+> 
+> Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+> ---
+
+...
+
+> @@ -468,9 +530,58 @@ const struct address_space_operations erofs_aops = {
+>  };
+>  
+>  #ifdef CONFIG_FS_DAX
+> +/*
+> + * Fault only the single inline tail page without invoking filemap_fault().
+> + * filemap_fault() runs mmap readahead (including backward read-around and
+> + * VM_HUGEPAGE 2 MiB alignment), which would insert page cache folios into
+> + * indices < tail in i_mapping->i_pages, clobbering existing DAX entries or
+> + * causing SIGBUS on subsequent DAX faults.
+> + */
+> +static vm_fault_t erofs_dax_tail_fault(struct vm_fault *vmf)
+> +{
+> +	struct file *file = vmf->vma->vm_file;
+> +	struct address_space *mapping = file->f_mapping;
+> +	struct inode *inode = mapping->host;
+> +	pgoff_t index = vmf->pgoff;
+> +	struct folio *folio;
+> +
+> +	if (unlikely(index >= DIV_ROUND_UP(i_size_read(inode), PAGE_SIZE)))
+> +		return VM_FAULT_SIGBUS;
+> +
+> +retry:
+> +	filemap_invalidate_lock_shared(mapping);
+> +	folio = read_mapping_folio(mapping, index, file);
+
+e.g. barely use this for DAX mapping is buggy if I remember correctly:
+it's only for page cache; mixing them is not allowed.
 
 Thanks,
-Xiubo
-
-
-
-> Regards,
-> Markus
-
+Gao Xiang
