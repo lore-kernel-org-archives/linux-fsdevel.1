@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798259365;
-	b=oH7DGNSRbvnr1T7YIMRpfz1TouDKujIf5kPPbTj/GFmUlgBJFmbhpvzN54Uif1Uf8sSM
-	 zlGatA7fo/bLjpMIibg7Ig1qwBLNHYrrBEslYkebqj9OkPLt4XB03Jad+50JH7ERYpN2q
-	 5pxQyaWFZTkLVM/3+MYEX0zuJODzmkx/2hwHPo9Ju0xFzwhVn1ruWXYR60eoAEaQt+n+X
-	 RHXXMMJowOc2K1jLxFdcRXl1lbiaiV1wVIVKe9lE0jztVQ/H9CNMdIljnwaWxSMCvwXZ2
-	 7V1H+QAA2ccnUTYIq6mpU0m7x96jSuolZfRCiuHv3HffX1aE5geg8phVSxkK3uhiFmA==
+	t=1798259375;
+	b=zcoh0H0v7/WZ1v1GADLPBydUc/n68tcgjI7S0WaVfU7VtTOHNbJBQo1UyI+SbWxbQfwL
+	 iQLm0SzW/A5jujhXIyEH4swN7Lax5C9gS/PvgSTTcfBpK+C4Zkf3bzAfotbBDS8XpwPmk
+	 eYNvmHHhw8ZnAWHHLBoINb0cyRqwzLLhot4MCUW9Aja79pqb5T5Rz5scu2sIr43pmpo8S
+	 dlFd/b9PHJzhgSIJG9k3qdajTWoiCMN1Fn0oozzgyys5zuBoQuMX+L+OnUm2sCRXq6xop
+	 GDfXwml/eeHX3KxaVHpybVUGiuu6tFFQgoN5BRGvv6tLto6z6YBk0+nSjDdzMTZRsag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798259365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798259375;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=GS4se5YnzSzTjnu9vEoFIk2sclbuNs2ZYeiZZDv7SsQ=;
-	b=Wgu4F228ZqwRGlQHgQnWNzECMuZhKFvfQEABFCFr4x0rcSeOlhnSS8BesyA5yvQXpyiz
-	 Qf5/B7RxI/8zPoyx0+yzobjJWd0i/pyRuQc2ltWK8eHZMtTa4/8HBpvR3Tc6QQzYde0ag
-	 uC+ZsLRr9+jknDotzqN5S7HYRycAP2wPBbxQiBho0urBAlPEd3nYeLdjpGJ2lpfFi1X/n
-	 lTwggQxaIbnnvE/uOrx6KaZMSkO7oVUFiIpOLVqhEvxjO/c1xbmTPqmUzUhujeGl3Afrz
-	 CIjf6/EMIGCcx2Y1d26oUfAq0BZPVEgujQuZTsb+jnSPRVcNIuIlrIJlTBeqhyvojxw==
+	bh=BQ2k/XsgfG2ni0NfLgyTOCN8rzCVZZFQZvHE09HqRJI=;
+	b=s7eCdbETidwpip2NUop4YyFZyD42shcUqFYaNcXo1ENnfoi/i9LeKH9zI5DmcFdNyuIp
+	 KJkbfUxxibv5LL+idVkpwJhVA3VaEqElSl+PizNceDre93zV0/GChKzAT4jAA4d85Pa8v
+	 loQTUxdT3AGVpfrn0gBTPspqw1tb1f5BYbNyfMPh+8kw+1KIPIfCEK1fDZmrr+qDNKpWm
+	 VGHNUlxFFUoS0SL/eUNLkSpNGPZTfZHClvkVzQB9rWStemI3RSHTToNIQcjEOCehBqS+r
+	 52ER7xPnMpez7xsd1rBGwnF9WMynLEAA2VViEyGhbVA1TZZzcvBmuePcA+N1fGqEP4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OVwrDSRJ;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K7AywGv0;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924B5606A324;
-	Sat, 26 Dec 2026 04:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924B5606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010CA606A324;
+	Sat, 26 Dec 2026 04:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 010CA606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OVwrDSRJ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K7AywGv0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=GS
-	4se5YnzSzTjnu9vEoFIk2sclbuNs2ZYeiZZDv7SsQ=; b=OVwrDSRJuw1abfKmuE
-	Abb0Od5jivHjlF6p858GzN781GOBa/kO+RAsrv251rpKEIvBfiKk8NbenGAZV1aG
-	SpMX4DC8pAu18qvZztHNMJC7atAOfUrc5ZRdI9cjuuVkmutGzkI/xHYXxzMLqSsg
-	RQJMvNnneu56G3E+3mvDEZ0aY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=BQ
+	2k/XsgfG2ni0NfLgyTOCN8rzCVZZFQZvHE09HqRJI=; b=K7AywGv0uZoR8ETDi1
+	lpQbVOiw+KhV1qDJmAag4a2NL76HIHalNVMetP+HHv/IPrz6vN/kJ/ub715bDxIH
+	pubu4ykn1hOTQlJPRoBPVFznYhKtPCmDhIjzHUm6BKt9raTn/+aJKsa0zr0y3Ii5
+	4Iba/O6SU5v8HwTkzVNRYMIxc=
 Received: from czl-pc (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDHH0NFQi9rcjW2OA--.22350S4;
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDHH0NFQi9rcjW2OA--.22350S3;
 	Sat, 26 Dec 2026 12:27:51 +0800 (CST)
 From: Chi Zhiling <chizhiling@163.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
@@ -59,9 +59,9 @@ Cc: Matthew Wilcox <willy@infradead.org>,
 	Michal Hocko <mhocko@suse.com>,
 	ChenXiaoSong <chenxiaosong@kylinos.cn>,
 	Chi Zhiling <chizhiling@kylinos.cn>
-Subject: [RFC PATCH v1 2/2] mm/readahead: use large folios for initial readahead windows
-Date: Sat, 26 Dec 2026 12:27:43 +0800
-Message-ID: <20261226042743.1976694-3-chizhiling@163.com>
+Subject: [RFC PATCH v1 1/2] mm/readahead: keep async readahead marker out of preceding folio
+Date: Sat, 26 Dec 2026 12:27:42 +0800
+Message-ID: <20261226042743.1976694-2-chizhiling@163.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226042743.1976694-1-chizhiling@163.com>
 References: <20261226042743.1976694-1-chizhiling@163.com>
@@ -75,116 +75,56 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDHH0NFQi9rcjW2OA--.22350S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFy5XF1rKF4UKw1rJr47Arb_yoWrWFWrpF
-	y3Ga1rtrWxJw45ur9rtayDZF4fW3s5Jay3ArWrJa45Zwn3Gr1a9r98X3WUuFyUtr4kZa1x
-	Zr4q9rW3AF1Ygr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jztC7UUUUU=
-X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC3AdI5WsvQkccewAA3Q
+X-CM-TRANSID:PigvCgDHH0NFQi9rcjW2OA--.22350S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WrWDAw48ZFWfKry3Zr1fWFg_yoW8Wr13pF
+	43Gan3KFWxWr4xAwsrJFW0yrWfW3ykJF45AFZ7Ary7Cwn8JFZI9r9rXw109a4xtw43Z3W8
+	Zr4YvryagFsrArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5qXQUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC3AdI5WsvQkcceAAA3T
 
 From: Chi Zhiling <chizhiling@kylinos.cn>
 
-page_cache_sync_ra() always sets ra->order to zero, so even large buffered
-reads start with order-0 folios.
+ra_alloc_folio() rounds the async readahead marker down to the folio order,
+so a folio that starts before the first asynchronous page may be marked and
+trigger the next readahead window early.
 
-Add page_cache_sync_ra_order() to accept a folio order hint for initial
-synchronous windows, capped at PAGE_ALLOC_COSTLY_ORDER.  Use it from
-filemap_get_pages() with filemap_get_order(count), allowing large reads to
-use larger folios sooner.  The existing mapping, window-size and alignment
-limits still apply.
-
-Keep page_cache_sync_ra() as an order-0 wrapper and leave the random-read
-and cache-history paths unchanged.
-
-A cold 4 MiB file was read with one read() call per sample.  Each value is
-the median of three runs of 1001 samples on an 8-vCPU, 2 GiB QEMU/KVM guest
-with performance debug options disabled:
-
-  Metric          Base           Series         Change
-  Latency         2040.46 us     1733.45 us     -15.0%
-  Throughput      1960.3 MiB/s   2307.5 MiB/s   +17.7%
-  CPU time         761.84 us      493.66 us     -35.2%
-  Folio count      1024           128           -87.5%
+End folios at mark - 1 and start a new folio at the marker.  This keeps
+PG_readahead off preceding folios without preventing large folios
+elsewhere.  The normal asynchronous sequential path already has the marker
+at the window start and is unaffected.
 
 Co-developed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
 Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
 Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
 ---
- mm/filemap.c   |  3 ++-
- mm/internal.h  |  2 ++
- mm/readahead.c | 14 +++++++++++---
- 3 files changed, 15 insertions(+), 4 deletions(-)
+ mm/readahead.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index b74bc1e5015c..be430934fdd2 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -2729,7 +2729,8 @@ static int filemap_get_pages(struct kiocb *iocb, size_t count,
- 			flags = memalloc_noio_save();
- 		if (iocb->ki_flags & IOCB_DONTCACHE)
- 			ractl.dropbehind = 1;
--		page_cache_sync_ra(&ractl, last_index - index);
-+		page_cache_sync_ra_order(&ractl, last_index - index,
-+					 filemap_get_order(count));
- 		if (iocb->ki_flags & IOCB_NOWAIT)
- 			memalloc_noio_restore(flags);
- 		filemap_get_read_batch(mapping, index, last_index - 1, fbatch);
-diff --git a/mm/internal.h b/mm/internal.h
-index 566cbd2dce48..16c5fc515589 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -616,6 +616,8 @@ int folio_unmap_invalidate(struct address_space *mapping, struct folio *folio,
- 			   gfp_t gfp);
- 
- void page_cache_ra_order(struct readahead_control *, struct file_ra_state *);
-+void page_cache_sync_ra_order(struct readahead_control *ractl,
-+			      unsigned long req_count, unsigned int order);
- void force_page_cache_ra(struct readahead_control *, unsigned long nr);
- static inline void force_page_cache_readahead(struct address_space *mapping,
- 		struct file *file, pgoff_t index, unsigned long nr_to_read)
 diff --git a/mm/readahead.c b/mm/readahead.c
-index 0cdc690d77b7..c8c42c12c61b 100644
+index 6e5563290287..0cdc690d77b7 100644
 --- a/mm/readahead.c
 +++ b/mm/readahead.c
-@@ -580,8 +580,8 @@ static unsigned long ractl_max_pages(struct readahead_control *ractl,
- 	return max_pages;
- }
+@@ -525,12 +525,18 @@ void page_cache_ra_order(struct readahead_control *ractl,
  
--void page_cache_sync_ra(struct readahead_control *ractl,
--		unsigned long req_count)
-+void page_cache_sync_ra_order(struct readahead_control *ractl,
-+			      unsigned long req_count, unsigned int order)
- {
- 	pgoff_t index = readahead_index(ractl);
- 	bool do_forced_ra = ractl->file && (ractl->file->f_mode & FMODE_RANDOM);
-@@ -621,6 +621,8 @@ void page_cache_sync_ra(struct readahead_control *ractl,
- 		ra->size = get_init_ra_size(req_count, max_pages);
- 		ra->async_size = ra->size > req_count ? ra->size - req_count :
- 							ra->size >> 1;
-+		/* Avoid costly allocations until we see sequential access. */
-+		ra->order = min(order, PAGE_ALLOC_COSTLY_ORDER);
- 		goto readit;
- 	}
+ 	while (index <= limit) {
+ 		unsigned int order = new_order;
++		pgoff_t end = limit;
  
-@@ -649,11 +651,17 @@ void page_cache_sync_ra(struct readahead_control *ractl,
- 	ra->start = index;
- 	ra->size = min(contig_count + req_count, max_pages);
- 	ra->async_size = 1;
--readit:
- 	ra->order = 0;
-+readit:
- 	ractl->_index = ra->start;
- 	page_cache_ra_order(ractl, ra);
- }
-+
-+void page_cache_sync_ra(struct readahead_control *ractl,
-+			unsigned long req_count)
-+{
-+	page_cache_sync_ra_order(ractl, req_count, 0);
-+}
- EXPORT_SYMBOL_GPL(page_cache_sync_ra);
- 
- void page_cache_async_ra(struct readahead_control *ractl,
+ 		/* Align with smaller pages if needed */
+ 		if (index & ((1UL << order) - 1))
+ 			order = __ffs(index);
+-		/* Don't allocate pages past EOF */
+-		while (order > min_order && index + (1UL << order) - 1 > limit)
++		/*
++		 * Keep the first async page out of the preceding folio.
++		 * Otherwise reading that folio starts the next window early.
++		 */
++		if (index < mark && mark <= limit)
++			end = mark - 1;
++		while (order > min_order && index + (1UL << order) - 1 > end)
+ 			order--;
+ 		err = ra_alloc_folio(ractl, index, mark, order, gfp);
+ 		if (err)
 -- 
 2.53.0
 
