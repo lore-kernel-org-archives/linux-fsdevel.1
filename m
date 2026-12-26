@@ -1,52 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252793;
-	b=RPQiEbinclmfLOz0ts//4IGVm75tS2x6EBgMQgR4bx0+5owMr0uDi5qaeEahfpSrx/0y
-	 YBkpvW2jR+i9wAJ1ykSkokEkrrbwA0RmCWYvgszQzqdmAMQUFB4y/MhRdNSdmv2vBnsqd
-	 DWiDHLQRv68FavjIxvzAmqbEUy/yQJE5e1CKlDyMvkOJz3oC1epXyXN81sRTRt3mgKt7g
-	 AVibvDzDwW7sR2XDlhfpQQYAKOsGwOhsDwRhtJNQ83Z57In/kVDPKCvXsfgUtteZBKBhB
-	 h0ea2mKaanPX4pHWDN9IwG8EAEmmAGazPjDZA5lOuNukOpPDkvbRGf76K1WFt21kS9g==
+	t=1798259363;
+	b=zb5dRYtadMDNItIe841aeMQHXH3Urjg81Ehk6xj2jh/wpS0Hen0+gt9T2SGdZbAR9otf
+	 WJCeS4SXuq/x+6Ri19q4Z1TvDKCd4i29J5o5VpCKERRAka8qXM8NLzLBB8A7gNap7OwoV
+	 SsSzvwZs8HfUcq+Sr8nccEpU/ZEKddizjKE9Y4MdjXyK7ySTVr98ZLFaWepuiaLhP4Q3h
+	 b50FCKstqjdLeMeuBPdiWmEzlIMtw7p2avf21U5Yla+qFvJes/ItH8Af1Zr39pBQ/DaeF
+	 oMpBSvMaMYMDplgbI0AULp6frnj8EguWCdEHxEtVXk/VxAe+cHQ1gAb5y1RNjMOi+Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252793;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=ml1HKjKi3bhSvqdWjS1JDMojxBIg0s6ylfSNKacqZdM=;
-	b=I0BnrUKaqT/+4lFeCznc0kQ7JFh5p+GC30G0YtFFXpnrKg4fD5YBS//qxiftInvrkMZ3
-	 zpBt6HT2gWVT5QjJLq3KZktXyHU3WEa2rvhxryUUJAggfV/iEUJn3r503qtifIz4Jr08A
-	 0jy6kUwIVxib7TcNsQ2vfV7gwCq/ImawV1MHvM8EtbS3xIxAPXQmBJbptUDFFSvZnKb17
-	 XBj9K+RYIZPYgqD7jhzTPLYtxPLHmdQGCt/1EFt6P9o80BR7TTjdshKdyyMUuGoohTnXt
-	 aN3xi+Yy1U5Ff3DfOscuvtOzS1QNxXJAK0QDMsX6PyMkCFf9jbrFu+QeNMH3R3gg2CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798259363;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3cJkiTnHERSbWVp/CViYXJh89QBx9OtfV7iSX5j6JPM=;
+	b=thAc21A/Ji/JouAZPVYPHS6goTEHfw5bYHlHp/uzc5AhHs+aqBdRe6dVGidGfwL4GXue
+	 Fv8JM6yJt3uuW3/41etR5EUqlrz3aNEmdKv9EZ/n+Y2bwjAgAaCeh5vRXsTgZwQPYau0S
+	 jg+5vhNRiaO9im70mzzECyY07n4bSx9E9CIuY6WgYX7pcHRj899Sf47mrovkzTWDh+2JD
+	 /Tn4Mr1Tk71/heoAU4QA1M6Rh3Mm/u7dbXPm9DUs5WFJTpJv41fEqZAZ9ij42R2WJFJP8
+	 K0wXRlw6pI8JSxBx+H/5Ibap/tgR4lVemnTMt3SK5ZF1Eo2nSYeX8ydFB3yTjqG/pOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rq+bWnJl;
-	arc=none smtp.remote-ip=91.218.175.221
-Received: from out-221.mta0.migadu.com (out-221.mta0.migadu.com [91.218.175.221])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FM8JGY0A;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53A4606A31F
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 02:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D53A4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D88606A31A;
+	Sat, 26 Dec 2026 04:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D88606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rq+bWnJl
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=F7r4z1Mu8lrkZJz/nMhTHHPO9iR+mGhiCkGxNV9KGMQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798252788; v=1; x=1798857588;
- b=Rq+bWnJlQe9EqnVDXD6xtLemJXzgdw0/uaKS+H0VGn4XUOhONcn4hHGvFZVLeG6d6doIeI/k
- gV4CfphuARZiq22GvxjuzfwLPdVW34mR+T+ft7pkKN6BGRhW/71/Vu9MZFh1PUi94tnhI2WvaKN
- r45G24rYuaODs+Bd0yCl7MPk=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6e866aa7f4e79ee5;
-	Sat, 26 Dec 2026 02:39:48 +0000
-X-Mizu-Trace-ID: 6e866aa7f4e79ee5
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FM8JGY0A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3c
+	JkiTnHERSbWVp/CViYXJh89QBx9OtfV7iSX5j6JPM=; b=FM8JGY0ApZKdD1DH68
+	Yo/JiFAlCkaU9tI8FBu+G83leg9rltcXJuKdUmdK33pVrMn8q7Lo4lokdVp8gWQH
+	1Kmv0YekCVrdilOEaXUmpQMp5HSeZGzcAVI8Old9ZsF8X82GaKGdvJQm+AauiyAa
+	p1QnnpForNcjoTCmSVo9i3BCg=
+Received: from czl-pc (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDHH0NFQi9rcjW2OA--.22350S2;
+	Sat, 26 Dec 2026 12:27:50 +0800 (CST)
+From: Chi Zhiling <chizhiling@163.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Chi Zhiling <chizhiling@kylinos.cn>
+Subject: [RFC PATCH v1 0/2] mm/readahead: use large folios for initial windows
+Date: Sat, 26 Dec 2026 12:27:41 +0800
+Message-ID: <20261226042743.1976694-1-chizhiling@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,94 +70,62 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNUBETTLDR65.NY4DXQJ1D7FJ@alps0.migadu.com>
-References: <g4gogt7jjpv4s6c6alhpcyk35yqye4y4zeqwilkzpsza2l7vqp@twjrbwubd7wj>
-In-Reply-To: <g4gogt7jjpv4s6c6alhpcyk35yqye4y4zeqwilkzpsza2l7vqp@twjrbwubd7wj>
-Subject: Re: [PATCH 1/2] rcu/sync: Add rcu_sync_enter_nowait()
-Cc: "Frederic Weisbecker" <frederic@kernel.org>, "Neeraj Upadhyay"
- <neeraj.upadhyay@kernel.org>, "Joel Fernandes" <joelagnelf@nvidia.com>,
- "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun@kernel.org>,
- "Uladzislau Rezki" <urezki@gmail.com>, "Steven Rostedt"
- <rostedt@goodmis.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian Brauner"
- <brauner@kernel.org>, <rcu@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>
-To: "Jan Kara" <jack@suse.cz>, "Qiliang Yuan" <qiliang.yuan@linux.dev>,
- "Paul E. McKenney" <paulmck@kernel.org>
-From: <qiang.zhang@linux.dev>
-Date: Sat, 26 Dec 2026 02:39:47 +0000
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDHH0NFQi9rcjW2OA--.22350S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr1fZw1UtF1Uury5Zw15twb_yoW8ZryUpr
+	WfWFn8Kr4xA3yru3s3Jw4xZF1fC3yrJFW5JF97G345C3Z8GF4FvF98Jw15ZayUGw47Aa1j
+	qw15u3429F1DCFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjPfdUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC+AdI5WsvQkfiIQAA3Q
 
+From: Chi Zhiling <chizhiling@kylinos.cn>
 
+Hi all,
 
+This issue occurs because, during sequential file reads, reading 4 KB at a
+time is more likely to result in large folios being formed in the page
+cache than reading 1 MB at a time.  This is because the order of cached
+folios depends only on the number of readahead triggers, not on the size
+of each read.  Therefore, this patch improves read performance by
+explicitly using large folios for large read operations, with particularly
+noticeable gains on SSDs.
 
-> On Mon 14-12-26 07:40:43, Qiliang Yuan wrote:
-> > rcu_sync_enter() forces readers onto their slow path and waits for a
-> > grace period with synchronize_rcu(), so that every reader has observed
-> > the change by the time it returns. freeze_super() enters the rcu_sync o=
-f
-> > each of the three sb_writers levels this way, one after another.
-> >=20
-> > These grace periods are independent, but there is no way to start one
-> > without waiting for it, so a caller that needs several rcu_sync
-> > structures entered waits for their grace periods back to back.
-> >=20
-> > Add rcu_sync_enter_nowait(), which makes the same state transition as
-> > rcu_sync_enter() but queues the grace period with call_rcu_hurry() and
-> > returns. A later rcu_sync_enter() on the same structure waits for that
-> > grace period, or returns at once if it has already elapsed. The caller
-> > drops the extra reference with rcu_sync_exit().
-> >=20
-> > Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
->=20
-> This needs some review from RCU guys. The idea looks fine to me but I don=
-'t
-> dare to judge all the subtleties :).
+Generated by LLM:
 
-From my perspective, it's fine to me:
+Synchronous readahead currently forces order-0 folios even when a large
+buffered read provides a useful size hint.  This series passes that hint
+to the initial readahead window, while retaining the existing order-0
+behaviour for the other page_cache_sync_ra() callers and avoiding costly
+allocations before asynchronous readahead confirms sequential access.
 
-Reviewed-by:  Zqiang <qiang.zhang@linux.dev>=20
+The first patch keeps the asynchronous readahead marker at a folio
+boundary.  This prevents a marked large folio from also covering pages
+before the first asynchronous page and triggering the next window early.
 
-Let's take a look at Paul's suggestion ;-) .
+A cold 4 MiB file was read with one read() call per sample on ext4, using
+three runs of 1001 samples on one vCPU of an 8-vCPU, 2 GiB QEMU/KVM guest.
+Both kernels used identical non-debug configurations and read_ahead_kb was
+8192.  Each value is the median of the three per-run p50 values:
 
-Thanks
-Zqiang
+  Metric       Base              Series           Change
+  Latency      2040.46 us        1733.45 us       -15.0%
+  Throughput   1960.3 MiB/s      2307.5 MiB/s     +17.7%
+  CPU time      761.84 us         493.66 us       -35.2%
+  Folio count  1024              128              -87.5%
 
->=20
-> 								Honza
->=20
-> > +/**
-> > + * rcu_sync_enter_nowait() - Start forcing readers onto slowpath
-> > + * @rsp: Pointer to rcu_sync structure to use for synchronization
-> > + *
-> > + * Like rcu_sync_enter(), but start the grace period in the background
-> > + * instead of waiting for it, so that a later rcu_sync_enter() finds i=
-t
-> > + * already elapsed or in flight. Pair with rcu_sync_exit().
-> > + */
-> > +void rcu_sync_enter_nowait(struct rcu_sync *rsp)
-> > +{
-> > +	spin_lock_irq(&rsp->rss_lock);
-> > +	if (rsp->gp_state =3D=3D GP_IDLE) {
-> > +		WRITE_ONCE(rsp->gp_state, GP_ENTER);
-> > +		WARN_ON_ONCE(rsp->gp_count);
-> > +		rcu_sync_call(rsp);
-> > +	}
-> > +	rsp->gp_count++;
-> > +	spin_unlock_irq(&rsp->rss_lock);
-> > +}
-> > +
-> >  /**
-> >   * rcu_sync_enter() - Force readers onto slowpath
-> >   * @rsp: Pointer to rcu_sync structure to use for synchronization
-> >=20
-> > --=20
-> > 2.43.0
-> >=20
-> --=20
-> Jan Kara <jack@suse.com>
-> SUSE Labs, CR
->=20
+The base kernel used 1024 order-0 folios, while the series used 128
+order-3 folios.
+
+Chi Zhiling (2):
+  mm/readahead: keep async readahead marker out of preceding folio
+  mm/readahead: use large folios for initial readahead windows
+
+ mm/filemap.c   |  3 ++-
+ mm/internal.h  |  2 ++
+ mm/readahead.c | 24 +++++++++++++++++++-----
+ 3 files changed, 23 insertions(+), 6 deletions(-)
+
+-- 
+2.53.0
+
