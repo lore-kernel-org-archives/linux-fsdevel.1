@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798261118;
-	b=ziQm0GMgt41DGfGJRXc2lyIDqpce27jsnlKZN366/DdMRnpZ3AXHvFxbGbnBQPOI43fc
-	 SPpVlRdex9nMlAPuq4fOjzo6AMKt3jwQNmhS5QdVALwclCkzEKXXAGM3ew56cK28C4II4
-	 8bASKRfTuRVf90NsSwSIMHQQWtgHKKSlZvSkJ2fsgPSspUwVFBLDHsQa0T30ADI6nKw74
-	 ZbahNunKZYRz9T91U+gOw4fR4y6S7rQ5gE5CBHZCFkEtSk0v5f1fCghDtXpqZZ6OBmHt6
-	 ZNDNF30x+E7g51RQ9ZxTbWO7DuWwNOLRar/TcwlcskAHpkzXQBunDKT65DqJOqrkrSg==
+	t=1798263836;
+	b=RZWaGaaGtwZHSJmib59hfe5lliH9a/VrRzHGoGydHwDcxYcIsXO0uqJTR+JNuf30a0Jk
+	 V9qJ4vYnMuTqLSgm2DivhVOQh0v+YhXUmr4WraT8TwvxZoagDcOWqaXMZ+RW0illfLdVO
+	 RyGeCN6s9AdcakyzvPDSeItHZSCeNjzTa+QfCkccgeo5UQU5zlyORC9nSWkPra6cEENRJ
+	 peMFeA78t0K0DqOqkXUXuB7l/v+4d7ksRHf+HiLddCSwlUTYa28pdGzMMgjhTeopONTMy
+	 aQZJSV+RLvAUe0qoTbFSf3eM6QtZvE8xibmNqv3wxwJ8pWu/XPrM6g+sHHKh6Tz2U4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798261118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263836;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ejt+hQBDQdKxI/9Txmjs7ePvgZVq2IL+U49ss6GfjNI=;
-	b=GhoS8PmMIk0+VwyhJumZGdAj55LFIYEx/f330Xxxx8XHN/94ppvThPN/AfkJMRh3fTBP
-	 pqJp54sofSWNJLD7w3a1UEWkQx+lFvqlbhSi5WCwr4wiWDd75T65N/mk+WZ6yiS08WDFL
-	 GfNvPuSs6mNZN9NJ0ThW6DgaDpH45xSW6Yz1XBeraMjCMtFNwIGBHnpFl0X73RciQMeiy
-	 UxwKRc9rJrIjHnVQcT6VyAirG7lUpTyOr1EnemOt7XMv9kLqR/6lZe51774D2vf1cOMvl
-	 jS2saRT0vMIJFzYQj1IcF3xmAhF+YthdRU18WD9J1NnHVI+a9OckxDuyi8R36965N0g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WdiygjzAqkYDopX+X4H6rx5OeZB5JuyX4pqxkofqRi0=;
+	b=yIi7XqK/6j54V+BxT0+MjnK7BwiYVr8mfVrq1kPcKcXLqcikPxOz/QEz91QL0zhY7C5l
+	 D6z5fZ7iYK0dhiT8aAB8sSApBEg+EJVybiIFHARRyeC4Apq8KbxQS+pYgBrs+gIUmVHHh
+	 5ABd6GI6D4k7RG21FVYju+kj37++C1NZKHkGRWj+CFoYTEaVMOjb9IGLZLyouKqfx7TLr
+	 pl5uGN36LImCYmRgI5P6oyei5Ci37W4noDLgFutfOtHsNi/WXdeyVgzCz9JCWi0XUPdV9
+	 ovgctzq76rPmFkTq2TXCMm4LfPlDZOleT/aG5PeVxAG9KrbhI89J4gn9HiJ0yagJoZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw1enGWs;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv0Z5Zq1;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17004606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 04:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17004606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522EF606A327
+	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 05:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522EF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw1enGWs
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38af265f23cso8181550eec.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 20:58:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv0Z5Zq1
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38d03109f4cso2256517eec.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 21:43:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798261117; x=1798865917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798263835; x=1798868635; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ejt+hQBDQdKxI/9Txmjs7ePvgZVq2IL+U49ss6GfjNI=;
-        b=hw1enGWsAwFURD+gYEO+CxQw1aIifhE7bGynJmLNba9bB1o+HoHe3ScBXB3yqLqsyA
-         aGxvOYpK9ymoQzx7+7idPbqFT1WdLO6RlYhk2L7yu6ay0Sl4ey3OZasHYr+fQMPGAh9e
-         MjgeL0VNkBWPckQBSbxTD6B4aiGpB9AP/COJSwGQzKXP62klhMG9JS1HOoZzo7tMddql
-         Ww1ZooSQayyrtlNsKXtkv3JItwXs1YeS+gqGBSwRG5RrKtVZXibygBzUbcnFVhRftMB0
-         IN5ueWY+uQn9+glonjpghmrZ4O7OANxS4p+d43UXD1DdcupWQ8RI8WZkfpFbN1PpyxxV
-         pcFA==
+        bh=WdiygjzAqkYDopX+X4H6rx5OeZB5JuyX4pqxkofqRi0=;
+        b=Kv0Z5Zq1GPCK2pXmhZkGoBGg/aVK90lLyM+mPd3+9qrYH46e+CNag186rAvecvdhns
+         qfIRGZhhroTz/FW/s1f1KWSQYQCKmZd2ViYvcMp6WoeXSyqWgNUmmDPbZIz4vLaSjI4O
+         uUJMtrCtMZ06waevFqG+g+eUxuJpeLlELetPQLypX0kSXiWrQAx0AOcJDYiOnNfLij2G
+         U8QF47AdAN/G0BbYJriuR+DFNaV3DPPVA5BN/cWNxXUDPWb35IntUefqWMFV29s2416j
+         KjT6fUc+d1Kng6ZLUBXjJUBHzJjZKEBRSudfLFHWuyU4+Yjel6O2g/yjs1qy8vKPPg7+
+         QEWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798261117; x=1798865917;
+        d=1e100.net; s=20260707; t=1798263835; x=1798868635;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ejt+hQBDQdKxI/9Txmjs7ePvgZVq2IL+U49ss6GfjNI=;
-        b=rb7S+sdR41d4kk9goNc1ek1cPOvSyDkMv1qn0kJmghkMM34XFHke1By6wXothh3KzY
-         7r7frWAfXR4oWJcmfC0psdfYKdwTxMQauUpv4nEemBgCM5DfOhZ7N48ofZprBYQpZNBB
-         d8htzcEyxHpY5ekAalosu8KbPs2EEhlX5EqxJ90Lkpby/aCDH/dIddaNU7KTsD8loVnk
-         CftcE5sDyA+T3gsEo4DujIRuX92BjwaXDGUMSd+VyrEm01q/l1RLA6x7pbknWIhVp2Y+
-         DwbhevRSz5W/FQ7mb2iZdN7TFrhSeLBCNb2M7wNZcQ8EtEQZ/p6eMRT+snk6R4lNpddP
-         PYkQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJhFL/idb7Pz4NdArwsTNwGrDTlan4shwSJYGpXxuhwB9nbvsSuM8/1mEcNegrZhC5sreK7i796Q5id6Z2@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnln6gfPkbFvvizYDs7Dx1IifFz0hsVcbUucLiR0q8EuND2R16
-	fheS6mbF2WHi4J3Yr3Az3llKy6UpYBkMSmNQETc36L8HM29oCdQ9sA9ALZt7nAJJ8yhYfw==
-X-Gm-Gg: AZFdTZc1ea1H+SyoOufM5GTUmd/xzGJ6zHaTyStZIRXC+gpWKxE1NpsG7O2XhioGPHL
-	XdUjKbhY79dbfiimy8XGGJ0coTApVJ8opK6MCf1AJaLpoTdx5s2xQBtAyHHU6k3ZWmMLbT21ri0
-	s1YvsphApar7tj1HrrGKAMFg9G4Mc0/ZKHjcFxJzCwoZe7dkf7yFy5CLHbx9vbGHVYkn5KAjyTn
-	in+E6f61JLo2a4v/ExCObUkLT+J+qI8HugDrmMlkQkFNHVeTDmQWVywwErMBzV+7Lh0JOWlo32C
-	sytFQRgKhfl9M/TSljv4Sy5AGJbk4vsov+3lsZga3pp+H2K/agYdGPAekiHxe7uLICoJDC8FycQ
-	aV/LHxhC+8tHhXzqKj+hEjV6DL4o/BhoMreoeW/areZr/qJctijfECqNxLhcy/kW/RtZ7/nVXX1
-	hxWUWYCXlNctu52Kz70z0sWqy1t9SGOa2vJoIUMnFmA2UVjJmHADFVf1iWVl0+XalvyAHCKrLrF
-	5XoA+ln61sQ7OW0reTQymApHEzfMpztY4xbaOstGXZb5hzDsoZkVDvNWSzEeVTmGY0/8uDSsizO
-	oLteqHwGBuv5Q9QEulRnsgww6fw5EU/EeMbhaVZ4x1HEPGO+gjG1XyYRV6Guw8jgbauEIJyKnsA
-	1qcCWBQ85l9X5
-X-Received: by 2002:a05:7300:2306:b0:36e:aa5c:7851 with SMTP id 5a478bee46e88-38b27837dc3mr21538408eec.27.1798261117094;
-        Fri, 25 Dec 2026 20:58:37 -0800 (PST)
+        bh=WdiygjzAqkYDopX+X4H6rx5OeZB5JuyX4pqxkofqRi0=;
+        b=lyusBDLB6JC6O7NlpuGySubU0w6AWSmJ8BPEgO+Zx1hixT5YWjukaEIzTy8PkZyrbG
+         sJOHiTsIzXJuzw3RXY5XFV4p/MpWlBdOuh2B2Wsaq+RLnpVG24+70e9HfKXr620btzo2
+         tY8faJtk96F9xLpZCuLNL0aZQ/wqxzcYPTnmtVBfCnRS5Hnx9EoBhusvvDZEUFoBl1k9
+         vgfawNcFzwQKyurV5rCFLlz0PFWN3HpwNyclg3wx+AbuogQ3ZlR97abR/U8NfE7/FCCL
+         Dh6T692JfVqSW0B0zUYQ8cDPV0zP9Y2QFn+8i02NxXCj5QQl4hUaE+nth0BEYJL7i+wp
+         daxw==
+X-Gm-Message-State: AB4q+uGD06YGyrDSQaX8mBzYEnUjoqJ+FNwzvVf48+RnMkEcAKc2KAH+
+	Ac4NLE39XDpFRXfi8WO/dEi58MULFdHbIPK+d78KYykzSjM6WTpVgPSFmAm6EFdFrJj/yg==
+X-Gm-Gg: AZFdTZdf5FyDcoHHUU0+yQmSojHZ64j8cchgteYkvovADu6akoEXCvrRXNBjS/vNCIK
+	wyMpgaF8pGFYt6QJxLcTw0Wde09lPbgyBZ40Tp8Uc1KAtzQZg/rER2SkuTimlxZKiWejYzRw/LA
+	Fe7qvd7XzXuNnF6vdT2Ego3ZbHLliwPVto6a6O5XjpOiMoaK2Zh5RwkD7bKiqG4Bc8RFvxDYz/8
+	dhPtUDFqX8rl/NJxBkeb5tueacLianFgX1FiwOkEejfp6vPHU30Ff4j8zQu1PO+CGRFHx9u7fPh
+	ygGsHgVfvWiEev9btqL5MIwcyCNiemojRb/DEjEMlXvdpNzDGPoYZGefAeJXW6Zq2ykRccgwTLJ
+	bwla3ZiKW6clGsWZ0C+8MMk6mjc165LBbfI+uJp/UOM84Rbq+Yo6FlXnieszPoPmXOqMT4cUXzV
+	5BS1ycGoaCDgvHwB3etiSDdEpsteY0pWtaCzjaVSMMtlxck02k1Qn0/L5UxCwjuNN3QU9U/TK7e
+	8AxJWHwzEf3282psY14zB2WYXXdRxzZ3B1WCNXJTqkQBhwQImSiSl78HWN6SCwbLc48tvN0fyf4
+	bBxbADYiLmgcVoLYV4GXmJ1w/9IFC20kZMXwOebse7kO1bHVTdAdXHw2mAzG5oXxAf3wHh72Baw
+	WTzbmDgkgQpU=
+X-Received: by 2002:a05:7300:2d06:b0:35d:4185:5395 with SMTP id 5a478bee46e88-38b182a1962mr21792422eec.16.1798263835240;
+        Fri, 25 Dec 2026 21:43:55 -0800 (PST)
 Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm30122715eec.28.2026.12.25.20.58.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm18234179eec.22.2026.12.25.21.43.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 20:58:36 -0800 (PST)
+        Fri, 25 Dec 2026 21:43:54 -0800 (PST)
 From: Qijun Xie <xqjun0315@gmail.com>
-To: shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Cc: brauner@kernel.org,
-	shao.mingyin@zte.com.cn,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] selftests/empty_mntns: Test listmount() and statmount() from outside
-Date: Sat, 26 Dec 2026 04:58:33 +0000
-Message-ID: <20261226045833.128049-1-xqjun0315@gmail.com>
+To: jkoolstra@xs4all.nl
+Cc: linux-fsdevel@vger.kernel.org,
+	brauner@kernel.org
+Subject: [PATCH] vboxsf: allow concurrent directory iteration
+Date: Sat, 26 Dec 2026 05:43:51 +0000
+Message-ID: <20261226054351.331796-1-xqjun0315@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -99,95 +95,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The listmount() and statmount() tests in empty_mntns_test.c query the
-caller's own mount namespace. In that case grab_requested_root() uses
-the caller's root directly. For a foreign namespace it has to find the
-root even when no mount covers it.
+vboxsf_dir_open() reads the directory into buffers private to each
+open file and closes the host handle. vboxsf_dir_iterate() only reads
+those buffers and advances ctx->pos. It neither updates shared inode
+state nor populates the dcache. The VFS already serializes accesses
+to the file position for readers sharing a file description.
 
-Pin an empty mount namespace with a namespace fd, then unshare again.
-Check that listmount() returns just the original root and statmount()
-reports the same mount and namespace IDs. Both queries failed with
-ENOENT before commit dab56031dece ("mount: fix statmount() and
-listmount() on empty mount namespaces").
+Use vboxsf_dir_iterate() directly as ->iterate_shared() so that
+independent opens of the same directory can iterate in parallel
+without dropping the shared inode lock and retaking it exclusively.
 
 Made with an AI coding assistant, reviewed by the submitter.
 
 Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
-All 18 empty_mntns_test cases passed under x86-64 QEMU on mainline
-(19ccdec18fd3) and linux-next (742bc5bf1c12). The new test also passed
-as uid 1000 on both kernels.
+Built fs/vboxsf/ with W=1 on x86-64 and i386.
 
-With only dab56031dece reverted on mainline, the same binary passed
-the 17 existing tests. In foreign_root, both listmount() and statmount()
-failed with ENOENT as root and as uid 1000.
+Tested both kernels under QEMU with four vCPUs and lockdep, using a
+local test mount and synthetic host replies, not a VirtualBox host.
+With the first iterator waiting briefly for a second one, only the
+patched kernel let both enter vboxsf_dir_iterate() concurrently on
+separate opens of the same directory.
 
- .../empty_mntns/empty_mntns_test.c            | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+Two readers using small getdents64() buffers saw all 257 entries once
+each on independent opens and once in total with dup(). Rewinding
+and rereading also worked. Ran 32 rounds per case with UTF-8 names
+and with conversion to ISO-8859-1.
 
-diff --git a/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c b/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c
-index 1e59e0434..2825cbb67 100644
---- a/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c
-+++ b/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c
-@@ -8,10 +8,12 @@
- #define _GNU_SOURCE
- #include <fcntl.h>
- #include <linux/mount.h>
-+#include <linux/nsfs.h>
- #include <linux/stat.h>
- #include <sched.h>
- #include <stdio.h>
- #include <string.h>
-+#include <sys/ioctl.h>
- #include <sys/mount.h>
- #include <sys/stat.h>
- #include <sys/types.h>
-@@ -455,6 +457,45 @@ TEST_F(empty_mntns, listmount_single_entry)
- 	ASSERT_EQ(wait_for_pid(pid), 0);
+ fs/vboxsf/dir.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/fs/vboxsf/dir.c b/fs/vboxsf/dir.c
+index b9c46c769..4212ef5db 100644
+--- a/fs/vboxsf/dir.c
++++ b/fs/vboxsf/dir.c
+@@ -179,10 +179,9 @@ static int vboxsf_dir_iterate(struct file *dir, struct dir_context *ctx)
+ 	return 0;
  }
  
-+/* A foreign namespace may have no mount covering its root. */
-+TEST_F(empty_mntns, foreign_root)
-+{
-+	uint64_t mask = STATMOUNT_MNT_BASIC | STATMOUNT_MNT_NS_ID;
-+	uint64_t root_id, ns_id, list[2];
-+	struct statmount sm;
-+	int procfd, nsfd;
-+	ssize_t nr;
-+
-+	ASSERT_EQ(enter_userns(), 0);
-+	procfd = open("/proc/self/ns", O_PATH | O_DIRECTORY);
-+	ASSERT_GE(procfd, 0);
-+	ASSERT_EQ(unshare(UNSHARE_EMPTY_MNTNS), 0);
-+	root_id = get_unique_mnt_id("/");
-+	ASSERT_NE(root_id, 0);
-+
-+	/* Pin the empty namespace while switching to another one. */
-+	nsfd = openat(procfd, "mnt", O_RDONLY);
-+	close(procfd);
-+	ASSERT_GE(nsfd, 0);
-+	ASSERT_EQ(ioctl(nsfd, NS_GET_MNTNS_ID, &ns_id), 0);
-+	ASSERT_NE(ns_id, 0);
-+	ASSERT_EQ(unshare(UNSHARE_EMPTY_MNTNS), 0);
-+
-+	nr = listmount(LSMT_ROOT, ns_id, 0, list, 2, 0);
-+	EXPECT_EQ(nr, 1) {
-+		if (nr < 0)
-+			TH_LOG("listmount: %m");
-+	}
-+	if (nr == 1)
-+		EXPECT_EQ(list[0], root_id);
-+	ASSERT_EQ(statmount(root_id, ns_id, 0, mask, &sm, sizeof(sm), 0), 0)
-+		TH_LOG("statmount: %m");
-+	EXPECT_EQ(sm.mask & mask, mask);
-+	EXPECT_EQ(sm.mnt_id, root_id);
-+	EXPECT_EQ(sm.mnt_ns_id, ns_id);
-+	close(nsfd);
-+}
-+
- /*
-  * Mount tmpfs over nullfs root to build a writable filesystem from scratch.
-  * This exercises the intended usage pattern: create an empty mount namespace
+-WRAP_DIR_ITER(vboxsf_dir_iterate) // FIXME!
+ const struct file_operations vboxsf_dir_fops = {
+ 	.open = vboxsf_dir_open,
+-	.iterate_shared = shared_vboxsf_dir_iterate,
++	.iterate_shared = vboxsf_dir_iterate,
+ 	.release = vboxsf_dir_release,
+ 	.read = generic_read_dir,
+ 	.llseek = generic_file_llseek,
 -- 
 2.47.3
 
