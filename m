@@ -1,53 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798266345;
-	b=pBB7/8y25pxsJBjpS7hmgnTx2eOWK/7XMnQlGTXosSUte39M1wOvavgACvYacS31iKk8
-	 F5ZrCG4jR5aj9cXk7lFfW82JW+/lmqmXjyEJbY3h4PaRN59KFZlL18v+ibJ9C+m1PWLNb
-	 7K2lfYVFBj9LmyLmDS9I9JHObgCumeDKXGjPVnT1vUxsQ6fKNl2VYzKeBQTUhXx5Dv3sO
-	 oxZhRyeW9NVhONo9RYCJTDjqf6JEY4NS4iFriwD1YbOrWE0R+tTIEs0D4k5+pdn+0X4JR
-	 /vs0n1qhfbu9sFiSkWKG8DA7+qTDyfj92qiO4Zme5+vzzMDh7vtkSank8tbneyeSCPA==
+	t=1798268011;
+	b=j/HMEsUR3urqM8zzD2KaMIuzhDgWNHG2MzGeBNhYpjW5PA6oinKaHoNNmTss/ZaztsVJ
+	 0jMksGCXrk4TFjq22TG4jB0dnCKSdidcgz8Sfr/guETevHMkluQmJ/YiNfiUk4iZhSemU
+	 iyMMXDnWoFy5ZOFUJJyqYjPgPHJWXDxqh8+UPe3+EfKldsYoLIhKgsQ/b6Dh75atX4R+M
+	 kE/NLe4QMVOCBjGRWf3vO2Eqp3zWkerLQzyKZqtObitIaRSu2qspLYeHx2TzTQl5+Ez83
+	 zeSRflQ8/JMfEidLGwqYRciVF9QrE0qTS0X9pG8LuX8ayvydu65AWV/daKxCKbl6/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798266345;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=N8nLbva2MEOsQRAJztlgUm6Rvc7aZQOMAkkrn9n3iQ8=;
-	b=ol/i2MytAltDsuZD4z9x3+wqn4Bmo5LzXWiB6/jI+sxpQN9HVHVOg2Rw7O0JgBGeFbEl
-	 qfR8bqpxmoYKR6hsKpQ+28Y3Yuhm57JtBKiqDwcc/W09aZcRSBtMCAMYOsglJSn1rZUTj
-	 H4i1erqYqL9rWIBWPAWM6hNOzR3MAPDy3d/hPZMbqSZC/7OkRxgMKRPLdR43JyYlVxmDq
-	 vCM6owYPmhiQwJX1csPp7PH2XfPgD7DHkNlM2MlWx2yoNl7gKw2DlajpCWUy0GEpD0puS
-	 UtXqP0FzFd3l27lcozvwR8aF1WBNHYIRG4Wu+8c8yIWJq23mc1iBlgDqfjlIsGmGV6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798268011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nKFPbSHrBIW7dd99blASAlYsVvOXQBLWjdGcwkUFkQw=;
+	b=YMfD+FrvuBHIhGkqOXeySwV7f59V3qZHT7Lsq9aP0DH6wP1xBzzKfDE7TYkKmM+Gr92b
+	 6wUrTUavYRA0f0uvmv68bcspOpzsWk0eb7YNWXcoL/4HuWmez68CqUArKkBoA2gqthZtF
+	 Fp6CmTSbqd3f40LlEGcPWfNRwjCOc8gYSfkDVnpGhcL5IdtyemfZpJ6l2+alj2KEmv267
+	 tIqMhCaiuzB5PffDFU9h5c7zYYesYKH1Ii4UnYFMFBRRbzB5Rx2hlPxGlTNXyxZU7kDXG
+	 BBx9jkXtmG1nZvBr6PJNLI0vLUCz/G+tU9J3+KKudyBGo3kKnmMqi8h/dgdchkMUhbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P+RGf/vb";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7661D606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 06:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7661D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so1581096b6e.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 22:25:45 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7A1606A31A
+	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 06:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P+RGf/vb
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so5044008eec.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 22:53:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798268009; x=1798872809; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nKFPbSHrBIW7dd99blASAlYsVvOXQBLWjdGcwkUFkQw=;
+        b=P+RGf/vbyFU3REeZdf4LOZ5UFbtqtb8ba8O/J0d2YTNXQWxj/v6t5p3PyR5TpundSu
+         48258ONfOBr0yKNbmJhBeqadCXgZI9/tstJEBiNhHHDeburxS8MYTx3VAGctECLpXxgs
+         F78Uw9qJlp3rmRDJfSObc8xAEmwRlaWxmKPxXU53qXzbLsZzB9KIqyk+aXHa8HXUBtfF
+         J9fnggIVSu173jcR3kuBgYTB8vQe8qM/Nq9jjmNcCHg/c4Va6FpKpzRWj1kEavuv+cf+
+         Otf9J4h46X53+ipECyOW/b1QXLPf/P4eNXt22pq6Ad821Jrl1pMn0T1T53M4GwIwdC3W
+         ZkRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798266344; x=1798871144;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N8nLbva2MEOsQRAJztlgUm6Rvc7aZQOMAkkrn9n3iQ8=;
-        b=Ry/6dz3ZBHPhZUtj9NuKFGW3+xlCByWeXKGdohFTl0vE65nGAi69A52dCCeCB73mky
-         CDanQGm5CYb5WEOUMt0+FMGo7AWSqql3raKJsePbLws6g2NRM+3Y/IQUaibY7l9VpVf7
-         F1W9DKJ2H6sI5aU5xUHVUhGaYMyEPFmTq8XP0gLseRs0sHSc3c3zc8kih2dXv09q5NwT
-         bbpY8bSggWWjlC6d5mnk6ewALAePhFss+AQthPbwLYa8ax4wWkVK/9m+4OfMGR0fTgcY
-         qEwQFQwjTGMRRVBja2We28JJl0y4InGsuzyWeWz2FZi3mwgDDb1qZSHUAzCsIsDdJIXl
-         Hwgw==
-X-Gm-Message-State: AB4q+uGNO+8piLStqTmjQsYcihE6aAzNWfKIbDHA1oXWmfKsGR/ZMEME
-	3zx6hGfEym5SOUNbHXFtDVs2e5nwP3Orl89ZlHx5dg7fZE1z6ScE71FGkhTgSz171dcjmDUAhe3
-	d89YYyufJPkYDVvSkIc7d/BS3FKCvKcltRDEEPO3b2TKuXUvCC7cDWpgCMLPLKA==
+        d=1e100.net; s=20260707; t=1798268009; x=1798872809;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nKFPbSHrBIW7dd99blASAlYsVvOXQBLWjdGcwkUFkQw=;
+        b=O+Sk+rae+PTtyaIXCyP5EMJWuXi1TyZrsUaGic5GjUPx4bofVImc8errNSqW38bPSP
+         n81zeOfsOZnO+3+78cioHBtpNxQwEk1pyCFBy/JBX45qQwCqo54wbSphbhfvW+W+40cb
+         Yr97rhopnUqjWdq+PxHq2SR1WcnMiU2K7QNsTQpjBYONj6mzg4wFU/JJ5+vrbwX0E93y
+         DRIkou0c8JTEGIsJNtoat301mjix/ed+UDeniuZmWi4/o+yXacN7BxcHy6Q/ZVL+XKTX
+         XL3eC5RNvdudjuJmWTJ8+PDyIjPdawqtygVV42B4V0DzePR48DxzpbhL91Cv8zQgTybb
+         1JCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHylkICwZIOv+9GiJ1iE0AqXW1Dr6nYHG9PeB798QzLX/3oGuY4aEfct59DpOIgB3edDh9jb85S04LD7Lm5@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZIEFNz7i1/F7LJl8mPI8M+W8P8onHM+ifmSRMK/PBhwu28JR9
+	sKvuPeS8GiDYyZpjnQsUmFkW2fWXWYyJa0FRFx3Y0JdgKggqq+JpVbaK
+X-Gm-Gg: AZFdTZeB98dEPoJFs1LzrJ3AXTmS5w4SUq0TjxZOfctG/7qtccfXRLnIURT1LQLHcPe
+	DM1pyD1fnLCioXi/78jkBoJ2/MNVRwBMUOgecp7nI7Z3VXYheFBjyOumKf3e9h4LNl7G9G/ChP9
+	QQFutChVTmmK+cTI94FaniOxMq/Xkn2QbWGQSejooRAcrKzcwhqRe/OYUyFzAORe5zWaDkCD9Z2
+	9ib+Wc9WwwcZzIwbRHL5OGjlTgcr7MBbvUCoCSs1RuFa3+zJuwBfJ8+ZRfiOch4/JV5BqIkQqa6
+	MhJQxBzjZrgEmHYpJWWKAJ+7A9UQ//vylnp0OepaNw3Rctjr9WJonSbWUsL2TToT0gdchqBKxou
+	Mbi8gap3JEBHU/0LLMuiB/FsNjQ0h5+GBb8umDrLw87R68fGjmb8RarUHYzUEK2lE7dyy/sq6OP
+	LxvbZCJr6FcEuv3TNSMINK3IqgRY1+SQCiTcNKgnQSffJdejx4Iddi6eBg4RWcXfKMRddXxN6X0
+	4/br1vvA3+9HJJRcNHG8yKhtOoOYh+3myEYQsTzNAMV0lmeKYDdcoKng+7ulDFsvTvnQdAk3Ipq
+	HZA3VSslPIAqK1aHtuuwoAMdKPJ2qBf35MODN2usmTuEsX/8dlojectne4yGDnk+aIfxkE2QRBU
+	qPx/qd9OJsZY=
+X-Received: by 2002:a05:7301:9c87:b0:38a:bd7d:df06 with SMTP id 5a478bee46e88-38b2791031emr21758822eec.17.1798268009335;
+        Fri, 25 Dec 2026 22:53:29 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm44796842eec.15.2026.12.25.22.53.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 22:53:29 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: linkinjeon@kernel.org,
+	sj1557.seo@samsung.com
+Cc: yuezhang.mo@sony.com,
+	exfat@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] exfat: skip same-block stream lookups in exfat_readdir()
+Date: Sat, 26 Dec 2026 06:53:25 +0000
+Message-ID: <20261226065325.379610-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,115 +97,59 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:164c:b0:4ab:230c:5faa with SMTP id
- 5614622812f47-5899d7b3f6cmr12075780b6e.18.1798266344477; Fri, 25 Dec 2026
- 22:25:44 -0800 (PST)
-Date: Fri, 25 Dec 2026 22:25:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2f5de8.0ec92fba.aa95.003b.GAE@google.com>
-Subject: [syzbot] [fs?] KCSAN: data-race in capable_wrt_inode_uidgid / setattr_copy
-From: syzbot <syzbot+84ec296457910c4b95c7@syzkaller.appspotmail.com>
-To: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, serge@hallyn.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Commit 6b151eb5df78 ("exfat: code cleanup for exfat_readdir()")
+stopped reading valid_size from the stream entry. After extracting
+the name, exfat_readdir() still looks up the stream entry only to
+drop the buffer without using its contents.
 
-syzbot found the following issue on:
+When the two entries share a block, the file entry lookup has
+already checked the cluster bitmap and read that block. Skip the
+redundant location lookup and buffer acquisition in this case.
 
-HEAD commit:    8e6c3adc3a61 Merge tag 'asm-generic-7.5' of git://git.kern..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=145b4fb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d17aba6382fc8aa1
-dashboard link: https://syzkaller.appspot.com/bug?extid=84ec296457910c4b95c7
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Keep the lookup when the stream entry starts a block. This preserves
+the bitmap check when crossing a cluster boundary and the readahead
+at page boundaries. The entry set validation is unchanged.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Made with an AI coding assistant, reviewed by the submitter.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/424c69c7d3e3/disk-8e6c3adc.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/abb939e9c599/vmlinux-8e6c3adc.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/a654af07e5d9/bzImage-8e6c3adc.xz
-
-AI-generated root cause summary:
-In `vfs_setxattr()` (`fs/xattr.c`), `cap_convert_nscap()` is called before
-acquiring `inode_lock(inode)`, so its permission check in
-`capable_wrt_inode_uidgid()` -> `privileged_wrt_inode_uidgid()` reads
-`inode->i_gid` (and `inode->i_uid`) without holding `inode->i_rwsem`.
-Concurrently, `chown_common()` -> `notify_change()` -> `ext4_setattr()` ->
-`setattr_copy()` holds `inode_lock_killable(inode)` and updates `inode->i_gid`
-via `i_gid_update()`. Because `i_gid_into_vfsgid()` and `i_gid_update()` (and
-their `i_uid` counterparts) in `include/linux/fs.h` also perform plain unmarked
-accesses without `READ_ONCE()`/`WRITE_ONCE()`, KCSAN reports a 4-byte data race
-on `inode->i_gid`. Calling `cap_convert_nscap()` outside `inode_lock(inode)`
-also leaves a TOCTOU window relative to `chown` because `cap_inode_setxattr()`
-skips checking `XATTR_NAME_CAPS` once the lock is held.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=84ec296457910c4b95c7
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+84ec296457910c4b95c7@syzkaller.appspotmail.com
-
-==================================================================
-BUG: KCSAN: data-race in capable_wrt_inode_uidgid / setattr_copy
-
-read to 0xffff888107054514 of 4 bytes by task 9381 on cpu 1:
- i_gid_into_vfsgid include/linux/fs.h:1501 [inline]
- privileged_wrt_inode_uidgid kernel/capability.c:477 [inline]
- capable_wrt_inode_uidgid+0x12d/0x190 kernel/capability.c:496
- cap_convert_nscap+0x121/0x340 security/commoncap.c:662
- vfs_setxattr+0xb0/0x2b0 fs/xattr.c:358
- do_setxattr fs/xattr.c:698 [inline]
- filename_setxattr+0x1c4/0x410 fs/xattr.c:726
- path_setxattrat+0x2c1/0x320 fs/xattr.c:770
- __do_sys_lsetxattr fs/xattr.c:811 [inline]
- __se_sys_lsetxattr fs/xattr.c:807 [inline]
- __x64_sys_lsetxattr+0x71/0x90 fs/xattr.c:807
- x64_sys_call+0x22c1/0x2550 arch/x86/include/generated/asm/syscalls_64.h:190
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff888107054514 of 4 bytes by task 9412 on cpu 0:
- i_gid_update include/linux/fs.h:1538 [inline]
- setattr_copy+0x108/0x4a0 fs/attr.c:348
- ext4_setattr+0x7ad/0xc80 fs/ext4/inode.c:7281
- notify_change+0x91f/0x990 fs/attr.c:560
- chown_common+0x2df/0x450 fs/open.c:829
- do_fchownat+0x100/0x210 fs/open.c:857
- __do_sys_lchown fs/open.c:882 [inline]
- __se_sys_lchown fs/open.c:880 [inline]
- __x64_sys_lchown+0x4a/0x60 fs/open.c:880
- x64_sys_call+0x1670/0x2550 arch/x86/include/generated/asm/syscalls_64.h:95
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 9412 Comm: syz.7.10458 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-==================================================================
-
-
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Tested on x86-64 under QEMU with lockdep, using 512-byte to 4 KiB
+sectors and 512-byte to 32 KiB clusters. Checked getdents64() names,
+types and offsets, including seeks around block and cluster boundaries.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+With temporary instrumentation, one scan of 512 short names on a
+volume with 512-byte sectors and 4 KiB clusters made 32 calls to
+exfat_get_dentry() for stream entries instead of 514 (including two
+retries at buffer boundaries). The eight readahead calls targeted
+the same sectors. These are helper calls, not physical I/O counts.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+ fs/exfat/dir.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+index 46514b13be..1c9d9ce982 100644
+--- a/fs/exfat/dir.c
++++ b/fs/exfat/dir.c
+@@ -140,12 +140,15 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
+ 				dir_entry->namebuf.lfnbuf_len);
+ 			brelse(bh);
+ 
+-			ep = exfat_get_dentry(sb, &clu, i + 1, &bh);
+-			if (!ep)
+-				return -EIO;
++			/* Keep the location check and readahead at block boundaries. */
++			if (!exfat_block_offset(sb, exfat_dentries_to_bytes(i + 1))) {
++				if (!exfat_get_dentry(sb, &clu, i + 1, &bh))
++					return -EIO;
++				brelse(bh);
++			}
++
+ 			dir_entry->entry = i;
+ 			dir_entry->dir = clu;
+-			brelse(bh);
+ 
+ 			ei->hint_bmap.off = exfat_dentries_to_cluster(sbi, dentry);
+ 			ei->hint_bmap.clu = clu.dir;
