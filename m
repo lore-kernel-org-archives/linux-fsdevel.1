@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798310870;
-	b=Ni49SN1bBuZd8z5vweMHGS2hUKvUyj5jIq4BHob9sjuLFCkWprDSNsdPgw8qIdG6JGwp
-	 X0lIIzJ459UpLL/1sWAOTAkM+0tjbgDnDB3wzmjmnmznijVM9/E61qi+eiRxeYmI9/baU
-	 Rccrezxuv8DPnlvbCLzcbepIoMBUGCZC13obiNeDd2TYXhS2H+QZa8huXD0az61FuSFjB
-	 0Qa+dqpnPf+eSqNgLNZDuViJXWSmbI7tCgVruYA/qff6m8hmm9Y4PhxKsbSy+qcwQ6o7E
-	 BSJS3bUS4njZoxWYnCYBv+1dhBbjjW+ZcV6toXkyhNBXsz23Maes2/KVEzcYABEByuQ==
+	t=1798310978;
+	b=45snKvD9W8u79AP8fdzfleukovwt+VYJ/7jsJWRCgP8IeiD0MJiMA4R4L8+FdYac6ShS
+	 5dFZrpv1kRmxkkW9nsd9V5lpmnaWJZAwFc0b8lnJn6GJUPXVe6GX4ryucrhQ85Ue+AWPS
+	 4OnqHb+pJwAaAFYK4d7ru4CQkbRCHmYTGLM3lIVO4b4kbqLFwyyhy9mR7gav5Ax2+RoYU
+	 vIvo9e3WIj7LgxGhyu79SNM/OUAX4j3L9u9KZCWvy2BglKMXNtDQkcQNLOXQXx4UrUgXn
+	 RGoMEZLinLEzoA4H9iFn+2LMP7ZuIq0O/q6JxnWdby54U6PwkJAikvVZMyfIr4wSjrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZrTeP8yHA6AZl5QVQgguURN5OM8dFDydkYWsjFhZgQs=;
-	b=pVRZVzI/CdPSXouuBCPOW3q+RVYiT8PUu4PGCbi9F+G4PavaJ0TRkV3ezvKRGDS97UN/
-	 1SSjqQ8PWX+CCPudAzQopPWztcF4boNt81Op020AkLjNyUeDAxQvkeevf05u44f3yYNN8
-	 NqkImidrZsT70d/iocMMIaCXMzoyp4HSn5FSx7l82WkhFh6gfylfunp31F8Ubr6rx1jbZ
-	 ik/o3oAW3DdPh28yBnASWAofA3OU7Cx+Ba5m4hV3enGBpmcezXLiVWzoddNntoqco2aLJ
-	 zxZIljeGz43PpQHfx0wyMvPSVCJv2wxfUlOW9K7NIE2ltrQ239VSF5/7QEGXKgcsssw==
+	bh=z4kI8dq89EN9fcZMRQKW3IvQrduAFHSeowJkUgS8FK0=;
+	b=tAay0mLMQfqjadItv4X9A3h4p+03aMUuDyUZDEyhcnrkM4hVeYGBl+eIhWo7KvcKY5vA
+	 g9iZl/Zln/XKw38n628g0PhfA/KS7T/IY8HCAB1JvjSZUMjc6Jbgn9SaYsNzKdBal0RMf
+	 w6UfTN4mUhyZFOh2ZvrYOTUMU2BbJKq15SRa/9gBQgebueXFYn6uoqo/xa9exPWpK6gQ/
+	 yl0P8eGMvcNrd7FtUOBwvuclTYxBVhxWgroHtI6yPVvu4yojoa8dXbrvIcKm1uV5LpKjq
+	 K9ulC11QuVK34VUdsndAD25GEggDM/4kNUcPDnwl3dWrT0sEJZBmauMC1gBYM+5BA6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irh4ATTh;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgw99sxz;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0EC606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 18:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0EC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D882A606A320
+	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 18:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D882A606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irh4ATTh
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so29221335e9.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 10:47:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgw99sxz
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so37711305e9.1
+        for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 10:49:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798310869; x=1798915669; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798310976; x=1798915776; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZrTeP8yHA6AZl5QVQgguURN5OM8dFDydkYWsjFhZgQs=;
-        b=irh4ATThGej4DSh07UaOi5kGtvCucgC2L7BTlLummlRdNYdcGBssBpsoErrORKrNhV
-         dye8SA+bMWkgxU3wxlvJyiHGVEB9d0+OIWBQhSNUI8IoNoyG7fuJhE1uAZo2FD9OM5uw
-         kMArBMzPAIt3U09AeVn6Zxa5IXSgv8mUfa+gh+KPqQUTXyJWGmXMnpGbUMqc83YzxOFj
-         ZW1iv1YBeRPW9ANlfS2lj3R/r94XUVXUUEnAAK8+iLVrkyC596HkcN2UW5q1RaPbCTsG
-         L4fSktYvqtzmErP2k2S5m/W5F7YEuAbOl+76rNwstzIClFG42y/vq0e1FFM9/SHwwKyJ
-         Gv1A==
+        bh=z4kI8dq89EN9fcZMRQKW3IvQrduAFHSeowJkUgS8FK0=;
+        b=bgw99sxz3a/yACq04GExqonDPmvgG0mVJ2muFAzak0c3CCzC1hZOo8vP8QtAqohXIo
+         0+dAnKLK3oKS8uqXWfecN3PxFXRboHdGilcJhhkQ4YSDk6VqRoC/W9zs2Xwpq3JyufgV
+         dv8Omh9CpRkiHZPwDtL0Eq97lQqMG8/IyoDIww4Ba8fB1Dm30KwwtLFXP+tEtEt9yBVU
+         Myq4FJSIIymLDlsr8JrK+y6BVvyeGVnVM+t46UD5/ZvUiHzY9h6HaBd2nTjy+/d+bvoP
+         X+F7LQVLPUxC02PH87XKZWAv8E5+cTYVS07dbIqhlKqiOtSpnICobZDDnfw0+aWRKZu/
+         f89A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798310869; x=1798915669;
+        d=1e100.net; s=20260707; t=1798310976; x=1798915776;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ZrTeP8yHA6AZl5QVQgguURN5OM8dFDydkYWsjFhZgQs=;
-        b=T0QFnBjpuVIbUA97g8/6dB/n38b4vnfBTVl/oWuSsMrqvevCJ7NIh+Krkoo2Iqhka7
-         8GnNYETeLJwrmFkoiC6Km6Y62VDF3elH8adzASJBWLmYus3QISwpKLFLqVFi9cS4THuk
-         Cbv4ws7NhbczRQbcFbfkK5zHKjRNUinpCiBF7UUMt5RFKNRa+k+kU/K0PR0xlRjlZqm3
-         oslvMGYKMCc1gp3kX8b45ZAw8Q7hYHstBoXbrYz1DRorDW93GXCP39CPjSZ+g3RZ82K3
-         mWpuH0H598kS0BdTyyrXqGCi939lqq0KNMS9d+LCX6her6NTslGW59CDQBM6djU9Bbib
-         u7ew==
-X-Forwarded-Encrypted: i=1; AL+hErFhlVANNomKUEJdaRPaJuST4pgC5MPVOUrDiolF0k4c7y/5EOn8KS586L9egnK5gZtZIWHlJoixiLzRBqK6@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmJy27BZRbtPOKWv8Rptu1CevGmPqat7H0oMSt4ZB/8O8hxp1k
-	fJf2TfQB4qEaJ3GLG2jHUCT+9j+noxuXkXKFZo80qHm38iSp8LZAgHa5trDg3yAUHxe+rw==
-X-Gm-Gg: AZFdTZdtFWjDMA0aU7avaTIqn4d4S+p/Ki+UgirBlNJcpDbJ9FgE7SgzOsflWsqSXUO
-	MC6ZIkGPa+4VcdHrMF/W+dad644gcqYenUf+E/JJYnrHSy5fT6UZwFBXjxB7EEX8b7eLqOUEvOI
-	Izz4ZHp3ICYVvaODiFdlqtcAGsszv8chBWRdiU0LRv0ty1RRIVVN+ycxCPnmA3MYxOP5Hgmf282
-	oemp/dAkiFt2cdc7iZbiHtNcXCY2q40wUhlvAZpqLZ8Ozgq5AaM07E06s1ClM7Kik2LVDjhU23W
-	ixJS4Y11FM1/SacfFvS6Zt+9YsO2Bedrb/WjmkSHX10cWBIXL1Olf0hsyPrkyMs5vPGM68Ss7z9
-	39WKM28FuDxfIcThkhDUtk4wAWN4yF54UdTotpddLYc/7FDCzwVadMnbfp2Z6bCxrDKhQHnvots
-	Tm+cwftCxDSlmMd9l0hYrlQ/O75KA2CUmb2ZDOwctid+W85MIEqi1sdBz8DJNcE2v9xNWWeIlGW
-	TwSimO/cKQdBl3evlNoT8luARQdeqhBAvUPpbVJ6ocFwLU2srrLo54vWdFtKaw/nEh0nsMcNDY+
-	WIJCYvrra8qOCNOBWhAJyA/v5izBqV/w2IaWb+L1Iy29c6lFOIUbOXhPDobARR88+NGK9L28
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdcf8b1971mr243326185e9.22.1798310868479;
-        Sat, 26 Dec 2026 10:47:48 -0800 (PST)
+        bh=z4kI8dq89EN9fcZMRQKW3IvQrduAFHSeowJkUgS8FK0=;
+        b=S0KfqE8mEH2icXibNjQBuaRtFKVehsWCMfeXECh+GDbvW6s2IZcJZuk6Qcd6ka+mKS
+         PK950j0y42sFcSKBeoLcF9tJK0J0R4nLITjkmyEqzMKukCSdiRaktgW1SX1HCtzka6ky
+         gnZ6fDonvQy6BD0V+pxwn1kvYHg/gXDbNFwpM8LT5iy0IPwfNpywGjC55tiq0OQWh8UT
+         IH64Rga6fikTn4cOmzUiA5AOz1P6cM1JrwA53jqJBYQ2dsHINEbOm+Zz7IO42J4w5sn6
+         7CkntNFwTuWQveTNZZ1a13nad76+j4+EQN1Q4f0CHlo19wYZdJW8CYUwhBWm3BUXmZi5
+         yGCw==
+X-Forwarded-Encrypted: i=1; AL+hErHxmQ1YOW3XHjNJ0D+aljE8/o2COCBSwSAO5/8VGSwLK7eIAJQLzJ5PiehWSvDVLDBC+C1EnX9Ro/9zOTZ4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrsN2avW/jMiVYIVsstJ5VL8AuYZQYILRMzzFzX4T/d6DjEyhB
+	yDnklGnPjka9tXCHQduaTmS5QMqbFgdYDbUbNtfG+KaK8Cd8y6qHf2NU
+X-Gm-Gg: AZFdTZeTR/y7gUb3MkuVh4AykgG1HCs9Nihem6kkeWcI7cVPBJZB+NsTj3p2v4VejqH
+	FGFCCT4A2Lqh7wYGnN9Z1C9qzWwnQEoyPPMVLblIriemjmH7D02w2nEYvCXixfIv7uV4aaVZ25G
+	ylGVlTwJPqyqeMwJ0IZ4mX2F0kbqol1DdZOfKTJ1BXM5IvoIRqH67WTrzi/F84AHWvYez0LfC9p
+	DqCKFDGq2hwNP2qzP97xHjoU7+Fa/RU+QzQUhgEJWcdMyaoqY9Jhhw/XW1HEt0aW9vE4b/362Fl
+	/hqMY1xp52WfJ6fges+kMSyiERqKmxBozz3ELlYbQOf7lwasJASijSFcZP/GC3XPiEyx+FUf+3N
+	nMhd7AEo7VACSdxcbPqFrFfLzGOs5onyAe7IALHW4xl/tbvSGRc9U4IvEOYGdY21PxNjlTUYzNi
+	72sM6wK0lfKOM7ww3cSfhk04kG3AMlTcUZmxiwjlprZbRupqir2PmR7dY2kM1SWWtvMh65pQBw+
+	9/yFnZEFSETRR6NhK/xSRFvuU8jvwdK0j5syZV/QaqkDCOaK8ffv+ad1z5AoRLf0nUe9j7520gY
+	RXmHY7gr3qF/hZVnbOemN4mE6KJ1eeNrKKPekSmODa/ykoBKT+gDxFlERQKK8/DOdqb7wZ4=
+X-Received: by 2002:a05:600c:83cf:b0:4bd:d5b5:db50 with SMTP id 5b1f17b1804b1-4bdd5b5e0b5mr191910105e9.10.1798310976137;
+        Sat, 26 Dec 2026 10:49:36 -0800 (PST)
 Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm254291795e9.4.2026.12.26.10.47.47
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm50036505f8f.57.2026.12.26.10.49.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:47:48 -0800 (PST)
+        Sat, 26 Dec 2026 10:49:35 -0800 (PST)
 From: Hristos Nenkov <nenkov2004@gmail.com>
-To: kees@kernel.org
-Cc: viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
+To: gmaglione@redhat.com
+Cc: vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu,
+	eperezma@redhat.com,
+	virtualization@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH] binfmt_elf: Batch argv accesses on native x86-64
-Date: Sat, 26 Dec 2026 19:46:13 +0100
-Message-ID: <20261226184613.441731-1-nenkov2004@gmail.com>
+	fuse-devel@lists.linux.dev
+Subject: [PATCH] virtiofs: Use one scatterlist per request direction
+Date: Sat, 26 Dec 2026 19:49:06 +0100
+Message-ID: <20261226184906.441754-1-nenkov2004@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -101,204 +103,210 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On exec, create_elf_tables() stores each argv pointer and walks the
-corresponding string on the new stack. For long lists of short
-arguments this repeatedly opens and closes user access.
+virtio_fs_enqueue_req() constructs a pointer array for one-entry
+scatterlists. Requests with more than six entries require separate
+allocations for the pointer array and the scatterlist storage.
 
-On native x86-64 with at least 256 arguments, validate a range
-covering up to 32 pointer slots and the string data through the end
-of the current page. Write each pointer before scanning the string.
-Reload the aligned first word of each string and mask the bytes
-before its start. Close user access before calling strnlen_user()
-for a string crossing a page, with the remaining MAX_ARG_STRLEN
-budget.
+Initialize the scatterlist storage once. Mark the last readable
+entry and, if a reply is expected, the last writable entry. Pass
+one head per direction to virtqueue_add_sgs(), which counts the
+entries by walking each list.
 
-If the range check fails, resume the existing loop at the first
-unprocessed argument. Keep the store and scan error paths distinct.
-Leave copy_strings(), envp and compat handling alone.
+Keep six entries and two heads on the stack. Larger requests need
+one allocation for SG storage per attempt. Preserve the argument
+buffer, segment boundaries, mapping directions and retry handling.
 
-With 2048 short arguments in a one-vCPU KVM guest, median time
-savings from exec to the entry marker were 22.7% for a raw ELF
-binary and 22.4% for a static PIE. The median saving for a whole
-basename invocation with 2048 paths was 4.6%.
-
-I used OpenAI Codex to develop and review the bounded argv scan,
-generate test cases, analyze the paired timings and draft this
+I used OpenAI Codex to develop and review the SG layout, generate
+failure-path tests, analyze the paired timings and draft this
 message.
 
 Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
 ---
-Tested this change alone against linux-next 1c7085b7b1c1 on a Ryzen
-7 4800H under WSL2 with nested KVM. Both arms used the same config
-and initramfs with SMAP exposed. QEMU ran on one WSL logical CPU.
-The guest used jiffies/PIT and tsc_early_khz from KVM_GET_TSC_KHZ.
-Host timestamps bracketed the guest TSC before and after each run.
-All 144 boots passed the clock, 86 exec and 160 output checks.
+Tested this change alone against linux-next 1c7085b7b1c1. The
+allocation saving is the motivation. The I/O timings do not
+establish a throughput improvement.
 
-There were 64 comparison pairs, 32 per order, and eight interleaved
-baseline pairs. Positive percentages mean shorter elapsed time.
-The columns give median savings, individual intervals and intervals
-adjusted across 80 exec and six separate virtio-fs I/O endpoints.
-The ranks are 24/41 and 18/47 of 64 pairs, using the timing bounds.
-Wins count comparison pairs.
+An extracted model compared 9720 flattened streams and exercised
+allocation failures, queue exhaustion and submission errors. In
+1944 successful heap cases the number of SG allocations fell from
+3888 to 1944, excluding the argument buffer. A synthetic case
+with zero aggregate non-page argument length hit the existing
+count warning in both models. Real reachability remains open.
+
+Under QEMU TCG both kernels passed normal and forced guest DMA API
+tests with KASAN, UBSAN, lockdep, DEBUG_SG and DMA_API_DEBUG.
+A separate emulated VT-d test used a read-only virtio-blk adapter
+to exercise the SG preparation code on split and packed rings.
+That test did not exercise the virtio-fs IOTLB path.
+
+The I/O comparison used one vCPU on a Ryzen 7 4800H, with QEMU
+and KVM nested in WSL2. Both arms used identical config, initramfs
+and virtio_ring code. Both used a test build of virtiofsd 1.15.0
+that replies to FUSE_DESTROY. This separate backend change avoids
+a short-reply warning seen with the stock daemon on unmount.
+
+The new KVM study used 64 comparison pairs, 32 per order, and
+eight baseline pairs. QEMU and the backend were pinned to separate
+WSL logical CPUs. Host data matched on all 144 boots. Each boot
+used one warmup and seven timed batches per case. Host times
+include a serial handshake. Guest TSC intervals cover the I/O
+loop. Verification and final fsync were outside the loop.
+
+Positive savings mean shorter host time per operation. Individual
+and simultaneous intervals use ranks 24/41 and 18/47 of 64 pairs.
+The latter adjust across six I/O and 80 separate exec endpoints.
+Plain buffers use ordinary pages. The other cases use THP.
 
 Workload               Saved %    Individual      Simultaneous  Wins
-raw 64 KiB to marker   22.685  20.480  25.283  17.529  27.471  63
-PIE 64 KiB to marker   22.369  19.900  24.869  19.511  26.324  63
-dyn 64 KiB to marker   11.478   8.757  14.792   5.239  17.706  54
-basename 2048 whole     4.570   1.861   6.627   0.672   9.918  47
-ld.bfd whole            0.975  -1.056   6.471  -4.887  10.567  37
-PIE argc 33            -1.426  -3.364  -0.474  -5.031   1.138  22
-raw argc 255           -1.023  -2.434  -0.011  -3.245   2.493  23
-raw argc 256           11.971   9.867  13.529   8.801  15.451  61
-sha256sum 16 whole     -2.121  -6.496   4.332 -13.322  12.700  31
+Read plain 128 KiB      0.156  -0.553   1.311  -3.369   2.231  36
+Read THP 4 KiB         -0.175  -0.895   0.999  -1.481   2.195  31
+Read THP 128 KiB       -0.124  -3.244   1.472  -4.151   2.535  31
+Write plain 128 KiB     0.121  -1.434   1.938  -3.448   3.221  33
+Write THP 4 KiB         0.087  -1.727   1.476  -2.807   2.256  32
+Write THP 128 KiB      -0.206  -1.874   1.051  -3.519   2.986  31
 
-The 64 KiB cases add 2048 strings of 32 bytes including NUL. The
-argc cases measure to the entry marker. The primary whole-command
-test times fork through waitpid for GNU basename -a on 2048 paths
-under include/. It takes the median of seven measured invocations
-per boot after one warmup, with output checks outside the timer.
+All six intervals include zero. Five adjusted intervals still
+allow a 2% loss. Baseline-only signed medians were -2.39% for
+128 KiB THP reads and -3.07% for plain 128 KiB writes. The
+earlier 16-pair KVM study showed a 6.29% median saving for 128 KiB
+THP writes, with a wide interval spanning zero. That apparent gain
+did not repeat. All pairs in the new study are included.
 
-Two individual intervals indicated slower startup. Both tests were
-below the helper threshold and had negative medians in both boot
-orders. The cause remains open. Both adjusted intervals include
-zero. The adjusted lower bounds leave a 2% loss possible for 59
-of 80 endpoints. In baseline-only comparisons, 30 endpoints had
-signed medians at least 2% from zero. All pairs are included.
+An earlier RFC [1] put SG storage in fuse_req for mapping outside
+the virtqueue lock. This change keeps the existing storage lifetime.
 
-In an earlier 16-pair KVM run the ld.bfd median was -2.71% and
-raw argc 255 was -3.35%. Those samples are separate.
+[1] https://lore.kernel.org/virtualization/20250221170626.261687-3-eperezma@redhat.com/
 
-A QEMU TCG debug guest passed 418 native/i386 stack cases and
-96 alignment checks with KASAN, UBSAN and lockdep. Compat
-disassembly matched the baseline.
+A further functional run used QEMU TCG, emulated Intel VT-d,
+and a synthetic vhost-user-fs peer serving one RAM file.
+Both images passed split and packed queues with direct
+descriptors. Per boot, ten write/read pairs transferred
+290816 bytes each way. The peer checked IOTLB misses, updates,
+invalidation and non-identity data translations. The guest
+reported zero DMA API errors. No physical IOMMU or production
+backend was tested in this run.
 
-A separate focused KVM run used 32 pairs, balanced for order,
-plus eight baseline pairs. Each boot used the median of 15
-round medians of 31 launches per case after five warmups.
-The two prespecified endpoints use order statistics 10/23
-with clock bounds and a two-endpoint Bonferroni adjustment.
-These observations are separate from the 64-pair study.
+ fs/fuse/virtio_fs.c | 60 +++++++++++++++++++++++++--------------------------
+ 1 file changed, 29 insertions(+), 31 deletions(-)
 
-Case                 Saved %    Low %   High %   |A/A| %
-pie2.argc33            1.459   -0.327    2.291    1.571
-raw2.argc255           0.319   -0.360    0.895    0.840
-
-The last column is the median absolute difference between
-two baseline boots, as a percentage of the first boot.
-Both intervals include zero and exclude a 2% slowdown for these
-two cases under the focused protocol. This does not resolve the
-remaining uncertainty in the broader study.
-
- fs/binfmt_elf.c | 84 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
-
-diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
-index 600c72decd36a1dc5064ebfc7ad8524ef3926bf2..75a76bd8b31b3d07049286fb6afd191578f1986a 100644
---- a/fs/binfmt_elf.c
-+++ b/fs/binfmt_elf.c
-@@ -50,6 +50,9 @@
- #include <linux/rseq.h>
- #include <asm/param.h>
- #include <asm/page.h>
-+#ifdef CONFIG_X86_64
-+#include <asm/word-at-a-time.h>
-+#endif
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index bc177448617d4d9994604cc0f4f90a40df6af2e5..5211ed3271571363993e8d07e08be083d5af6b75 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -1403,7 +1403,6 @@ static unsigned int sg_init_fuse_folios(struct scatterlist *sg,
+ 	unsigned int this_len;
  
- #ifndef ELF_COMPAT
- #define ELF_COMPAT 0
-@@ -161,6 +164,77 @@ static int padzero(unsigned long address)
- #define ELF_BASE_PLATFORM NULL
- #endif
+ 	for (i = 0; i < num_folios && total_len; i++) {
+-		sg_init_table(&sg[i], 1);
+ 		this_len =  min(folio_descs[i].length, total_len);
+ 		sg_set_folio(&sg[i], folios[i], this_len, folio_descs[i].offset);
+ 		total_len -= this_len;
+@@ -1427,7 +1426,7 @@ static unsigned int sg_init_fuse_args(struct scatterlist *sg,
  
-+#if defined(CONFIG_X86_64) && !ELF_COMPAT
-+/*
-+ * Write at most 32 pointers per access window. Keep the usual store
-+ * before each scan and fetch the words again for every new string.
-+ * Return the number of entries consumed, or an error.
-+ */
-+static noinline int put_elf_argv(elf_addr_t __user *sp, int argc,
-+				 unsigned long *pos)
-+{
-+	const struct word_at_a_time constants = WORD_AT_A_TIME_CONSTANTS;
-+	unsigned long p = *pos;
-+	int i = 0;
-+
-+	while (i < argc) {
-+		unsigned long addr = (unsigned long)&sp[i];
-+		unsigned long end = (p & PAGE_MASK) + PAGE_SIZE;
-+		unsigned long tail = 0;
-+		int nr = min(argc - i, 32);
-+
-+		/* Check both the pointer slots and the aligned string loads. */
-+		if (end <= p || addr > p || nr * sizeof(*sp) > p - addr)
-+			break;
-+		if (!user_access_begin(&sp[i], end - addr))
-+			break;
-+
-+		while (nr-- && p < end) {
-+			unsigned long word, data, start = p;
-+			unsigned long offset = p % sizeof(word);
-+
-+			unsafe_put_user(p, &sp[i], fault);
-+			i++;
-+			p -= offset;
-+			/* Only the first word can contain bytes before this string. */
-+			unsafe_get_user(word, (unsigned long __user *)p, invalid);
-+			word |= aligned_byte_mask(offset);
-+			while (!has_zero(word, &data, &constants)) {
-+				p += sizeof(word);
-+				if (p == end) {
-+					tail = MAX_ARG_STRLEN - (p - start);
-+					break;
-+				}
-+				unsafe_get_user(word, (unsigned long __user *)p, invalid);
-+			}
-+			if (tail)
-+				break;
-+			data = prep_zero_mask(word, data, &constants);
-+			p += find_zero(create_zero_mask(data)) + 1;
-+		}
-+		user_access_end();
-+
-+		/* A string spanning pages still has just one length budget. */
-+		if (tail) {
-+			size_t len = strnlen_user((void __user *)p, tail);
-+
-+			if (!len || len > tail)
-+				return -EINVAL;
-+			p += len;
-+		}
-+	}
-+	*pos = p;
-+	return i;
-+
-+invalid:
-+	user_access_end();
-+	return -EINVAL;
-+fault:
-+	user_access_end();
-+	return -EFAULT;
-+}
-+#endif
-+
- static int
- create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
- 		unsigned long interp_load_addr,
-@@ -326,6 +400,16 @@ create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
+ 	len = fuse_len_args(numargs - argpages, args);
+ 	if (len)
+-		sg_init_one(&sg[total_sgs++], argbuf, len);
++		sg_set_buf(&sg[total_sgs++], argbuf, len);
  
- 	/* Populate list of argv pointers back to argv strings. */
- 	p = mm->arg_end = mm->arg_start;
-+#if defined(CONFIG_X86_64) && !ELF_COMPAT
-+	if (unlikely(argc >= 256)) {
-+		int done = put_elf_argv(sp, argc, &p);
+ 	if (argpages)
+ 		total_sgs += sg_init_fuse_folios(&sg[total_sgs],
+@@ -1450,28 +1449,25 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 				 struct fuse_req *req, bool in_flight,
+ 				 gfp_t gfp)
+ {
+-	/* requests need at least 4 elements */
+-	struct scatterlist *stack_sgs[6];
+-	struct scatterlist stack_sg[ARRAY_SIZE(stack_sgs)];
+-	struct scatterlist **sgs = stack_sgs;
++	struct scatterlist *sgs[2];
++	struct scatterlist stack_sg[6];
+ 	struct scatterlist *sg = stack_sg;
+ 	struct virtqueue *vq;
+ 	struct fuse_args *args = req->args;
+ 	unsigned int argbuf_used = 0;
+-	unsigned int out_sgs = 0;
+-	unsigned int in_sgs = 0;
++	unsigned int out_nents = 0;
++	unsigned int in_nents = 0;
+ 	unsigned int total_sgs;
+-	unsigned int i, hash;
++	unsigned int hash;
+ 	int ret;
+ 	bool notify;
+ 	struct fuse_pqueue *fpq;
+ 
+ 	/* Does the sglist fit on the stack? */
+ 	total_sgs = sg_count_fuse_req(req);
+-	if (total_sgs > ARRAY_SIZE(stack_sgs)) {
+-		sgs = kmalloc_objs(sgs[0], total_sgs, gfp);
++	if (total_sgs > ARRAY_SIZE(stack_sg)) {
+ 		sg = kmalloc_objs(sg[0], total_sgs, gfp);
+-		if (!sgs || !sg) {
++		if (!sg) {
+ 			ret = -ENOMEM;
+ 			goto out;
+ 		}
+@@ -1482,27 +1478,31 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 	if (ret < 0)
+ 		goto out;
+ 
++	/* Use one terminated scatterlist per direction. */
++	sg_init_table(sg, total_sgs);
++	sgs[0] = sg;
 +
-+		if (done < 0)
-+			return done;
-+		sp += done;
-+		argc -= done;
-+	}
-+#endif
- 	while (argc-- > 0) {
- 		size_t len;
- 		if (put_user((elf_addr_t)p, sp++))
+ 	/* Request elements */
+-	sg_init_one(&sg[out_sgs++], &req->in.h, sizeof(req->in.h));
+-	out_sgs += sg_init_fuse_args(&sg[out_sgs], req,
+-				     (struct fuse_arg *)args->in_args,
+-				     args->in_numargs, args->in_pages,
+-				     req->argbuf, &argbuf_used);
++	sg_set_buf(&sg[out_nents++], &req->in.h, sizeof(req->in.h));
++	out_nents += sg_init_fuse_args(&sg[out_nents], req,
++				       (struct fuse_arg *)args->in_args,
++				       args->in_numargs, args->in_pages,
++				       req->argbuf, &argbuf_used);
++	sg_mark_end(&sg[out_nents - 1]);
+ 
+ 	/* Reply elements */
+ 	if (test_bit(FR_ISREPLY, &req->flags)) {
+-		sg_init_one(&sg[out_sgs + in_sgs++],
+-			    &req->out.h, sizeof(req->out.h));
+-		in_sgs += sg_init_fuse_args(&sg[out_sgs + in_sgs], req,
+-					    args->out_args, args->out_numargs,
+-					    args->out_pages,
+-					    req->argbuf + argbuf_used, NULL);
++		sgs[1] = &sg[out_nents];
++		sg_set_buf(&sg[out_nents + in_nents++],
++			   &req->out.h, sizeof(req->out.h));
++		in_nents += sg_init_fuse_args(&sg[out_nents + in_nents], req,
++					      args->out_args, args->out_numargs,
++					      args->out_pages,
++					      req->argbuf + argbuf_used, NULL);
++		sg_mark_end(&sg[out_nents + in_nents - 1]);
+ 	}
+ 
+-	WARN_ON(out_sgs + in_sgs != total_sgs);
+-
+-	for (i = 0; i < total_sgs; i++)
+-		sgs[i] = &sg[i];
++	WARN_ON(out_nents + in_nents != total_sgs);
+ 
+ 	spin_lock(&fsvq->lock);
+ 
+@@ -1515,3 +1515,3 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 	vq = fsvq->vq;
+-	ret = virtqueue_add_sgs(vq, sgs, out_sgs, in_sgs, req, GFP_ATOMIC);
++	ret = virtqueue_add_sgs(vq, sgs, 1, !!in_nents, req, GFP_ATOMIC);
+ 	if (ret < 0) {
+@@ -1558,10 +1558,8 @@ out:
+ 		kfree(req->argbuf);
+ 		req->argbuf = NULL;
+ 	}
+-	if (sgs != stack_sgs) {
+-		kfree(sgs);
++	if (sg != stack_sg)
+ 		kfree(sg);
+-	}
+ 
+ 	return ret;
+ }
