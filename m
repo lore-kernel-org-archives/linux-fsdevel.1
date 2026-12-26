@@ -1,109 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296356;
-	b=5Br9NN4ubLhLEeZpy5BAJFSwEnqj9ZCtuROfiVlNAIrcyteiDYP+dVkMpTM6GetVMMas
-	 3Ud48bpsHUYnN6n0P9bw5uMstJ+iwyQ742i9zlZXwRLOhTPguIpRLvtxyRHIETHtj83Xa
-	 8avUam+CmWaEjhM7Gjkgc7ZU64vACM40NRUpdpYYurkY9QMlBoGSkUqSq+iDIkGZdXwrn
-	 tDR31qJCpddO89VYHJmEP8iBsehxlglxOR/Nu+6xBPv4VZ8+mqvZqIcbh1hwgE9N350Xc
-	 gJm5ZREa0iiMJmw209E1HsVQp6yMnygVl8bDZvdV1Rrkl5IDvEbJuwD8iKcWni9uOxg==
+	t=1798297158;
+	b=CiaUIs5a1Q61k4QLFgp2Ai1058XDAmHLwzPeXl0OBbybNzXUeTO7EZH2DqeHcExIkAZQ
+	 lPRb7yR5YH/xN8Ktk8G46mEHmlxJmjaH1CD5Dkq1DO+kTxf5A1DCOpVp4FWx6SkX2JG6u
+	 R3DviNvf1kPgNAfTv0BPGtHa9ko2kUIhttCBjUc9BB7kmLcCnhBtodaU9iXZ8/ejWQivH
+	 HC/lbZBAZOp9k00KUOd8F0e8HK55RvbkWgRWUWcz5tgmjwbX4A9XTHTaYjP9Nq7JzPPTT
+	 t2G/exnoLGVJTZy8nnZKNxm9B8Jwyp6v7H7IEYMI+MKggSZz1ACDWRgsSQNw/SgM0zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296356;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=K7o98biFTLBzmyoWjFuN2jjgAsZqCbn16sMnjzDFMbk=;
-	b=kXhPlw+XGm5DzWNp8Cx12YkRUM1heoQdHnmktNJOyoQb2QbiXi3DhCppQ0eVVExXrJDS
-	 Yr2yOkPKP7iIy6DhHpaOZ5zbkHdfa0mda1FmtLp88gBpjv5+ARDAv5XfH3nBC+eeuZHgU
-	 33/y2wJQSLt7zhATLDErFH4eXwgqFdRPJab9Xel22XVdyrJUdwUPwXHZlmT9/n1VSHyGr
-	 wUQrE4BKLNu6+DUyd5TOdIPDv4QKr+S0HWDtbaPTvR6NYDsP+QqGZ3hLeSHaJ9hSWqsQa
-	 mE/8DX7c0QjLJfQxdirOG6Zgi3v23ovh1KlGAODxqg7QFl/FwvsyGwme+7s3FcczPbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297158;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=0U/PvA5WynrtVgONOVhb6/wtxNqthEQTTqafXBiHVeY=;
+	b=ci0f38loGheZqlx7X31O+iMlTj4nuk8XSktgtKQrlR31IOfLbYtNcxhTt6Ilm9rzfi3a
+	 Lb6phQFQY8dr0acOOS7GVPkRxvqDRNlvZB/sDIe5m/UbR+37toe8YVCBaXYZ56tjQiMzm
+	 nEI2DJOlwsOba/nPHYR4hBJMiI5W1bOdaLgfXQjS9PFACc8bsRfZ30NqEQ8Kpd2WZztf9
+	 rskMsIQWEujFpydqT7fajUGRpb8iLTHWMO05D97IsVxZSVwLI5DMKFYDj9XFssM7/PEO+
+	 hojCG7krfrE1cx/3MwUVF9XUCSTmoGPiPyu/cZsc/ggQkJSBSyqA9V5XWyfTGVPKfag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpEhZ+0E;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H3iXvdZ8;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F6A606A31F
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 14:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F6A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7EA606A31F
+	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 14:59:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7EA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpEhZ+0E
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-89d6bd67045so2106631b3a.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 06:45:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798296355; x=1798901155; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K7o98biFTLBzmyoWjFuN2jjgAsZqCbn16sMnjzDFMbk=;
-        b=lpEhZ+0EuReV+Hb8A7ksIZPaC1+HBCw90tiT/d/ESXxcBzeT19/rSaLaweyM1c/1UK
-         4cNWd3xbdld5oiYxg9BYNmEZ0zE1OZOxavQoXT2jpF43DLJPCBJhlggZiDc3m83AvI8d
-         i+wn8fhxlajsdZVqmJXDpJlQujhoP5cEdJ4L8as+dirPhOtT66KPX567yBZ4ilgNys32
-         J6eu+3AYjRasNnQiphVZq4PihwaNcsz0zp+26XcFAIxoy38BoVF9k87g3XKn/LuHk7Mv
-         wxdIz0ogSZeuW0L1FtEisG/Le0OTZXNSMHGaEnLjbNmlAohOMp9gXnBYHJ0pA5RWUpCi
-         9Hqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798296355; x=1798901155;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K7o98biFTLBzmyoWjFuN2jjgAsZqCbn16sMnjzDFMbk=;
-        b=IXg8Wb9PW3orApu0hXqMb5RFydblOH/ROpjXbxuEd5Yoaz9lBhh56N0X+F7FU9ALmp
-         E/swrEvWxbMfC6QtRLxyITDm7CVoRQCJ/F0uWYPk8eDR+aes7z7DmTJ0GOh8WPyDyVfy
-         fxEK0ua8CmBMOmJ+cI+Xm9oYTjWvrstXxO9AAlGUZhqu5F+VjpGJ92TVPRJzhXrq5pvP
-         95Y7FxWkOi0It9bE35kqzp6RQmUj49mIQhgHDr1QNQb+mGagTL/fMJ0GzJnEjCNieBdo
-         vgtVltcPf0C6TZ90r+wGF//u6wkATq5imoT26/rO5WAjKC9E9h7YB4dQnfC088b/Cyuf
-         HJaw==
-X-Forwarded-Encrypted: i=1; AL+hErGj7e4IS/CmiloxbtD78IVlyvY79EUwDvzUnVk6q6Y7aBTA4140c3BKZ6P0o/wpIx3F519A8zNqOiMf14K2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaOEA1aIAzpoj76hHEYBtc0Okt3nfvyRJr1swOB/z4yEeBXtvX
-	gHUIt5f7IpDq/blYhq6iAxNg5hMdT6bUitJvyBZ5aKoEo3kzpjeojQYb
-X-Gm-Gg: AZFdTZcW65ihEhWVYWYOffJjqiR/6mXzgLkrdx3+xTrR/KezwnVlcnnsVdefW+qflRy
-	XybgflNVtqFJJ+y7jr5RTxSOvzMxCxwmyYh9U11t9HHaWaR4KySYZDpoj4XkkQCsd7VM6rrHnTt
-	oQLsJfzWfMkLzvpHzItiJfOqxfsYqK764as2wVc/cWXm5v7krjEghtLuYlP+Bobu0B8WwCOhmWK
-	DJN6HaNAas2KKOKgrZtaTtSSGKJ2owThBbPXukK3TYRF3hKsNRGiLoAQMlIBAlf7G0YSv5MxPbB
-	ZQmtAYJoBSbzmCxKEJQIkgoGOLw+RvBvK7rUBT/k9NgPp39MsYFfW/PLN8RZX7p9qvZ4FOlnBM8
-	5yqnQq7FMZIILcjSZJGWxZazSXwvZc/dOCXE4k8akHNrR2EnVS1ID/xh+wbjp4P5SgqtN4i+zjc
-	/TdOF0DKxYNJWaxPHaPzgufvPhTcEN//80+Ate+BriqpvWrEf2/wpPYwgok+HZc1A28CQlxasyT
-	uX3Vwqa2ToHzJQwlEulwTf8ImoEUXhB2+Ea08+H+ZLPlhYTSpoTMezn36UkMYpt5bJV325Slo/r
-	ZSZ4Mrf5FtmtkCOeV2UbPTSPeS257wJ3rvumhuE8OI5Gia++J5V03EGYCo0fdHV/2SsOww/pT2M
-	xkjFsIsqjEzUjv85OR5k8eypT9kPE8wQx+a4/FTLgqFhwotaBXSIEiQu0J2keFCj5Xg==
-X-Received: by 2002:a05:6a00:a903:b0:8e0:d480:80a with SMTP id d2e1a72fcca58-8f274e33cdfmr8483511b3a.28.1798296355364;
-        Sat, 26 Dec 2026 06:45:55 -0800 (PST)
-Received: from gmail.com ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm16624765b3a.16.2026.12.26.06.45.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:45:55 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	rcu@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 1/2] rcu/sync: Add rcu_sync_enter_nowait()
-Date: Sat, 26 Dec 2026 22:45:42 +0800
-Message-ID: <20261226144544.1453999-1-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214-feat-freeze-gp-v1-1-8d918c36ad7f@linux.dev>
-References: 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H3iXvdZ8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=0U/PvA5WynrtVgONOVhb6/wtxNqthEQTTqafXBiHVeY=;
+	b=H3iXvdZ82d2b4Z1NKeJQYeWVjlqczks8yYZ1K0hNv4rW/VSilVWnFwrtES5ILi
+	czo8uDucAaj3Lr7ZUaUi7oS4ZpRdOgRa8LU5CieBLUmLLs7ReNoM1AauMrmMKwO9
+	CDYF2OgwSy/9UmARO+WAy32F9xQzQJY3yA/sHNUc1SxVw=
+Message-ID: <93b0a8bf-a363-4b08-b9da-cc3d0afa53f3@163.com>
+Date: Sat, 26 Dec 2026 22:58:43 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -113,98 +51,87 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] exfat: skip same-block stream lookups in exfat_readdir()
+To: Qijun Xie <xqjun0315@gmail.com>, linkinjeon@kernel.org,
+ sj1557.seo@samsung.com
+Cc: yuezhang.mo@sony.com, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org
+References: <20261226065325.379610-1-xqjun0315@gmail.com>
+From: Chi Zhiling <chizhiling@163.com>
+In-Reply-To: <20261226065325.379610-1-xqjun0315@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:PigvCgAXBzIj1i9rSCwHOQ--.29767S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WrWUXFy7Xr4DAr13KF15urg_yoW5JFy8pr
+	WYg3W5KrWxJry3ur1xG3WIqa4I93yrW3W5GrWUGryUurs3Gw4S9ryxKFWjqry7u393ur1I
+	vFWUKF1DuwnxWFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDcTQUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC2wNkAmsv1iP8cAAA3D
 
-On Mon, 14 Dec 2026 07:40:43 -0500 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
-
-> rcu_sync_enter() forces readers onto their slow path and waits for a
-> grace period with synchronize_rcu(), so that every reader has observed
-> the change by the time it returns. freeze_super() enters the rcu_sync of
-> each of the three sb_writers levels this way, one after another.
+On 12/26/26 2:53 PM, Qijun Xie wrote:
+> Commit 6b151eb5df78 ("exfat: code cleanup for exfat_readdir()")
+> stopped reading valid_size from the stream entry. After extracting
+> the name, exfat_readdir() still looks up the stream entry only to
+> drop the buffer without using its contents.
 > 
-> These grace periods are independent, but there is no way to start one
-> without waiting for it, so a caller that needs several rcu_sync
-> structures entered waits for their grace periods back to back.
+> When the two entries share a block, the file entry lookup has
+> already checked the cluster bitmap and read that block. Skip the
+> redundant location lookup and buffer acquisition in this case.
 > 
-> Add rcu_sync_enter_nowait(), which makes the same state transition as
-> rcu_sync_enter() but queues the grace period with call_rcu_hurry() and
-> returns. A later rcu_sync_enter() on the same structure waits for that
-> grace period, or returns at once if it has already elapsed. The caller
-> drops the extra reference with rcu_sync_exit().
+> Keep the lookup when the stream entry starts a block. This preserves
+> the bitmap check when crossing a cluster boundary and the readahead
+> at page boundaries. The entry set validation is unchanged.
 > 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> Made with an AI coding assistant, reviewed by the submitter.
+> 
+> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 > ---
->  include/linux/rcu_sync.h |  1 +
->  kernel/rcu/sync.c        | 20 ++++++++++++++++++++
->  2 files changed, 21 insertions(+)
+> Tested on x86-64 under QEMU with lockdep, using 512-byte to 4 KiB
+> sectors and 512-byte to 32 KiB clusters. Checked getdents64() names,
+> types and offsets, including seeks around block and cluster boundaries.
 > 
-> diff --git a/include/linux/rcu_sync.h b/include/linux/rcu_sync.h
-> index 3860dbb9107a2..110442a03b561 100644
-> --- a/include/linux/rcu_sync.h
-> +++ b/include/linux/rcu_sync.h
-> @@ -38,6 +38,7 @@ static inline bool rcu_sync_is_idle(struct rcu_sync *rsp)
->  
->  extern void rcu_sync_init(struct rcu_sync *);
->  extern void rcu_sync_enter(struct rcu_sync *);
-> +void rcu_sync_enter_nowait(struct rcu_sync *rsp);
->  extern void rcu_sync_exit(struct rcu_sync *);
->  extern void rcu_sync_dtor(struct rcu_sync *);
->  
-> diff --git a/kernel/rcu/sync.c b/kernel/rcu/sync.c
-> index da60a9947c005..7bae8e40af3cf 100644
-> --- a/kernel/rcu/sync.c
-> +++ b/kernel/rcu/sync.c
-> @@ -87,6 +87,26 @@ static void rcu_sync_func(struct rcu_head *rhp)
->  	spin_unlock_irqrestore(&rsp->rss_lock, flags);
->  }
->  
-> +/**
-> + * rcu_sync_enter_nowait() - Start forcing readers onto slowpath
-> + * @rsp: Pointer to rcu_sync structure to use for synchronization
-> + *
-> + * Like rcu_sync_enter(), but start the grace period in the background
-> + * instead of waiting for it, so that a later rcu_sync_enter() finds it
-> + * already elapsed or in flight. Pair with rcu_sync_exit().
-
-So this is where state J in Paul's table [1] comes in.  ;-)
-
-If sync_filesystem() fails in 2/2, we can drop the last reference
-for SB_FREEZE_FS while still in GP_ENTER.
-
-Going straight back to GP_IDLE is fine since we never called
-percpu_down_write() for that level. But the callback was queued
-on entry, so its GP might already be over by the time we call
-rcu_sync_exit().
-
-Maybe worth updating the "at least a GP after the last
-rcu_sync_exit()" comment in rcu_sync_func() to cover this case?
-
-[1] https://lore.kernel.org/lkml/20160720213144.GM7094@linux.vnet.ibm.com/
-
-Either way,
-
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-
-
-> + */
-> +void rcu_sync_enter_nowait(struct rcu_sync *rsp)
-> +{
-> +	spin_lock_irq(&rsp->rss_lock);
-> +	if (rsp->gp_state == GP_IDLE) {
-> +		WRITE_ONCE(rsp->gp_state, GP_ENTER);
-> +		WARN_ON_ONCE(rsp->gp_count);
-> +		rcu_sync_call(rsp);
-> +	}
-> +	rsp->gp_count++;
-> +	spin_unlock_irq(&rsp->rss_lock);
-> +}
+> With temporary instrumentation, one scan of 512 short names on a
+> volume with 512-byte sectors and 4 KiB clusters made 32 calls to
+> exfat_get_dentry() for stream entries instead of 514 (including two
+> retries at buffer boundaries). The eight readahead calls targeted
+> the same sectors. These are helper calls, not physical I/O counts.
+> 
+>   fs/exfat/dir.c | 11 +++++++----
+>   1 file changed, 7 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+> index 46514b13be..1c9d9ce982 100644
+> --- a/fs/exfat/dir.c
+> +++ b/fs/exfat/dir.c
+> @@ -140,12 +140,15 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
+>   				dir_entry->namebuf.lfnbuf_len);
+>   			brelse(bh);
+>   
+> -			ep = exfat_get_dentry(sb, &clu, i + 1, &bh);
+> -			if (!ep)
+> -				return -EIO;
+> +			/* Keep the location check and readahead at block boundaries. */
+> +			if (!exfat_block_offset(sb, exfat_dentries_to_bytes(i + 1))) {
+> +				if (!exfat_get_dentry(sb, &clu, i + 1, &bh))
+> +					return -EIO;
+> +				brelse(bh);
+> +			}
 > +
->  /**
->   * rcu_sync_enter() - Force readers onto slowpath
->   * @rsp: Pointer to rcu_sync structure to use for synchronization
-> 
-> -- 
-> 2.43.0
-> 
-> 
+
+The current version is fine with me:
+
+Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
+
+I think this part of the code is worth some refactoring. I'll try to 
+work on it when I have time. Of course, anyone else interested is 
+welcome to take it on as well.
+
+Thanks,
+
+>   			dir_entry->entry = i;
+>   			dir_entry->dir = clu;
+> -			brelse(bh);
+>   
+>   			ei->hint_bmap.off = exfat_dentries_to_cluster(sbi, dentry);
+>   			ei->hint_bmap.clu = clu.dir;
 
