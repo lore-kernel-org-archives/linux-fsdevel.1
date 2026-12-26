@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798241159;
-	b=oOG2SEDY3XeEOiIKyslg1sFKEvQFQtPMhIRq++Y4/Ox1geBiPQJBXcz68iUfHdeXMD5C
-	 Kwq6HXlvdpsobQc+Nxm+Ul5A8FPGpqEVEU1OO6AgfnlC6xTfG/ryBi/Tyz+jA6Ioqvzcp
-	 /TfxHgbw7BzO/I5Q7mVP+5vdzLsEyrxpC5iYeEZQVTAz3QOQzYILAaUUmKbhJYpyzarzU
-	 /qTPN1JZA3IW3h+Yp1Baw8jcm2856EUcyC0L0jtd+Y9z1yIP0SGmJOpc7T0BZIg+bIgAR
-	 QoLrtO65vRNVNbRm78/IyLrEHVSnMrUsJfzeaBNdZMOw4aFaCGY6cQktEh0xCzQFvuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-	b=J0gBKSPXa7+IjMjt0tYcLYhIswTe4cV29IVPi1SIi+f7cFb50KbhCJndBHeXcZz/Juxc
-	 adlpIELviTdlX79OTaOZRniDAlvPC8RJRyURRfpWmcqbzGnTi0lHrQwSfY5lFs5D9Rql9
-	 Y+CPrs1PcY/dIMkt82OWiHZfSu5F/Ijwv3d/itFRrl7qAyusp/J55CULMrwYfSaBmpPq5
-	 5Mr1XnUbkyenAGBsSjOSUeu0rRZcQGpvTXVZWy3t0MSHUxM+PRcyOeD4SPWgQxQ+TP5Eh
-	 3VOJJioEjeSPh2+TmIBKZfKUdhHpD8Kc5Qqr5iD4+L/DPz5vBBqTtYH/o1r2nJneZJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=YhvPwW55;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798247987;
+	b=spbaGc5WfXplbh8exTCKkgEeegESUR30DIcbTXAX77U2l4xkn7DBVDmf3/T+G7TGUJnz
+	 kSmgJxb38513p7N45Aw3Uw7SkUpaoxjyRv3PK1p5vZqY15DbZbcA/SZv4vyKQVH5s7SCv
+	 i8JuIO85X5lzuV9+XplPkn4fRASo2WAeDxx07r8/wRZ2LZH2mjvwRjLCNAYfBBkMpgtRS
+	 Nrm318ePNY2DvnRSAp5f2gF39kNRwghBZpTcCQgUlfhGuMzr9VPDYMB2mbCJovlGDYOnF
+	 RToMXGcux17GH+qC16HyLN7RzNffsyZGzj9dfs3Ihasr+MsmVlKaSuXzaDEtDp2kNVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798247987;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7APYr3wrS5yE0J81R7Ic+gdGmteZinselq1IHVP7+8A=;
+	b=2laTZg4dGkD8MKS5CfvVXDlNlcJTkOOcEdjaI/w6hIT0dg7gS0xGlmn03izytJHZrBTE
+	 cjsER1dY2L5Nmd1yqG9ugKEKdcMA7NZIh+er7wXYulO9qFKDBczS/YVBQnwSzosVarZKk
+	 n7Ec624jm7Fm+HLMlpt09qewXbC4YQqnLf3/aeRzVVBiCRSAiH2vsuHnpAaeUmTk0wa0m
+	 H1x7CoxNQSEYyURfD6QCVU373xBJlpUwtGZNbH1BAIMBsJNUk0skgTr2SGPKEoBw/E9dS
+	 nWaJQiMEZFjVSUqBg7jLYBpEiS4Smib0LycGmcwps1AhkCNg7sGdlyofB4IR0j/Y4Aw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=djIkzQen;
+	arc=none smtp.remote-ip=203.205.221.190
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746FC606A31A
-	for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 23:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79EB606A31A;
+	Sat, 26 Dec 2026 01:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79EB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=YhvPwW55
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b90daf44d5so35894047b3.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 15:25:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798241153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Pcg32ps0RBX8Wx3sTh03JgtUTQLcuyDLjlRPKSXdltcDxq34izhpwns+xMy5EH18mo
-         z8chl/4zU1NwXnL0FKopo1iqO7IPwNN3s7jk80gn8HgOYygqNt9w5thN9i+hmxvtB1k1
-         p2jMA+K9IRrTamVWurA/8guO1PddQLnEygdMRBM1GUHpsPQngAAZf2ZAMVq5FD2yKaaZ
-         Yzzsj2UhFfhr3yOtcveATphHEUdM16sr2A3RlZfKqyIrWYEdQD4yhfC3Repn8v9RtBlm
-         kPGoQblqQI55DxgbGOB/hZ/tyWiyaBYcgDj6rSrX9/CBckOv02vq53lQhyiTIUANvXkO
-         WP/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-        fh=Tjw7dxJsOcEe5EadtlKFA6lBd1HNrDvGgvS3EUkWWco=;
-        b=HSs30EjN0yi3BZvN7dFSI/dGOrq36u0oaQS7oQ5zEdIgHBbs1KZfzYQdbdaAXyeB7E
-         s8Rsv6GYfJp50S8UfQaU/UGgp84S8o42gwTEE0IIpUhYpf8IeQMXSKdvxsYjAem3ldsh
-         iSUAhqv25HTgPPZCTNiwr5jDezkcQQEsOmA7K3GpCm58dUnY41f9/WiLyqhbPCZa0Tpp
-         mj/n56JRWkoiCF4p/ptS4zKwlkz2z0X0VW2Eopeko+vYP+Czz5CHcACNy4tY7X3s8hJX
-         PkF898QeVB/PDY5i+hMIyx2fVlLW56gFzZK8PwRwriM1P+tcyWusZZJiIo1zE62pJ2lz
-         RpLQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1798241153; x=1798845953; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-        b=YhvPwW55YH3RDdlJ5xtDCWTeCSyf+umS3Aue2CEQAY//Q/CX3FpXjNPv9I9Kee2lWp
-         FcTEQJtmwbe3Ac0Ajf4aCaCh3sgYyn1D/8Mr3Z+CIZQQaR+ukt357nnVNtutip+aU6BD
-         ws7TdPfCGU6ye0lWtyAsM4DPgydAnupkNCuTzo3j6XUtWukvkoBqKSXTA8rBjdaXrsyb
-         0L2Y8bq5kS9YrIk1qBeLeLhGBXpZG4rwIOpkdUUXg5g60Tm/uVKTdUiPWiUzaYLM1pw5
-         6pyAmWEmECg/4eUpgSSpx6DTDda+i9je0KVUtId1/lvbOFEDKuD9ZnuepscvhpqZxDHh
-         3B4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241153; x=1798845953;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-        b=UJ5ZuJ8WUS8oGxpe7pxxmAAJgmfydv990gpeRHe3Lbi68MJm32HO2ooamsYF1gFLPJ
-         211DHSQ17Q4SllGIJIoYeEadsMNMkxLCnk5VDaiqqxM+Dw8lLvIbDpiYiQS7sN+w4phf
-         KItb9D09EXWpJ1bj3d+rU4Q9aU0BKo1zxgt5JV/JechnJawI7/oj2iEAW23pwUI3rUyj
-         TIgniIWIHxlHUCv6uLthNbo6/WujyeYuyU+UBNPsHe82OxJRL9o/fKZRw9L4L63M/Zxh
-         UgJtMdVLQVnUABWdto13WJamLvWTNYK1+A4hIhyh1JQy7l2lyIbuYGHuk98npWMakh84
-         TkPg==
-X-Forwarded-Encrypted: i=1; AL+hErHKbZ48JetoKLICco5uArX7dHUJ3IXLghCU3zx8WVXVSbd1dcW2CJtKtmD067t0E+ng7vZKiJ/DPXubeqnK@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7YrRf0twWzZlSEb7XBC66XgCzDUaOCtHP7fwGOPOI327PCI+a
-	TzEmzMDri4LVxZ+ZT3Cz+QEKI2G6u+4mh77/q5LzD0q2xHqBjNDdmPweRBbSaFxBwu8CzMjcoNK
-	oBtHn2KJcJxb44ZbxRmweNkjM8skdCg+7nm13uwFi/g==
-X-Gm-Gg: AZFdTZchRIEtbiRRPHp01hz08fV3GTLXzHm0ltjhBPHQz0FbvSXdzZ7L1qmTGlzzcB3
-	bT8aFB6gTG8zHx6GN9b+VUzbcElHQvQORyNQds08OweN9R9RoI97PdgUFkLKoiF4CcGOqa/wm2P
-	QmWzf7ilqrPttsqiH3+2jAzXI4UYUpOkkbh1GTZU6mZ8UrrL6vknmeWAzXI7IXboAl1yeUh1qDB
-	2jkvFYFk2PG7vGUzEjT/SnRkO19MVMqrHqzuzqr49FhFJ4+3NEEsxzUngeH6zpENBTQrGTK0nml
-	W4f7UFKIxE2kcKRbyLZr5hEVOyQZj9je4qxE03d35i2Hf+KX03a0nUeqjYz6bFUpzWlKrR5uicU
-	oE6kmDMqSXVSbXAiiNi1Fs5o8W7RztRtfy1DyIMCDGoQRI20Ck13sScyMw0+0WAdo2OMLY8ZzOn
-	bnAQu00eVE8JQzKW8=
-X-Received: by 2002:a05:690c:9988:b0:8b9:318f:b095 with SMTP id
- 00721157ae682-8b9318fb4e0mr29125827b3.57.1798241153366; Fri, 25 Dec 2026
- 15:25:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=djIkzQen
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798247974; bh=7APYr3wrS5yE0J81R7Ic+gdGmteZinselq1IHVP7+8A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=djIkzQenh3EO9fyKyZ0McItWhKV3cgaqYNHrkTF17sMW5NBnFtSjIp55LJ2JoJV9T
+	 yuU+iQlTaHuh/cRBbc0CAiHOtDSTF/jy+gYCUzXgmBh5Wn6c1ynCAFsoScssvtsriB
+	 1rNLUexQMdY5aP94O6b6Cq0yw5AzRyxSGdqoO4aI=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 4E0A7EE2; Sat, 26 Dec 2026 09:19:32 +0800
+X-QQ-mid: xmsmtpt1798247972t80ka6y0s
+Message-ID: <tencent_66754DD8BA534817B1DCC81B37C9E08E8B0A@qq.com>
+X-QQ-XMAILINFO: NWEwCzsFJJ7KBeKtscz8F9eyijSH8NOesIw8TMabxZqTToqDv6NfabvSjf2Klt
+	 RXj6gPCf74BQ6jIKVrAmVSPYCxcPRZ2ZL22zihMb8abZD8S9+GJHULhles5uIW8AjaokWLyrvFPL
+	 /c2jTMxOwSO2RFn7EL4HOUSyjI7sGAnk8XNmaoTtbQHQ4VT6q4bqvc/w4twyGzTZaRZSiBE9BS4R
+	 7xFCANEDAa+KsEQQ6ibChGIq2Imab5+0AFtIUtb0PLNEbtnUCwHnutJ8KbxqcMbRn/XWcSePjz1c
+	 VLcihmYN+SaFGo/x2SFRREQGcHe9jB0t3+7KZOfVUKlC7bxSmNBHBom2snme3kxSS2RYVtT7ezBd
+	 kTRdcQMwbDaFHBPivDk6lvtovFL2M8qfoACoUPa6qrO22hkBvrKYiVQrmArQOEXggGwN5jSKb31m
+	 GBEH+VBSAgIdVj4p/7nCvY8lw4tbzn4wZl3RsAZzT52Ji1GjngTsIjyj0nlE5qDi0SMAFWtIkuRY
+	 CssOp+/PXtclFxZAEl22GabQ7aoPtoU93jGq7FjfQR4R920k9uFMvY5C8eyQ0gH9WJ/MQpo2UprL
+	 Y7VLDpwsHbuW5x3ad2iGn19Ayj3V2q8pH83C5hdId+YFHwfl4Vq5SG4P+FQLSYtNTib+9WLFm1X9
+	 QdzLZFlJxqxHDriun6vvcbIFxrIqzztMpmzL8Sg+hoObO4pEoUM0Fuj9yh98uzRKaFj946N6n2FX
+	 6kCZxIOGuBp1KAzjc6m1EzlhqIFfesP7/jAERfLBJWBB5wYIkJg/qN2RcA21O/5i63h+GkBd31Os
+	 wbotHRAwTof2J7hDco7Sh89bsPDUA0tCMALDhNH22iatA7hUCQeguHCyQkyZcPJCtguI66TU94Nb
+	 CU5zYwLGAMij2Tp1/8lhM41prI/zHf9D/FygAkQEoG+87+Uq1YiX5imkKvMHcTO3aoSA9IvUuixu
+	 evFwgXLLMhkD/DTUgTxhHynbgsyuWQh6LVUd/LNrkw6jCOWuYohoKdE+VAkmjw3FKnZ4kw9ffIRx
+	 JG35+AfgtsgYsrIRu/VGUZKG1hCxdtqRuc5lpHRsf3VO52PJxB+LLWODynUwMzutNpB5C4qsBAsN
+	 JEngnW
+X-QQ-XMRINFO: MYTJVxP1dBxwtiABCNfZE0rVJLV6TFYRrQ==
+From: Shuai Liu <847807867@qq.com>
+To: slava@dubeyko.com
+Cc: linux-fsdevel@vger.kernel.org,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] hfsplus: reject reserved CNIDs for the hidden directory and in lookup
+Date: Sat, 26 Dec 2026 09:19:32 +0800
+X-OQ-MSGID: <20261226011932.901266-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <1bf288dbdc3a178094167e7449b213dd2277be8e.camel@dubeyko.com>
+References: <1bf288dbdc3a178094167e7449b213dd2277be8e.camel@dubeyko.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,36 +83,16 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
- <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-In-Reply-To: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-From: Fnu Samridh <samridh@modal.com>
-Date: Fri, 25 Dec 2026 18:25:42 -0500
-X-Gm-Features: Aa3M54p40hM6w2OyTGUdkRtdUWkIHrILDon8ru8BcZFvLQ7NKxPH87hgwvDoHJc
-Message-ID: <CAKyepcTKRAOWxtzyyo22DqTXFEdGCZ_AzT5-0U79caSVxMcegg@mail.gmail.com>
-Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
- submount unmount
-To: Li Wang <liwang@kylinos.cn>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, German Maglione <gmaglione@redhat.com>, 
-	Vivek Goyal <vgoyal@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>, fuse-devel@lists.linux.dev, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> A normal close with ff->count == 1 sends RELEASE here should not
-> be counted.
+Hi Slava,
 
-Ah right, I missed that. Will change it in v3.
+Thanks a lot for the thorough review and testing, especially for
+checking the crafted volumes and running xfstests.  Much appreciated.
 
-> For virtiofs, asynchronous completion paths such as readahead and writeback
-> should also be modified to call fuse_file_put synchronously.
+Please let me know if there is anything else you would like me to do
+with this patch.
 
-I tried this but got a deadlock. The RELEASE is sent from
-virtio_fs_requests_done_work() and then waits for a reply that needs the
-same work to run. Setting may_block for those requests fixes it for me.
-Is that what you mean? If so I'll add it to v3 as a second patch.
+Thanks,
+Shuai
 
-Thanks for the review
-Samridh
