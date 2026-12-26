@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798263836;
-	b=RZWaGaaGtwZHSJmib59hfe5lliH9a/VrRzHGoGydHwDcxYcIsXO0uqJTR+JNuf30a0Jk
-	 V9qJ4vYnMuTqLSgm2DivhVOQh0v+YhXUmr4WraT8TwvxZoagDcOWqaXMZ+RW0illfLdVO
-	 RyGeCN6s9AdcakyzvPDSeItHZSCeNjzTa+QfCkccgeo5UQU5zlyORC9nSWkPra6cEENRJ
-	 peMFeA78t0K0DqOqkXUXuB7l/v+4d7ksRHf+HiLddCSwlUTYa28pdGzMMgjhTeopONTMy
-	 aQZJSV+RLvAUe0qoTbFSf3eM6QtZvE8xibmNqv3wxwJ8pWu/XPrM6g+sHHKh6Tz2U4g==
+	t=1798263867;
+	b=uQMqSWlcsqedl4yhYquD08kCeiD6J/lO4/Qkgj+lxDBA1q8YZCkJNJh3BbRetdEcyrbl
+	 mAuH5daZe2QB5t0b10SDSHRFCMSpMJnpmUimzrmthtcKrLfLbpm1WJjlMPKaDRwKHW15Q
+	 Ep4mPCNvHdgKmmYmUmkVEuSB0rfC3CYSUpnZUrLb5yROHZ3bL6u/z0UlGvQ6evPpHxTOv
+	 2P0DGPDykNo73mbZUArgYG9l1S2+fwn10WBXcadXAtFFafmjAz+2af8BlUMPOafxYL2/S
+	 NACGJne9eMpW4HA48nWD4kqOdRRfhDnda1T4BDUvUuNlsL4Oc1A6aY4TbJ3Srfd9PGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798263836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WdiygjzAqkYDopX+X4H6rx5OeZB5JuyX4pqxkofqRi0=;
-	b=yIi7XqK/6j54V+BxT0+MjnK7BwiYVr8mfVrq1kPcKcXLqcikPxOz/QEz91QL0zhY7C5l
-	 D6z5fZ7iYK0dhiT8aAB8sSApBEg+EJVybiIFHARRyeC4Apq8KbxQS+pYgBrs+gIUmVHHh
-	 5ABd6GI6D4k7RG21FVYju+kj37++C1NZKHkGRWj+CFoYTEaVMOjb9IGLZLyouKqfx7TLr
-	 pl5uGN36LImCYmRgI5P6oyei5Ci37W4noDLgFutfOtHsNi/WXdeyVgzCz9JCWi0XUPdV9
-	 ovgctzq76rPmFkTq2TXCMm4LfPlDZOleT/aG5PeVxAG9KrbhI89J4gn9HiJ0yagJoZg==
+	bh=+8P4ep5mnnF74OiUowOJGSWF0DfQOsK9Y2NS1ZtGTQM=;
+	b=3D+m/5NrMaXakNh9uK8iwrTdZpc5mpr+YflNC8XCkQB8rGmbvrnVxHth8fPW4sZkABj6
+	 dR4zbeOg0KoMOUkh9WaQb6edwuzDEy+kNSxdRXMGBIAhH5qMt2cX+hiShg/39SXGzU/M0
+	 xk22FwL/vHYwAOcD3STEq8Ww2KVcEFQxNgbl6tcQw3t8eiOsqkq8YRjOSndkmIbGkV4de
+	 CwF37Gf2zHmfg9DfUPk3WMUvSzF8k120f3Ox36eb0JacbSE34AOEXf9ELv/4LEzNV/uOu
+	 oisG/B8/k5Uh30oeYp5VSLAR06mN/OgvlHotOpavfBptt1EagO31B4/7jYlAI/Ywq9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv0Z5Zq1;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwQhAiHI;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522EF606A327
-	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 05:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522EF606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2E6606A31F
+	for <linux-fsdevel@vger.kernel.org>; Sat, 26 Dec 2026 05:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2E6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv0Z5Zq1
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38d03109f4cso2256517eec.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 21:43:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwQhAiHI
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so4209505c88.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 25 Dec 2026 21:44:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798263835; x=1798868635; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798263866; x=1798868666; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WdiygjzAqkYDopX+X4H6rx5OeZB5JuyX4pqxkofqRi0=;
-        b=Kv0Z5Zq1GPCK2pXmhZkGoBGg/aVK90lLyM+mPd3+9qrYH46e+CNag186rAvecvdhns
-         qfIRGZhhroTz/FW/s1f1KWSQYQCKmZd2ViYvcMp6WoeXSyqWgNUmmDPbZIz4vLaSjI4O
-         uUJMtrCtMZ06waevFqG+g+eUxuJpeLlELetPQLypX0kSXiWrQAx0AOcJDYiOnNfLij2G
-         U8QF47AdAN/G0BbYJriuR+DFNaV3DPPVA5BN/cWNxXUDPWb35IntUefqWMFV29s2416j
-         KjT6fUc+d1Kng6ZLUBXjJUBHzJjZKEBRSudfLFHWuyU4+Yjel6O2g/yjs1qy8vKPPg7+
-         QEWw==
+        bh=+8P4ep5mnnF74OiUowOJGSWF0DfQOsK9Y2NS1ZtGTQM=;
+        b=uwQhAiHIovEagWGGWkxXpLe2BRzNp7GFTVUWB6A1o/2Tdg8YS7QhTnegeyfd9T163z
+         94kHdK8vJ9P+E8D8+6zV5R3uTrKezulEaGDGIV1ANLzl/EZSBPL3VLmMu/goUG40+0nQ
+         /0QjAX1XWc1z9jlwIJYHAreMkixrcQLqW12tMnrEhevyEreh/wgZW8Ifl4OpMWbul6QJ
+         L+zXE6TX1JhZ0EAp+PswnHDfl5WWitBeXdq7gyyYReFv3zxMzBiSI6HCf1+BcFYAVks/
+         zQYYvOJCjc810lmG1kwhtYP5g/01EHGae+hjdQz3nIJl9ZPEd22eNutZqAF4cSq1ZJbt
+         gctQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798263835; x=1798868635;
+        d=1e100.net; s=20260707; t=1798263866; x=1798868666;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WdiygjzAqkYDopX+X4H6rx5OeZB5JuyX4pqxkofqRi0=;
-        b=lyusBDLB6JC6O7NlpuGySubU0w6AWSmJ8BPEgO+Zx1hixT5YWjukaEIzTy8PkZyrbG
-         sJOHiTsIzXJuzw3RXY5XFV4p/MpWlBdOuh2B2Wsaq+RLnpVG24+70e9HfKXr620btzo2
-         tY8faJtk96F9xLpZCuLNL0aZQ/wqxzcYPTnmtVBfCnRS5Hnx9EoBhusvvDZEUFoBl1k9
-         vgfawNcFzwQKyurV5rCFLlz0PFWN3HpwNyclg3wx+AbuogQ3ZlR97abR/U8NfE7/FCCL
-         Dh6T692JfVqSW0B0zUYQ8cDPV0zP9Y2QFn+8i02NxXCj5QQl4hUaE+nth0BEYJL7i+wp
-         daxw==
-X-Gm-Message-State: AB4q+uGD06YGyrDSQaX8mBzYEnUjoqJ+FNwzvVf48+RnMkEcAKc2KAH+
-	Ac4NLE39XDpFRXfi8WO/dEi58MULFdHbIPK+d78KYykzSjM6WTpVgPSFmAm6EFdFrJj/yg==
-X-Gm-Gg: AZFdTZdf5FyDcoHHUU0+yQmSojHZ64j8cchgteYkvovADu6akoEXCvrRXNBjS/vNCIK
-	wyMpgaF8pGFYt6QJxLcTw0Wde09lPbgyBZ40Tp8Uc1KAtzQZg/rER2SkuTimlxZKiWejYzRw/LA
-	Fe7qvd7XzXuNnF6vdT2Ego3ZbHLliwPVto6a6O5XjpOiMoaK2Zh5RwkD7bKiqG4Bc8RFvxDYz/8
-	dhPtUDFqX8rl/NJxBkeb5tueacLianFgX1FiwOkEejfp6vPHU30Ff4j8zQu1PO+CGRFHx9u7fPh
-	ygGsHgVfvWiEev9btqL5MIwcyCNiemojRb/DEjEMlXvdpNzDGPoYZGefAeJXW6Zq2ykRccgwTLJ
-	bwla3ZiKW6clGsWZ0C+8MMk6mjc165LBbfI+uJp/UOM84Rbq+Yo6FlXnieszPoPmXOqMT4cUXzV
-	5BS1ycGoaCDgvHwB3etiSDdEpsteY0pWtaCzjaVSMMtlxck02k1Qn0/L5UxCwjuNN3QU9U/TK7e
-	8AxJWHwzEf3282psY14zB2WYXXdRxzZ3B1WCNXJTqkQBhwQImSiSl78HWN6SCwbLc48tvN0fyf4
-	bBxbADYiLmgcVoLYV4GXmJ1w/9IFC20kZMXwOebse7kO1bHVTdAdXHw2mAzG5oXxAf3wHh72Baw
-	WTzbmDgkgQpU=
-X-Received: by 2002:a05:7300:2d06:b0:35d:4185:5395 with SMTP id 5a478bee46e88-38b182a1962mr21792422eec.16.1798263835240;
-        Fri, 25 Dec 2026 21:43:55 -0800 (PST)
+        bh=+8P4ep5mnnF74OiUowOJGSWF0DfQOsK9Y2NS1ZtGTQM=;
+        b=EYYSJNG1BUvAZoRglBboAi3XAU/nGCWcHQ6zke1mMz/7RnnE6K78k1kEZ6p3lWNyxd
+         43gs74Mn82TN3sKq7kVDIbzfAg3cyINHpVzO9D6KHQ7DJq8zcIDqLbPqbQm7UKsv05iH
+         MYecLapi9djPVaLESFdZHB8n8bAa6RWRVzTpMonFh3/Ct3Wu+F2YyUKnK2ktVkrG/H0l
+         Wz/c/z3r6pdyhMDi/NCxJYrEfGTGuzQf2Hri2FFVfcgnhEcdZyM+ctfo6vQ9MV585OHK
+         Bl3GOHcDb/EvDC31vKkqhMZ4A26zp7dmuGFaoes8Mzer5YwWT5qk9YbGtVpqhTbC5QJc
+         AlWA==
+X-Gm-Message-State: AB4q+uEUvHJdDlSeSzD3JR0RYxmW+BsyUEhEVAo5I3ieaTwMdvOeEw9Z
+	cH/NpwduFirfKJFVkOUNzRMvchZDwze/bJF6CD6xKf/qtsrTSyq64J5cOt2Heq4rYMvs2Q==
+X-Gm-Gg: AZFdTZdvQZ7D+BQta53a+yGjNKxoVRBXBztszLOwYGrk4RhhkVl7yjZHdZGcbCpbYQM
+	2OGySRF2cBuK97tdxxVIT0L1q0Zy5JzUtyJxgM/DrcIHlS2Yvcf25x+RBXBn9G40fcfJeQ+dEes
+	ZEJ49tWF1T8CX4hPvdPGzq7xlxVlng6gXneVgpoUISiW1CBHiFIK0L8L7jZLyP5eIl5zd77guLL
+	pu5zZJH+ywr8kY76Vvb8LLhfbQt685CJ14mu6u+dRbIvfvZrUsrNhCoC1arGZwwxDwfhaD0FOaR
+	cYQj0GvYxbUMtFhzIbg5juk3ULgNtztEEmCKsNS2jPh3sLYSkgH+JsjsvaG4xxTfySsU89jFKTk
+	fGg1z1gZg3f3/k3MFtA2xAbDn6MetCHibvRaCEPE46XPcXsEw4YHQeDxJNrl2etu6J17eB8UlAF
+	ZAJwWOX4ozz0bPv9CLuqUd3Ssgwpr9hrcy5H3Hs56j6Gfhg7dkJNr8VvbPqTR1WXfNIEZbviwIY
+	MQdD0LyePA2Pybpa7kwYDkJJ7KSokw4sT5j5zkISn5bbsm87JEdJzX2nUeRRmTq+ViTGixvaHBQ
+	LrDXfcJ6UFeMRro7xJqZXskxddpnazLBHsyZgQyeSpFPxcEP3RPkr2A1WadFIgz+5okjySPrNXl
+	Qx49KR+KVNSTF
+X-Received: by 2002:a05:701b:4651:10b0:1c4:2a17:734a with SMTP id a92af1059eb24-1c9b7bc7f2emr12050790c88.31.1798263865764;
+        Fri, 25 Dec 2026 21:44:25 -0800 (PST)
 Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm18234179eec.22.2026.12.25.21.43.54
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm61922474c88.15.2026.12.25.21.44.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:43:54 -0800 (PST)
+        Fri, 25 Dec 2026 21:44:25 -0800 (PST)
 From: Qijun Xie <xqjun0315@gmail.com>
-To: jkoolstra@xs4all.nl
+To: joel.granados@kernel.org,
+	kees@kernel.org
 Cc: linux-fsdevel@vger.kernel.org,
-	brauner@kernel.org
-Subject: [PATCH] vboxsf: allow concurrent directory iteration
-Date: Sat, 26 Dec 2026 05:43:51 +0000
-Message-ID: <20261226054351.331796-1-xqjun0315@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] sysctl: drop unused headers from kernel/sysctl.c
+Date: Sat, 26 Dec 2026 05:44:22 +0000
+Message-ID: <20261226054422.336682-1-xqjun0315@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -95,52 +96,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vboxsf_dir_open() reads the directory into buffers private to each
-open file and closes the host handle. vboxsf_dir_iterate() only reads
-those buffers and advances ctx->pos. It neither updates shared inode
-state nor populates the dcache. The VFS already serializes accesses
-to the file position for readers sharing a file description.
+The sysctls for uevent_helper, overflowuid and overflowgid now live
+in lib/kobject_uevent.c and kernel/sys.c. Drop the corresponding
+kobject.h and highuid.h includes. The remaining handlers and tables
+also need no declarations from writeback.h, initrd.h or syscalls.h.
 
-Use vboxsf_dir_iterate() directly as ->iterate_shared() so that
-independent opens of the same directory can iterate in parallel
-without dropping the shared inode lock and retaking it exclusively.
+On x86-64 defconfig this reduces the number of header dependencies
+recorded by Kbuild for kernel/sysctl.o from 722 to 495.
 
 Made with an AI coding assistant, reviewed by the submitter.
 
 Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
-Built fs/vboxsf/ with W=1 on x86-64 and i386.
+Built kernel/sysctl.o with W=1:
+  GCC 14.2: x86_64 and i386 defconfig, x86_64 with CONFIG_SYSCTL=n
+  Clang 19: arm64 and riscv defconfig, loongson64_defconfig
 
-Tested both kernels under QEMU with four vCPUs and lockdep, using a
-local test mount and synthetic host replies, not a VirtualBox host.
-With the first iterator waiting briefly for a second one, only the
-patched kernel let both enter vboxsf_dir_iterate() concurrently on
-separate opens of the same directory.
+For x86_64 defconfig, I counted the distinct .h paths in
+kernel/.sysctl.o.cmd. The two objects differ only in the numeric
+suffixes of local __UNIQUE_ID_addressable_* symbols.
 
-Two readers using small getdents64() buffers saw all 257 entries once
-each on independent opens and once in total with dup(). Rewinding
-and rereading also worked. Ran 32 rounds per case with UTF-8 names
-and with conversion to ISO-8859-1.
+ kernel/sysctl.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
- fs/vboxsf/dir.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/fs/vboxsf/dir.c b/fs/vboxsf/dir.c
-index b9c46c769..4212ef5db 100644
---- a/fs/vboxsf/dir.c
-+++ b/fs/vboxsf/dir.c
-@@ -179,10 +179,9 @@ static int vboxsf_dir_iterate(struct file *dir, struct dir_context *ctx)
- 	return 0;
- }
+diff --git a/kernel/sysctl.c b/kernel/sysctl.c
+index efec2e304..62b5426cb 100644
+--- a/kernel/sysctl.c
++++ b/kernel/sysctl.c
+@@ -9,12 +9,7 @@
+ #include <linux/ctype.h>
+ #include <linux/init.h>
+ #include <linux/kernel.h>
+-#include <linux/kobject.h>
+-#include <linux/highuid.h>
+-#include <linux/writeback.h>
+-#include <linux/initrd.h>
+ #include <linux/limits.h>
+-#include <linux/syscalls.h>
+ #include <linux/capability.h>
  
--WRAP_DIR_ITER(vboxsf_dir_iterate) // FIXME!
- const struct file_operations vboxsf_dir_fops = {
- 	.open = vboxsf_dir_open,
--	.iterate_shared = shared_vboxsf_dir_iterate,
-+	.iterate_shared = vboxsf_dir_iterate,
- 	.release = vboxsf_dir_release,
- 	.read = generic_read_dir,
- 	.llseek = generic_file_llseek,
+ #include "../lib/kstrtox.h"
 -- 
 2.47.3
 
