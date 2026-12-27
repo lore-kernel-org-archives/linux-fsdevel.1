@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348836;
-	b=YJRVbsRHvAZxzVMxSd6ddDMUrQ/g8urtToAegkACbczm5nT0+TWsTqthPcJQFua6Ykij
-	 6MyA0Pqeenyw7Vx1HQqvP2R05ZSDN/5q/7gOXLSTPr+ujkJu+Y6KDVJ1pFAa/gYLQsXtC
-	 4ltx/9m7ZA4jX/izEFV237S+cNi9uW9HXQmO6/NGiwk5i4fdwuw/JwHUg15JUfFEBtIab
-	 +EBr0gEspjQM/Pn6WtmvtQipsXcOon3ytwa3ujQeFXaNgnWKAMy0c4QYMRgTAtPSZSVCr
-	 47zkBokeaAEGRD5h9gTk3wDepEQuW4ZeQiNxpOE8Ey6J8WGOh1cZFjPRFfOAq92y7Xw==
+	t=1798348840;
+	b=fTcToNM8l8IK+sh3vYoG9z3AmhgJxEnBbVWjdFCY2Lai19lc1yUbQ4XHsW096xkTpom1
+	 jsxAIUhrK88RjKrYlMYKqFydyLkjUzRuVayrkTJ+8YSr/dSoq7JQc3Bs197wS2oLLNrqR
+	 81oh0ZpidovqqcdhPs2rnbK1pW8N3GN646YiPCQJ3lv9QF5gk5wPFPEWbj4yY9eyZRqd5
+	 9lTgRbWsS2xMlhJcyA1hWMvxAaQ7ryMWLlCz1oZ5sCjZ6I44G6M2Iw5+5jrpzSPopIwvZ
+	 GzB3hG++3+4kxZ1fH1witUjNKhp9ZvTI7Abq8CxTk8UhiWoUuhHbSjt8X5OBNagwolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348840;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
 	 Date:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cNnCCvwDUO13ykYcUW3TDle7CFjuP/uZWeurFNJQiLc=;
-	b=CnQxiN3w/VWCnE9uGhAzeaRHaTtEQb4cM2psXWTu4aZSZsbeHpErKqRmrmTvn/wKuQKn
-	 k1dHGU0N6iRNEexYHznDuse/RoprogCCc8skTtrDTPm2UmZB9Nyfzf6m3Saf6JWrgonwm
-	 3jp6lohcyAZERzAZIldExktS+YfJs+GrRlMFcycRnPHPb+kmXOgOoYHBk35hnagxVbadn
-	 z3cMR+5zhG6ynqNrACieYWUENiFtzagMDeFTUlJL6juLj3WgR/0UR/Scf+g8f3HhkJG6j
-	 0A33MlToS2BLQ/RBx74Dw42og73ANNhYF8nr12YGHZ7+ZVUPUdZU14igyiyn2OW6Vgg==
+	bh=+uRFx7bEowjgCPoeGepelz2SJsfRB6PPkjlUnsKQ6jM=;
+	b=nt1rFy+EucoFnyqmK1+fhV3x4MfRo9n6FYvJK8d4SfJvqAUj1+V3Sx25knXgpUoi+ikl
+	 0cxdUk36E8cLWVGVRMjOb7lEb539eNDsGecxHBZh1ub8ZMuOKnmlRHixsdxl/1uRjmhfP
+	 j/OvrOIPkToR+OUkoLUuU37CLG2cimq0kyy52jk6YsUX0qSi79AwNrnV41JAhxntl8Gzk
+	 NUaFVpm7RwzGqRtasZMRUmYHiY1kbs61QrrONWM+AcL5exqpzLGEdWnNF3s0VrF+LhuXL
+	 o5DeQG4NW/DeJGf2W0eViTxmYTD7f302AIVsd2DwoSDgX2bsBdtKZmhv2BFuoMxAWZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=mMwZyg19;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GzXWKJaW;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81F45606A329;
-	Sun, 27 Dec 2026 05:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F45606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFB0C606A6AF;
+	Sun, 27 Dec 2026 05:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB0C606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=mMwZyg19
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GzXWKJaW
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id BF3E7C9313; Sun, 27 Dec 2026 14:20:34 +0900 (JST)
+	id EFD9FC9358; Sun, 27 Dec 2026 14:20:38 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348834;
-	bh=Y1tvi6kL3R47ATYFv0IRwXqeX94WgX+8OV+dj17tzsg=;
+	s=bambi; t=1798348838;
+	bh=Syb2D51sBn181ffolot1HqR2DyGuCsNxkqXCedORaQU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mMwZyg19CHoPBiw+/WXHO5IkMjC8XEJQlZYh1q6dqCH4DLLzgIwUtOwSHXfiv7H9v
-	 viQ+ER1GVkHz+Pap3cfRB/wfKkBLJJ2FHiyQp4bNtpmRu+PUC8PT8H6DEmYgtYyM0j
-	 cQnw+k9E11xUFNtuy+M60dOXiwIVMOJKWEfJW7/Qzj2TktxyfoS8eoLPNR9bb37pjr
-	 qYYFs9uyWT0rZdNXTcNmO59RvS6Z4Hm1OAmClx7+g/VOFrblTWTfrn9WCZU7Fn7CLZ
-	 K6h61RfRFp+rM7QJBG139OQyXtTAHvFAqy3D/m+JPzaT1ydjxhDan/GLxil8ndBYm9
-	 EkQ3sQv4y0g2A==
+	b=GzXWKJaW7SVVOfpkxOtu52bAjMOBgFyCxIqIWVbp0yJS9LFggt9h7hT/WNG7unflH
+	 rjW6HeTMLqIMmkpVPjJfsezj4BvgRvvr66pE6lgZxvXb2dKUexgYhBJ3YbdOiwvpSV
+	 uFFk994l6k2rgykWhqI/K3frQ1mtiXcDO1wqTSQyV0Wurjp4hmRP1JnRUe6SpIn811
+	 Ac7onYo3uOggn6p52BD3gZ5Bjt7VOsr4rWVFuLJSYjz+cNS0/NQdE9iH1pQPlRTd1p
+	 IXh28tUox3QSFP3vfmes3QGU1G3njoR9JaATvCOwTnU7kt6Wm/uLNUZ9148QS43BYO
+	 k8Opl4LUaNuLQ==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 03/11] fs/ntfs3: do not take a directory for a stream of itself
-Message-ID: <20261227-ntfs3-stream-names-3@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:29 +0900
+Subject: [PATCH 05/11] fs/ntfs3: do not make a hard link to a stream
+Message-ID: <20261227-ntfs3-stream-names-5@snowrabbit.org>
+Date: Sun, 27 Dec 2026 14:20:31 +0900
 In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
@@ -64,49 +64,44 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-ntfs_test_inode() does not look at the name if the inode is a directory,
-so the lookup of "dir:x" gave the directory and moved its dentry to that
-name. "mv dir:x other" and "rmdir dir:x" worked on the directory. These
-two fail now, since a directory entry is not made from the name of a
-stream any more, but stat and open still take "dir:x" for the directory.
+"ln f:s g" succeeded. ntfs_link_inode() added the name "g" to the record
+of the file, so on the disk "g" was a link to "f", but the link count of
+"f" was not raised. In memory "g" stood for the stream.
 
-ntfs3 does not support streams of directories. ntfs_init_ads_node() has a
-check for that, but the inode is always found before. Check it in
-ntfs_iget5_flags(), before there is an inode to clean up.
+After that, "rm g" removed the stream and left the name. Once the caches
+were dropped, "g" could be neither opened nor removed, and the volume was
+marked dirty.
+
+Return -EOPNOTSUPP, as ntfs_rename() does for a stream.
+
+shaos has reported this ("hard-linking an ADS leaves stale directory
+entries").
 
 Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Reported-by: shaos <shawnq1@163.com>
+Closes: https://lore.kernel.org/r/20261020003556.1011183-1-shawnq1@163.com
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/inode.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/ntfs3/namei.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 3bb3271222c..f8d37db3e75 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -538,9 +538,6 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
- 	u16 roff, asize;
- 	u64 svcn;
+diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
+index 09fda933c14..d9c54bde6e9 100644
+--- a/fs/ntfs3/namei.c
++++ b/fs/ntfs3/namei.c
+@@ -147,6 +147,11 @@ static int ntfs_link(struct dentry *ode, struct inode *dir, struct dentry *de)
+ 	if (S_ISDIR(inode->i_mode))
+ 		return -EPERM;
  
--	if (nb->ni_flags & NI_FLAG_DIR)
--		return -EINVAL; /* no ADS for directories. */
--
- 	ni->mi.sbi = sbi;
- 	ni->mi.rno = inode->i_ino;
++	if (!is_ni_base(ni)) {
++		/* No link for ADS. */
++		return -EOPNOTSUPP;
++	}
++
+ 	if (inode->i_nlink >= NTFS_LINK_MAX)
+ 		return -EMLINK;
  
-@@ -709,6 +706,11 @@ struct inode *ntfs_iget5_flags(struct super_block *sb,
- 		base = ntfs_iget5_flags(sb, ref, NULL, 0);
- 		if (IS_ERR(base))
- 			return base;
-+		if (ntfs_i(base)->ni_flags & NI_FLAG_DIR) {
-+			/* No ads for directories. */
-+			iput(base);
-+			return ERR_PTR(-EINVAL);
-+		}
- 	}
- 
- 	inode = iget5_locked(sb, ino, ntfs_test_inode, ntfs_set_inode, &ig5);
 -- 
 2.54.0 (Apple Git-157)
 
