@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359385;
-	b=wDK9SskcIP6QRfXElxRk7+t0q76QmcVeiDOyoeYQ1SOYWpI2hF8+40ibmqUwrmI5v/RQ
-	 Nkr8jYg5LXf2zYszHXHXCaW8Pvivgl6jDyQpPo49GOBqixUnUbJ7dn3P0Byg7kmDhnM0f
-	 7IRrqSZxC5OwF5sknOhHyES9PaBoafFI96U9nDTAyf2fO98RjMcZoLEXFjyHd9yjEZWHK
-	 m0H3UhqUNPZUy7ZgtaiwvMpIJhTaRlIpbaf0qDjpPQg9p1W2CHFmSWzD1ct+2LdMtWFJN
-	 X9mPbmjFxthB4GfIGxg4GTzqNyAbt23Ve2jX0+VUIC8DpfRrcCOatRzWFnqSJs2geQQ==
+	t=1798361674;
+	b=NAJqhqRHRHWqtsBQU5T6iQhGG/fTlme+Efd+b2fIAMLEExjVCALfblLOl2H/qwK2vtyb
+	 GdCGhM56V15R/U7XToqq2qygUhJf7KnFCK8Ohx1R5hYqJZbQvgrjHMYR61yoDTKNFjnKm
+	 mJGfHrPEMaM3TbBVcgGoLz9HnKxzrRNQybg/JywTCYmXI6zhk4i4ppMirsc9TQ8AkqSiV
+	 mpw4bBk0Uu549Q/qZWFov9JohafLf0i39OCQdDolvp5OZIo4Pk6PYl1luOUvikXMa4MiQ
+	 v4wN0aeHdX8FICli8TJ8B9HfTVArMbCN+QiTlf7mu/DaYoNaclQAQmaxwKAri8bFA5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359385;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7kNG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=;
-	b=2ViLkaR50NRF9y3NmGBSnZmp5UW+xCtOIO9j7Wa/FmgWqCKhsMBbUpbphGVytOlKBmLt
-	 N/d2hMBVPmY84zDFTP+hS8BauaBlCmhjaVylxDi1XH6n626t/9hsdlpkwetITA/t1A4ME
-	 +snZlIMA25TG+nEy9yXcAkyiXf097bXAX3F1m95s+b6Kuj0k03SjZ8wuz7Adi5yaKc/Wh
-	 TNkI207boKpqsR5KP67U0ZqV79xZmUzh/262DhYohL2KbHjGax2J0VtJpPx+81td3Op/P
-	 4+EfByZw+4k4n8SjMcGXnfnVLDzIL3Bq3iou68b2RR6WPewV7ptuUXk0DEuDE/2WDfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361674;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WJSuflA6INEnvNl808evNtBu8Q6njxYiKMK7ifLuCMs=;
+	b=K/kydAQqSzsYMYoMjzj/uFSTYJSSqo4hRQCZXL+Ae58jg93x2buGdoLf3rttrZR8/u19
+	 EPCASGL1iKiPtElTCYsqD+Q3J4PWH4RvN5YUKs6rEwhDSCMo1G0v2fuJs07fM8K8CZejs
+	 kyMx1DjEoP5VqjyRgroY9SD5NqXNHGFsaSV8DUnD3ovEJp6WL7g5XPrGRTvq1hu7z/PyB
+	 cSFEiHbIohLutUY5xmsRFQdA7cPIZ/qI2rkhhJ8N2jgg5Bhymd28Hn/1mW3cR2+vbvtfd
+	 BmEYunb02v8fOPVAdGiMUkUcpArGJD+o4TUOMhrc3lkbXqq0T/dMn4xcgA86tk1RdKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71162606A322;
-	Sun, 27 Dec 2026 08:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71162606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=7k
-	NG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=; b=p+g0w3VaVcIwBYJhth
-	jt/j53FH3E3MjOZPgTDOuTkQ7CJbnQQBuXtbV24C2QGApO6V/44bq8hp+AQoYmnh
-	887RXB3PEGhcxoPHu0F0F47S1aWvqDWR46r3viBfaxSPKB8Fcq5XA3A0si9XOB1u
-	e31ZWG4CLa2JStJQtmT1iZH+c=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnx3_6yDBrbkfwMg--.55908S2;
-	Sun, 27 Dec 2026 16:14:52 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: brauner@kernel.org
-Cc: viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	tytso@mit.edu,
-	dsterba@suse.com,
-	shaggy@kernel.org,
-	slava@dubeyko.com,
-	glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com,
-	miklos@szeredi.hu,
-	amir73il@gmail.com,
-	linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	almaz.alexandrovich@paragon-software.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-btrfs@vger.kernel.org,
-	jfs-discussion@lists.sourceforge.net,
-	linux-unionfs@vger.kernel.org,
-	ntfs@lists.linux.dev,
-	ntfs3@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] xattr: enforce special inode rules for local handlers
-Date: Sun, 27 Dec 2026 08:14:50 +0000
-Message-Id: <20261227081450.3016605-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29231606A687
+	for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 08:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29231606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2f7672db1d2so7305925ad.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 00:54:26 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798361665; x=1798966465;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WJSuflA6INEnvNl808evNtBu8Q6njxYiKMK7ifLuCMs=;
+        b=Rg8MDEspRoxCIrRN5gBKz07YJP7pfH7dO7prTr7jWcaHP6P7KRP89KWqotLn3/FzVr
+         eDtyIM+faXhbwaGwuBaP+byawGBi+usTLsWaNFU7Mt3R8fc8oU/132qGQ+7NfmlQs127
+         sYYfXVYOk6Y0wxv8Fa1b5F5FsscgFkCjPTtJqoz6UCM0GqIyHFQ5VHasEt83kfEwN8lc
+         qd+lG8RTBX9YkvW42J0ac8fArbd29l19HRJzrWeiJ2xl+ncWtHlUptLPRVMIrauDxtB1
+         Q8dgkevm9OOj5128i76MR//uHutt03URHYzX78Oc70rAyiE35PvlArd4hWNcbqWx+9G0
+         9o+Q==
+X-Gm-Message-State: AB4q+uEXG1UgOxsCSa5fm/McikOtugHLI/8XIxNPxJke6/nDrk5o4s36
+	ewnJgfLFnnU56Pgpt+5kKICnjZemq5MwU9x0FtJYVzMfQWONTZrl8Ix4
+X-Gm-Gg: AZFdTZcACfqyqujTWp2af4YLyhhhWwTQd78ogVLazGx41lU4Sjm0YrVeTf+gBpKMliY
+	lUHHw57/HV5fGyhywbKU9Ia4iips+768L9ozmqZQQSjPupXLbGmuYPCmc39sstL+wJ2JO4pulKP
+	XM+T6pKlAh2JCQicgZ9thry2wNAjZSqYU48DlpTEmyLASu8cmC4Mg1BmOlriri5MAjjN3y1QEEx
+	TBhdyV8ytttCA9iYub5HClQAzHc/YKEKOGV0FReLccN8xkr+hQjWfhWG3cEMAO43aCCMt/cvd/D
+	uH3ksXZdYbo9W3CoMJ4lU0Om/QriAQfhZZhdNd6G6/eZxI5GZ9ejjceMYjxwsRRQGGEoYduP7Cy
+	kiDYCHR4rUroV6rwsBT08JDwNPgVr1rN2ZUjNdEAWYiC7qMSolAyLWA2Ku6nQigKhj7IpD0pP85
+	32Xnh0LjSaD6NOKYkxyTKc9BAF8mr348EfPo+TR0jfJEnOn0ANTxQ9UJNkUcm9qPfmc6VYFTFxP
+	lgMGhlqyWB+Y7+SG37dn+iMSlOamINC//F3edk2IHl9nWndnUhpLZk/RY68VIT5iQHfu8Z1JqqB
+	foZES7tWr8lBNPlzvRmyJqNz7qSxPd37cNANopWkCz4LVFTw5Fw=
+X-Received: by 2002:a17:902:e811:b0:2f5:33bf:1f0e with SMTP id d9443c01a7336-2f77213c462mr103771595ad.13.1798361665376;
+        Sun, 27 Dec 2026 00:54:25 -0800 (PST)
+Received: from [127.0.1.1] ([103.142.140.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7e3ea3a54sm34885625ad.66.2026.12.27.00.54.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:54:24 -0800 (PST)
+From: Y.f Chu <yifeichu24@gmail.com>
+To: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, amir73il@gmail.com
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] fs: validate truncate before permission notification
+Date: Sun, 27 Dec 2026 16:54:20 +0800
+Message-ID: <20261227085420.3001686-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,179 +76,81 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDnx3_6yDBrbkfwMg--.55908S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKryftw4UCr4xZF4kZr17Awb_yoWxXry3pa
-	ykA3W0kw48JFy0qa92yF40vw129r10k3y7CrZrK347Z3W5XwnaqFy5t34Ykr1UXrWUXFyq
-	qF1Yqr18Ar15X3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jk9N3UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hxYZmswyPxoIAAA33
 
-The VFS applies its special-inode and sticky-directory ownership
-checks only to user.* attributes. Other local xattr handlers can therefore
-allow an unprivileged writer to change attributes on a root-owned symlink
-or sticky directory, including filesystem policy attributes.
+vfs_truncate() currently calls fsnotify_truncate_perm() before checking
+whether the mount is writable, the inode is append-only, or write access
+can be acquired.  It also breaks leases before calling
+security_path_truncate().  As a result, rejected truncates can notify a
+fanotify pre-content listener or revoke a lease/delegation, including when
+an LSM denies the operation.
 
-Add a VFS handler flag for namespaces that use local inode DAC and apply
-the same special-inode checks to writes through those handlers. Mark the
-local ext4, btrfs, JFS, HFS+, OverlayFS, NTFS, and NTFS3 handlers that need
-the rule. Server-mediated handlers keep their existing authorization
-path. Unknown names and unsupported handlers retain their existing
-dispatch errors.
+Run the path truncate security hook before any of these externally visible
+side effects.  Also preflight the mount, append-only, and write-access
+checks before sending the pre-content event, so requests that already fail
+those checks do not wake an HSM listener.  Drop the preflight references
+before the event: a fanotify listener may need to write to the same
+filesystem, and the truncate must not hold freeze protection or inode write
+access while waiting.  Repeat the checks after the event to cover state
+changes while waiting and retain the existing synchronization around the
+actual truncate and lease break.  No inode write reference is held while
+waiting for fanotify, so the event cannot block lease acquisition.
 
-Fixes: e0ad7b073eb7 ("[PATCH] move xattr permission checks into the VFS")
+The event remains before break_lease(), allowing a listener to provide
+pre-content data before truncation, while lease recalls only occur after
+the LSM and fanotify permission checks have allowed the operation.
+
+Fixes: 4acf3bc76e52 ("fsnotify: generate pre-content permission event on truncate")
 Cc: stable@vger.kernel.org
-
-Tested: build of fs/xattr.o and the affected xattr handler objects.
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- fs/btrfs/xattr.c      |    1 +
- fs/ext4/xattr_hurd.c  |    1 +
- fs/hfsplus/xattr.c    |    1 +
- fs/jfs/xattr.c        |    1 +
- fs/ntfs/ea.c          |    1 +
- fs/ntfs3/xattr.c      |    1 +
- fs/overlayfs/xattrs.c |    1 +
- fs/xattr.c            |   21 +++++++++++++++++----
- include/linux/xattr.h |    3 +++
- 9 files changed, 27 insertions(+), 4 deletions(-)
+ fs/open.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/fs/btrfs/xattr.c b/fs/btrfs/xattr.c
-index 3df0e7be4e8a7..5d6ebd8accc83 100644
---- a/fs/btrfs/xattr.c
-+++ b/fs/btrfs/xattr.c
-@@ -481,6 +481,7 @@ static const struct xattr_handler btrfs_btrfs_xattr_handler = {
- 	.prefix = XATTR_BTRFS_PREFIX,
- 	.get = btrfs_xattr_handler_get,
- 	.set = btrfs_xattr_handler_set_prop,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- };
+diff --git a/fs/open.c b/fs/open.c
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -89,8 +89,29 @@
+ 	if (error)
+ 		return error;
  
- const struct xattr_handler * const btrfs_xattr_handlers[] = {
-diff --git a/fs/ext4/xattr_hurd.c b/fs/ext4/xattr_hurd.c
-index 9cd42f6546b5a..3829702ac6fa9 100644
---- a/fs/ext4/xattr_hurd.c
-+++ b/fs/ext4/xattr_hurd.c
-@@ -49,6 +49,7 @@ const struct xattr_handler ext4_xattr_hurd_handler = {
- 	.list	= ext4_xattr_hurd_list,
- 	.get	= ext4_xattr_hurd_get,
- 	.set	= ext4_xattr_hurd_set,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- };
- 
- #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
-diff --git a/fs/hfsplus/xattr.c b/fs/hfsplus/xattr.c
-index 37e04fa253dd4..c5c36e028ee8d 100644
---- a/fs/hfsplus/xattr.c
-+++ b/fs/hfsplus/xattr.c
-@@ -1189,4 +1189,5 @@ const struct xattr_handler hfsplus_xattr_osx_handler = {
- 	.prefix	= XATTR_MAC_OSX_PREFIX,
- 	.get	= hfsplus_osx_getxattr,
- 	.set	= hfsplus_osx_setxattr,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- };
-diff --git a/fs/jfs/xattr.c b/fs/jfs/xattr.c
-index c3216a34fc662..5f2e1c78869cd 100644
---- a/fs/jfs/xattr.c
-+++ b/fs/jfs/xattr.c
-@@ -998,6 +998,7 @@ static const struct xattr_handler jfs_os2_xattr_handler = {
- 	.prefix = XATTR_OS2_PREFIX,
- 	.get = jfs_xattr_get_os2,
- 	.set = jfs_xattr_set_os2,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- };
- 
- static const struct xattr_handler jfs_security_xattr_handler = {
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index c3066941f37ce..6499429534458 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -1014,6 +1014,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
- 	.prefix	= "",
- 	.get	= ntfs_getxattr,
- 	.set	= ntfs_setxattr,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- 	.list	= ntfs_xattr_user_list,
- };
- 
-diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index 7a138e7d0be72..82145d199f655 100644
---- a/fs/ntfs3/xattr.c
-+++ b/fs/ntfs3/xattr.c
-@@ -1077,6 +1077,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
- 	.prefix	= "",
- 	.get	= ntfs_getxattr,
- 	.set	= ntfs_setxattr,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- 	.list	= ntfs_xattr_user_list,
- };
- 
-diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-index 8f3d3f51fbeeb..a483c9f299347 100644
---- a/fs/overlayfs/xattrs.c
-+++ b/fs/overlayfs/xattrs.c
-@@ -249,6 +249,7 @@ static const struct xattr_handler ovl_other_xattr_handler = {
- 	.prefix	= "", /* catch all */
- 	.get = ovl_other_xattr_get,
- 	.set = ovl_other_xattr_set,
-+	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
- };
- 
- static const struct xattr_handler * const ovl_trusted_xattr_handlers[] = {
-diff --git a/fs/xattr.c b/fs/xattr.c
-index 53cb7a7270492..b4cb070425bf1 100644
---- a/fs/xattr.c
-+++ b/fs/xattr.c
-@@ -118,6 +118,16 @@ static inline int xattr_permission_error(int mask)
- 	return -ENODATA;
- }
- 
-+static bool xattr_handler_restrict_special_inode(struct inode *inode,
-+						 const char *name)
-+{
-+	const struct xattr_handler *handler;
++	error = security_path_truncate(path);
++	if (error)
++		return error;
 +
-+	handler = xattr_resolve_name(inode, &name);
-+	return !IS_ERR(handler) &&
-+		(handler->vfs_flags & XATTR_HANDLER_RESTRICT_SPECIAL_INODE);
-+}
++	/* Preflight without holding write access across the fsnotify wait. */
++	error = mnt_get_write_access(path->mnt);
++	if (error)
++		return error;
 +
- /*
-  * Check permissions for extended attribute access.  This is a bit complicated
-  * because different namespaces have very different rules.
-@@ -152,11 +162,14 @@ xattr_permission(const struct mnt_idmap *idmap, struct inode *inode,
- 	}
- 
- 	/*
--	 * In the user.* namespace, only regular files, directories, and
--	 * sockets can have extended attributes. For sticky directories and
--	 * sockets, only the owner and privileged users can write attributes.
-+	 * In the user.* namespace, and in namespaces whose handlers request
-+	 * these checks, only regular files, directories, and sockets can have
-+	 * extended attributes. For sticky directories and sockets, only the
-+	 * owner and privileged users can write attributes.
- 	 */
--	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
-+	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN) ||
-+	    ((mask & MAY_WRITE) &&
-+	     xattr_handler_restrict_special_inode(inode, name))) {
- 		switch (inode->i_mode & S_IFMT) {
- 		case S_IFREG:
- 			break;
-diff --git a/include/linux/xattr.h b/include/linux/xattr.h
-index 4cc4257de084e..2a5c4ffe433dd 100644
---- a/include/linux/xattr.h
-+++ b/include/linux/xattr.h
-@@ -50,8 +50,11 @@ struct xattr_handler {
- 		   const struct mnt_idmap *idmap, struct dentry *dentry,
- 		   struct inode *inode, const char *name, const void *buffer,
- 		   size_t size, int flags);
-+	unsigned int vfs_flags;
- };
- 
-+#define XATTR_HANDLER_RESTRICT_SPECIAL_INODE	BIT(0)
++	if (IS_APPEND(inode)) {
++		mnt_put_write_access(path->mnt);
++		return -EPERM;
++	}
 +
- /**
-  * xattr_handler_can_list - check whether xattr can be listed
-  * @handler: handler for this type of xattr
-
++	error = get_write_access(inode);
++	if (!error)
++		put_write_access(inode);
++	mnt_put_write_access(path->mnt);
++	if (error)
++		return error;
++
+ 	error = fsnotify_truncate_perm(path, length);
+ 	if (error)
+ 		return error;
+ 
+ 	error = mnt_want_write(path->mnt);
+@@ -112,7 +133,5 @@
+ 	if (error)
+ 		goto put_write_and_out;
+ 
+-	error = security_path_truncate(path);
+-	if (!error)
+-		error = do_truncate(idmap, path->dentry, length, 0, NULL);
++	error = do_truncate(idmap, path->dentry, length, 0, NULL);
+ 
+ put_write_and_out:
+ 	put_write_access(inode);
+-- 
+2.47.3
