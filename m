@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.200
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798378737;
-	b=cgNQUTWPNzaRp0wPD0qpX/8aVBjN/Ch+6Xq95boUQYp8GlV81CbgWKlbZzxz04WnfaqI
-	 Osr1FcvM7xm7vkN9XkfxyEYAbQoVQUAmu5ynFwLSFam06XC96BiL5p/7wYr/AVFdcpt2c
-	 Z4yTvpRvpth9xs/nWX3dNfJMtu6UGP/14k3RRW/wpRctmlggfo7NVEmpdPIJC6Ic5S0/T
-	 ZWHWl89qKakX+2L1d6LX3RrOBYI0vBQHJOsm/ey/05uWnue4JOY7JIBgiqxazVWPB0jUI
-	 WWdwboVSqAcEl9oh7ilP7SgD6Xo9VixyX8U5XlrVIW/6nYKqQQGwRppxbctrdgWLX/g==
+	t=1798392169;
+	b=hFx150IrAzesJ3FzsvgmdnKV4AbXuYFx5FfiQOBLdE9YI7E+zFvKpvScAo2q+UoJTRUS
+	 oXjtgvwSaPMUsf0rAsQuOk1TX7XFlrgegRY0pZueLGSzfqBH7uXscgFltuFh8RS8FZcbL
+	 TJnBSQNT1JoSH0yZFS/xUh0zFtG1w8EhGEi6vF/YnhaNvn3DujwfXQwjxu9oi3p97GmF9
+	 LihARC8zYHo2aqjy9l0RqLqPYJC2TUUcVE1LdNk2s6RndozdVJ82nZyKs+Nnvhrjj8Kds
+	 wgID0Ka/iX137U4nTjTyOt6Na4z63NNCfErkZFaHnnlHPlZ/ept+Pafp2XDPMqN0VtA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-	b=yYacikCI6+qAoGv707ojPLW2Vj0LsqEhiq9mLA9Zs7NYOyJ+kVSwSlOV8m1Fuq8/2EpD
-	 laFSua8+M2pdHCLDSmzNiwjJC3EhEaX6H+0C+HBSXBHEhz/UxHRAjDseS6edps8Zm9/el
-	 DPVkHBZuUx6wC45TKp5/K9ntVQ1HHA20p+n5HEjLqlktiFkDxjPWeBkBD0WX6pIzcmFKo
-	 WgncbC4K2twOQEVShusS2+q6C/RYKMpHJ173Fr11FmHkfIubgkFhj9WpMkwI1RjA26MHN
-	 VHnPlkD1bxgstbD7Yb4prVBfE15oewcOUJ2L3S1s7oamhYel3pI60VjHz0rWIzhHFqw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=i1j4Ac5IQ+6+9D1k6SckIUtWosXQv0uOSFAR7sYgbko=;
+	b=ba339M6APL1Vy6sL0jGE66Um317NRuX+osbyTkf40FDGLo8iaasNFwv+qI7d05T5urmt
+	 lXTFu/yyVBTNrYcJqII2jKc8vGKU8VTRkZI36TPTp1/RwRgT/LsGfPiq76Y5MNeJTTnEP
+	 s24+0wfhoM+DNPyubbkDUX6o9aWTQXlJcbKYqcaUsHHQEEiD52t+E/PiaYrT9UdpUuBxe
+	 wcBRF3L/X5Ss/dxdNPoZYd0+nczbjbufOmiXLhardEf7JyNVJ4D+temODOvB/OzjpnYFl
+	 DUMCCzg6Xi7mR4i3e4YYllNw6r1nIyQbqrlTQCQJx6Emc9bhdqwuz+xWxxipeAC7Elg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUvbmYLn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJcBCByX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.200
+Received: from mail-qk2-f8.google.com (mail-qk2-f8.google.com [74.125.230.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6CE606A322
-	for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 13:38:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E6CE606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1DD606A31F
+	for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 17:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E1DD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUvbmYLn
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-6820c8356e4so3453139d50.0
-        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 05:38:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798378736; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJcBCByX
+Received: by mail-qk2-f8.google.com with SMTP id d75a77b69052e-56079bd5606so28667351cf.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 09:22:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798392168; cv=none;
         d=google.com; s=arc-20260327;
-        b=rwu7GqechegHHk/Yo2MD7BWVYaOFAh6GK0EqYw0OSIdxN+gn0ZPi8hKaEU2f4Bct0p
-         OJMyqr5aA46a6qrHcwtAjHPDSZmFKhA3AmQTDY2nPQaLgw5V/2xzVUDP+Y2tTO0wt40x
-         01sodKMPcdm18x2CjPsEdnkRYIWFp4RvbHUgO2SLImog5+meiDk7usfTKgOtCDlcTIWX
-         C7rpwPI6M/nPPZsvyxZzLyQ52YPHTBhOIGVFYVcE9LlvLs/4Dgi6A/lrItmw760tFuB2
-         dRVh0T/8ohM83v2aTmFmJPrl5muE6nsRpQv7lz5NJtyAoubbGOO3UfHgwFKbL7WGR27y
-         QprA==
+        b=Halo/Xgpk+DnFBVmnK8Iyd1NC8vUb+sLubMmcaAjj2qgZoc+W5Yq8rNr5lL1x/jO8O
+         vwTULkA0Hh9iGrOQeVqsPfkMmaB8ijbuqGtRSh0IXmIAgJK1eIDhMTYA8lqY9NYdxfeh
+         QX6MsQ+oPlgrH7kby4xESq1q2hF/MF/T5ai7/Zpl1NDE/spfQRrxexomeXWuQs8UeAhJ
+         TGV90u7Ya36uiBv7NG7+EypPG8JDhO072ttY30F6OvyHaLlNhGsWF5zCsOtevvw5QQbF
+         FghsReWGkldoJ9RGghRXIxyZeDJoPEQqF3O2aePP+BUA8Ib8hw1O0cA+FtLhB8hIzn6t
+         WG0A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-        fh=nyB+dTukkdayiOfBTkhLFJ1zudaBkQR+u9QBI+xviDM=;
-        b=c9fXQqBGqi3BxF91LegaPZt3YLsYD2dknjFsG+J5+wEpukAKfI2uMYY00iEpy0vu1a
-         LJOWGLJ4aTKBJssblQitXBQLf0XpqjjIwyvem8kVmrSZI1+kZCwgS795o0onhG8z5gB4
-         c2QmC9fK6j63D/GJTKO0pgsiBhWZl5QSoIl5239uq4QldegqxkqbF6GM0tptVzL96dM9
-         ySPwVUmatGwlMMeQ1SOz2vpoRxDXLQg3N/5aRiGhtBVdrMgbQVzVfO7kUs49EbLcnPKE
-         HXemrrx9sVS41c7Zh6d/fGV3981JUxNEYNs0XrVfVWvZoXje1E+WIZ98XwnDlbBftTLd
-         QPjQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=i1j4Ac5IQ+6+9D1k6SckIUtWosXQv0uOSFAR7sYgbko=;
+        fh=AAOAQjDanKOR5DI6xChItT2Cj/Z7aS9tUtEu/AXwvB8=;
+        b=hu0ykI1CFY9psCZ6AUYEPHlgNCX+XIc39h90ZkL/qR5ih3IkoQ1uBAN0Z/U9oJtDpQ
+         etO+M7QTXF7QAKaZCBum9pM8O9CeIPAQcEzFxU6v7WdiE1k7MTUlNSgEFRFAk6Zm8APN
+         2J/aC7t9C3hu0x2nJkiB/1QeCUwFGqYXhstOSP9z9B3hxjow3qo1zIbii47oeDme+EP+
+         TCOjpZdTsVnSriqzpZg+XdcRqmRkWW4xcQzymB0ganGwJpF4sIOdm+ZkP8Ix8ePfQrR7
+         9Fv9cp79y5u4WXO6fR9jkDhPLGgCuEby/kHXQzW0SYTpbLeH5yZ1SBHZYYeEttNa8o/D
+         HVqA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798378736; x=1798983536; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-        b=RUvbmYLnCOZgdY3N4HlOmf1Zo0C6s1U6j1iNc3UozaM0Xy3IEMoa5i/MkKBi6wLWIc
-         8gLUE3geSPyoJ2NaZ+y9mBEA4ZDgE/OHKe+15WL/bYbLgUZJpyXL4Uqy4UFoDzVXpiE1
-         t/Wu+Tj8/tQM0hMm9BPAPexXFet+S3NTJFDMbRq4oetKFAr+mznicCghcSPJlVVe9Csz
-         5AUU16FNHOt+ukFxIYAoXPnIIJhlVwNuZwRqP1YLHmzyRU+BKmGcW31j+5gsou2cmu9d
-         ainGRFa0Kn3qBHTOvxD/PAbyayt9h259aG4MUstn8eOpMMe1p2hjhm1qBVsHA8SwB2eI
-         iBiw==
+        d=gmail.com; s=20260707; t=1798392168; x=1798996968; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=i1j4Ac5IQ+6+9D1k6SckIUtWosXQv0uOSFAR7sYgbko=;
+        b=JJcBCByXySnDtW8fdGc6d7xqr90WuZZf1DLX9ZUKYAvxlt3n3u6vyrfvg1rmGZPhxe
+         elUp8umsGvHk0utFTC4H+tvYIT4lLJcnTdBFbxbsqtbDmTw9+umXEQMpXoK40ahla0Tg
+         HqTL61TtYP893A0DYOndnqn/AmjrDB+FTfupVIhG2gX6JiWrT8kBOPQbj28hLTYU/i7e
+         dEU/73NYIZ9kqKcXgBv3XYxO5z1nd1xTMO7bxWIdZNxSa/ib/IKD7RdqJ4+2JZOXkWLL
+         8HV2eWQJDJ8K4cmcJeJv+St7SzlqcvHsvoQJ7eR8Wkk+G/zqq6wHcdPc5rfh3TJFdHz7
+         cOPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798378736; x=1798983536;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-        b=hEe47+n7gji/dEMBGY/OI8X6qSvb8OpdBFQJhKSDHG06qxLgY6l9zNmWfYc2cg86WT
-         4vr+7mwDO+IE1IoxuCcgVNP4/a7Cd2tAQmNPuz+3sezRLS5m6GkhunDvsxVKYEjTbil7
-         V0cgCD9Le5i+6KWN5ouPhFM72H7MhKh1N0C560IIG7JTTSfNWG3YHAG1bdFwU2OqHI62
-         lhGLDTrRlQseXWOj9JRNBB6ObYGl0aEAKWinh/lu0jnL1eHdS5m5XXGoxh6GyGPEiQRI
-         Q5A7kmSnH3FIbpK+eNSsEJvEOG+mEPa45eyWmzUW0VGXBzrW8hELjzU4eIUC8MwA0fgW
-         WmzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAIYhfBqCgHdl9aLNIP8zUeMeSvz17FTucQegxyWsG4+2r6PN5qUNqKRRhtQO96OlMEMWpu6OAJV0ALKjs@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwv0zrZyjeIx++6SKBxrRBMGbf6DZtpgrsg8BNLmQ/PBnWnlOX
-	XAHGIllXmdgbI1n7GUDE8MyGkAs3EiLEM7QDAhgqNXUnFyoF7jAwimNotCboxn7nHchnDEb1xNP
-	XDvke0An2b5QMBJrZfzjyDpLZnunPsJI=
-X-Gm-Gg: AZFdTZessAKMOQtollkmperqCblcQIj+AaKTl7TtYqFwbzeplftO43hSLz85+Zo3xBk
-	2TTV1bZvK814V9KgBkYq7m84zub+AozB3z2Zy5/GSLTrKHvkFxjsBK/PEE+xaYSdTQyR/802k/h
-	5Fy9ssB/wwD6e1JjSXRZGj8N9L9HTxc5d3PpG9RWghccAK3Nv8AhvRnd3SsgFF4Sam6dARQ/Q/9
-	TM2CrMY9CyBvYou56+Qx1Utw3fUddEf4TeQNxB6/UabM6/d50kDJG/kBVs8u029tlR+TTFQ+TIQ
-	sExhTc62VqixSYwJJxHJZWLXTBEDvqneUrTMUse0ch6umGG+9bahacAAltTmgXjayVpTwREH+xR
-	c2kN9zmYuMgr2/LkGKCLZKUZAf36tC2+8eHuHAB63bg2Ilazn+LIx9It29K3YLZ20Rc7EuM1TwL
-	ngj9DDrIN45/xVQQijHnqsRQ5KwkqFyyRj7JqNSApzdAjhxr7iuS99nyTNDygOm/j+vSEWkuJBN
-	+JxqcAY2GnEYT5HyANJvtEdGofL+7CATo4=
-X-Received: by 2002:a05:690e:1243:b0:682:16ce:f77e with SMTP id
- 956f58d0204a3-68216cef8c8mr3785665d50.93.1798378736412; Sun, 27 Dec 2026
- 05:38:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798392168; x=1798996968;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i1j4Ac5IQ+6+9D1k6SckIUtWosXQv0uOSFAR7sYgbko=;
+        b=prPKdp+KGHHn9B6dlNTf1iRzk79XWQRkjkVVW6aoDoni68YvZ3IpHj395CosUqLjAH
+         GygKTwwWwtQ9d0heB0rLClcRFwSWEwehmvPSMg3Jp6CcF7SA8GdVDye/4ugFWv5GrrP7
+         qWPSnOXw1XDB6eEzZcTXVNklGAU7T7vZvMa+8edgGdfyMo3uov/2CY/BpGbzxu4WEmTk
+         d70ZR1rhzfEHMGu0hq+JOhUrIoWmlAOSdOun3bRLdYooVdW9s1OWee5xDx+2wVYUF56B
+         JYz2HKujnF3kwt42LnTpF813gl4N8Yn9wKNxGAR3e/ZA0Wtkmfdpg37HBuEerQ9NZ+T7
+         Ddhw==
+X-Gm-Message-State: AB4q+uHdusmaWcaR9ObXEQQpdYTtc5J2gS2x0khmpjG/s2rbyQV2Y1ar
+	9CvXatMHGZ0hkUEL5JVHg69jIl64iLgBqw8V+rh+ZokER595KrcRoc+F7PtGkFrswleSPYvcRiB
+	U9C5omwT6ut0WvY6v3GPRddpRAoAs3wlyem0rpSGj9RI=
+X-Gm-Gg: AZFdTZfc0zmHQ/KMcF5oVUUS51M9zOFWDxi2eiH3ys6Hu654wIBISlgwNMPA/DJ2cUN
+	e3vLBezoNuip7dOCi2AYRaeBTxdnx5cxXwP4f0pgFmJYD2YK/YsJnEt9sxf0QdEWe3Gfk0ZAGHC
+	wyxGpIT+0H8EvmYfs3soVtgWsqjfv/5n+NB4pE4qRU9u07qzRTjoEgNfr0aYYw86UheA6WDTCkr
+	C5MqPcSh99IJOLp7VifIsThzvLmsYz1tX5PeP2xkS2TCL9HU0oxCnCC5RIZKbTO6LtWsikNq4fd
+	AY7dbZJMjlJli8T9Oq3e5rmLWif+Nn47pKa3fxmADt1KZ0OdSr+fy53B8RTKeoJWv9rWa+vX+Na
+	VzEhq/ZlW3AyCLGs8Q7/f3gSxvVPuMhHJoLcOA/YNtY4KysxoAww/xYpKI++AgbJFcJt92GMYfS
+	jjHXrFoitlf0HDetg=
+X-Received: by 2002:a05:622a:454:b0:55f:b356:3c6e with SMTP id
+ d75a77b69052e-5608f4c3f75mr280999201cf.36.1798392168320; Sun, 27 Dec 2026
+ 09:22:48 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,145 +104,192 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Valerio Ruggeri <valerio.ruggeri@gmail.com>
-Date: Sun, 27 Dec 2026 14:38:20 +0100
-X-Gm-Features: Aa3M54o95bObyWf86mCxM6154SYWG4UgD4Wrgwwl9AVmnB0_SNEKnbatmgFF4JE
-Message-ID: <CAEhxtxZ21C6Jdaf0xioFUkvZtjXiVAH_54K8c2hxCPFF4u-HCA@mail.gmail.com>
-Subject: Please backport 7e51399bf330 ("iomap: cap DIO reads at the last block
- of the file"): it also fixes a false -EIO on XFS
-To: stable@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	wozizhi@huawei.com, hch@lst.de, brauner@kernel.org, cem@kernel.org, 
-	djwong@kernel.org
+References: <CAOwZfAaHNrcQMY-0H3JA_+=bv7tPVewxX6vuemdqZN9s1ydadg@mail.gmail.com>
+ <87bj676koo.fsf@mail.parknet.co.jp>
+In-Reply-To: <87bj676koo.fsf@mail.parknet.co.jp>
+From: Lintao Zhang <zaptlang@gmail.com>
+Date: Mon, 28 Dec 2026 01:22:36 +0800
+X-Gm-Features: Aa3M54p5ynS57V4R_enOa_napxps1jzsCdlTmsUdi_Vjrbv4ctwzvTvRWW8MAHw
+Message-ID: <CAOwZfAZkhj+4kFHxOaEmU6suwBNVchGGv-L+5XqGwCxLY5_Zhw@mail.gmail.com>
+Subject: Re: [FAT] fat_get_cluster returns an unvalidated final cluster link;
+ file I/O hits metadata
+To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hello,
 
-(I am sending this again as plain text. The lists refused my first copy
-because it had an HTML part. Nothing else changed.)
+Thank you for the quick patch. I tested it, and it fixes the problem.
 
-Please backport this mainline commit to 7.4.y, 7.3.y, 6.18.y, 6.12.y,
-6.6.y and 6.1.y:
+I applied it to 7.4 and compared the patched and the unpatched kernel in QE=
+MU
+on FAT12, FAT16 and FAT32 images, with files whose last link is 1, max_clus=
+ter,
+or max_cluster + 7:
 
-  7e51399bf330 ("iomap: cap DIO reads at the last block of the file")
+  - Unpatched: writing to the cluster behind a last link of 1 succeeds, wit=
+h no
+    message, and changes a sector in front of the data area (the root direc=
+tory
+    on FAT12/16, the last sector of the second FAT on FAT32).
+  - Patched: read and write return -EIO, "fat_get_cluster: invalid cluster
+    entry" is logged, and that sector is not changed.
+  - Healthy files behave the same on both kernels: reading, writing and
+    appending to a fragmented file, copying and removing a larger one, and
+    reading a file in the last valid cluster.
 
-It has a Fixes: tag for a6d3d49587d1 (v5.15), but no Cc: stable, and it
-is in none of these branches.
+Thanks.
 
-The commit message speaks of extra zero-filling and of -EFAULT. On XFS
-the same bug also makes a valid direct read fail with -EIO on a healthy
-disk, and the error stays after an fdatasync(). No I/O overlaps in time:
+Reported-by: Zapt Lang <zaptlang@gmail.com>
+Tested-by: Zapt Lang <zaptlang@gmail.com>
 
-  pwrite(buffered, 100 KiB at 0)
-  pwrite(buffered, 28 KiB at 100 KiB)
-  fallocate(FALLOC_FL_KEEP_SIZE, 4 KiB at 160 KiB)
-  pread(O_DIRECT, 1 MiB at 0)      = -1 EIO     (expected: 131072)
-  fdatasync()                      = 0
-  pread(O_DIRECT, 1 MiB at 0)      = -1 EIO
-  pread(buffered, 1 MiB at 0)      = 131072
 
-  Direct I/O collision with buffered writes! File: ... Comm: ...
-
-The second write leaves a speculative preallocation past EOF, as a
-delalloc extent. The fallocate() splits it, and a part of it stays
-delalloc after writeback. The read crosses EOF, meets that part, and
-iomap_dio_iter() returns -EIO. With the commit, the read stops at the
-last block of the file.
-
-I ran the program below on vanilla kernels, in a VM (x86_64, XFS with
-4 KiB blocks):
-
-              as released    with 7e51399bf330
-  7.4         -EIO           ok
-  7.3.11      -EIO           ok
-  6.18.71     -EIO           ok
-  6.12.123    -EIO           ok
-  6.6.166     -EIO (*)       ok
-  6.1.196     -EIO (*)       ok
-
-  (*) without the fallocate(), and with the free space in pieces of
-      64 KiB: the "frag" argument of the program.
-
-The commit merges cleanly into every branch but 6.1.y, where the context
-is different. There I applied it with patch(1), with fuzz 2.
-
-This was found and tested with the help of an AI assistant (Claude Code).
-
-Thanks,
-Valerio Ruggeri
-
----- dio-eof-delalloc.c ----
-
-/*
- * A direct read that crosses EOF gets -EIO on XFS when a delalloc extent is
- * left past EOF.  No two calls overlap in time.
- *
- * cc -O2 -o dio-eof-delalloc dio-eof-delalloc.c
- * ./dio-eof-delalloc /path/on/xfs/testfile          (6.12.y and later)
- * ./dio-eof-delalloc /path/on/xfs/testfile frag     (6.6.y and 6.1.y; the
- *         free space must be in pieces of 64 KiB)
- *
- * "frag" leaves the fallocate() out.  Before v6.10 a fallocate() converts the
- * delalloc extent from its start, so it does not leave a part of it behind.
- */
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-
-#define KB 1024L
-
-static void must(long ret, long want, const char *what)
-{
-        if (ret != want) {
-                fprintf(stderr, "%s: %ld (%s)\n", what, ret, strerror(errno));
-                exit(2);
-        }
-}
-
-static long show(const char *what, int fd, void *buf, size_t len)
-{
-        long ret = pread(fd, buf, len, 0);
-
-        if (ret < 0)
-                printf("%-34s -1 (%s)\n", what, strerror(errno));
-        else
-                printf("%-34s %ld\n", what, ret);
-        return ret;
-}
-
-int main(int argc, char **argv)
-{
-        void *buf;
-        long ret;
-        int b, d;
-
-        if (argc < 2 || posix_memalign(&buf, 4096, 1024 * KB))
-                return 2;
-        memset(buf, 'x', 1024 * KB);
-        unlink(argv[1]);
-        b = open(argv[1], O_RDWR | O_CREAT | O_EXCL, 0600);
-        d = open(argv[1], O_RDONLY | O_DIRECT);
-        if (b < 0 || d < 0) {
-                perror("open");
-                return 2;
-        }
-
-        /* Two appends: the second one makes the speculative preallocation. */
-        must(pwrite(b, buf, 100 * KB, 0), 100 * KB, "pwrite 1");
-        must(pwrite(b, buf, 28 * KB, 100 * KB), 28 * KB, "pwrite 2");
-        /* Split it: writeback now leaves a part of it delalloc. */
-        if (argc == 2)
-                must(fallocate(b, FALLOC_FL_KEEP_SIZE, 160 * KB, 4 * KB), 0,
-                     "fallocate");
-
-        ret = show("direct read, 1 MiB at 0:", d, buf, 1024 * KB);
-        must(fdatasync(b), 0, "fdatasync");
-        show("the same after fdatasync:", d, buf, 1024 * KB);
-        show("direct read, 128 KiB at 0:", d, buf, 128 * KB);
-        show("buffered read, 1 MiB at 0:", b, buf, 1024 * KB);
-        return ret != 128 * KB;
-}
+On Sun, Dec 27, 2026 at 7:13=E2=80=AFPM OGAWA Hirofumi
+<hirofumi@mail.parknet.co.jp> wrote:
+>
+> Zapt Admin <zaptlang@gmail.com> writes:
+>
+> > Apologize for sending several emails. This one is the correct one: prop=
+er cc and html tag removed.
+> >
+> > Hello,
+> > While auditing the code, I found taht on the FAT filesystem, fat_get_cl=
+uster() validates the
+> > start cluster and each *intermediate* FAT value (FREE/EOF), but returns=
+ the value of the *final* hop
+> > without a range check. A file whose cluster chain ends in an out-of-ran=
+ge value
+> > (e.g. 1, a reserved cluster) therefore maps to a block inside the volum=
+e metadata,
+> > and ordinary read/write of the file reads or overwrites metadata sector=
+s, silently.
+> >
+> > fat_clus_to_blknr(sbi, 1) =3D data_start - sec_per_clus, which lands in=
+ the
+> > root-directory region. fat_get_mapped_cluster() turns the unchecked fin=
+al link into
+> > that block at fs/fat/cache.c:319 (*bmap =3D fat_clus_to_blknr(sbi, clus=
+ter) + offset).
+> > The same value in a non-final link is refused as an invalid FAT access,=
+ so the
+> > check is simply missing for the last hop.
+>
+> Thanks for script to reproduce. This doesn't the cause of crash or
+> similar though, check is simple.
+>
+> Well, anyway, can you try this patch?
+>
+> Thanks.
+>
+>
+> From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+> Subject: Add a simple checker to fat_get_cluster for the currupted image
+> Date: Sun, 27 Dec 2026 19:45:37 +0900
+>
+> Current code didn't check all clusters in the chain. So this changes a
+> simple checker to check.
+>
+> Signed-off-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+> ---
+>  fs/fat/cache.c  |    8 +++++++-
+>  fs/fat/fat.h    |    1 +
+>  fs/fat/fatent.c |   21 ++++++++++++++-------
+>  3 files changed, 22 insertions(+), 8 deletions(-)
+>
+> diff --git a/fs/fat/cache.c b/fs/fat/cache.c
+> index 1b87354..f42e522 100644
+> --- a/fs/fat/cache.c    2026-12-27 19:24:42.934384365 +0900
+> +++ b/fs/fat/cache.c    2026-12-27 19:25:53.800122234 +0900
+> @@ -258,7 +258,7 @@ int fat_get_cluster(struct inode *inode,
+>                         goto out;
+>                 }
+>
+> -               nr =3D fat_ent_read(inode, &fatent, *dclus);
+> +               nr =3D __fat_ent_read(inode, &fatent, *dclus);
+>                 if (nr < 0)
+>                         goto out;
+>                 else if (nr =3D=3D FAT_ENT_FREE) {
+> @@ -270,6 +270,12 @@ int fat_get_cluster(struct inode *inode,
+>                 } else if (nr =3D=3D FAT_ENT_EOF) {
+>                         fat_cache_add(inode, &cid);
+>                         goto out;
+> +               } else if (!fat_valid_entry(sbi, nr)) {
+> +                       fat_fs_error_ratelimit(sb,
+> +                               "%s: invalid cluster entry (i_pos %lld, e=
+ntry %08x)",
+> +                               __func__, MSDOS_I(inode)->i_pos, nr);
+> +                       nr =3D -EIO;
+> +                       goto out;
+>                 }
+>                 (*fclus)++;
+>                 *dclus =3D nr;
+> diff --git a/fs/fat/fat.h b/fs/fat/fat.h
+> index cc706d8..3bebef1 100644
+> --- a/fs/fat/fat.h      2026-12-27 19:24:42.934384365 +0900
+> +++ b/fs/fat/fat.h      2026-12-27 19:25:53.800195061 +0900
+> @@ -390,6 +390,7 @@ static inline bool fat_valid_entry(struc
+>  }
+>
+>  extern void fat_ent_access_init(struct super_block *sb);
+> +int __fat_ent_read(struct inode *inode, struct fat_entry *fatent, int en=
+try);
+>  extern int fat_ent_read(struct inode *inode, struct fat_entry *fatent,
+>                         int entry);
+>  extern int fat_ent_write(struct inode *inode, struct fat_entry *fatent,
+> diff --git a/fs/fat/fatent.c b/fs/fat/fatent.c
+> index acb77bc..061f001 100644
+> --- a/fs/fat/fatent.c   2026-12-27 19:24:42.934384365 +0900
+> +++ b/fs/fat/fatent.c   2026-12-27 19:26:59.715483906 +0900
+> @@ -350,7 +350,7 @@ static inline int fat_ent_update_ptr(str
+>         return 1;
+>  }
+>
+> -int fat_ent_read(struct inode *inode, struct fat_entry *fatent, int entr=
+y)
+> +int __fat_ent_read(struct inode *inode, struct fat_entry *fatent, int en=
+try)
+>  {
+>         struct super_block *sb =3D inode->i_sb;
+>         struct msdos_sb_info *sbi =3D MSDOS_SB(inode->i_sb);
+> @@ -358,12 +358,6 @@ int fat_ent_read(struct inode *inode, st
+>         int err, offset;
+>         sector_t blocknr;
+>
+> -       if (!fat_valid_entry(sbi, entry)) {
+> -               fatent_brelse(fatent);
+> -               fat_fs_error_ratelimit(sb, "invalid access to FAT (entry =
+0x%08x)", entry);
+> -               return -EIO;
+> -       }
+> -
+>         fatent_set_entry(fatent, entry);
+>         ops->ent_blocknr(sb, entry, &offset, &blocknr);
+>
+> @@ -376,6 +370,19 @@ int fat_ent_read(struct inode *inode, st
+>         return ops->ent_get(fatent);
+>  }
+>
+> +int fat_ent_read(struct inode *inode, struct fat_entry *fatent, int entr=
+y)
+> +{
+> +       struct super_block *sb =3D inode->i_sb;
+> +
+> +       if (!fat_valid_entry(MSDOS_SB(sb), entry)) {
+> +               fatent_brelse(fatent);
+> +               fat_fs_error_ratelimit(sb, "invalid access to FAT (entry =
+0x%08x)", entry);
+> +               return -EIO;
+> +       }
+> +
+> +       return __fat_ent_read(inode, fatent, entry);
+> +}
+> +
+>  /* FIXME: We can write the blocks as a bigger chunk. */
+>  static int fat_mirror_bhs(struct super_block *sb, struct buffer_head **b=
+hs,
+>                           int nr_bhs)
+> _
+> --
+> OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+>
