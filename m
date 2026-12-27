@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798340072;
-	b=2c6Hj8AbaiolJ0qUH67rAAicsBSTjaWhNZ936XhV5hsQhTPL/UotVs64B7BTUIf8+f8U
-	 vyCAEHSoPuyEhwHT92xMDpT1cScKG7l5gn9N5yfquVTa95EYmQ02F1NZDVPfijC3VqO4E
-	 biWNdQ9fZb2JSnG3R7MI3rC3nx80aM9uwdGZMCQ7Ruk7X6puucL3hHcwOiKRmGf2mS5wK
-	 u+Y3eKK1MMQJ9smkArpDMTTXMAk0E61c2OeVVMfubkVeoUCaipmvOuhVfpPEIpvsaG6UX
-	 +mz9RDK82FNnhxmaMihX9i5VlVSprwAbTfzYwjgeRtsRoGGhaOmr/ZZU1iij8vjzIXg==
+	t=1798348831;
+	b=tKghe1nztHzSPfkby/kWVjtfRhSfpr78oPhNmT2oF6fOLl9tzyelJvL6rDuw/SHnYFZ8
+	 M+OcNNjqqb1vKIxwgQHYQxLOhxGxAjryoNrmHNoCOEaQXfI4CW9kueeT6MHSDpYHZENY0
+	 7eWnFdxaZkIMns+pBNoywP++cWgBtF3ahROhG3Mioctgu16Pj1aYxlafECcUeVJwwY9n2
+	 Okeu1lQGKxOsg7sTRX9EjqcJ8rw9w67JUoOknVwo1L/icv7VqzW7rLfKmntdCSQlUsFJ2
+	 oS7qaR3MwklG4i1WuT00s6NE5nAOa/yVF7OgpsKrE/gmDIAKDTGPRvH3BVWv2d5YvQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798340072;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tliJdJjZ1X2LtLNzPo9HyQsNrasTHRIXlrUAM6ZyeQ4=;
-	b=qQXNtLVuO4VCH/IpMla7b8/8EN0DBcaHC09dIdUoGMp8m/ybHwomrD9+MUj7InRPsnGt
-	 kJZJ8J3bIMa3yAKKmZPrqiBGJVHqT6tgzhVJQNphK9FNt1t8qk42dugzcKhSTRU0tp+6x
-	 pagY05jKVXQV+HPphK4UpE8X9a8RYbswk2kxbllOQitg1z3EqGyKf8gWvD1m4USM6uj2V
-	 S2NcKQw8OAR+hkatcY6lrg5EBsXFDwW8ilWQHCkGTpsJ5k9xY57Bgv6A4tUdVrGsqT5cj
-	 ceyqnwBMZjJj+7c9U9xghLWY+DamtNotXjrjiLkaMb8AQebaUI6CblLqxfMQ2YGT9pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348831;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ys8zbQVez9saBsF7gveY9/zq0UfCreJE1G8Ezzxa50o=;
+	b=tr0X4NenddnqzftpYof/vbk+oi63k8ZOLXro4Nx6aTEXVBKU/5QbTD+u8A55Dd3aODWR
+	 Rk3CzNPfwKm6ZnfpbEAf6qU9FzzyU8ARs8L4ylVA8TkUw8I7a6FkNkkWCJTKgdsPXwMY7
+	 N/de4FI+lKC1vfj9Odb1TcNdNhMyeis3GWhO06Sclbb+ONLnRSdWuKLe3E3rc+xych1or
+	 Zzsl1OF1ZnrAe74kMou6oeOSMhtuMAphs8FFZc7sCvXo8OlGG4sb3MxC+ML5fzS30T8qB
+	 UzjzxCrVm77/lyIz8pI5aU0n3psYk6pUxsHR6bQztvFZQcv1CFOGCxXMitJK2+nDJ+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Dt+Dys;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D18C606A31A;
-	Sun, 27 Dec 2026 02:54:32 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=BymkiB6o;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11223606A31A;
+	Sun, 27 Dec 2026 05:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11223606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Dt+Dys
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060781F000D9;
-	Sun, 27 Dec 2026 02:54:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798340072;
-	bh=tliJdJjZ1X2LtLNzPo9HyQsNrasTHRIXlrUAM6ZyeQ4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k2Dt+DysUDY/bGoxL5f20NXdUzx46/fNL0nqhUn1dn7TSahB6rkdLO6bJInnXa7yl
-	 AvxOydejGNrjtI/E0GjyqhWFiHofUeM2/K8iov1/kqr99hz/oo1whM9zmHPGF+pdfr
-	 QZ9RRnLplKpWd6Cl/cWUsulGJxlKnqztwsohuLCcLPnZmjGYJxQW1ZyeQbG5vHlilS
-	 fK1PuouJ/IX24DZz4xWYkReFcS2ZEnaT7OsS0xr4ah3sNOoSBbL7ZUFekr0T3ZvtOv
-	 TRRZdmv41FIPe7zHGk0Km/uG/fdazNSbenGzfstYBsholGdCx94lZ84rgeR8Voee3q
-	 RfHtlFQdESUvA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Qijun Xie <xqjun0315@gmail.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] proc: bootconfig: Track the output length without advancing a NULL pointer
-Date: Sun, 27 Dec 2026 11:54:29 +0900
-Message-ID: <undine-1798340069246628021-d43fe5464d115855@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261224122017.968448-1-xqjun0315@gmail.com>
-References: <20261224122017.968448-1-xqjun0315@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=BymkiB6o
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 802C8C9313; Sun, 27 Dec 2026 14:20:28 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798348828;
+	bh=Bk3R8qGYoPuHCI5xmalHF6LuUi+J5irZSKoeWQRPRwg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=BymkiB6oy4LD9jwOJgbhupaDIPWwgcceqELVVtnyvNisKymupPM+6VKgHdCycXr3o
+	 3IOo1MaKtL75dG7PJAjDNe+s0MvvgGeOB2AQ58JOXkQZQBvuO+JaFz3PMUnraqGGZk
+	 ZH9xSBrormgaBTKreuZsjeS20YigRaOFNfP4/qZplhxGPjU1GWiIV/vqD1viZewQAc
+	 7Wz0BN7vaZCQG0goe3fWAqN6GXuKZbsPdqXbLb+nwTyuwXkV7+r5r7CVbve3r4oPbz
+	 VIJTx71/T/K/nZU50CTcHKZJ1S3Qkf4mfP2DpEKgCEKWL+i9Hy8FrDV8wTKLFVK3JF
+	 ipn4QK5p9W9Iw==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH 00/11] fs/ntfs3: fix the names, file handles and permissions of streams
+Message-ID: <20261227-ntfs3-stream-names-0@snowrabbit.org>
+Date: Sun, 27 Dec 2026 14:20:26 +0900
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,115 +58,86 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Thu, 24 Dec 2026 12:20:17 +0000, Qijun Xie <xqjun0315@gmail.com> wrote:
-> proc_boot_config_init() calls copy_xbc_key_value_list(NULL, 0) to
-> measure the text for /proc/bootconfig. The formatter advances dst by
-> each snprintf() return value and subtracts pointers to recover the
-> length, even though the sizing pass has no destination buffer.
-> 
-> Count bytes separately, as xbc_snprint_cmdline_filter() does. Only
-> form a pointer into the destination while space remains. Otherwise
-> use snprintf(NULL, 0, ...) to keep counting.
-> 
-> Made with an AI coding assistant, reviewed by the submitter.
-> 
-> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+"mv a b" over an old "b" leaves "b:s" as the stream of the old "b".
+"mv x f:s" makes a directory entry "f", or replaces "f" if there is one.
+Reading "f:s" over NFS returns the data of "f". After a new mount, POSIX
+ACLs are ignored in permission checks until somebody runs getfacl. This
+series fixes these and some bugs beside them.
 
-This looks good to me. Let me pick it with:
+Patches 1 and 3 are about names with a colon that end up as the name of
+the file or of the directory. shaos reported the rename on 20 October
+("an ADS rename target can overwrite a base file"), and I could reproduce
+it.
 
-Fixes: c1a3c36017d4 ("proc: bootconfig: Add /proc/bootconfig to show boot config list")
+Patches 2 and 4 are not about streams. If unlink() had to split the root
+of a directory index and there was no free cluster, it returned ENOSPC
+and 114 of the other names in a directory of 400 files could not be found
+any more. If rename() failed after it had unlinked the target, the target
+was lost with its data.
 
-as you said.
+Patch 5 refuses a hard link to a stream, which left a broken name behind.
+Patch 6 needs that, and drops the names of the streams when the file is
+removed or renamed. In a test that renames, removes and creates files in
+a loop, 699 of 1140 looks at a stream found the wrong one. With the patch
+it was 0 of 2248.
 
-Thanks!
+Patch 7 gives streams file handles of their own, which fail with ESTALE.
 
-> ---
-> Booted x86-64 QEMU before and after the change with no bootconfig,
-> mixed values, a large subtree and an init argument. /proc/bootconfig
-> matched the expected output byte for byte in each case. A host harness
-> also checked the required length and truncated output for 170 buffer
-> size and bootloader comment combinations.
-> 
->  fs/proc/bootconfig.c | 27 ++++++++++++++++-----------
->  1 file changed, 16 insertions(+), 11 deletions(-)
-> 
-> diff --git a/fs/proc/bootconfig.c b/fs/proc/bootconfig.c
-> index 87dcaae32..673eb15c6 100644
-> --- a/fs/proc/bootconfig.c
-> +++ b/fs/proc/bootconfig.c
-> @@ -26,8 +26,9 @@ static int boot_config_proc_show(struct seq_file *m, void *v)
->  static int __init copy_xbc_key_value_list(char *dst, size_t size)
->  {
->  	struct xbc_node *leaf, *vnode;
-> -	char *key, *end = dst + size;
-> +	char *key;
->  	const char *val;
-> +	size_t len = 0;
->  	char q;
->  	int ret = 0;
->  
-> @@ -39,10 +40,11 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
->  		ret = xbc_node_compose_key(leaf, key, XBC_KEYLEN_MAX);
->  		if (ret < 0)
->  			break;
-> -		ret = snprintf(dst, rest(dst, end), "%s = ", key);
-> +		ret = snprintf(dst && len < size ? dst + len : NULL,
-> +			       rest(len, size), "%s = ", key);
->  		if (ret < 0)
->  			break;
-> -		dst += ret;
-> +		len += ret;
->  		vnode = xbc_node_get_child(leaf);
->  		if (vnode) {
->  			xbc_array_for_each_value(vnode, val) {
-> @@ -50,29 +52,32 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
->  					q = '\'';
->  				else
->  					q = '"';
-> -				ret = snprintf(dst, rest(dst, end), "%c%s%c%s",
-> -					q, val, q, xbc_node_is_array(vnode) ? ", " : "\n");
-> +				ret = snprintf(dst && len < size ? dst + len : NULL,
-> +					       rest(len, size), "%c%s%c%s", q, val, q,
-> +					       xbc_node_is_array(vnode) ? ", " : "\n");
->  				if (ret < 0)
->  					goto out;
-> -				dst += ret;
-> +				len += ret;
->  			}
->  		} else {
-> -			ret = snprintf(dst, rest(dst, end), "\"\"\n");
-> +			ret = snprintf(dst && len < size ? dst + len : NULL,
-> +				       rest(len, size), "\"\"\n");
->  			if (ret < 0)
->  				break;
-> -			dst += ret;
-> +			len += ret;
->  		}
->  	}
->  	if (cmdline_has_extra_options() && ret >= 0 && boot_command_line[0]) {
-> -		ret = snprintf(dst, rest(dst, end), "# Parameters from bootloader:\n# %s\n",
-> +		ret = snprintf(dst && len < size ? dst + len : NULL,
-> +			       rest(len, size), "# Parameters from bootloader:\n# %s\n",
->  			       boot_command_line);
->  		if (ret > 0)
-> -			dst += ret;
-> +			len += ret;
->  	}
->  out:
->  	kfree(key);
->  
-> -	return ret < 0 ? ret : dst - (end - size);
-> +	return ret < 0 ? ret : (int)len;
->  }
->  
->  static int __init proc_boot_config_init(void)
-> -- 
-> 2.47.3
-> 
->
+Patch 8 brings the ACLs back into the permission checks. It does not need
+the others. Patch 10 reads ACLs of more than 4096 bytes, which could be
+written but not read. With patches 9 and 11 the streams follow the ACL,
+the owner and the mode of their file. Until now each stream inode had a
+copy that was not updated.
 
+Two cases remain. If an allocation fails in indx_new(), the root has been
+emptied already, and patch 2 cannot bring the names back. Maciej
+Sadowniczyk reported that on 31 October. And if a stream is removed and
+created again while its old inode is still there, the create fails with
+EINVAL.
+
+I tested the series on the ntfs3 master, at 3399c2334823 with "-o ads",
+with KASAN and lockdep. In the test where allocations fail during an
+unlink, lockdep was off, because ntfs_readdir() had unlocked twice before
+that, and lockdep stops at its first report.
+
+Two tests that change a file and its streams at the same time crash the
+plain master, in ntfs_iget5_flags() and in ntfs_test_inode(). With this
+series they still do. With the stream series of Richard Varone and Piyus
+Kedia and the two patches of Shawn Shao applied first, they pass.
+
+Some patches on the list touch the same lines. After Piyus Kedia's
+series, patch 3 needs a small change, and after Shawn Shao's "mark the
+base inode dirty after ADS unlink", patch 6 does. I can send them in that
+form.
+
+Showta Ishizaki (11):
+  fs/ntfs3: do not make a directory entry from the name of a stream
+  fs/ntfs3: put the entry back if its replacement does not fit
+  fs/ntfs3: do not take a directory for a stream of itself
+  fs/ntfs3: put the target of a failed rename back
+  fs/ntfs3: do not make a hard link to a stream
+  fs/ntfs3: drop the names of a stream with the name of its file
+  fs/ntfs3: do not decode the file handle of a stream to its file
+  fs/ntfs3: read POSIX ACLs in permission checks again
+  fs/ntfs3: let streams follow the ACL of their file
+  fs/ntfs3: read ACLs of more than PATH_MAX bytes
+  fs/ntfs3: let streams follow the permissions of their file
+
+ fs/ntfs3/file.c    |  61 ++++++++++++++++-
+ fs/ntfs3/frecord.c |   6 +-
+ fs/ntfs3/index.c   |  90 ++++++++++++++++++++++--
+ fs/ntfs3/inode.c   | 147 +++++++++++++++++++++++++++++++++------
+ fs/ntfs3/namei.c   | 166 +++++++++++++++++++++++++++++++++++++++++----
+ fs/ntfs3/ntfs_fs.h |  23 ++++++-
+ fs/ntfs3/super.c   |  11 +++
+ fs/ntfs3/xattr.c   |  71 +++++++++++--------
+ 8 files changed, 501 insertions(+), 74 deletions(-)
+
+
+base-commit: 3399c2334823973959d41809a8a1b1d467f75ff9
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.54.0 (Apple Git-157)
+
