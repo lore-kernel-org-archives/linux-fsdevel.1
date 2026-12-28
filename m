@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466800;
-	b=No+SldOy+hCcojOG5Dm0RpyS9NiIMSuCe7DQrEEyqYxoNH/+gfEhd+RQKCIuWXXIg46a
-	 s5MpyCdpdw+5rbTB2Jjy8rshZBM32xPupWX4WvOca/xJexgZ8ESzf3q/41C0x7lS+Ml/G
-	 9voxPA/UZi9MLXJn9rVO7Nv3wF3vC2LdBoRkgqVSOEIduTDMihktYGtxt6LGfDq9FVqsp
-	 iG4S6JpiP96uHdvzP1iO0zDrBXAG6XLS87ztZCRacDyq151LBAq0z2J+M5ZYamoK8SfKB
-	 oeJ6F1WAZ5nNT+QKi1jgimRfAjO6G+XEKzTzNCTM0f8Zh8VKycI+MxDfKy7soNn8y0g==
+	t=1798466809;
+	b=stugUHGvk+alK1lBcEVqFLljGeHCRNeEqokWnZgZFueDldO79EbGvqz8OPI3nPhdKWLg
+	 9s5IJjx2OUMTKtFHzfU+p6wCZVFYa5MEuEKlpcvflZeAZzNxYCkIjiXh0gKJ2J74emJnb
+	 hHWhjG54I7TuZWqjIp6D/X68Jpi/GPzIvAtTqwgYBFvyU/zSjBBzJWaw5Xp93mwem+nDD
+	 GS2zKjAC5127FlgAEuF9j7HzBa05ArGAwQeC8BvlWKGpbS2XP5e7cHtzaH9mOLpWI7StP
+	 qmzWoAODiEq0ZW5p3fyamGyVYViE3L4FywSigi+BRblcXR73L1LHm1M2IwyD9weCjXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466809;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=yjHhXaeTFi4yAebl2c8K2cZt6/5X0w7lgUDuBWRLLOY=;
-	b=SYNbh01l0ORdcgEHiY23wlt2gTBH4HOHQBt2Ac2YQ2gQ0lfHFebI1bSQLfSlTnFkbRpN
-	 5QxJr8GKz/Hk/rY4RMYWyc/KAQftEdbl8KGzC0NKkG2cjfofN09bCzB3563dJVKSoVOpx
-	 Li6/cOZpkB1T3b3YsEw+SdCNX7zdz/TLhCfrTQkTCAtGqol3kvoQlQm/9TpqwqJK1aNHN
-	 Z1EFFL+lLsp4/ejc4Nbym71+v4WKCcZrpLpCoGRu+wnvuLYLuirkpSjZkVM2EDbCiJxY4
-	 C2KRlxdtY0WO7YUWDpn3T18x7JaEqC0Gq5rqyHQBo1URHIOpJVPxwhRBeS6Jkx/SjaQ==
+	bh=2xr7xsmVxP2DuLD0X/t2kA4ReBQjWiTCXhlfYbYCfUo=;
+	b=MmRovTYjEjx7YvEsJKexaiLsGkCY7E4t7Wk595MYmJnJeX4T/bM0pOTpxBNUcrlyiIS7
+	 SogyzzNmA83FecRE7b0IGKCiPbp7bq4ilM2lR06CXl1coeYAamF9WBzcm092MDJWphTME
+	 fnx1A+J6ZnFO/4pavhwN/cMuIs7Kyr/+zTJwWEeLTjKwsLXYv9bSJA6px2G9lVS3ci5XS
+	 edqsEzda5t3GYm0DhTBetHYY7mbqFd5nQoztYQyFDjCVJVRnB3fPjxye55bfAzHzWxuf8
+	 Uek2w/Q1S+Rwo9AsF8i1bj++gFz2trivfsJNpApxdx8X/dgKuUQqvPs5fhZof6nAJDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qw6ieskO;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BwEuxF2P;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC27606A682;
-	Mon, 28 Dec 2026 14:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC27606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8B5606A686;
+	Mon, 28 Dec 2026 14:06:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8B5606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qw6ieskO
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BwEuxF2P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yj
-	HhXaeTFi4yAebl2c8K2cZt6/5X0w7lgUDuBWRLLOY=; b=Qw6ieskOWyK4JE5xa0
-	vFTaX+3On8U4upy9efidUV42SG1rkTAfwFPfcWr+PC3hz3n6834Kuwc3OGwPBjc2
-	n4F6b/eQwl/7OvO73sx58PT1W3q8GcHzZXp9WTzCFL7VZd9ip1+bLGTshxSfdxn+
-	7Pe025f1GvwB+BnncGP9dFmjU=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=2x
+	r7xsmVxP2DuLD0X/t2kA4ReBQjWiTCXhlfYbYCfUo=; b=BwEuxF2PZlUjujsoXb
+	OgSaov3/QdmqW/lw2CdeGShtaUcblGpUQFpCCqMsp3aHqmqQUO2PWaX6JCNMCuf7
+	1EtAg7heYcA83QOf2TLkQv8Uk3MaS0e2DwaQq+SBSZKYwhadmfxjr1AR/MvH4MPs
+	KAmTVfEJjN4mLZYhtiiMhy5Fo=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDnxSLgbDJr996GRw--.21907S2;
-	Mon, 28 Dec 2026 22:06:25 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnL4XjbDJr111GSQ--.6228S2;
+	Mon, 28 Dec 2026 22:06:27 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
 To: brauner@kernel.org
 Cc: viro@zeniv.linux.org.uk,
+	ptikhomirov@virtuozzo.com,
+	alexander@mihalicyn.com,
 	jack@suse.cz,
+	linux-kernel@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] fs: check the mapping host for active swap in fallocate
-Date: Mon, 28 Dec 2026 14:06:24 +0000
-Message-Id: <20261228140624.3605790-1-shawnq1@163.com>
+Subject: [PATCH] fs: require mount authority for restricted fsmount
+Date: Mon, 28 Dec 2026 14:06:26 +0000
+Message-Id: <20261228140626.3605826-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -62,46 +65,51 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnxSLgbDJr996GRw--.21907S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrtFyrZr48CrWfCr1kJFy8Grg_yoW8JF15pF
-	4rGF43tr4vgry7G3ykZw4kua4ru3ykJFWUuF1kXw10krnrCas5Kayqv3yjq34SqrnYyF4U
-	tFWqg3yjgF48CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrPE-UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwG6yGsybOG9wQAA3U
+X-CM-TRANSID:_____wDnL4XjbDJr111GSQ--.6228S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ary7Kw4DAFW3KF43JFW5KFg_yoW8XFy3pF
+	1SyF9xKr48JF1xAwsrAFs0k3ykurWF9a15Gr1v9345ZFyDuF9xu3W3ta4YqF4UCa43Za1k
+	XFWrJ3yDXryUXFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j4HqcUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwO6yGsybOO9+AAA3t
 
-vfs_fallocate() checks S_SWAPFILE on file_inode(file). For a
-block-device swap partition, swapon() marks the mapping host inode
-instead, and blkdev_fallocate() uses that same mapping. The current
-check therefore misses active block-device swap.
+fsmount(FSMOUNT_NAMESPACE) checks mount authority in the caller's user
+namespace but skips may_mount(). For filesystems marked
+FS_USERNS_MOUNT_RESTRICTED, fsmount() then calls mount_too_revealing(),
+which relies on may_mount() having checked authority in the mount
+namespace. A caller can otherwise create a fresh procfs or sysfs mount
+without the required authority in that namespace.
 
-Check S_SWAPFILE on file->f_mapping->host so the existing guard covers
-block-device swap as well as regular swapfiles.
+Require may_mount() for namespace mounts of restricted filesystems. Other
+FSMOUNT_NAMESPACE mounts keep their existing permission checks.
 
-Fixes: 0790b31b6937 ("fs: disallow all fallocate operation on active swapfile")
+Fixes: 5e8969bd1927 ("mount: add FSMOUNT_NAMESPACE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Shawn Shao <shawnq1@163.com>
-
 ---
-Tested: The supplied QEMU reproducer reports that ZERO_RANGE succeeded on
-        an active /dev/loop0 swap device on the baseline. In the patched-
-        kernel run, fallocate returned ETXTBSY. The QEMU log identifies
-        Linux 7.4.0-rc7+ but does not record the source commit.
+Tested: The supplied patched-guest log reports that the procfs
+        FSMOUNT_NAMESPACE reproducer returned EPERM and did not expose the
+        masked procfs path. Its kernel log identifies Linux 7.4.0-rc7+ but
+        does not record the source commit.
 
-fs/open.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+fs/namespace.c |    5 +++++
+1 file changed, 5 insertions(+)
 
-diff --git a/fs/open.c b/fs/open.c
-index 56371de4d2..742b543bc2 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -300,6 +300,6 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 	 * We cannot allow any fallocate operation on an active swapfile
- 	 */
--	if (IS_SWAPFILE(inode))
-+	if (IS_SWAPFILE(file->f_mapping->host))
- 		return -ETXTBSY;
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 24c3751203d72..0460aae9bf71a 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4861,6 +4861,11 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 	if (!fc->root)
+ 		return ret;
  
- 	/*
++	if ((flags & FSMOUNT_NAMESPACE) &&
++	    (fc->root->d_sb->s_type->fs_flags & FS_USERNS_MOUNT_RESTRICTED) &&
++	    !may_mount())
++		return -EPERM;
++
+ 	ret = -EPERM;
+ 	if (mount_too_revealing(fc->root->d_sb, &mnt_flags)) {
+ 		errorfcp(fc, "VFS", "Mount too revealing");
 -- 
-2.43.0
+2.47.1
 
