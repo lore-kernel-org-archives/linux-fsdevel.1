@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486230;
-	b=UOcX7OW4VXYP0Zn1+qwI5P4YGXgCB/lNoCtM6OACLar5oTgW+JnCwuKwoI3IylwMU51F
-	 m0cfjE7wNugXeSC9qroS9HdbAjcnL1q9rsPZZ1xUElRtcbWc0Kmjh7Vq1sEgHINQDT1c+
-	 M5dSojAuxNTSv0Zl3FHT/n5yILRioATtg/vwuFodsk8L25R1ai3JPKNOUNqv7umMzQh13
-	 Ia0DFzdCwfAVc47+jI9naGxbAFr0lav21wbIwA6GFuJsHxdHWptcrXiaLKU9sDv//i0bA
-	 o7RPzOM8rKVoMkv3gtZkdnab/4J+9dRcbt1NZ1d9Hzr6CKd6+qeMxb+5/PHsomsj/aw==
+	t=1798487538;
+	b=Gjk8jNm1jY3cWk2D5tBN43JUS82+6KXv95kG+OjfYXQ/xDq7oIk0C9gbL7cyi9JcQPWv
+	 pZ6+mDsoUdYmr/sxh7vtSCqqTJK5M1bW4EOdf/AD17SFJgzF5Rokt/EdbtumPxFV785oQ
+	 gMnIUWyZ/LUgWB2pTaKfhxdn2leeQ2WaUU5yfX09fgrSrwj0Z7qtG/m7yVbxlhlStypo1
+	 cdm3VxUT+TTXrDDFWT6G2VSQLSUafvyV/cjyaGBzGP9wMygVgiiJGzBrUofiZVGphLuGc
+	 HB9Fusjq8oFaVenZSb+C+Wj0piGUx3nZc5nwjxl1ycyfIuzJzoAR3zEtEneAMZIK6RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486230;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=ZhT87ENFCvbdulG/4avUVL32IKxgUKhiJgqu1oQ2ZDc=;
-	b=MK4DmQt5ySVNHkxuQtQJ51yGbXNIagKNrme+lFThp1ai0TxYyyyE56l7jyogosmbObsA
-	 ZvRuTZPrwWIXZTsLfa34IWz/NCIT+a05zb06ka1x30yFB9DUcY8WfoGjd/czHpQ31lSzU
-	 D5Lk394iDZtU7b4900lRAz3ehKSTnp+iG+NWHReo9J16KC8V+Y2cc3h9DXhOtcH+/PfU2
-	 3fIgWuktLnKxY3qlAsJ44vg6XNhf4VKEFap5aZchEEAc6vdWIGIUNlZltyUwsgOaOAgZ1
-	 29llBAPpphFCyddBD2hckMWrZu4jiY+EQSjEcfwTSdv65oq8087GduNWeBy66ezYtpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487538;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/WzOEsUv5N/PRM8JSHHYfXuv90eqV1UVl6HFpAynEEw=;
+	b=Q/hD0LXBeDar5ax65WWldbVkVjQciZRkfwPcs5p9nEAGno0uOErDrFYVknDjz1RenYzM
+	 bXsP8SaDW/LwF+J1BAgtRZu87Z+G2KCtQ29DSGpfHD1u27iZ9Q0kf4gXw5V3JMkNZYQ8A
+	 1aeN6EKWCBhshmLHFoAv9cQ1Hw99fnG1CNxkjGAh8gSLIA65BoxGsUJhNCnfWKySB3cUa
+	 pV4Hd1k7fsrYnxRcokZrFb9kaDpGdI/QcHeaiW0ub4lLH7jZ79AWNHGHPmSNR0aBwlkzh
+	 ud1qYfBa1S4sL0SPi/a6w53K/KXMUm8syM0682O40+gao1+zKi+XcY6zfVh+lDeLWVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkTFYVTC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE355606A31F;
-	Mon, 28 Dec 2026 19:30:30 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0kI96FPs;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6896F606A683;
+	Mon, 28 Dec 2026 19:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6896F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkTFYVTC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C3A1F000D9;
-	Mon, 28 Dec 2026 19:30:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798486230;
-	bh=ZhT87ENFCvbdulG/4avUVL32IKxgUKhiJgqu1oQ2ZDc=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=bkTFYVTC9XzvvppSceJXsHqScFwx0eIjlWxST4M4EIQwo0cPKs4Du/30Ng19Pn3bB
-	 9Z28eCVRxsEZWIABs7b0aJAM5UM5poEsIxmnCBNvWodG7FdWmYvwQi9NE+NHEvTs7j
-	 Wy9L1BoBch6B8pIGkwq+VxK3sqiQixfrKMEpyCW5sk4+mqcDDALagiSk14VSYwDPtC
-	 szKNEMfFqkqDicfl/k70sXGfYCNsC+SeNQm7eOA9/piyuR5ayOJ9Lqjt+CFbx4Auyd
-	 tcmGn1MHiK8OzJxV+CTJOM1kFnB2ZYQPXmRM//wI4xItRWwNrMWgb5nZ+d8sV3XD4T
-	 Vm5Ne3GeHUHEQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D53F3931060;
-	Mon, 28 Dec 2026 19:30:30 +0000 (UTC)
-Subject: Re: [GIT PULL] ntfs3 changes for 7.5-rc1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261228110629.11144-1-almaz.alexandrovich@paragon-software.com>
-References: <20261228110629.11144-1-almaz.alexandrovich@paragon-software.com>
-X-PR-Tracked-List-Id: <linux-fsdevel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261228110629.11144-1-almaz.alexandrovich@paragon-software.com>
-X-PR-Tracked-Remote: https://github.com/Paragon-Software-Group/linux-ntfs3.git tags/ntfs3_for_7.5
-X-PR-Tracked-Commit-Id: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 2e492187fbb8dc24587f824715dd68312431a399
-Message-Id: <179848622903.1943044.17364094977005558660.pr-tracker-bot@kernel.org>
-Date: Mon, 28 Dec 2026 19:30:29 +0000
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0kI96FPs
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id CA31DC9314; Tue, 29 Dec 2026 04:52:15 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798487535;
+	bh=BX2r/lQOAd92aR6n7MjUuop9+Jr5tepLulIW2gNdF1Q=;
+	h=From:To:Cc:Subject:Date:From;
+	b=0kI96FPsmPPXplpUeDyvVeRYE4RC5u+w+MiVyG2vXoZdacHOwly6doyHBqzi7GoxQ
+	 RmM8eFAwm4eEqcV/7c7oxFi69d8HyVSdtiXLieensXvFo/0U3FufRGH20NoBVLc73s
+	 2OZG5wv2hwQHbwX9XePsOIsDwOQbUK6NHLv4vw7kML62cXSGc1NdOrqj0tsAfEzvcg
+	 eB27GPpyxKyueX0uVlFFj0aW0tlQByHlJanBFTbdHir17R9g4wNsZ/kX139SmN4X7q
+	 +q6FF1JlVMOGsBhOSHKnmSv/ddPsxhkcQB5xNpwgRkGRirj/weYHZ9Ij2lHyzhQdxC
+	 XNHtQxw+xs74w==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: torvalds@linux-foundation.org, ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, Aljo Joby <aljojobypls@gmail.com>, Alon Shakevsky <shakevsky@berkeley.edu>, Andrey Misiurov <amisiurov@cloudlinux.com>, Andrey Misiurov <andrey.misyrov@gmail.com>, Baolin Liu <liubaolin@kylinos.cn>, Cen Zhang <blbllhy@gmail.com>, Cen Zhang <cenzhang@linux.microsoft.com>, Edward Adam Davis <eadavis@sina.com>, Hongling Zeng <zenghongling@kylinos.cn>, Hungyu Lin <dennylin0707@gmail.com>, =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>, Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, koraynilay <koray.fra@gmail.com>, Leonardo Pellizzari <kernel@leonardo-pellizzari.at>, Mar Dominguez <mar@talkjune.com>, Piyus Kedia <piyus@iiitd.ac.in>, Stanley Shen <stanleyshen1886@gmail.com>, sungbyeongchan <tjdqudcks0424@naver.com>, Tabriz Hasanli <cybersec467@gmail.com>, Xue Boyang <fuchen.dust@gmail.com>, Yunpeng Tian <shionthanatos@gmail.com>, Zhan 
- Xusheng <zhanxusheng1024@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhenyan Wang <maximwang110@gmail.com>, Zijie Zhao <zzjas98@gmail.com>
+Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] fs/ntfs3: refuse a hard link to a symlink or junction to a directory
+Date: Tue, 29 Dec 2026 02:45:39 +0900
+Message-ID: <20261229-ntfs3-link-dir-1@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -68,16 +57,65 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Mon, 28 Dec 2026 12:06:29 +0100:
+Windows keeps a symbolic link to a directory, and a junction, in an MFT
+record that is a directory with a reparse point.  ntfs3 shows it as a
+symlink, so the S_ISDIR() test in ntfs_link() lets it pass, and link()
+gives a directory record a second name.
 
-> https://github.com/Paragon-Software-Group/linux-ntfs3.git tags/ntfs3_for_7.5
+I made such hard links on a volume from Windows Server 2025, for two
+symbolic links to a directory and two junctions.  Back on Windows, one of
+the two names of each could not be opened any more, "The disk structure is
+corrupted and unreadable", while the other name still worked.  It was the
+same names in each of three runs.  chkdsk found no problems, so it does
+not repair them.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/2e492187fbb8dc24587f824715dd68312431a399
+Windows does not make such a link itself: "mklink /H" with a directory as
+the target fails with "Access is denied".
 
-Thank you!
+Return -EPERM as for a directory.  Look at the record of the file: with
+"ads", link() on a stream of such a link adds the name to that record
+too, and Windows then fails to open the junction in the same way.  A
+hard link to a symlink to a file, which is a file record, works as
+before, and so does one to a stream of a file.
 
+"cp -al" of a directory with such links now gets "Operation not
+permitted" for them and copies the rest.  Until now it made the links.
+
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Cc: <stable@vger.kernel.org> # 7.3.x
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+Before 7.3 there is no ni->base and no inode for a stream, and the test
+is "ni->mi.mrec->flags & RECORD_FLAG_DIR" there.
+
+ fs/ntfs3/namei.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
+index 41a19b0e5..0eb126e64 100644
+--- a/fs/ntfs3/namei.c
++++ b/fs/ntfs3/namei.c
+@@ -143,6 +143,14 @@ static int ntfs_link(struct dentry *ode, struct inode *dir, struct dentry *de)
+ 	if (S_ISDIR(inode->i_mode))
+ 		return -EPERM;
+ 
++	/*
++	 * A symlink or junction to a directory is a directory record.
++	 * The new name goes into the record of the file, for a stream too,
++	 * and a stream has no record of its own.
++	 */
++	if (ni->base->mi.mrec->flags & RECORD_FLAG_DIR)
++		return -EPERM;
++
+ 	if (inode->i_nlink >= NTFS_LINK_MAX)
+ 		return -EMLINK;
+ 
+
+base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.54.0 (Apple Git-157)
+
