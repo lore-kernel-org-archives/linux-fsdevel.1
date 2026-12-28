@@ -1,66 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451994;
-	b=YYNAVO2NE/WlDSTDArrpqn7JgU4ZsAg0FC5geegRjoZcKQ52q4Ttkn0Bjmi6GvODDpY0
-	 Dke6ixY38ggu4/6xRZfbTjAylD9EGnFPXtRKzkmjEFMbSp4eQuDzKQSBDsWu71wNLM+sn
-	 bua+5jyjhyUOfH5teOojnbumf+elrb2W6oBjfnakLDXYdhmx7mGfd3bsxv2oum4Wa9aii
-	 XqHwV0mP2tvUoYTSrYaOxNeyqEyJjnqM5ZwtZTXP1X0fyDdkXGqYSuK+sIzrZwOCbK5R0
-	 kdrBglGsCBv3mNoo1TzoH/dV2zetQYzridW8yqk0MxOSPJqyzUmVW7XuIPmOb1dAoiA==
+	t=1798454978;
+	b=m0arDSQXv1KbEa2uV0wUKv7o89foeNGQ0mWgZYNMXWV5o+CNFUZX9hyobj8Pd0FdVvSz
+	 SDZzyEra3dMqUbwgCwXBZSnPPx9H23zO+QGVy7WvgZYN6idyErPd83TAHjJs775GBxeNi
+	 GbwaTy2admV6r3PglIyOg7mVR5uxrNPpUBFAWAj5sWeJxsimZZ6KamM+zT42/6S5fotA7
+	 gJXsXf4DrXcMbxt4vOFgskxnpuVKD3jkMHWu2KXsbl1pOXLNTQc2RWznJd+H2xt2E/rAk
+	 4fzmbmv9AFLkU3WRGGCfexucQAxDB0Wpbbhp5PS7zwHRPivAsqgP3FHogrlqZK0OyYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451994;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=cAQBCKrghtP9VFV1RMhyNf1R1UwNvZlkyEj6nBP6y3g=;
-	b=17OazGYvsMhvoAnVsGcy+GMVvX4HLqL7rG6EndPnYOMJyn4N40cEkwPRKQa+YlCXdUfX
-	 2t6lp9G6by2tznD59kNnfAbsiTFAQdT6Yb5tDh2sNK2cUra62jcX3JDmufMtm/zSQ/OPT
-	 iB5p1V4O/JVpTMLmvEMuvjpt6MTxw+ntGP7leRyXLhSbrTjYqBuQ/SPPjP1TjMK/No29s
-	 vCPiWxupHPmeqpOheEPR3UnfwUXU3i8n7gqNu2JSpxfDWsIOnRqSHV/NQkaNIqw71C5vD
-	 PDjPubpYvYNI5/pFfW7NsP0t0dbwMolryJbMda8zquuMvm6lPxlYWBTIfRK5slwdF+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454978;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=/Dg0QULzgouDtOIzu90uP4qnVYsuQeKObqLqbHb45m4=;
+	b=TFZhxrpLnvXNZBt8ebw+6DfpgGcPP9kS/nmJe6oQUze/XkJxUMP6s74sW1Wx7EwrN+6e
+	 JPkAeJ9kwDty4jL/9mhX7CUh2csUnVpG2epBfq2gJ+4j9FZYCXfWUkeKQQ5Vx2X2LRAS2
+	 iAJwpiExb7VCDHlz0uZrL21HomKxWk0ZAxakMPDuP4BuRtq4awdZdi6DA2Y48VO7oAlDy
+	 wmEvXWQrAEd6q6HjyKRZxZvhmfiCD4i93vsLp1kjdmu+X9/amTgtleMbFOvX/26AOH3Nz
+	 8yJ2RESbMdO6mDGgpKxNveo1064EVCTqpq//IV4af3kLFMJRBrifMokXgDMZqhG5lIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TCzOgWOw;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=M601oEJ3;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6E4606A31F;
-	Mon, 28 Dec 2026 09:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCD5606A682;
+	Mon, 28 Dec 2026 10:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCD5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TCzOgWOw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=cAQBCKrghtP9VFV1RMhyNf1R1UwNvZlkyEj6nBP6y3g=; b=TCzOgWOwl8uq
-	jHRMjTfftQb/QD9EvLfcXcmWR4ON7Mpf7QrGgMrce0qvl1B56ZRhhIN0MALR3uadoDK/18PKXI8aj
-	l0XhQF7wcCz9NZZmRDigoLe472Oh16c774PUL7irnOBNesgRffhS58t67dOWXJE+tkLQdZiprX3xU
-	9pk3i0ANqCwPJQ5PYYeTXICGpbzhU6YB2uOBoD4YkYioV/yqQ59eFJ1PMCUt0PKo/dpXTM8IuKTd3
-	aj/VIXkKj/9kpGTvDT3Y0zlw/WlGZscvQl85PEUaq4wQxUZntM6X/GSGfG/z9Zbh/iDXVTWSU+5pO
-	IagEF6LwM+sPt9US8AP3Dw==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xi7Vm-00BARm-12;
-	Mon, 28 Dec 2026 10:59:37 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Dennis Zhou <dennis@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] writeback: put a clean inode switched off the root wb on b_attached
-Date: Mon, 28 Dec 2026 11:59:17 +0200
-Message-ID: <20261228095937.3788988-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=M601oEJ3
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 4347C2C7;
+	Mon, 28 Dec 2026 10:50:06 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=M601oEJ3;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id A078DD9;
+	Mon, 28 Dec 2026 10:49:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798454970;
+	bh=/Dg0QULzgouDtOIzu90uP4qnVYsuQeKObqLqbHb45m4=;
+	h=From:To:CC:Subject:Date;
+	b=M601oEJ34EhGJZVkDEn7EvmcnupmOiH+cu6C+Nbi8tyO9abO0likXSh3WVrlt4n60
+	 KVj/dVsFTT/b5DlGWGE8KE5Ql7u/xR++EKET0zaoiMeBlfaokeITBbMpcVaGogtDRx
+	 zPMC6wG9nmQu7juELg6c8jmCDY2hBGvRmXhsklYs=
+Received: from localhost.localdomain (172.30.20.198) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Mon, 28 Dec 2026 13:49:29 +0300
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+To: <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, kernel test
+ robot <lkp@intel.com>
+Subject: [PATCH] fs/ntfs3: decode resident data size as a 32-bit value
+Date: Mon, 28 Dec 2026 11:49:20 +0100
+Message-ID: <20261228104920.9971-1-almaz.alexandrovich@paragon-software.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,70 +72,38 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-The root wb keeps no b_attached list, so a clean inode attached to it
-is on no IO list. When inode_do_switch_wbs() moves such an inode to a
-cgroup wb, it only sets ->i_wb, and the inode stays on no list of the
-new wb either. cleanup_offline_cgwb() and switch_replaced_cgwb() find
-inodes only on the lists; commit 55b4a5cc4655 ("writeback: switch a
-replaced cgwb's inodes to its successor") names this case. After the
-cgroup dies, the inode keeps the wb, and with it the memcg and blkcg
-css, alive until it is evicted or written back again.
+The resident data_size field is __le32. Passing it to le64_to_cpu()
+triggers a sparse warning and shifts the size into the upper 32 bits
+on big-endian machines. This leaves an incorrect size when the
+attribute becomes nonresident.
 
-The foreign inode detection makes such switches from wbc_detach_inode():
-a file of the root wb whose writeback is mostly another cgroup's pages
-moves to that cgroup's wb, and is usually clean by then. In trees
-without commit d75370b480d4 ("fs: account filesystem bdev caches as
-kernel files") the block device inode of a mounted filesystem, which
-is never evicted, can be switched the same way.
+Use le32_to_cpu() before widening the result to u64 in attr_set_size_ex().
 
-Reproducer: create and sync a file from the root cgroup, then append to
-it from cgroup "t" and sync until it is switched to t's wb, and rmdir
-"t". While the file stays cached, t's wb is not released.
-
-Put a clean inode that is on no list on the b_attached list of the new
-wb, as for one coming off another wb's b_attached list; a dirty one is
-put on a list by whoever dirties it. inode_cgwb_move_to_attached()
-leaves the inode on no list if the new wb is the root wb.
-
-Fixes: f3b6a6df38aa ("writeback, cgroup: keep list of inodes attached to bdi_writeback")
-Cc: stable@vger.kernel.org
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Fixes: 45ebf3c460d9 ("fs/ntfs3: account for delayed reservations in the cluster allocator")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261225043336.4bbfUMGu-lkp@intel.com/
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 ---
+ fs/ntfs3/attrib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Note: Before v6.19 there is no inode_state_read(); a stable
-backport should test (inode->i_state & I_DIRTY_ALL) instead.
-
- fs/fs-writeback.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index e94a4f894343..fc738ade927b 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -473,8 +473,10 @@ static bool inode_do_switch_wbs(struct inode *inode,
- 	 * Transfer to @new_wb's IO list if necessary.  If the @inode is dirty,
- 	 * the specific list @inode was on is ignored and the @inode is put on
- 	 * ->b_dirty which is always correct including from ->b_dirty_time.
--	 * If the @inode was clean, it means it was on the b_attached list, so
--	 * move it onto the b_attached list of @new_wb.
-+	 * If the @inode was clean, it was on the b_attached list or on no
-+	 * list at all, for example if @old_wb is the root wb, which keeps
-+	 * none. Either way, put it on the b_attached list of @new_wb unless
-+	 * that is the root wb, so that a dying @new_wb can find it.
- 	 */
- 	if (!list_empty(&inode->i_io_list)) {
- 		inode->i_wb = new_wb;
-@@ -495,6 +497,8 @@ static bool inode_do_switch_wbs(struct inode *inode,
- 		}
- 	} else {
- 		inode->i_wb = new_wb;
-+		if (!(inode_state_read(inode) & I_DIRTY_ALL))
-+			inode_cgwb_move_to_attached(inode, new_wb);
- 	}
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 9eea81035339..15984a9bfc02 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -432,7 +432,7 @@ int attr_set_size_ex(struct ntfs_inode *ni, enum ATTR_TYPE type,
+ 		new_size, keep_alloc, use_da);
  
- 	/* ->i_wb_frn updates may race wbc_detach_inode() but doesn't matter */
+ 	if (!attr_b->non_res) {
+-		old_size = le64_to_cpu(attr_b->res.data_size);
++		old_size = le32_to_cpu(attr_b->res.data_size);
+ 		err = attr_set_size_res(ni, attr_b, le_b, mi_b, new_size, run,
+ 					&attr_b);
+ 		if (err)
 -- 
-2.56.1
+2.43.0
 
