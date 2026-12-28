@@ -1,53 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438727;
-	b=jVeY8FVuUGHWJ7RWQiurkCBS/iQ8qfLPNlgFc4IlfU/nH/4LQz6b/T7jn3tAw7cG8E4M
-	 jMQLumHpSm87oVfH7t19Oa/GJpCLfOyqfqvhl2QUyTIjuXVOKqvzthiTynNETx7xiVifX
-	 jUz0zaxvo6GIF4N9y02sL87hOWRiW481B6Ry9C3X0aWtuDMIngEfpi1o78oZfMb79+/mf
-	 OGyMTJjrSIXlErGrW3qph81Ce1KZT+OsVvkwZDQ3zYLD356U8vDSDw6TYS0vFAQib7eQB
-	 7QFqgjE67kP49g1YhgRCsSY2gjGTXsKbs/PidTdmkcDhC7vJyUqblsbQUes2siTi6Bw==
+	t=1798438799;
+	b=fJTtKUl1pShQ4F0xDJfkg9/ISsyiZQpKCuWHT5G15WzssAeo7VIEvn+peInw5IROUps9
+	 A52K7EKS336yUPyAXKaC0UvdXemXp0PcQLyYP7xXR0aG1A168Oozv/zbyjqLR7ATfc5SQ
+	 MG8LRKFKkX+ZtGoEqBKoX96zjOVKiMOWFXzAXv4SljB9q3kmZfQ11ljarCD0z7Z1xfVLT
+	 MG27NRCtNn5PWFn8538zubuQzryrXCIPzce4U4GoVQSMFSytWz6THzv7aYpWlWEwNU6FM
+	 tm/HHtdWfWBXaCcqcGeHkduXMCEZPY1C7zQKrMTGaA0Pi52LbkPsG3CqsF7ila9JytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438727;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bH5vhjkAt51zJ4h+pQ9pP5Eix2K0tLa8MsQG07YfYHE=;
-	b=FkAmwwiCxJ1vTQ9ZQqW9ItHJ5U0crR7pv1XBLKTbmv7lwJqoY8yWO1dww1PJDiuLOIgq
-	 LjaLe9kKWL4W1b3O16Guj16sGxgWCFQWGi7eqO/TkSAgxp2Vik4kAbFT3e4eDGelzGrTt
-	 ayVZ0h4hPLC/+6FzNhFtWZrwx280CuRaSMRPZulIDAJ4G9X+MZsIY/LnT+wPG7TyifvkK
-	 RttA7ux3ODjLFT9vevoXyj0Se8eVq572xo8m1m/C/PPxCTOpYvd7UN8HpQvrR39L0j62x
-	 tkwBHkndQLF/IaINBOWEA39dsoN9lJ3bnQwVlx3hSJA6omcjk0E2ombpjqHrNj+u0Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438799;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
+	bh=tqpZY0jsJbyVzJ0PKh9gTBdB9B8cpe9U4OMiFtrO5yU=;
+	b=RZQkQ2zR86qJBT8lx0FWwf4Zrjb2ztIgccQVxIU3r25ldhen7AXOjQVmVGhYXt6hwDuP
+	 DFQbGUdqH0ebx6GwL1eRsj71vcvZZRdrkYvK1VUbRQ7OHaffGUrv/XYN3uMZa7A/YRJrI
+	 8tQvSu8y/1pE04llXjZ6E7QmjgKbbpI1QtzQQDGXvMkjhSQnDYsQOhccFeOFvOCmFd9x1
+	 OsHqvNYio5hcOwz+ro/XFy0SjQTDWE8xQhJBV74UllOWwu82u9YkBja/F7Q5MiwLN+Pd9
+	 Y/bUsDzsug02Zb8SV7iROiwdH7Gg13Bp6OThdZ51r/BNP5c/lBxL6WTdZqYQmrgU6QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Vq8+T2Dq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uPijnI3D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1210606A31F;
-	Mon, 28 Dec 2026 06:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3F6606A682;
+	Mon, 28 Dec 2026 06:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Vq8+T2Dq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7785B1F000D9;
-	Mon, 28 Dec 2026 06:18:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uPijnI3D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032321F000DD;
+	Mon, 28 Dec 2026 06:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798438726;
-	bh=bH5vhjkAt51zJ4h+pQ9pP5Eix2K0tLa8MsQG07YfYHE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Vq8+T2DqyIDPxhnwIW0HXQNBJ50SUIZP7dfCndQXXuhxjN6cC7etuCuNCyginS9uF
-	 Se78gPkYKPljRWlzez4hofdCZZYmjY3IRxIEimhdKYmpxyae9FYkQXqDB7A83tY8U4
-	 aSmNWVgMRKNfeR1g/eSz3vA62WtE0CNPG2+aHBOA=
-Date: Sun, 27 Dec 2026 22:18:45 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
+	d=linux-foundation.org; s=korg; t=1798438799;
+	bh=tqpZY0jsJbyVzJ0PKh9gTBdB9B8cpe9U4OMiFtrO5yU=;
+	h=Date:To:Cc:From:Subject;
+	b=uPijnI3DyiUgwfRZU1CbMUyd6tlL940KbhitLpnOQGefRaZTTnDj76sllEwcpVGaD
+	 sJuCSy+4XE5qPWtclVboDRlTtDm5WG9EmIyVbrQGHzClyZ0w8o0hIqDE4lj8wQjVA2
+	 mlUqJe1ZcBZ9LqIgCQDOoNb2TFm71OEcH+Mf5fQc=
+Date: Sun, 27 Dec 2026 22:19:58 -0800
 To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-Cc: willy@infradead.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xarray: clear the parent slot before freeing the node
-Message-Id: <20261227221845.003d9c23a01bdf9db6a44db3@linux-foundation.org>
-In-Reply-To: <20261228060024.1838944-1-malhyuk97@gmail.com>
-References: <20261212150802.177832-1-malhyuk97@gmail.com>
-	<20261228060024.1838944-1-malhyuk97@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ Matthew Wilcox <willy@infradead.org>
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <503805ea3c6d40ad98477e440b5cb446.1@linux-foundation.org>
+Subject: [PATCH 1/2] radix tree test suite: check that XArray nodes are unlinked before they are freed
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -56,26 +51,106 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 15:00:24 +0900 "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com> wrote:
+Check that xas_delete_node() removes a node from its parent's slot, or
+from xa_head, before it passes the node to call_rcu().  Otherwise an RCU
+walker which starts after the grace period has begun can still reach the
+node and use it after it has been freed.
 
-> Hi Matthew, Andrew,
-> 
-> Gentle ping on this one. xas_delete_node() is unchanged in mainline as
-> of a79543c10b20, it still calls xa_node_free() before clearing xa_head
-> or the parent slot.
-> 
-> If you would like something changed, or want me to resend it after the
-> merge window, please let me know.
+The check is in the userspace build only: xarray-shared.c wraps the
+call_rcu() in lib/xarray.c and counts nodes which are still reachable from
+the array under test when they are queued.  Erasing the only entry of a
+two-level array frees a leaf node and then the root node.
 
-It's on my radar.  I spun up a test for this, confirmed that your patch
-makes the test work and then I ran out of gas.  Two weeks ago :(
+This test fails until "xarray: clear the parent slot before freeing the
+node" is applied: both nodes are still linked when they are queued.
 
-Let me send out what I have - please review, test, comment, feel free
-to take it over.
+Link: https://lore.kernel.org/20261212150802.177832-1-malhyuk97@gmail.com
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>
+Cc: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+---
+Tested with tools/testing/radix-tree's xarray program: without the fix
+check_free_unlinked() sees two linked frees and fails, with only the
+leaf or only the root half of the fix it sees one, and with the fix it
+sees none and the whole suite passes.
 
+ tools/testing/radix-tree/xarray.c    |   17 ++++++++++++++++
+ tools/testing/shared/xarray-shared.c |   26 +++++++++++++++++++++++++
+ tools/testing/shared/xarray-shared.h |    4 +++
+ 3 files changed, 47 insertions(+)
 
-
+--- a/tools/testing/radix-tree/xarray.c~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
++++ a/tools/testing/radix-tree/xarray.c
+@@ -10,8 +10,25 @@
+ #undef XA_DEBUG
+ #include "../../../lib/test_xarray.c"
+ 
++/*
++ * Erasing the only entry frees a leaf node and then the root node; both
++ * must be unlinked before they are freed.
++ */
++static void check_free_unlinked(void)
++{
++	DEFINE_XARRAY(xa);
++
++	xa_store(&xa, XA_CHUNK_SIZE, xa_mk_value(0), GFP_KERNEL);
++	xa_linked_frees = 0;
++	xa_check_unlinked = &xa;
++	xa_erase(&xa, XA_CHUNK_SIZE);
++	xa_check_unlinked = NULL;
++	XA_BUG_ON(&xa, xa_linked_frees);
++}
++
+ void xarray_tests(void)
+ {
++	check_free_unlinked();
+ 	xarray_checks();
+ 	xarray_exit();
+ }
+--- a/tools/testing/shared/xarray-shared.c~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
++++ a/tools/testing/shared/xarray-shared.c
+@@ -1,5 +1,31 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include "xarray-shared.h"
++#include <linux/radix-tree.h>
++
++struct xarray *xa_check_unlinked;
++unsigned int xa_linked_frees;
++
++/*
++ * An RCU walker which starts after the grace period has begun can still
++ * find a node which is reachable from xa_head, so count those.
++ */
++static void xa_check_call_rcu(struct rcu_head *head,
++		void (*func)(struct rcu_head *head))
++{
++	struct xa_node *node = container_of(head, struct xa_node, rcu_head);
++	struct xa_node *parent;
++
++	while (xa_check_unlinked && (parent = node->parent) &&
++	       parent->slots[node->offset] == xa_mk_node(node))
++		node = parent;
++	if (xa_check_unlinked && !node->parent &&
++	    xa_check_unlinked->xa_head == xa_mk_node(node))
++		xa_linked_frees++;
++	trace_call_rcu(head, func);
++}
++
++#undef call_rcu
++#define call_rcu(x, y) xa_check_call_rcu(x, y)
+ 
+ #include "../../../lib/xarray.c"
+--- a/tools/testing/shared/xarray-shared.h~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
++++ a/tools/testing/shared/xarray-shared.h
+@@ -5,4 +5,8 @@
+ #define XA_DEBUG
+ #include "shared.h"
+ 
++struct xarray;
++extern struct xarray *xa_check_unlinked;
++extern unsigned int xa_linked_frees;
++
+ #endif /* __XARRAY_SHARED_H__ */
+_
