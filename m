@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475479;
-	b=cClDEd2OBB/PiZwPRrD7ZUaYDxSVyOkID43C7RpuM65apaoWG8m58ITl19aaVloHTuyb
-	 1x8AiaDfB7OI6wyiUX2nLPNO8sTLFvItjHaLhQ4+3Qa+ZzN95i0WR49hH20YdWoUttafK
-	 VXtcROsFFTLkCWAUryMmgpyJ/6U4WbmHrz8RFzHdyxrU34lAdxCIyESn7P2qG1RSQBU9o
-	 CJUQzHayZ/sJ08kDt5fQrbJFRMsTE59hFFPOAF9tZlOvJcfSgf+MvXbRv3+rQd8+3eQ2Z
-	 UeNXoTgsBing3s6EBjFG18JQGkOCfc0/ry5t5RI5ypAuJGEos1IamVb/np5W9mUC1Tw==
+	t=1798475489;
+	b=eukq5ABfS24EJcZvqXTC3XVAKS0rNKbrPLs6l29RbXT/+z0iqacrnyjHck4Gubc5SUx9
+	 tr9fQqo/Sh3QZPf20t5CxMx5GQqnV6+yUl00OxrGMD3yABk9MMC2bNSxGeDDBlqqJa1Zh
+	 7UKIahGV0zr91Uu96uatEvXsZqNXUwqdLtUGVXK/MRkUWHyCwNeAQrmNd58dnVTD37+yT
+	 Mifw4mRAKehXCL2Mq8OJID26/oCYWbmN+OUH1N0pC7pUANKZDqn+Z5sZH88wALZWrIPQg
+	 HpdXaVNYVmTxeOx1JE2F+9JHaf7u2Ui1hzfnJCmE1WmFy+s72qnc40JwtaQ8Kx5UT8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475489;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=L5Qp8nRUCc/rGbQLOv8N7TbNwtGBOwZTvDMfHisliG4=;
-	b=GlxQm9wLC3KkTzJTxI50fxzxIrHBLL7XJhMkV6yF3PA2PtK2PfwxdMZIqLD0knMpzxCH
-	 dVv6EvaI3TQl78kUnRvSLxVdpF73GdXuGv+KwKz15ae+REnoWB4pAnguI+p36DVqZdPlO
-	 fReWDY3tmYyIFR3p9PHjVSXg+IFTWovJWFAzaGlmfdvbvVMPjg3HKfTk1ia/l2nnF9UAR
-	 jAIQQ8irMbjb6UWcumO9++27Gryngbg/QFZaeVkrqCqdGLBQtjhay0Hlf3KBxaIClUO/y
-	 ueFm2TqGNRHT6ICmQn5k+kdEKmf+AKgSvGiKiXQe3g2j3fi9z5+iMpW5S800bos3WcQ==
+	bh=RkwMqhCUyU5rRBkBNtyFpUPFzqIIZb4iGG4q8g8R1BY=;
+	b=e7FmqxBAOlMrUVZj9j1nICZLLxLq5n9hzJ1qKgNCftge6/d20D57XhAFrdv3ub94/Zd6
+	 FOtmQ9gipr5kk8qyi/9cQclTAjPUGCQoRsHkQE759HQzap8+pNB6AHrhB6l7R+qjyV2t7
+	 CzwNcFNU0RVD4bgb5lJWCXKzz5vJa2jJfnBA55Cpkf2tQE34qOfDY5fHXFOM+eLwV2zSR
+	 LBjKRuywbb40StqS2GIuAWMWFSKrs6Ekw7x85cdAUw2vi0nB8Yvl73SFPGFIYnclPKLOl
+	 D4vlIbv9JRm9aV1aFzmCtYf5w0qR10lxZpnhutUshb00vS63WAOI1chCxWxf38PA6xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=ZF5P6obn;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=L88Ee8HJ;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 169E9606A68B;
-	Mon, 28 Dec 2026 16:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 169E9606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12FCA606A695;
+	Mon, 28 Dec 2026 16:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12FCA606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=ZF5P6obn
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=L88Ee8HJ
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 36DCEC9358; Tue, 29 Dec 2026 01:31:17 +0900 (JST)
+	id BA2FAC92FC; Tue, 29 Dec 2026 01:31:27 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475477;
-	bh=d78a3fTXJnuIwHOdQIuUpckcfY86W8QaDOHxFc/j+hU=;
+	s=bambi; t=1798475487;
+	bh=fTmnxCy0q0Y0grKPe7wH3ZMP2jNIyK/PE12gTON3NJM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ZF5P6obnGG6neF7Nj8evulQIalKSnrJS8nKyiqTFIAU32h9r7DWHK2xvuEnNk4nfa
-	 xM/eLAF2EJEINaHsPAQu8pdyGlm2R1B/fvnYDCp9tXzJA5z8UTcjeqq9GdJmnKbBHW
-	 Hnw0aiLtYQshBwiss9narPSiMC+OWnRJb/jLi8lswyWIJ2fyk3UEg5hGH/s231t8LT
-	 vQC1DEAxg1PfabU1dGnExAu6lf0OHUzturLOGsQ0MMF9Lq0ikbvALwz20lGuMjeLp0
-	 d1fiyBwTsnE3bBdSENVwk06eeXseDdwLiJEzNKtuVxHSGes+Ub43CUcMN0SsDFkqZX
-	 +HNtLgyEyBDLw==
+	b=L88Ee8HJKrQGz/ff7oB6JyN1E5yBeHeVHtgai2XCImMKnhzJzsr6d59spbP+YfkwL
+	 nDt8FYTvsuJQSpC4GVybii9iDV3tt5Qsmf+i/9BT5eDLo67nqbDMvqWW9xjsF0DAl0
+	 DyI0GzWAeN5VPWSJlMbph5aoETNQXoLKkXfOsb5Bk0taGGMzFtFPxNutYRjXmnozt9
+	 FAxZLev+K1fQjY3MMilrgnGJnGuj31DFIJ13vLvj65gMkWvtNuztzqj9dOev9rkByA
+	 H90o1G3Ok45UTc34HKsvkwczbXcMkuUyEqpKj9ZtqjmpHiZJMqGd/BOXoJTLT9sWJV
+	 vhf2gDI2P9WAA==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 04/13] fs/ntfs3: put the target of a failed rename back
-Date: Tue, 29 Dec 2026 01:30:52 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-4@snowrabbit.org>
+Subject: [PATCH v2 09/13] fs/ntfs3: do not decode the file handle of a stream to its file
+Date: Tue, 29 Dec 2026 01:30:57 +0900
+Message-ID: <20261229-ntfs3-stream-names-v2-9@snowrabbit.org>
 In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
@@ -65,281 +65,129 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-ntfs_rename() unlinks an existing target first and then calls
-ni_rename(). If something fails after the unlink, rename() returns an
-error, but the target is gone and its data is freed.
+The inode of a stream has the inode number and the generation of its
+base inode, so generic_encode_ino32_fh() makes the same handle for "f"
+and for "f:s", and it is always decoded to "f". On an NFS mount, reading
+"f:s" returns the data of "f", and writing to "f:s" overwrites "f". With
+overlayfs and index=on, after a change of "f", "f:s" shows the data of
+"f" too.
 
-This does not need a lack of memory. With the mount option
-"windows_names", "mv x aux" over an existing "aux" is enough:
-ni_add_name() refuses the name after the old "aux" has been removed.
+A handle that finds the stream is not possible: the id of an attribute
+can change, and the name does not fit. Give the handle of a stream a type
+of its own, and 128 bits of the SHA-256 of the name to tell it from the
+other streams of the file. generic_fh_to_dentry() does not know the type,
+so decoding it gives ESTALE.
 
-Keep what ni_remove_name() has removed until the new name is in place,
-and put it back with ni_remove_name_undo() on failure. Let
-ni_remove_name() save the whole name for that: without its type, the long
-name and the DOS name would not be a pair any more.
+A shorter hash is not enough. With nfs_export=on, overlayfs finds the
+inode of a lower file by its handle, so two streams with the same handle
+would become one file there.
 
-Hold the ni_lock of the target from the removal to the end, so that
-nobody writes it while it has no name, and change its link count and the
-times only when the rename has succeeded. If the name cannot be put back,
-ni_remove_name_undo() now takes away the attribute it has just added, and
-the target becomes a bad inode with its link count unchanged, so its
-clusters are not freed.
+Refusing in ->encode_fh() is not as good. With FILEID_INVALID,
+name_to_handle_at() fails with EOVERFLOW, and a program that then tries
+again with a larger buffer never ends. exportfs_encode_inode_fh() does
+not expect a negative value there and warns. In both cases overlayfs
+cannot copy up a stream from a lower ntfs3 any more, and fanotify with
+FAN_REPORT_FID logs a warning and reports the event without an
+identifier.
 
-Refuse a stream as the target. While "f:s" is open, its name stays in the
-cache over a remount without "ads". "mv f f:s" would then find it, and
-wait for the ni_lock of "f", which it holds itself. EINVAL is also what
-this rename returns with "ads".
+Reading or writing a stream over NFS now fails with ESTALE. Creating one
+there leaves an empty stream behind, because the server makes it before
+the client uses the handle.
 
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: hold the ni_lock of the target until the rename is over, change its
-link count and the times only after a success, refuse a bad target or a
-stream, and take back the attribute if the name cannot be put back.
+v2: use a handle type of its own with 128 bits of SHA-256, instead of a
+31-bit hash in the place of the generation.
 
- fs/ntfs3/frecord.c | 18 ++++++---
- fs/ntfs3/namei.c   | 91 +++++++++++++++++++++++++++++++++++++++++-----
- fs/ntfs3/ntfs_fs.h |  7 ++++
- 3 files changed, 102 insertions(+), 14 deletions(-)
+ fs/ntfs3/Kconfig |  1 +
+ fs/ntfs3/super.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 46 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index e0a1aa6b..ce2f72db 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -2689,7 +2689,8 @@ int ni_remove_name(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
- 	if (!fname)
- 		return -ENOENT;
+diff --git a/fs/ntfs3/Kconfig b/fs/ntfs3/Kconfig
+index 876dbc61..b6aa1f02 100644
+--- a/fs/ntfs3/Kconfig
++++ b/fs/ntfs3/Kconfig
+@@ -3,6 +3,7 @@ config NTFS3_FS
+ 	tristate "NTFS Read-Write file system support"
+ 	depends on !NTFS_FS || m
+ 	select BUFFER_HEAD
++	select CRYPTO_LIB_SHA256
+ 	select NLS
+ 	select LEGACY_DIRECT_IO
+ 	help
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 68546217..6ebb65cb 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -71,6 +71,8 @@
+ #include <linux/seq_file.h>
+ #include <linux/statfs.h>
  
--	memcpy(&de_name->dup, &fname->dup, sizeof(struct NTFS_DUP_INFO));
-+	/* Keep all of the name, its type too, for ni_remove_name_undo(). */
-+	memcpy(de_name, fname, de_key_size);
- 	name_type = paired_name(fname->type);
- 
- 	/* Mark ntfs as dirty. It will be cleared at umount. */
-@@ -2739,6 +2740,8 @@ bool ni_remove_name_undo(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
- {
- 	struct ntfs_sb_info *sbi = ni->mi.sbi;
- 	struct ATTRIB *attr;
-+	struct ATTR_LIST_ENTRY *le;
-+	struct mft_inode *mi;
- 	u16 de_key_size;
- 
- 	ni = ni->base;
-@@ -2746,7 +2749,7 @@ bool ni_remove_name_undo(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
- 	case 4:
- 		de_key_size = le16_to_cpu(de2->key_size);
- 		if (ni_insert_resident(ni, de_key_size, ATTR_NAME, NULL, 0,
--				       &attr, NULL, NULL))
-+				       &attr, &mi, &le))
- 			return false;
- 		memcpy(Add2Ptr(attr, SIZEOF_RESIDENT), de2 + 1, de_key_size);
- 
-@@ -2756,22 +2759,27 @@ bool ni_remove_name_undo(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
- 		de2->flags = 0;
- 		de2->res = 0;
- 
--		if (indx_insert_entry(&dir_ni->dir, dir_ni, de2, sbi, NULL, 1))
-+		if (indx_insert_entry(&dir_ni->dir, dir_ni, de2, sbi, NULL,
-+				      1)) {
-+			ni_remove_attr_le(ni, attr, mi, le);
- 			return false;
-+		}
- 		fallthrough;
- 
- 	case 2:
- 		de_key_size = le16_to_cpu(de->key_size);
- 
- 		if (ni_insert_resident(ni, de_key_size, ATTR_NAME, NULL, 0,
--				       &attr, NULL, NULL))
-+				       &attr, &mi, &le))
- 			return false;
- 
- 		memcpy(Add2Ptr(attr, SIZEOF_RESIDENT), de + 1, de_key_size);
- 		mi_get_ref(&ni->mi, &de->ref);
- 
--		if (indx_insert_entry(&dir_ni->dir, dir_ni, de, sbi, NULL, 1))
-+		if (indx_insert_entry(&dir_ni->dir, dir_ni, de, sbi, NULL, 1)) {
-+			ni_remove_attr_le(ni, attr, mi, le);
- 			return false;
-+		}
- 	}
- 
- 	return true;
-diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
-index 2e0d49b1..032796dd 100644
---- a/fs/ntfs3/namei.c
-+++ b/fs/ntfs3/namei.c
-@@ -275,6 +275,38 @@ static int ntfs_rmdir(struct inode *dir, struct dentry *dentry)
- 	return err;
- }
++#include <crypto/sha2.h>
++
+ #include "debug.h"
+ #include "ntfs.h"
+ #include "ntfs_fs.h"
+@@ -920,6 +922,48 @@ static const struct super_operations ntfs_sops = {
+ 	.write_inode = ntfs3_write_inode,
+ };
  
 +/*
-+ * ntfs_remove_target - Take the name of the target of a rename away.
-+ *
-+ * @de is a buffer of PATH_MAX bytes. ni_remove_name_undo() needs it, @de2 and
-+ * @undo_step to put the name back. The caller changes i_nlink once the rename
-+ * has succeeded.
++ * File handle of an ADS. The ADS cannot be found by it, so this type is not
++ * known to generic_fh_to_dentry(), and decoding it gives ESTALE.
 + */
-+static int ntfs_remove_target(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
-+			      const struct qstr *name, struct NTFS_DE *de,
-+			      struct NTFS_DE **de2, int *undo_step)
++#define NTFS_FILEID_ADS 0xa1
++
++struct ntfs_ads_fid {
++	u32 ino;
++	u32 generation;
++	u8 name_hash[16]; /* first half of the SHA-256 of the name */
++};
++
++/*
++ * ntfs_encode_fh - export_operations::encode_fh
++ */
++static int ntfs_encode_fh(struct inode *inode, u32 *fh, int *max_len,
++			  struct inode *parent)
 +{
-+	struct ntfs_sb_info *sbi = ni->mi.sbi;
-+	struct inode *inode = &ni->vfs_inode;
-+	int err;
++	const struct ntfs_inode *ni = ntfs_i(inode);
++	struct ntfs_ads_fid *fid = (struct ntfs_ads_fid *)fh;
++	const int len = sizeof(*fid) / sizeof(u32);
++	u8 hash[SHA256_DIGEST_SIZE];
 +
-+	if (ntfs_is_meta_file(sbi, ni->mi.rno))
-+		return -EINVAL;
++	if (is_ni_base(ni))
++		return generic_encode_ino32_fh(inode, fh, max_len, parent);
 +
-+	if (S_ISDIR(inode->i_mode) && !dir_is_empty(inode))
-+		return -ENOTEMPTY;
-+
-+	err = fill_name_de(sbi, de, name, NULL);
-+	if (err < 0)
-+		return err;
-+
-+	err = ni_remove_name(dir_ni, ni, de, de2, undo_step);
-+	if (err && !ni_remove_name_undo(dir_ni, ni, de, *de2, *undo_step))
-+		_ntfs_bad_inode(inode);
-+
-+	return err;
-+}
-+
- /*
-  * ntfs_rename - inode_operations::rename
-  */
-@@ -290,7 +322,10 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
- 	struct inode *inode = d_inode(dentry);
- 	struct ntfs_inode *ni = ntfs_i(inode);
- 	struct inode *new_inode = d_inode(new_dentry);
-+	struct ntfs_inode *new_ni = new_inode ? ntfs_i(new_inode) : NULL;
- 	struct NTFS_DE *de, *new_de;
-+	struct NTFS_DE *target_de = NULL, *target_de2 = NULL;
-+	int undo_step = 0;
- 	bool is_same;
- 	/*
- 	 * de		- memory of PATH_MAX bytes:
-@@ -309,7 +344,7 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
- 	}
- 
- 	/* Avoid any operation if inode is bad. */
--	if (unlikely(is_bad_ni(ni)))
-+	if (unlikely(is_bad_ni(ni) || (new_ni && is_bad_ni(new_ni))))
- 		return -EINVAL;
- 
- 	if (unlikely(ntfs3_forced_shutdown(sb)))
-@@ -354,15 +389,22 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
- 			goto out;
- 	}
- 
--	if (new_inode) {
--		/* Target name exists. Unlink it. */
--		dget(new_dentry);
--		ni_lock_dir(new_dir_ni);
--		err = ntfs_unlink_inode(new_dir, new_dentry);
--		ni_unlock(new_dir_ni);
--		dput(new_dentry);
--		if (err)
-+	if (new_ni) {
-+		/*
-+		 * A stream is not a target. While "f:s" is open, its name
-+		 * outlives a remount without "ads", and the stream shares
-+		 * the ni_lock of its file, which may be @ni.
-+		 */
-+		if (!is_ni_base(new_ni)) {
-+			err = -EINVAL;
- 			goto out;
-+		}
-+
-+		target_de = kzalloc(PATH_MAX, GFP_KERNEL);
-+		if (!target_de) {
-+			err = -ENOMEM;
-+			goto out;
-+		}
- 	}
- 
- 	ni_lock_dir(dir_ni);
-@@ -370,9 +412,27 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
- 	if (dir_ni != new_dir_ni)
- 		ni_lock_dir2(new_dir_ni);
- 
-+	if (new_ni) {
-+		/*
-+		 * Target name exists. Remove it, and keep the target locked
-+		 * until the new name is in place or the old one is back.
-+		 */
-+		ni_lock_target(new_ni);
-+		err = ntfs_remove_target(new_dir_ni, new_ni,
-+					 &new_dentry->d_name, target_de,
-+					 &target_de2, &undo_step);
-+		if (err)
-+			goto out_unlock;
++	if (*max_len < len) {
++		*max_len = len;
++		return FILEID_INVALID;
 +	}
 +
- 	err = ni_rename(dir_ni, new_dir_ni, ni, de, new_de);
- 	if (!err) {
- 		simple_rename_timestamp(dir, dentry, new_dir, new_dentry);
-+		if (new_inode) {
-+			drop_nlink(new_inode);
-+			if (new_inode->i_nlink)
-+				mark_inode_dirty(new_inode);
-+		}
- 		mark_inode_dirty(inode);
- 		mark_inode_dirty(dir);
- 		if (dir != new_dir)
-@@ -383,13 +443,26 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
- 
- 		if (IS_DIRSYNC(new_dir))
- 			ntfs_sync_inode(new_dir);
-+	} else if (new_ni && !ni_remove_name_undo(new_dir_ni, new_ni, target_de,
-+						  target_de2, undo_step)) {
-+		/* The target must survive a rename that failed. */
-+		_ntfs_bad_inode(new_inode);
- 	}
- 
-+out_unlock:
-+	if (new_ni) {
-+		if (err && ni_is_dirty(new_inode))
-+			mark_inode_dirty(new_inode);
-+		if (err && ni_is_dirty(new_dir))
-+			mark_inode_dirty(new_dir);
-+		ni_unlock(new_ni);
-+	}
- 	if (dir_ni != new_dir_ni)
- 		ni_unlock(new_dir_ni);
- 	ni_unlock(ni);
- 	ni_unlock(dir_ni);
- out:
-+	kfree(target_de);
- 	kfree(de);
- 	return err;
- }
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index be069feb..dbdf5688 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -350,6 +350,7 @@ struct mft_inode {
- 
- /* Nested class for ntfs_inode::ni_lock. */
- enum ntfs_inode_mutex_lock_class {
-+	NTFS_INODE_MUTEX_TARGET = 0, /* of a rename, taken last */
- 	NTFS_INODE_MUTEX_DIRTY = 1,
- 	NTFS_INODE_MUTEX_SECURITY,
- 	NTFS_INODE_MUTEX_OBJID,
-@@ -1278,6 +1279,12 @@ static inline void ni_lock_dir2(struct ntfs_inode *ni)
- 	mutex_lock_nested(&ni->base->ni_lock, NTFS_INODE_MUTEX_PARENT2);
- }
- 
-+/* Lock the target of a rename, after the directories and the source. */
-+static inline void ni_lock_target(struct ntfs_inode *ni)
-+{
-+	mutex_lock_nested(&ni->base->ni_lock, NTFS_INODE_MUTEX_TARGET);
++	sha256((const u8 *)ni->file.ads.name, ni->file.ads.len * sizeof(u16),
++	       hash);
++
++	fid->ino = inode->i_ino;
++	fid->generation = inode->i_generation;
++	memcpy(fid->name_hash, hash, sizeof(fid->name_hash));
++	*max_len = len;
++
++	return NTFS_FILEID_ADS;
 +}
 +
- static inline void ni_unlock(struct ntfs_inode *ni)
+ static struct inode *ntfs_export_get_inode(struct super_block *sb, u64 ino,
+ 					   u32 generation)
  {
- 	mutex_unlock(&ni->base->ni_lock);
+@@ -964,7 +1008,7 @@ static int ntfs_nfs_commit_metadata(struct inode *inode)
+ }
+ 
+ static const struct export_operations ntfs_export_ops = {
+-	.encode_fh = generic_encode_ino32_fh,
++	.encode_fh = ntfs_encode_fh,
+ 	.fh_to_dentry = ntfs_fh_to_dentry,
+ 	.fh_to_parent = ntfs_fh_to_parent,
+ 	.get_parent = ntfs3_get_parent,
 -- 
 2.54.0 (Apple Git-157)
 
