@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.120.2.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468151;
-	b=l4lAmgCy8ecGZ6f/MKRAvNNqukLqXEROZZPhO/2i1Ng1pGxD16jr0sx1L+h+t22l2yZM
-	 /tEbsOU60ANmqjyMNI6ZxZWhgngNxG8eEcbo3ZazLJtk+DrJ8aTEVgSKl8QWCqwE3bJfL
-	 Me7MFUBDILpM1n3j4ZreTry96rUZO3kqTZqUVMTBPaNW8Xwqc8EdbK6ZMdUo+uDXw7mEd
-	 khJHLEG3KEmJGbQ96V32HGo4ARNdFLggujokPbDe7AEg/FgtPej5tz9CRpNxByyfw4qBh
-	 cR5rIdLX73N2JLDGNZyTI5vKdZZtGxl6cyy1vU5B3k+0ibMQMTa/82KQe0Z/8+nPzAA==
+	t=1798468344;
+	b=O7DhZ2TjPnU7YTJac5O4/dDAKz0OnWXrcocr9sMxR66bZUTJ9pdHY6Zwz1eZutuaH8AD
+	 oZqhCAbNAMewsjZw6/xq1Oa1sLjHdf6ENEjobSUWqLbsv2vsgZuYSsR0+w7G52RXteOXT
+	 g0W7nHOJHJZn5NmfkjXoOBDjCiXul8e/9jrksEzlgKX80j9JooAqtLL1cSlPH4l1JeeAo
+	 YAv0AqP+uS1SZXMG+sLhRZP7AIts8vNwtgR06Vs7l5Ahv6Ja4nsGa/Z8IE3MM5uS1BdG1
+	 hMwXOgQkpGbZRKxzXvYunMPcLdZi54cxT7ELLe27+JgeoNz+shYUN5dScM8WTs1IbFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468344;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
 	bh=Ip8rpTwDrBx8CA0NWQKhwvvMOiHLFg67mQcHjieH2iw=;
-	b=LzX38h8HdwbSXKW9tZiXYHFxFpAb+k9pw8mf9P81WwEE3ej3g0ds1dvw/YhTKL5oSfEr
-	 Cn4MH4nz8ancCmcYVvIWeUXoeZf1oFLJp4RS+mge52z/Si+f9Z3Ql4d2FQ823nYWn6+W4
-	 RoIReZVdMrJG/F7axReAcfNgHkBt8K12VkkXeuEQvG4b0fdubuJ0LTQAtVKugQeVkE8jS
-	 VTzjGiksSBujJXDNbxy497CRCRRlAofpvg8U2mMBckYIOTBZIYbI+8Ms3VqgQsMhha/Ma
-	 PRUnwGm0IWRvhh6yuwfk+WNBrCWGH+JFAANnDxNluIlfeuNBfNIR6CBeJYdMlb2Ds/A==
+	b=BNNz9I+OBZ/ijDWfj1TXwp0XSlImb0gwaglGPOmR37hXx400pAu7HAj6nEdnMl3GMbXA
+	 4OiX48+f4ug7Edy6Ic6QTLwYqPj9+526d7cTCwb9YhCA4K9i0j9V+HPEukBVUk1QTMGyW
+	 KCLm4mr0l9VsHe0DIY38csb4x6KQIL6EvcjvjhzXhrB0TcUsJo27oEvTAlBoA7gs+ZY67
+	 Z8RYATH5rWx1gv65AJ4p4kzkGtRNuHmcJDdcsYsrxRTsPHiy4eocJKGUF3A2GZTXr0qCF
+	 ZqcJt1rD8Oy4b3UualrUACQ+NZA1hMIaFwsHiXolj+28SZKzEqo32p1cpI8SdPMqkmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sjtu.edu.cn;
 	spf=pass smtp.mailfrom=sjtu.edu.cn;
-	dkim=pass header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=GjDIOj2n;
+	dkim=pass header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b="l+o3/dwT";
 	arc=none smtp.remote-ip=202.120.2.184
 Received: from smtp184.sjtu.edu.cn (smtp184.sjtu.edu.cn [202.120.2.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D490D606A697
-	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 14:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D490D606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B037606A31F
+	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 14:32:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B037606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sjtu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sjtu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=GjDIOj2n
+	dkim=pass (2048-bit key) header.d=sjtu.edu.cn header.i=@sjtu.edu.cn header.a=rsa-sha256 header.s=default header.b=l+o3/dwT
 Received: from proxy188.sjtu.edu.cn (unknown [202.120.2.188])
-	by smtp184.sjtu.edu.cn (Postfix) with ESMTPS id 4993C1421AA;
-	Mon, 28 Dec 2026 14:28:59 +0000 (UTC)
+	by smtp184.sjtu.edu.cn (Postfix) with ESMTPS id 31F921421AF;
+	Mon, 28 Dec 2026 14:32:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sjtu.edu.cn; s=default;
-	t=1798468139;
+	t=1798468341;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
 	bh=Ip8rpTwDrBx8CA0NWQKhwvvMOiHLFg67mQcHjieH2iw=;
-	b=GjDIOj2naE9NzvtXKRzZjV/0RCGKOZaaNE00HV/JwHhxd+EFubHqW6eQ3Ok2UR+sssxjWL
-	kFI1d+hdNcOniVvDK89AONXhwl6CsS6gyNPawOCmkjzsyvGuJZIsnvofmChNm69l/kswmF
-	/wbbAIDpRPgfziUenJ12njvZX2MgucMvx9+YtYt5MP/de2AsySSqFyWl3bLp7UC1hpv1tg
-	aNYBhUiCcFL2kdDoS1qTLAAF9ZwOCES8e0RnM17NCS90f4f/smyRH/gd8kKRmBcPQWCRAz
-	WmzXLFjd0TytBBb37ec/4XJayo+iL5ZibUADC09hyyFXDEts4XaUIfMSvuVBhw==
+	b=l+o3/dwTuTAGdLurATWWOk6HAQBlM2uhads0TodMCxITQuPj2nKr9PQhbs01HMat24rmUJ
+	MJYqBnQsZo1X3H3AvEslJE/HPUPFlXmttd0nwbGKPhklVfOmLbhws/GjVPXRg216v7fC2s
+	8Ee/d7lyb0ostArs3iu/qXyKZ6djgOEilCxvb8stt7AewCsnR41SxHTctp/kpY0ka2TAhu
+	Bu/xhoUn0PX/z3uqsh+CBpHVdhtP3063mRWVzOTUs3By+MrBF38S6LgfLcF6mB6qPJ0lXu
+	itDVFdQZkFoArGS2Cag97M4NA2wdqSbW0+2PLvJt9K6bYVtEkHfLwhfMZd7fwg==
 Received: from epyc-7t83.ipads-lab.se.sjtu.edu.cn (unknown [202.120.40.82])
-	by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id 8C4CE143582;
-	Mon, 28 Dec 2026 22:28:58 +0800 (CST)
+	by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id 0CDAD143582;
+	Mon, 28 Dec 2026 22:32:21 +0800 (CST)
 From: Bunyod Suvonov <b.suvonov@sjtu.edu.cn>
 To: Matthew Wilcox <willy@infradead.org>,
 	Jan Kara <jack@suse.cz>
@@ -57,8 +57,8 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org,
 	linux-fsdevel@vger.kernel.org
 Subject: [PATCH] mm/filemap: skip already mapped pages during fault-around
-Date: Mon, 28 Dec 2026 22:28:50 +0800
-Message-Id: <20261228142850.2163790-1-b.suvonov@sjtu.edu.cn>
+Date: Mon, 28 Dec 2026 22:32:13 +0800
+Message-Id: <20261228143213.2181508-1-b.suvonov@sjtu.edu.cn>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
