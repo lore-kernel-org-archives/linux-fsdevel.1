@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475476;
-	b=eNmtOnk0UTcxuZuNYzPYeVhlE3bkrRnt5sp+vhTQpYtlAvZuKxEmIMd0/jQd1HWrXy17
-	 ekDPJfumbDrR7PC/nzXSDhLUzR2vb3aSBMUdXrDWZzVoSlC6MgR+D7skghkCn4664JCoZ
-	 1ThQJ8/6JjND7tgo9nyZ22Alq3cqr0ww+Uk8PkVqHG4q2RLD1frZ8iKLTc9a6GoBrryD1
-	 oohnM8i/JiaZ+qSqcZNZN040ANJ2KdSP3LvLNL7jG/zBOwYw0hnWFlUWl958R/xJLCl18
-	 kHpQZgxcmO+FC0ZyaMZwjOQR83EtUvTtnPfyjmQ7j8SuCnOYwBthQdjrqeOYjq9D7Mg==
+	t=1798475471;
+	b=DLGBgg+ERhwkce5+zMqVVpDLuRr9uvVFjdYrxbFHCekgHRiJcvdTyyX5KWLnBROVxndt
+	 I5KHL+O/07TY6eEK2nE4kkFEFXI0azUlQ9eKCD3GDqknqJ3jSIUTkugrWcppC3J3NOyMf
+	 UDHdBSwLTid/qBwstB/NGl9jr9ijXznaoeiPxm2XsC3kTu7OwGMDUepICDskvAO5/6Rnu
+	 cN+Hq+z71H1FPqijifSuhJenfLSMfks8dqjsD0DVkyaV8MHrJzSB3bdg5qursPwnwgtPc
+	 8dbml0zLTsH4vNNCLVSGfBzYdezOo1+wMLGKHog7ZwfYH7z6QXzqzfFKUbGd+2b1JRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475471;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OA91kqXeisW/rjl35wlrwefBBoym00lcaBSxV7Lc05Y=;
-	b=iAK30VDtw+4dulz1gxlGHBsUvbCScKbAFtcQrG2q2JsOvNsaV+pXxArhpr7eZyipfjpd
-	 f19DUezyGWE65A0IKfLPOZSd8/wC2hMj/F/nC/Oxejfe4WZP+xvJGvSClkLSc0PgZIcPa
-	 BVbJO+v0gvXZPvhgl442iLaseRmXsIPpfwzmvsWZOsvIH9wYxRdy5JfOCpsgzvQreiqCg
-	 V6wpVrNixX3+dr3yibQNfF12D/CwWlHkiDIhWIGxy5BJxLgLb/dASJ+Xl+do9pzbt7bdM
-	 1gV711z5Q0L+bzZHcmUPOwu7JhsEtmo+w4YKPt2TXGRtnx00YrVu6mOrC3X38oxGmiw==
+	bh=t/ddDnAvb7EJfYcXr0Ed8QfG4vQJHt7nQjbyVUZufUA=;
+	b=gaRcnBjWrmttDi0V28c3Cgk4RXDQRKS1Kq49t1bYFFsHF0MEiwLVmuQART9hXHk4ORzf
+	 QgEnBsMvNKoG8ZIZaY5nLjpnKkh1xZazT5zIP6jYts3PRybQZy0kkAtwgxRFwRQZR2oAF
+	 maZ9tdCflaF2hZpIHNGXUO8x+Ai/Lkb8vRqyL1Ewq3azEQPEqr2N3yTjQnx5QxJfqXKNk
+	 CKHe71lmr2iU50d1z/HpyY/NjmB4/fFLPTHjY1Og1iaNKE30omzk8sEpU8jpDJ0c3Yi9l
+	 CRVnjjkVX0yWk0tVHVjZm/PlJJsc4fj7lFAXEM8eKw5QzKVPneKMPIBc9cawdqLnT3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vvyFGmfP;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0OVVLIAq;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6456606A68A;
-	Mon, 28 Dec 2026 16:31:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6456606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C854606A335;
+	Mon, 28 Dec 2026 16:31:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C854606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vvyFGmfP
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0OVVLIAq
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 1868CC92FC; Tue, 29 Dec 2026 01:31:15 +0900 (JST)
+	id C5283C92FC; Tue, 29 Dec 2026 01:31:08 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475475;
-	bh=bIZ0k/vBMUm9V08O2xF9WXzffgl4szDDenEOIP3FXp8=;
+	s=bambi; t=1798475468;
+	bh=jQxOYAAk3P+v3dJB9FGf+YTQNM7AbMt5BUfgtbDbC+s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vvyFGmfPk5ba2ciwpHIi1t3tOCyL0+LT1YwWNxo9y8v/t3epM9b3cCjVUR9Ea4q85
-	 I2wqjzEcjL2hIx6YRWP/vOSdhT1s1eWrFoMXLv94jQuW+vsIp8bfFINuiWZ0XhshAa
-	 nR+BzcjbPKI+um0vCZEybkbFIxovXIkZYZlv0fpfPso/aIzkInpv7ARGCwVqStYvmI
-	 X1BGW3HfS6CoL7VvF6HrImIswmkdWlSg9x5Wl6h/LRq46LsEZdNURpwRk3I0+IEVUu
-	 ii1oJS6fuS1swL3xPt284Ct1ziPFib1ewHQTm6nr+EVGJ5JsRnxeFhtcH/Chn79UXf
-	 LQF7220XLvgaQ==
+	b=0OVVLIAqAn0dSbdPja4NdH6PEJXEjK7QyQ6uCb9vVN467CDl2tHAqR9Otj8roXtuy
+	 IO4wUV6nj8oY93te3Ln9DCtRk5c+0Sbmw5ew3rxOMLTYUr1VrzboV8JZw7hBhZYIYF
+	 2uVjvoIOv/u01isgQ273zh80jrFY0VxHy/gfN2UyDzs1k6IA+CbB1nTVDHNkAMPHmu
+	 7MeC/JjcdCJWXV5WS9l4yJVAIme8iBxU3Lt/YTI+6VkpoTEnW0aUGqYB+AvzykTAuZ
+	 NcHO0xYsKqtl+nnVLA+KboLEIdGqvwY9PWuLmMNVowZgeKttuAy6P3L66nOHvFQ+eE
+	 zRC0fqNeXpapw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 03/13] fs/ntfs3: do not take a directory for a stream of itself
-Date: Tue, 29 Dec 2026 01:30:51 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-3@snowrabbit.org>
-In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
+Subject: [PATCH v2 00/13] fs/ntfs3: fix the names, file handles and permissions of streams
+Date: Tue, 29 Dec 2026 01:30:48 +0900
+Message-ID: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
+In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
-	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,51 +64,127 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-ntfs_test_inode() does not look at the name if the inode is a directory,
-so the lookup of "dir:x" gave the directory and moved its dentry to that
-name. "mv dir:x other" and "rmdir dir:x" worked on the directory. These
-two fail now, since a directory entry is not made from the name of a
-stream any more, but stat and open still take "dir:x" for the directory.
+"mv a b" over an old "b" leaves "b:s" as the stream of the old "b".
+"mv x f:s" makes a directory entry "f", or replaces "f" if there is one.
+Reading "f:s" over NFS returns the data of "f". After a new mount, POSIX
+ACLs are ignored in permission checks until somebody runs getfacl. This
+series fixes these and some bugs beside them.
 
-ntfs3 does not support streams of directories. ntfs_init_ads_node() has a
-check for that, but the inode is always found before. Check it in
-ntfs_iget5_flags(), before there is an inode to clean up.
+Changes since v1 are below the "---" of each patch. Patches 7 and 8 are
+new. v1 has mistakes of mine, so please do not take it. For example, a
+mount on "f:s" was detached when another link of "f" was removed, and
+chattr +i on a file did not always reach a stream that was changed at the
+same time.
 
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-v2: no change.
+The last patch works in another way now. Streams do not show setuid,
+setgid and file capabilities any more, and a write to a stream does not
+take them away from the file. If you would rather have it count as a write
+to the file, please tell me.
 
- fs/ntfs3/inode.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Patches 1 and 3 are about names with a colon that end up as the name of
+the file or of the directory. shaos reported the rename on 20 October
+("an ADS rename target can overwrite a base file"), and I could reproduce
+it.
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 3bb32712..f8d37db3 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -538,9 +538,6 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
- 	u16 roff, asize;
- 	u64 svcn;
- 
--	if (nb->ni_flags & NI_FLAG_DIR)
--		return -EINVAL; /* no ADS for directories. */
--
- 	ni->mi.sbi = sbi;
- 	ni->mi.rno = inode->i_ino;
- 
-@@ -709,6 +706,11 @@ struct inode *ntfs_iget5_flags(struct super_block *sb,
- 		base = ntfs_iget5_flags(sb, ref, NULL, 0);
- 		if (IS_ERR(base))
- 			return base;
-+		if (ntfs_i(base)->ni_flags & NI_FLAG_DIR) {
-+			/* No ads for directories. */
-+			iput(base);
-+			return ERR_PTR(-EINVAL);
-+		}
- 	}
- 
- 	inode = iget5_locked(sb, ino, ntfs_test_inode, ntfs_set_inode, &ig5);
+Patches 2 and 4 are not about streams. If unlink() had to split the root
+of a directory index and there was no free cluster, it returned ENOSPC
+and 114 of the other names in a directory of 400 files could not be found
+any more. If rename() failed after it had unlinked the target, the target
+was lost with its data.
+
+Patch 5 refuses a hard link to a stream, which left a broken name behind.
+Patch 6 needs that, and drops the names of the streams when the file is
+removed or renamed. In a test that renames, removes and creates files in
+a loop, 1152 of 2000 looks at a stream found the wrong one. With the
+series none of 2000 did, with or without the patches named below applied
+first.
+
+Patches 7 and 8 are about the inode of a stream. Two lookups at the same
+time could make two of them, or take one for the inode of the file, and a
+removed stream could be found again and written to.
+
+Patch 9 gives streams file handles of their own, which fail with ESTALE.
+
+Patch 10 reads ACLs of more than 4096 bytes, which could be written but
+not read. Patch 11 brings the ACLs back into the permission checks. These
+two do not need the others. With patches 12 and 13 the streams follow the
+ACL, the owner and the mode of their file. Until now each stream inode
+had a copy that was not updated.
+
+One case remains. If an allocation fails in indx_new(), the root has been
+emptied already, and patch 2 cannot bring the names back. Maciej
+Sadowniczyk reported that on 31 October.
+
+I tested the series on the ntfs3 master, at 1d02cfd37283 with "-o ads",
+with KASAN and lockdep. In the test where allocations fail during an
+unlink, lockdep was off, because ntfs_readdir() had unlocked twice before
+that, and lockdep stops at its first report. For the names with a colon I
+also ran a big-endian kernel in an emulator.
+
+Two tests that change a file and its streams at the same time crash the
+plain master, in ntfs_iget5_flags() and in ntfs_test_inode(). With this
+series the first one passes. The second still crashes, because ni_clear()
+frees the name of a stream that can still be found. A file can also still
+become a bad inode if streams are created while it is removed and created
+again, or if a write with fsync() runs beside a rename that fails, because
+the record is used without its lock there. The test that renames, links
+and removes the same names from four processes ends in bad inodes too, and
+KASAN reports a use-after-free in mi_pack_runs() there; it does the same
+on the master with patch 7 alone.
+
+All of these pass with these patches from the list applied first:
+
+Shawn Shao
+https://lore.kernel.org/r/20261020003506.1010276-1-shawnq1@163.com
+https://lore.kernel.org/r/20261208123016.2067982-1-shawnq1@163.com
+
+Piyus Kedia
+https://lore.kernel.org/r/20261207143105.2695891-1-piyus@iiitd.ac.in
+https://lore.kernel.org/r/20261207170007.2894137-1-piyus@iiitd.ac.in
+https://lore.kernel.org/r/20261207170045.2895105-1-piyus@iiitd.ac.in
+https://lore.kernel.org/r/20261208011904.3084222-1-piyus@iiitd.ac.in
+https://lore.kernel.org/r/20261208012007.3085505-1-piyus@iiitd.ac.in
+
+Richard Varone (one patch, and a series of five)
+https://lore.kernel.org/r/20261223104047.88902-1-rich.varone271@gmail.com
+https://lore.kernel.org/r/20261223111144.998658-1-rich.varone271@gmail.com
+
+Some patches on the list touch the same lines. After those of Piyus
+Kedia, patches 3 and 7 need a small change, and after Shawn Shao's "mark
+the base inode dirty after ADS unlink", patch 6 does. I can send them in
+that form.
+
+v1: https://lore.kernel.org/r/20261227-ntfs3-stream-names-0@snowrabbit.org
+
+Showta Ishizaki (13):
+  fs/ntfs3: do not make a directory entry from the name of a stream
+  fs/ntfs3: put the entry back if its replacement does not fit
+  fs/ntfs3: do not take a directory for a stream of itself
+  fs/ntfs3: put the target of a failed rename back
+  fs/ntfs3: do not make a hard link to a stream
+  fs/ntfs3: drop the names of a stream with the name of its file
+  fs/ntfs3: give a stream one inode only
+  fs/ntfs3: do not find a removed stream by its name
+  fs/ntfs3: do not decode the file handle of a stream to its file
+  fs/ntfs3: read ACLs of more than PATH_MAX bytes
+  fs/ntfs3: read POSIX ACLs in permission checks again
+  fs/ntfs3: let streams follow the ACL of their file
+  fs/ntfs3: let streams follow the permissions of their file
+
+ fs/ntfs3/Kconfig   |   1 +
+ fs/ntfs3/attrib.c  |   5 +-
+ fs/ntfs3/file.c    |  21 +++-
+ fs/ntfs3/frecord.c |  25 +++-
+ fs/ntfs3/index.c   |  92 ++++++++++++++-
+ fs/ntfs3/inode.c   |  77 ++++++++++---
+ fs/ntfs3/namei.c   | 277 +++++++++++++++++++++++++++++++++++++++++----
+ fs/ntfs3/ntfs_fs.h |  19 +++-
+ fs/ntfs3/super.c   |  47 +++++++-
+ fs/ntfs3/xattr.c   |  96 +++++++++++++---
+ 10 files changed, 589 insertions(+), 71 deletions(-)
+
+
+base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
 -- 
 2.54.0 (Apple Git-157)
 
