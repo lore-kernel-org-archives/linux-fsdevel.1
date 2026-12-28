@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475489;
-	b=eukq5ABfS24EJcZvqXTC3XVAKS0rNKbrPLs6l29RbXT/+z0iqacrnyjHck4Gubc5SUx9
-	 tr9fQqo/Sh3QZPf20t5CxMx5GQqnV6+yUl00OxrGMD3yABk9MMC2bNSxGeDDBlqqJa1Zh
-	 7UKIahGV0zr91Uu96uatEvXsZqNXUwqdLtUGVXK/MRkUWHyCwNeAQrmNd58dnVTD37+yT
-	 Mifw4mRAKehXCL2Mq8OJID26/oCYWbmN+OUH1N0pC7pUANKZDqn+Z5sZH88wALZWrIPQg
-	 HpdXaVNYVmTxeOx1JE2F+9JHaf7u2Ui1hzfnJCmE1WmFy+s72qnc40JwtaQ8Kx5UT8g==
+	t=1798475495;
+	b=TLhRHOGaO8/GUjdxBHSTtQnLqB7mGAoCBv0Cpf4eQGF4wHd+v/7YnUZhq7KwEms8BhqC
+	 fuX3nR3h64zG79yWjamFQfvsdP6cyk1ck4rYvBh/8soEmDpD9TawJ+IVN0JSo9J401v59
+	 l220+y7v9L3xnGWUCvBmjwdUOQRMUdvdUyilas9zebSgR6ZHnCLwpKJQ+7HpFxuIMgfsv
+	 Ytu7DpCgfHAIxXI15qZ35UV3QTq+YH1z4/CBO/IU2+SBQl3qtxY2TWtmBDOL6oKnG0PCD
+	 mu9ephUe2UFZ0Xiswd8TzIO8N72BO/AA6HY0Vu9G++4ocCRdi+JwNxDhLiqqwzwM1xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475495;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RkwMqhCUyU5rRBkBNtyFpUPFzqIIZb4iGG4q8g8R1BY=;
-	b=e7FmqxBAOlMrUVZj9j1nICZLLxLq5n9hzJ1qKgNCftge6/d20D57XhAFrdv3ub94/Zd6
-	 FOtmQ9gipr5kk8qyi/9cQclTAjPUGCQoRsHkQE759HQzap8+pNB6AHrhB6l7R+qjyV2t7
-	 CzwNcFNU0RVD4bgb5lJWCXKzz5vJa2jJfnBA55Cpkf2tQE34qOfDY5fHXFOM+eLwV2zSR
-	 LBjKRuywbb40StqS2GIuAWMWFSKrs6Ekw7x85cdAUw2vi0nB8Yvl73SFPGFIYnclPKLOl
-	 D4vlIbv9JRm9aV1aFzmCtYf5w0qR10lxZpnhutUshb00vS63WAOI1chCxWxf38PA6xQ==
+	bh=PzSUsMk6BKyME/fwuc/8bZ/lzbtc3W8sBJVE7f0Xj/s=;
+	b=VP8zJxrqMlHALyNzpoRpUfMd9lkHlhTimb/n5N0t78PVv6xwJm6SQFjDZVL5IQlBp1NV
+	 0ydJrn2o6T8KQx/vYlo7D3F2j9nu+mDgU4vOZ02nyLPHLDg0fFfz6qgQVvi7zKhcWpgu2
+	 STP3YRz7J6u/vUHyTI1gVnPAZJVi+8sIe6x0kg+2Tr36sDVtXAR7jMWODKGk9eLOiprpc
+	 L/AzCOqQO5LIPkwlvQUKonl6i/XIwDX37jlhsrDcHA9q7zq8mSDhGvHBWGWo2Qi1RJ4Zk
+	 GfMgLsBeFWyFpJCH/hSX+kR9BgAvBWxo4j/VHylOgq/T+5CdtnwuSxTxGGqtiahfLBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=L88Ee8HJ;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=TGa18DYx;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12FCA606A695;
-	Mon, 28 Dec 2026 16:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12FCA606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04248606A69C;
+	Mon, 28 Dec 2026 16:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04248606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=L88Ee8HJ
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=TGa18DYx
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id BA2FAC92FC; Tue, 29 Dec 2026 01:31:27 +0900 (JST)
+	id 0D18CC92FC; Tue, 29 Dec 2026 01:31:34 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475487;
-	bh=fTmnxCy0q0Y0grKPe7wH3ZMP2jNIyK/PE12gTON3NJM=;
+	s=bambi; t=1798475494;
+	bh=E4j1Gmpo7s3uEWYvFtdiYtXnGKHyahvInaTAJ+zGLfo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=L88Ee8HJKrQGz/ff7oB6JyN1E5yBeHeVHtgai2XCImMKnhzJzsr6d59spbP+YfkwL
-	 nDt8FYTvsuJQSpC4GVybii9iDV3tt5Qsmf+i/9BT5eDLo67nqbDMvqWW9xjsF0DAl0
-	 DyI0GzWAeN5VPWSJlMbph5aoETNQXoLKkXfOsb5Bk0taGGMzFtFPxNutYRjXmnozt9
-	 FAxZLev+K1fQjY3MMilrgnGJnGuj31DFIJ13vLvj65gMkWvtNuztzqj9dOev9rkByA
-	 H90o1G3Ok45UTc34HKsvkwczbXcMkuUyEqpKj9ZtqjmpHiZJMqGd/BOXoJTLT9sWJV
-	 vhf2gDI2P9WAA==
+	b=TGa18DYxzLnct6gaOV5mekQiJ9+gyEskp2i3kU4D+Du0bP0eCjiaKaUG+LEWZ8liU
+	 +9CakMu6hrVe6UhHFyR4IJY85CdABhhwabT4Ab9yjijRnhAMbH3X4dKvCcpRT9OvgR
+	 wRpqJUaMPC3squSLZM28yAORLVWHT6nwjss+FtVkfWBTzaRPwxFwIPOq6jxG4PnsLA
+	 GMpMXA4E2Jf0CTqp7XXl33MO5dD/7N3D/nTRgP6XHBO2bRDgj+NYFFEXkrO/sQ5TPP
+	 FcmUZulodPlUk7Bjg09koR7NIhZozWC6V0f2B3kyqcR3DS8YogLO2Z/I222UoFuctJ
+	 NxgiP6ye0i+xg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 09/13] fs/ntfs3: do not decode the file handle of a stream to its file
-Date: Tue, 29 Dec 2026 01:30:57 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-9@snowrabbit.org>
+Subject: [PATCH v2 12/13] fs/ntfs3: let streams follow the ACL of their file
+Date: Tue, 29 Dec 2026 01:31:00 +0900
+Message-ID: <20261229-ntfs3-stream-names-v2-12@snowrabbit.org>
 In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
@@ -65,129 +65,84 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-The inode of a stream has the inode number and the generation of its
-base inode, so generic_encode_ino32_fh() makes the same handle for "f"
-and for "f:s", and it is always decoded to "f". On an NFS mount, reading
-"f:s" returns the data of "f", and writing to "f:s" overwrites "f". With
-overlayfs and index=on, after a change of "f", "f:s" shows the data of
-"f" too.
+The ACL of a stream is the one of its file, but the inode of a stream does
+not have NI_FLAG_EA, so ntfs_get_acl() finds none. Only the mode is
+checked, and a user whom the ACL denies the file can read and write its
+streams. Setting an ACL through a stream wrote it to the file, and left
+the cached ACL of the file as it was.
 
-A handle that finds the stream is not possible: the id of an attribute
-can change, and the name does not fit. Give the handle of a stream a type
-of its own, and 128 bits of the SHA-256 of the name to tell it from the
-other streams of the file. generic_fh_to_dentry() does not know the type,
-so decoding it gives ESTALE.
-
-A shorter hash is not enough. With nfs_export=on, overlayfs finds the
-inode of a lower file by its handle, so two streams with the same handle
-would become one file there.
-
-Refusing in ->encode_fh() is not as good. With FILEID_INVALID,
-name_to_handle_at() fails with EOVERFLOW, and a program that then tries
-again with a larger buffer never ends. exportfs_encode_inode_fh() does
-not expect a negative value there and warns. In both cases overlayfs
-cannot copy up a stream from a lower ntfs3 any more, and fanotify with
-FAN_REPORT_FID logs a warning and reports the event without an
-identifier.
-
-Reading or writing a stream over NFS now fails with ESTALE. Creating one
-there leaves an empty stream behind, because the server makes it before
-the client uses the handle.
+Take the ACL of a stream from the base inode, and forget the cached ones
+of the streams when the ACL of the file changes. Refuse to set one
+through a stream.
 
 Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: use a handle type of its own with 128 bits of SHA-256, instead of a
-31-bit hash in the place of the generation.
+v2: keep the ACL of a stream in the cache and forget it when the file
+gets another one, instead of ACL_DONT_CACHE.
 
- fs/ntfs3/Kconfig |  1 +
- fs/ntfs3/super.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 46 insertions(+), 1 deletion(-)
+ fs/ntfs3/xattr.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/fs/ntfs3/Kconfig b/fs/ntfs3/Kconfig
-index 876dbc61..b6aa1f02 100644
---- a/fs/ntfs3/Kconfig
-+++ b/fs/ntfs3/Kconfig
-@@ -3,6 +3,7 @@ config NTFS3_FS
- 	tristate "NTFS Read-Write file system support"
- 	depends on !NTFS_FS || m
- 	select BUFFER_HEAD
-+	select CRYPTO_LIB_SHA256
- 	select NLS
- 	select LEGACY_DIRECT_IO
- 	help
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index 68546217..6ebb65cb 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -71,6 +71,8 @@
- #include <linux/seq_file.h>
- #include <linux/statfs.h>
+diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
+index 4962715c..b31ea93e 100644
+--- a/fs/ntfs3/xattr.c
++++ b/fs/ntfs3/xattr.c
+@@ -566,6 +566,11 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
+ 	if (unlikely(ntfs3_forced_shutdown(inode->i_sb)))
+ 		return ERR_PTR(-EIO);
  
-+#include <crypto/sha2.h>
-+
- #include "debug.h"
- #include "ntfs.h"
- #include "ntfs_fs.h"
-@@ -920,6 +922,48 @@ static const struct super_operations ntfs_sops = {
- 	.write_inode = ntfs3_write_inode,
- };
- 
-+/*
-+ * File handle of an ADS. The ADS cannot be found by it, so this type is not
-+ * known to generic_fh_to_dentry(), and decoding it gives ESTALE.
-+ */
-+#define NTFS_FILEID_ADS 0xa1
-+
-+struct ntfs_ads_fid {
-+	u32 ino;
-+	u32 generation;
-+	u8 name_hash[16]; /* first half of the SHA-256 of the name */
-+};
-+
-+/*
-+ * ntfs_encode_fh - export_operations::encode_fh
-+ */
-+static int ntfs_encode_fh(struct inode *inode, u32 *fh, int *max_len,
-+			  struct inode *parent)
-+{
-+	const struct ntfs_inode *ni = ntfs_i(inode);
-+	struct ntfs_ads_fid *fid = (struct ntfs_ads_fid *)fh;
-+	const int len = sizeof(*fid) / sizeof(u32);
-+	u8 hash[SHA256_DIGEST_SIZE];
-+
-+	if (is_ni_base(ni))
-+		return generic_encode_ino32_fh(inode, fh, max_len, parent);
-+
-+	if (*max_len < len) {
-+		*max_len = len;
-+		return FILEID_INVALID;
++	if (!is_ni_base(ni)) {
++		/* The ACL belongs to the file. */
++		return get_inode_acl(&ni->base->vfs_inode, type);
 +	}
 +
-+	sha256((const u8 *)ni->file.ads.name, ni->file.ads.len * sizeof(u16),
-+	       hash);
-+
-+	fid->ino = inode->i_ino;
-+	fid->generation = inode->i_generation;
-+	memcpy(fid->name_hash, hash, sizeof(fid->name_hash));
-+	*max_len = len;
-+
-+	return NTFS_FILEID_ADS;
-+}
-+
- static struct inode *ntfs_export_get_inode(struct super_block *sb, u64 ino,
- 					   u32 generation)
- {
-@@ -964,7 +1008,7 @@ static int ntfs_nfs_commit_metadata(struct inode *inode)
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+ 	if (!buf)
+ 		return ERR_PTR(-ENOMEM);
+@@ -606,6 +611,21 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
+ 	return acl;
  }
  
- static const struct export_operations ntfs_export_ops = {
--	.encode_fh = generic_encode_ino32_fh,
-+	.encode_fh = ntfs_encode_fh,
- 	.fh_to_dentry = ntfs_fh_to_dentry,
- 	.fh_to_parent = ntfs_fh_to_parent,
- 	.get_parent = ntfs3_get_parent,
++/*
++ * ntfs_forget_ads_acl - Drop the cached ACLs of the ADS inodes of a file.
++ *
++ * They are read from the base inode again.
++ */
++static void ntfs_forget_ads_acl(struct inode *inode, int type)
++{
++	struct ntfs_inode *ads;
++
++	spin_lock(&inode->i_lock);
++	list_for_each_entry(ads, &ntfs_i(inode)->ads_list, ads_list)
++		forget_cached_acl(&ads->vfs_inode, type);
++	spin_unlock(&inode->i_lock);
++}
++
+ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
+ 				    struct inode *inode, struct posix_acl *acl,
+ 				    int type, bool init_acl)
+@@ -676,6 +696,7 @@ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
+ 		}
+ 	}
+ 	set_cached_acl(inode, type, acl);
++	ntfs_forget_ads_acl(inode, type);
+ 	inode_set_ctime_current(inode);
+ 	mark_inode_dirty(inode);
+ 
+@@ -691,6 +712,11 @@ out:
+ int ntfs_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 struct posix_acl *acl, int type)
+ {
++	if (!is_ni_base(ntfs_i(d_inode(dentry)))) {
++		/* The ACL belongs to the file. Change it there. */
++		return -EOPNOTSUPP;
++	}
++
+ 	return ntfs_set_acl_ex(idmap, d_inode(dentry), acl, type, false);
+ }
+ 
 -- 
 2.54.0 (Apple Git-157)
 
