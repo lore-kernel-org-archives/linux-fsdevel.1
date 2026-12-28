@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487538;
-	b=Gjk8jNm1jY3cWk2D5tBN43JUS82+6KXv95kG+OjfYXQ/xDq7oIk0C9gbL7cyi9JcQPWv
-	 pZ6+mDsoUdYmr/sxh7vtSCqqTJK5M1bW4EOdf/AD17SFJgzF5Rokt/EdbtumPxFV785oQ
-	 gMnIUWyZ/LUgWB2pTaKfhxdn2leeQ2WaUU5yfX09fgrSrwj0Z7qtG/m7yVbxlhlStypo1
-	 cdm3VxUT+TTXrDDFWT6G2VSQLSUafvyV/cjyaGBzGP9wMygVgiiJGzBrUofiZVGphLuGc
-	 HB9Fusjq8oFaVenZSb+C+Wj0piGUx3nZc5nwjxl1ycyfIuzJzoAR3zEtEneAMZIK6RQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487538;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/WzOEsUv5N/PRM8JSHHYfXuv90eqV1UVl6HFpAynEEw=;
-	b=Q/hD0LXBeDar5ax65WWldbVkVjQciZRkfwPcs5p9nEAGno0uOErDrFYVknDjz1RenYzM
-	 bXsP8SaDW/LwF+J1BAgtRZu87Z+G2KCtQ29DSGpfHD1u27iZ9Q0kf4gXw5V3JMkNZYQ8A
-	 1aeN6EKWCBhshmLHFoAv9cQ1Hw99fnG1CNxkjGAh8gSLIA65BoxGsUJhNCnfWKySB3cUa
-	 pV4Hd1k7fsrYnxRcokZrFb9kaDpGdI/QcHeaiW0ub4lLH7jZ79AWNHGHPmSNR0aBwlkzh
-	 ud1qYfBa1S4sL0SPi/a6w53K/KXMUm8syM0682O40+gao1+zKi+XcY6zfVh+lDeLWVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0kI96FPs;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6896F606A683;
-	Mon, 28 Dec 2026 19:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6896F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798491947;
+	b=HrU17RV1MA4LtlxVXD7hdH+APVVRgp4aMoFqJE04sz9ncbahG0b3cD/+ODUaMdVoAVrj
+	 dwKFZwEeHsiUCAb2FZZzvRLa+fevMfiqXCI9fXiowydWLLsQDWKXDtYAUD3vTybuPYvHc
+	 cFwZ2guu44NvcFx273l+YYFM5ssUNoGvZHFc3zfyZHExWrZFjMHwFUw3ZwgxQjBN0jwgg
+	 zU+n6/MrDd4fSi1BE3CYzW39gRhQxxOyYj3XASodiOI4ZN9s/DHHSRIF4ANYNgVqryqJC
+	 RVqFHKaM66lWHKpqb0sKaSAzLwJj5B0XwnzVBJSbPPTq1GUx1Hd5I7sczAei0TmXRzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
+	b=VzzBF+xUeujG+yEZxUIMk3eXGuE+gXimANdlQoEyb8ySpVYk3hUNoDlQZnkeTCK9fXhK
+	 mzWhwS35E97IiVs2fvUeeyeJru0Eds/9iXXVU3FiPk+zhfMPQ8+X3Ohlo9rIEYzp5nL76
+	 7iHSfx5+gb+Yn71fANMcdHgB+tfuzpK29fAiJcIh6eeh93tesnQgT5WDIioMvC82S+LXC
+	 2I5VpX8Gc3tD/RJRyFmzUAaDSFuOAdBtabCH1+bW3xkanmDyfU5IRtg64zcxble8OLWDb
+	 69l3ZSpI5FIBKOgAP9U2T3n/ityBGf/pdWnV9axUa8fWIN7uNw8VWf6AcuL3AK65AKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7TOPmKj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA47F606A31F
+	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 21:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA47F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0kI96FPs
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id CA31DC9314; Tue, 29 Dec 2026 04:52:15 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798487535;
-	bh=BX2r/lQOAd92aR6n7MjUuop9+Jr5tepLulIW2gNdF1Q=;
-	h=From:To:Cc:Subject:Date:From;
-	b=0kI96FPsmPPXplpUeDyvVeRYE4RC5u+w+MiVyG2vXoZdacHOwly6doyHBqzi7GoxQ
-	 RmM8eFAwm4eEqcV/7c7oxFi69d8HyVSdtiXLieensXvFo/0U3FufRGH20NoBVLc73s
-	 2OZG5wv2hwQHbwX9XePsOIsDwOQbUK6NHLv4vw7kML62cXSGc1NdOrqj0tsAfEzvcg
-	 eB27GPpyxKyueX0uVlFFj0aW0tlQByHlJanBFTbdHir17R9g4wNsZ/kX139SmN4X7q
-	 +q6FF1JlVMOGsBhOSHKnmSv/ddPsxhkcQB5xNpwgRkGRirj/weYHZ9Ij2lHyzhQdxC
-	 XNHtQxw+xs74w==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: refuse a hard link to a symlink or junction to a directory
-Date: Tue, 29 Dec 2026 02:45:39 +0900
-Message-ID: <20261229-ntfs3-link-dir-1@snowrabbit.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7TOPmKj
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f0390b0faeso2971228e0c.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 13:05:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798491945; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lUt25djuDFV8hV1UMu2G7BC61F1/ad7fMWRPDSypOArZLhj+yYmDVtmVHhAj94ImUR
+         2V9w1CRRupES3V0sz2OjLYsMcgdtXdZm+zPsqYxJdSfBNrbO/DHpfqe8TegwSoiRJCqX
+         sV4MEOo0hCfT1CWkgQkhOg58/ioGHLOp65tIp4pvrIMbp7r5XIBSB46/Mmogj9pQu3tD
+         p/Af0wSTJH/xAtQ/8hILZ50sdgEOD8yJ0UZGUJeuwx7J33uhgLsc8itohElNGwX+lS3s
+         8c5wLalavXReeMyPjDNiwkar/CN+jht+4GC/gM389i08or0lYM3t/VikYzC5HTKf5sh+
+         6x2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
+        fh=ytv5QLi1Ja1gyJYSprMQ/Pjr6vAcO/V4VTBicRkqyjU=;
+        b=jLEkVN6S2r5P5Prm1Gbp8vz/+JCq7Tgwf6TpyqBkaUE4NHIRgrtIK9jyRI4rAMJ8PZ
+         Nl4vyZCCjUr+LbOF5tOEOrfYSmjqVuPvzCFMg5ASx620F1FivFgGjpI9C3qUVjkWLs0s
+         f0mWmOpJKWtxvihcgp+kaSQpDvj4d1X3kz99AMFDrU/BGg4/T1tIVVXFigLBlfGe9yhx
+         sPKAczXa3lvVH2HXOWc08wrWS437+O6VcPpdHGiwH3/wR6fhF5/AX1AuWvc49wDPF7Ak
+         cOZF/qzGQN2KeOpqAoujIDFXdytAptXtT6UoZKapxnVLQFI6s0u5GrZzK8+v6xXClkF1
+         fvMA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798491945; x=1799096745; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
+        b=i7TOPmKjJ3IFhFGgrLEutQJvBMAKEVbz7pCaVXhARk4SRKuRGYBJWBKI09kgVTZ9Sv
+         JHoqxjQi8g2pTgo8ojjeQfHPPWJxfckqCjM7cD/w74qdEq2J4dJNQ+/Y2/O0QNTu6GJO
+         BeJ14WXmEsJwBQImRRIPsmG+0TZLspl1uBSIJESN9V6otFKbAy8NC/wXo8C+ZGFTRyhh
+         iUqwGl4RxvzcXXfZW8EQp8wNyc3WGmJelrnPWLFJxZxnZDM+N+W3Xt+sri3MVCrU9heG
+         na3BFD99oUQ7YMEz9m0v81HZOi0UZXYZute6bdmWMAtGJNNGU0bGusF91XbDnrhLuL+E
+         GbYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798491945; x=1799096745;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MVqx07XjIVITjTfuplQMDfUM/HPLu+WsdE9KEV8bFok=;
+        b=xrEhCaz8VZitP3YyzDAkOnoYZ1n5j/piB2ozZrdRt5zuNahWVJDDRlRmYbHZSXQLwz
+         r8B+PGN9Zua8mCrjnSJ+fv0bZR/+F7Gmp41cpQz6uqc0vxlyLiyX39U4tl7BtFLVeHOE
+         dnfqs2ThKYq289O1WLeWssff/y/5TZksqje3BpnHVJmo702W6f29BrAiEEVGsF+pgbcu
+         1dXaYkT9zKtLUU9cswWNZMr7Z28w1UPtlOdm1qvRiGDBK7+JhHUhsdtYCacFhxaH/Qsf
+         PhuUu9BKGIQudqZNiX3dFGuhkX7zMCKvPgGxo+9kfpdwUXiXZEgz9RT8LlGOmutU9x9I
+         UmzA==
+X-Forwarded-Encrypted: i=1; AL+hErGImgCx35QrS/ep4jZpnJlTf+Sf8EPH84ZkfL/ZTrSO9ljXCRwDFMgce8X/2292OwacJYWA9lo7GNUvTEFN@vger.kernel.org
+X-Gm-Message-State: AB4q+uHq2aSnuJDZHY9IGWJkNC92ldVNEk1GhsFkCTVaiZLSlS5jEzZc
+	Bu0BxThODioXAfzOkicnsKTTHNax+8kKHUQdsY/IZFMYa/kBA3j//Fi/dEgjKkuYOlcWt2A0gE/
+	2MFWK3be3wuOhOMYnu/sdqKtGnM48weBr78tN
+X-Gm-Gg: AZFdTZekKpDQNzO6f97GrGuLN9jJnncfLXAutZJRNUEX9p21/EzpFCXm5myYNkMvonO
+	6Pfcj+hKx7HQyOLwa6+L+FiPCtC6CIW0OXDJcSV4iljQhwe55vkjhTyszxcAsHfsnqU7kt/TA4Z
+	SWovfKTkouekUJqeYvSq6O3VGw2Ro3qTBEguvwjQb6sjRe87iYTrIAPj/+tRmn84E7obk91VTdz
+	iozb6dalUZHDj8rMzmmTG1tK6Keud7yCgTOfQlntSga1FP9B7fiszzW5E/PcvYyVoZpsyL1aSTS
+	qIzyGuJe7cJdq0IUseWF6cO+syn55F702IaPsWDYnizmUXo0as46v+WPNrgHqn4gIHXVpjLoo5x
+	FOVYVpCud93c9r3ZihsnQFWsaYoGKVuD0hseOXanoQOqb5cSz8EGdY90qM6aGvpt+ejh/Sicca2
+	ixuL+YgFCR7mhdBYIh/QZxQM9IeF7r9HNhyq04A2f1V/HSwZC0bJbun/KIcjulggAUo50QfH0vT
+	ohFMG4Op+eXudOZVAfA0Qddow==
+X-Received: by 2002:a05:6122:d95:b0:5f0:4e69:57ef with SMTP id
+ 71dfb90a1353d-5f1f4bc434cmr6570625e0c.8.1798491945406; Mon, 28 Dec 2026
+ 13:05:45 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 22:05:45 +0100
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 16:05:37 -0500
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,64 +109,34 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 22:05:21 +0100
+In-Reply-To: <20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org>
+References: <20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com> <20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org>
+From: Peder Bergan <peder.bergan@gmail.com>
+Date: Mon, 28 Dec 2026 22:05:45 +0100
+X-Gm-Features: Aa3M54qu1OFNF_jhxyBUe6AtTyl72XO3rjspffuZeJUaeUpf_OgMZ3fPPo1Hg4w
+Message-ID: <CAKHwh-FrcrW2BAj6vhemz4BizjeXbjmMVP_gXKn+yBJe3Nxkfg@mail.gmail.com>
+Subject: Re: [PATCH] mm/readahead: skip read_pages() on cache hits with no
+ pending I/O
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
 
-Windows keeps a symbolic link to a directory, and a junction, in an MFT
-record that is a directory with a reparse point.  ntfs3 shows it as a
-symlink, so the S_ISDIR() test in ntfs_link() lets it pass, and link()
-gives a directory record a second name.
+> But perhaps this would be a better approach?
 
-I made such hard links on a volume from Windows Server 2025, for two
-symbolic links to a directory and two junctions.  Back on Windows, one of
-the two names of each could not be opened any more, "The disk structure is
-corrupted and unreadable", while the other name still worked.  It was the
-same names in each of three runs.  chkdsk found no problems, so it does
-not repair them.
+Thanks, I tried the wrapper. GCC inlined the check, but Clang 23.1
+folded __read_pages() into read_pages() and kept the call in the
+loop, both with and without ThinLTO.
 
-Windows does not make such a link itself: "mklink /H" with a directory as
-the target fails with "Access is denied".
+With __always_inline on the wrapper, 128 KiB POSIX_FADV_WILLNEED
+calls on a cached ext4 file took 164 ns with GCC, down from 205 ns
+on the unmodified kernel and 171 ns with v1. Both Clang builds
+kept the warm-cache gains from v1.
 
-Return -EPERM as for a directory.  Look at the record of the file: with
-"ads", link() on a stream of such a link adds the name to that record
-too, and Windows then fails to open the junction in the same way.  A
-hard link to a symlink to a file, which is a file record, works as
-before, and so does one to a stream of a file.
+I'll use that version for v2. The check is in one place and the
+kernel-doc stays with read_pages().
 
-"cp -al" of a directory with such links now gets "Operation not
-permitted" for them and copies the rest.  Until now it made the links.
-
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Cc: <stable@vger.kernel.org> # 7.3.x
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-Before 7.3 there is no ni->base and no inode for a stream, and the test
-is "ni->mi.mrec->flags & RECORD_FLAG_DIR" there.
-
- fs/ntfs3/namei.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
-index 41a19b0e5..0eb126e64 100644
---- a/fs/ntfs3/namei.c
-+++ b/fs/ntfs3/namei.c
-@@ -143,6 +143,14 @@ static int ntfs_link(struct dentry *ode, struct inode *dir, struct dentry *de)
- 	if (S_ISDIR(inode->i_mode))
- 		return -EPERM;
- 
-+	/*
-+	 * A symlink or junction to a directory is a directory record.
-+	 * The new name goes into the record of the file, for a stream too,
-+	 * and a stream has no record of its own.
-+	 */
-+	if (ni->base->mi.mrec->flags & RECORD_FLAG_DIR)
-+		return -EPERM;
-+
- 	if (inode->i_nlink >= NTFS_LINK_MAX)
- 		return -EMLINK;
- 
-
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Peder
