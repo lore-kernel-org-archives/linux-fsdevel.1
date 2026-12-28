@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441528;
-	b=MOnpcBuv1D+/wDY1j5bL0J2kkmjF6/GSUFZrxoHF5j02f1ZACU9gl901KwMsqA32DHxB
-	 6Z8KbovSUMKGCJEOLWqIfMyQL0wnud/BmB5MqCLNoA5PZ+yhipMHD5QmAU1giF8teVAap
-	 F1AFodmYmdrL0VgdPXG0SM+R18fTKhu4VxSt4v9Ifx98xHtOpONgRefd0/Da0oZIy0w9g
-	 ij8sklIISfFxnFcQd9byIfA77jjyKxi8pkJTFcNcfLw+OuTqzC71KxQkUD1cQf/UQMnIo
-	 eqNWPJJ3lfj369u38EjbE19h3U6waaAmTJaEeL7jZzNRSStUlyR7Bbu9ThObzr3/u1Q==
+	t=1798441538;
+	b=kItpPozLXFBb2ZjtBTdI0fB4FR4rZqJEZxu2m9WOtebtJVdxry11y1oBR32fK6m0RDGD
+	 P691B10vMJeL7l0rJXY8DiuDqy7KdY7bzaMC9QYdVJXVNfvHONu/UnI/9zLy1Fy4Y/o8x
+	 GVAcKLt/Euv0M3G6FB4qJe9nPGd4cRhQvw2whVwRWdohUhHekuIPd729v4WJm5zij0bEI
+	 UTonzq8/5JQwzd4qRb8LH3ckqlDgtxjFcBdFAQhekAWw4HhHP+xbZtEqKJ49Dfv7IOEfV
+	 FmW3NidzoiLUkAepu7fkgf6Q2HnZ115IG8X9D+av4xwqXLll3UrBrfl82b8PKC8KoeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441538;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ht+CNdQe/GtIOY18r0M+hoKj8UB1gmos0DLXWfc3i60=;
-	b=m/2T/2e48hbq841sye0wJxer9fZ9iMsFtUI2ytYnDA+U8649I2QvjxZscA/2XnGu1csl
-	 zbnqTjFCltoNwwiz7E3JgVMmVT2FtI1nbCpbZspUG+uOPlCTZMyBnrQac/cZj5rHUQi/t
-	 XQi10Pbt0lcrBP9rJkwvVPJ2LOobTfXFZ4jtLsKqgHo8u5GaQIrAkz02zctF2ddIlPmN8
-	 duCvU5EYBC4Dr2tFwaU6VhK5a45bwAopG9V0AXQLl/TQg9nPQB1C/94vI7NTq5e2xemu1
-	 l9gfBLtRl/GeSHEruhFSsfP8igRwj+of4g9pRd1nrAE9yL8wL5yNQwA1x2wVtytlrag==
+	bh=FJCapfvB+CTn3q7if6GnAI2NNbus23KZEs09H0PvuPI=;
+	b=YPIQFkOC8HXT7zU8hjkVIAokp4QD/VFBFCu5Z4Nx78t8ZcSRCtna8sSEeJlKv9ufs8YQ
+	 /8Nu8bfYCY0WhFEF48VVxYFo3bC8kkvM8kJwRobdzJxLrQUDHcEmynXBHloLpaO+r4YsG
+	 KVeHjnFCbszraFSsYhI1Uy53vfnhytygkKHfargN3KTQ0RR1bw4Oy2m711bOjR26WaQHI
+	 kaO8EgJQGdYAs6vlXYr0WnocCRCdBuSZFI/m9n86V01oyqQ+JrSyD7QiXf6iusOXlNULy
+	 4WJntAM4ekBAHR7epATPwPR23+YWMhVUhZgnP+0KJksSLwLT3K2iKBlUT3TTAphoGsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J0aWcdgU;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mjDvyrKe;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84306606A695
-	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 07:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84306606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3EC606A31F
+	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 07:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D3EC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J0aWcdgU
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so350646b3a.3
-        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 23:05:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mjDvyrKe
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9b78c0fffso3176708a91.2
+        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 23:05:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798441528; x=1799046328; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798441537; x=1799046337; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ht+CNdQe/GtIOY18r0M+hoKj8UB1gmos0DLXWfc3i60=;
-        b=J0aWcdgUnp/CVItSxsYzIsqAyIFfXXc2grHmxsbA6F9fBaN70JWCicHe4SBcO7YJo8
-         UID1NEAk6rqPcMqZKbIQuORLt6WdEDGzTc5kTUlJIcGflGbdFVzwKJ0UHAMp1X3Lpryf
-         ZFmc+l94xzTCGHsyx/smGZibU01/POf8KWRDWqe3iFP5uD4bkEmK45oE9jwxhaNk3x6r
-         XODgx5e/UJrfZWchVYFKRYY+rNVBBFdaSkskjEMADxdcpKJGyQY00bZ113ASOD5iGeKd
-         PjtXysF5BG7QaaiHH6aqNytCaQPAaxR8gw1nT0xSbJaU60Jhx0OiE8k8w7VdJvpg/ZmG
-         2spQ==
+        bh=FJCapfvB+CTn3q7if6GnAI2NNbus23KZEs09H0PvuPI=;
+        b=mjDvyrKeTV0sjf5ZrWiVDIlXSlgtz9rk+Dw4h94oG79sM1/cFp5atjx/I8jEgjXrfB
+         ctVYWsiCywf6Pth4u0f2kpKC2s3x//Nl42WIOqskktjane3mN1xik9QLp7tc4lAWIxds
+         sODRZbvYVfraxEJMFhqIK+fdbCjEaWLQrzHp8nfzLWn2Rao12/XlXtZ+H7BudlIm930E
+         a6jPYdgSBCHUJ1Bie4pyD7cnFSVnyLMT6JF9FRwT+XhVHA8SzsMzwSiIIUulZzR6I673
+         IK8Q2XmzsfNKpttIZU87wU83sPZ6GTnXyjGKR1135Gij5IqWnWVO1AJhfKSQFna0zVnF
+         RUmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798441528; x=1799046328;
+        d=1e100.net; s=20260707; t=1798441537; x=1799046337;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ht+CNdQe/GtIOY18r0M+hoKj8UB1gmos0DLXWfc3i60=;
-        b=KITOVPm8DimV8guqW3eLV3kWLpu0lqtn0vVLT0kv5NeXLEls7NrW8S/jIV8kU/MMJP
-         ytp3uf0Rj2HFj3jLeKzalIiT/c1iwZJ6EyessaN3dWa5KWwGJMjnbLg1ZhWgyy8fWE/c
-         xT09K0jenW7tJdbRxbtGbfk2T4zfRXUhlf4PP8KSxrduUaydwbwh4pQEhVzzO630PmR3
-         ShAxB8P03iN8tLV6jkpO7Er056MLWLaXUH3zI2Zysok27477tu0lVc3J+Tu9mMB2M7xI
-         wqi6V9P/WnYs9/VigN0y9JAbQ1vyrZkNx7zyMpFxEKIra0stN7Y0/kdmcMvpF+T6KF4e
-         0Dpw==
-X-Forwarded-Encrypted: i=1; AL+hErFofG3fG4zPMErUj9N5EzTU0TmbdfGgy6okxZKlY2+rqtu+jC4Xtx26XRq1aPm88+wST5Xiv6fDFcLb3UvQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdeMCzCxccJlLw99ZgZSkAIaaK4ZNEPXIfgTmkJEdcRHu+mr6i
-	mw7c+1NrYqJ3JHhwokA/DtHo59oAGvSVPsxHybg4MW1Oro+Jkag9eKfy
-X-Gm-Gg: AZFdTZdydrS7bYaSa0zeACfsRTF7V1WjJBjt5iyci9il2LpZoUeFLIL79B+KdIL4XZA
-	mmmarTl4q8LyvxXWDtFF+XRnJ7TKkG+T7nhDkPPqcVBrtOW2E39SuxGEMDzNs81mqHZuaZ1NS5Q
-	YNVHMK0avsl9eg5xYpo22BLx6uUF5n7F2jX+Cm6/BYcQ2zE+TwZSiK1VPTPretGBTIUMroPfyq/
-	1iVGt/+iX+5o+41F99qJfHAGpdz3/qc++FHn7gjSGEEePEbi8Pi1czdsmSyau+xSzWKvSPCSvQN
-	BcYqwXL/xdg1DkjAZNC46JxRvR54HMZF46+B3OxkhXcCmMnPHLs+UyR4vDPhbN9eJGM4be5AANX
-	OcKK2ntedqM6Af+1Hc6dAa4Lu8FrJZLLPwaAcmjo3MQb1zsNiSb0+riFOLBlVCYVtAnK/2pGYTF
-	Mt6jjJy3ir5YMMKB4DoOUJ8Oe2Fb140J+EXkm0KSvT6zDZn7diHFdY/8OzHEbGFEGeJ8b2tEmaq
-	tRRaUb31opnqPhpaVzAYUmwr9ObU9niX4YWGkGrx2ow9kreKHdCAYPjtRlzT1cZ/+A11KHAvhsk
-	dXaFp5HV+R8MJibSs9avOrougWCEuDwgYG2sHSpo8ffRWfqb0Otts9Z1
-X-Received: by 2002:a05:6a00:4386:b0:8f2:42b5:6a40 with SMTP id d2e1a72fcca58-8f274d78cd8mr15036806b3a.22.1798441527906;
-        Sun, 27 Dec 2026 23:05:27 -0800 (PST)
-Received: from tmp.wYsmGWlk34 ([121.30.148.183])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm19759230b3a.44.2026.12.27.23.05.24
+        bh=FJCapfvB+CTn3q7if6GnAI2NNbus23KZEs09H0PvuPI=;
+        b=xkmO71cM17MUZ/BFfPI3ftxSVzrI97qEDQAilPQXl8rc5U7M6YwfLm4mZAGsrPydnU
+         xZs4tuWecWV0TRPJuBRyq5Oe8mDhAMc/tou8FzA8dsivSv2mYRpCO5tPBPmDRuoypxqR
+         +sXhjXw3yrHeDRLuP7zqKmaQ8gwn2LlMR56mCjuC4PGeEJ30fUYz/UVb1l/CFIKRk7kx
+         rniouVX1gK18eIA0OR+Oml8YtpMpeiFvFiwdrfvuD1XHkWGpWj3nxzA84PU7KPuZr+qp
+         cOz0ibZicz8mTs33upJS3DpWJB6Xr+9Fwh2PNdk7/nC8ISZakEETBbbPvt/NOnT9622G
+         iHbw==
+X-Forwarded-Encrypted: i=1; AL+hErH07Dq/X41xiSTqYM5tvu3YBJBeq4Js0Qr1T2+hGEb+fOmSiehCI0NNOKN89U7RpaIfJh+xux+ZIttGF4m8@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5zn1aLRpauKPR7mT0IX2rG54fCW0we/KqPWco+MqQYbUOg8Rd
+	iypL+lueAtjI/GMG5fGzJlqfGR3sYaZywYr6njE8+qHKXlb65IQTFncE
+X-Gm-Gg: AZFdTZfO4xvBklt4Em0yIRDY+Wgsjckxp4sbnzA4jUSNbBXXwoyQrCYhHxKveLO3zxc
+	gIWTtUIlNpb0nIEP0NKw94ULfUzNg15kw1V07ttmpCb//8F3z6STxRxTm1BSan67Nl1CMTpftzd
+	4j2RWd+Y5zDvagrPm+1Snqjqz6yq4CQ6R13lhJR4JvC8fYymHAnuJwXKL7i06pC0NBoEmL6zBh3
+	+0Tj4NRtfUhRTMz0yoeafJNmgJGpFLJj7UANsIsiWKYzGyKAInAE2u4js/hPLhYYTpj/En9OK6f
+	XI1TcMCsvABdELnndtq0o4yU9DirDqQeAOHx6vUxJD/V5HbRw4mEqol5jOMUWVzJUTZ5XTIGtPe
+	X50M/PF9DpNOgX09sKZO6iqO5yjXe+mmBBZLH2MMEV3usnlbic071hZeY1OpS/Y5hslpbofxCW6
+	K+73XzUQbA/WAHZ2ean0WSAcbVkzKefmkw8I9OR/kFaMuFZ0YW++HHWeK7VJe464icqBItrKVjW
+	SDg1edfxxKGvMFPNdgMqyB2xYXfYeGZnhmP1oFDrMIoIYwsYcWVTsSz0bboxf80adG8ld3bsUC9
+	WPitelycj/axCGpilM6eMbZL+6SIPNkBQBzCHHgxoarlshMDVzRzRvOTcw==
+X-Received: by 2002:a17:90a:a115:b0:3b9:b6a7:5e93 with SMTP id 98e67ed59e1d1-3bbbb8e34a0mr11266195a91.59.1798441537506;
+        Sun, 27 Dec 2026 23:05:37 -0800 (PST)
+Received: from tmp.d9fsUt57dl ([221.194.165.155])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm40860706a91.5.2026.12.27.23.05.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:05:27 -0800 (PST)
+        Sun, 27 Dec 2026 23:05:37 -0800 (PST)
 From: Diangang Li <diangangli@gmail.com>
 To: tytso@mit.edu,
 	viro@zeniv.linux.org.uk,
@@ -88,9 +88,9 @@ Cc: dlemoal@kernel.org,
 	linux-ext4@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	Diangang Li <lidiangang@bytedance.com>
-Subject: [PATCH v2 1/2] writeback: export wakeup_flusher_threads_bdi()
-Date: Mon, 28 Dec 2026 15:05:08 +0800
-Message-Id: <20261228070509.2988045-2-diangangli@gmail.com>
+Subject: [PATCH v2 2/2] ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+Date: Mon, 28 Dec 2026 15:05:09 +0800
+Message-Id: <20261228070509.2988045-3-diangangli@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261228070509.2988045-1-diangangli@gmail.com>
 References: <20261228070509.2988045-1-diangangli@gmail.com>
@@ -107,56 +107,78 @@ Content-Transfer-Encoding: 8bit
 
 From: Diangang Li <lidiangang@bytedance.com>
 
-Commit 611f5f2bdc22 ("fs: change wakeup_flusher_threads_bdi() to a static
-function") made wakeup_flusher_threads_bdi() static because it had no
-callers outside fs/fs-writeback.c.
+On nearly full ext4 filesystems, buffered writers can block for minutes
+(300s to >3000s) in ext4_nonda_switch() while holding inode->i_rwsem,
+which also blocks unlink() on the same file:
 
-Ext4 now needs to kick asynchronous writeback on its backing_dev_info
-from ext4_nonda_switch() without waiting on try_to_writeback_inodes_sb().
-Make wakeup_flusher_threads_bdi() non-static again, restore its
-declaration in include/linux/writeback.h, and export it with
-EXPORT_SYMBOL_GPL().
+  INFO: task Executor task l:4184830 blocked for more than 327 seconds.
+  Call Trace:
+   <TASK>
+   __schedule+0x9f9/0x10e0
+   schedule+0x51/0xd0
+   wb_wait_for_completion+0x52/0x80
+   __writeback_inodes_sb_nr+0xa1/0xc0
+   try_to_writeback_inodes_sb+0x4d/0x70
+   ext4_nonda_switch+0x7b/0x80 [ext4]
+   ext4_da_write_begin+0x6f/0x2f0 [ext4]
+   generic_perform_write+0xfe/0x1d0
+   ext4_buffered_write_iter+0x73/0xf0 [ext4]
+   ext4_file_write_iter+0x6e/0x6a0 [ext4]
+   new_sync_write+0x119/0x1a0
+   vfs_write+0x181/0x260
+   ksys_write+0x59/0xd0
+   </TASK>
 
+  INFO: task Thread-2:96674 blocked for more than 327 seconds.
+  Call Trace:
+   <TASK>
+   __schedule+0x9f9/0x10e0
+   schedule+0x51/0xd0
+   rwsem_down_write_slowpath+0x293/0x520
+   vfs_unlink+0x48/0x280
+   do_unlinkat+0x22e/0x2d0
+   __x64_sys_unlink+0x1f/0x30
+   </TASK>
+
+Commit c8afb44682fc ("ext4: flush delalloc blocks when space is low")
+originally added writeback_inodes_sb_if_idle() to kick async writeback
+when free space got low.  Later commit 3c4d716538f3
+("writeback: queue work on stack in writeback_inodes_sb") and
+commit 6e6938b6d313 ("writeback: introduce .tagged_writepages for the
+WB_SYNC_NONE sync stage") made writeback_inodes_sb() wait synchronously
+with tagged_writepages=1.
+
+With tagged_writepages=1, writeback_sb_inodes() sets write_chunk to
+LONG_MAX, so flushing a single large dirty file on a nearly full disk
+can keep writepages() busy for minutes before waking waiters.  Since
+commit 71d4f7d03214 ("ext4: remove metadata reservation checks") already
+dropped per-extent metadata over-reservation, and ext4_nonda_switch()
+still switches callers to non-delalloc mode below the watermark, there
+is no need to wait synchronously here.
+
+Switch ext4_nonda_switch() to wakeup_flusher_threads_bdi() so it only
+kicks async writeback without blocking writers or taking s_umount.
+
+Fixes: 3c4d716538f3 ("writeback: queue work on stack in writeback_inodes_sb")
+Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Diangang Li <lidiangang@bytedance.com>
 ---
- fs/fs-writeback.c         | 5 +++--
- include/linux/writeback.h | 2 ++
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ fs/ext4/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index e94a4f894343..6056320a1383 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -2658,13 +2658,14 @@ static void __wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
- 		wb_start_writeback(wb, reason);
- }
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index e15b4b001e57..f3e0ecadec87 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -3323,7 +3323,7 @@ int ext4_nonda_switch(struct super_block *sb)
+ 	 * Start pushing delalloc when 1/2 of free blocks are dirty.
+ 	 */
+ 	if (dirty_clusters && (free_clusters < 2 * dirty_clusters))
+-		try_to_writeback_inodes_sb(sb, WB_REASON_FS_FREE_SPACE);
++		wakeup_flusher_threads_bdi(sb->s_bdi, WB_REASON_FS_FREE_SPACE);
  
--static void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
--				       enum wb_reason reason)
-+void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
-+				enum wb_reason reason)
- {
- 	rcu_read_lock();
- 	__wakeup_flusher_threads_bdi(bdi, reason);
- 	rcu_read_unlock();
- }
-+EXPORT_SYMBOL_GPL(wakeup_flusher_threads_bdi);
- 
- /**
-  * filemap_dontcache_kick_writeback - kick flusher for IOCB_DONTCACHE writes
-diff --git a/include/linux/writeback.h b/include/linux/writeback.h
-index 9e3788a01a47..72671e5459c9 100644
---- a/include/linux/writeback.h
-+++ b/include/linux/writeback.h
-@@ -184,6 +184,8 @@ void writeback_inodes_sb_nr(struct super_block *, unsigned long nr,
- void try_to_writeback_inodes_sb(struct super_block *sb, enum wb_reason reason);
- void sync_inodes_sb(struct super_block *);
- void wakeup_flusher_threads(enum wb_reason reason);
-+void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
-+				enum wb_reason reason);
- void inode_wait_for_writeback(struct inode *inode);
- int writeback_inode(struct inode *inode);
- void inode_io_list_del(struct inode *inode);
+ 	if (2 * free_clusters < 3 * dirty_clusters ||
+ 	    free_clusters < (dirty_clusters + EXT4_FREECLUSTERS_WATERMARK)) {
 -- 
 2.39.5
 
