@@ -1,79 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798491981;
-	b=Mc/chmyXOB9tzmB0f4L6gT+7tkd43goJ8bCh4jTm8nEl9yAYgDy4RwxuCc3+M37FesP5
-	 vSyT6BffPghEgBlahQo2EQycOUMa/1fTQtgBvjENhYraUTLN8C3c9KOXNa1/ZEUeiWxAx
-	 nwGew6jMuty0irRPMd/SKlYpG1PVbSj/MtsliyKwQCQA01gkZUT94iHuaqKH01Zhxmqnp
-	 SVc7aBNEbhwiXe1kTtv4FQAZHfIvVxwkVmaGvbQD3FQwmYVvhq6zvVTLS/O1GGSE8kFHe
-	 Eca0nPrIb5rlQuO/cIdaqDo0LzOsMb8J8t/xMY31v6UXdodSTn/38DF6cMGnhZHdi8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491981;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=64BexmDRk3r3O1gq+ScPRKIEAa48Vdx4ODN2j0IEZiA=;
-	b=dE+udfaszLnPDaUnoBYBA1QOJ2EEu9Akhi+n/ynr5mcOR9N6j+i1M+eE6M9FHL780R4t
-	 70PLKO8uQoMhk84RKKUluIdz7M7ab6KKlkXZeR0LDSjPkcYCLt6au/fHjlNf+IwrKK/zK
-	 sJVh5jeMvlD2dnUC1LMATrXkfMjqKB97vMHzpcnfaN2tmxy5iTHt0JXsrK7p7qpkToV+l
-	 TmYeYrcyrTDoO6D1lAvuQz83gPRgMLcsQI2VXyc0JOuwLwaayWa9sP1Qog2mU1vQRz52+
-	 kxdXeEJ6cItB0jIghzKuu7xRdCgj0A0G5me3k09KKNRPwCusJUWLs+L5DElODwil2oA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt9dfypD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE08606A31F
-	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 21:06:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt9dfypD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798491981;
-	b=F94Ly/r9QLmlR9rwt04LrcBa3U+vHZU2agusmfJrSOJfCsjKxZzW/q2hqt1u87ZZuU6x
-	 m+z1ck9rvg9h3YSYq/Xv4H6pLu7U9wHQAsfmqVSad5t+VlILNZx5W6QU2yvW/QzDa4oSX
-	 pXkBIibzou5yL9xuyKfiaqGuXncyyTtq1SupS6Uckg8j2cJDw7uHtqUGMZq9XgHo5Zizn
-	 mrT3mXKGb4beq6KqFNMZa5YOv2pwKMqTkapdFYntRvJuFdPcos0D+K4dxAjaivbfPlbQ4
-	 fCAkb15bkpLkvR0I/UnPDqw3Ka+fNTv0SK9PxQ3tfBuqYtgjfAY2Xkw92ykUhh0SqNQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798491981;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=64BexmDRk3r3O1gq+ScPRKIEAa48Vdx4ODN2j0IEZiA=;
-	b=V0B3kJxYPCNaeMxw9sC3fHBUFfQHi3Eg1cqtsLg9hP6pLmbWi6IwnUyOeRdIqzlVtJfx
-	 /LjkQidR1ViFQ6wgwvoaMCedW7tL6guX8cRp9AHAAbpscYjxIIqNWDPsUEAFda1NOC1R/
-	 OxeO9fCuSUIwacg7c0o4NkwtC59NT4k/d7BzHdFDLZ/6gzlufoauzan0ZBuFDY3NWbCef
-	 VoAH0aM8Pm81vbdoGtNprM73xUe9DPQB6pIwxVCl8bcp/UMKvPiz+twbSGOel/dnKwfcd
-	 CFn3a15H/2UG3/LTOpUpju1WU3QeGhWhBBwoEto2koMlAY/gdvDziQ5aC3gIDkNLQiw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798495892;
+	b=cs1sfLcmczdrD9i3eiaI1QWzlxTRRrVwv6rOwFDRaZLkD7/UHBWbfst/ZUfk/33PJYJ1
+	 VMjYER9XgYwBlezDxH0THBxD7WPUc9L0da3sUpsL6TIg/IU2UacmmXrrOmmd+7AT6hKIX
+	 kQ2zIowQe2eNychROOuOokv8rbPX8+l65fbJtF83Ylo0ZiMIycmDlr/jq/hm/QrBU85WY
+	 JJBRQ/AGOPXUlaMxqqMFHeVigBJFnhU/oPakFJuFPUPhgbMbQX8EDk+nPsHXVHq0ezm0/
+	 RpamJelyGR9iInX0WZHAHcyEypK/T4FwVnqLT3kDorVBEw/pENXEOUYDGsiGaHBQU0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495892;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ebySRKIGzQbcW0efhRJz3IkcdKOy8AI/+RyVZj65ypo=;
+	b=W9Y7QzvYZa+3BzGZWx6YCoa+RqXsayWQxo+71Bjna6iyLCJjkpUI4ghgH/mjOYLJz9LH
+	 yDyw3QywxVqz+l04W4XUGo/sb+Szx+sxsc8iSjsQPRnX5DtliHd7LV+8cjY7Vln2Am+KW
+	 bij5T0f5VXb+roq2ZSqfiqpwOFtgvDO1kZtyWnm9Lgh/XotOx+46r5cujw1k9t6YUlWWf
+	 f+hWkg8WOhBQXFpohdljz3LSkctF9+mSq/JoQvgV9zLBBTaRZFs1xQPkHNEczRTEy/CRD
+	 /UtLUg0bWCmxVHBGklnX2eG+7DBjzmpGqfldQTwhYehITZKP6DrYSuIwM0u1SSveMiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=s+5lwVUX;
+	arc=none smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D0FB81F000DA;
-	Mon, 28 Dec 2026 21:06:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798491981;
-	bh=64BexmDRk3r3O1gq+ScPRKIEAa48Vdx4ODN2j0IEZiA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nt9dfypD/TcLKmLWO0Tn19416P5eN8nY7TsaGza6HNbRIGOrEAR1g2rBnf+3lgvOK
-	 ellhUSTELlnYz7/PlnRV/kEnk1DnU2EohKrL733HcAqDMWO0wHPdpbIPfxNvGyqGKZ
-	 m1K01BH1AxN/jb1tiGX19inrwWsXInjjJwKk7CKqQQw8aRdvmTF3p7lvw7/uTj+oze
-	 i5Y8jK0wQtG3cJA7+7nT0bsBbGTLwvrRTfvIX34bYJrKWb0JJ6ipAUBZ6/9sQK0+QF
-	 /HQIG+6NLQpmArWQ2K9X1yj0wLjet5I9gTFq0tS+uhchxdAHIB0pAHLsP3q2VCjO+L
-	 WqEXo5R/mfAvg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C8BB58485;
-	Mon, 28 Dec 2026 21:06:20 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 22:06:13 +0100
-Subject: [PATCH v2] mm/readahead: inline the empty batch check in
- read_pages()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10C1606A31F
+	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 22:11:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10C1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=s+5lwVUX
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-68253fd60b0so1257485d50.2
+        for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 14:11:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798495891; x=1799100691; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ebySRKIGzQbcW0efhRJz3IkcdKOy8AI/+RyVZj65ypo=;
+        b=s+5lwVUXOnT2KnHbHXftevhfF5i2JfDyfFQVVPEOT3kFOcdfj5RaQxki9SpCf1zAlS
+         8wMI63zDo6vgSm5tY5WWzCTDcrSepEH32AJJSPbjGvo+8VaIC60Ve5fNzHSoacHwLhJp
+         ahCsWUuJPksNPcGBNX1den+RsmscohUst9q22lEhbYa6exp25Ov5RhIW9tEaPVZPEfZf
+         oGWVOz+79e+55iTzRNSopcj+U5lSfrxXlVTO8E+2/Oe0huKkktUxpmyjuGLU/vSD2iPA
+         qut2c++v8h8nPxvPguKYt0XZZ1jCY+ccaPV0ML3eVf3AshVd/JtdME/Agrd/tCpHdNdR
+         3HiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798495891; x=1799100691;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ebySRKIGzQbcW0efhRJz3IkcdKOy8AI/+RyVZj65ypo=;
+        b=rpn2EdUgkGPQW6HVY7dUw5+z/C80HisNRgbXEmDhfqCPA67OB1jBc6VT87zboU1hDg
+         vzky1ED9KaCsfEEylX/3INpdm4i1H5Qr4l0OfmbB6yZkgsOtOnLER67E4CK7F2LJiBQq
+         ZkWE658U6tIKpe+CW+hTvhFFwV4EmZMWTcFiXhE0Fi7F+JGA4riONGlQEJtxJujCkJsx
+         lip/DXC4tAdj8l/PMZxTJqIN3mBUHHd9XCzS+m8pf4d2TsC1ulS7IeVIHtMYtqyBYRb9
+         HXuIaOlnqbq7tP1wuPNcrEch1H0w5wMjl4KkWwqpVwzQ+Ag26gANCtfhmRjzBpKHp/Rb
+         gkPA==
+X-Forwarded-Encrypted: i=1; AL+hErEtcr1Y46OVMFV45+Ye2mXiN4Qqeiit0EYMSfDK9ue0slDOtBu+IYYYw69NkgDx1AcoWz0WmVhU/xnRjmXF@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4uPqDFxAqDf1LHfb0+mfpjy4tdEEGuLJDwBGjtLzTmNqmDZyN
+	0Y83uWVHlNlVFg7cN/Atp9H5hrwuv3OIolmM9GFOIXwu8tKm5KUexao+sIHVkPzqmpeJ+x4CDfT
+	XAc9v
+X-Gm-Gg: AZFdTZdkFN0WGSgwQWTsshJHc0Xw0vUFW3S5LwX0RrWFjFUyE8yaJ8G92vDopp1YJ1D
+	5HxUGrznsdXxrP6uYFw9jp/Yk3MnAfSqNJlYF2rBB3q45Q4Qn8QF4tnUxXNuJxfoBQPJIiuJE+B
+	ykruh7vPW9xjrtqDckSUZ+moWP3EeAL5VEsKp/CLk0jJ0FyCai+DHg35Vlhjue1krtMXh9oIQq8
+	+MPHqktChjZDlICuAHrcIQktmMkQvzIpirLSTDtlZ0kaC5srXeAmNFPnBn0bPt9DSzgQXUdzrZ3
+	vw6xU8jJjeQd0hiYyw8WxBaXWx4J2a7WYnhMI3wtxva09NJ7mdlPU0y3BjBHiXftzaCB16Q+4ac
+	Ao75lUjCZ9cZYB3MbSKMJGX3+5ZExyozcTpdKLoMRLZ77lES9RILKZgO7cXhutiTQOzPMmzWN+5
+	4AmwjrJVXjMcR2I2Tvhf8wF4IM9b8u1ukbwtMzDWUVFLChLNQNofBjm8UF9p2Z+VF5iL4p3wIeo
+	gVh3i+mnUDhu9M7Z7Hbgr2zxS5+aiowxzeOSY9jaOLOtdKAvLfs8IQIVnXzQio1/s13MM1y+aDN
+	ITgilOM0jbvYq3MBLivNvJXyHA2BRAiULyPoUmSUrl8OlqhGO5zRU6RJQP3xK5tTHHV4BhOna3H
+	EbsisH7km2KE7s6/vCLNaCAz4maQcCPJ7XwP86svle4W+4v549sKoium1BPjyKXHT4rqQIGyH8G
+	JOn/qHjGn+Yx2t+mrUthTCbEj2AHXg895glyh60k+C
+X-Received: by 2002:a05:690e:4784:10b0:67c:1b09:b8a3 with SMTP id 956f58d0204a3-6820eb06579mr4343410d50.28.1798495890864;
+        Mon, 28 Dec 2026 14:11:30 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:7dd1:a88f:852b:30dc? ([2600:1700:6476:1430:7dd1:a88f:852b:30dc])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681de0b55aasm12600423d50.1.2026.12.28.14.11.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:11:30 -0800 (PST)
+Message-ID: <d7e39868a5fa60b58e48eb06cc35a2caacf3a05a.camel@dubeyko.com>
+Subject: Re: [PATCH v2] hfsplus: fix 32-bit integer overflow in statfs()
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Rui Yu <ruiyu2020@icloud.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
+	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Mikael Heino
+	 <mikael@tuxera.com>, Anton Altaparmakov <anton@tuxera.com>
+Date: Mon, 28 Dec 2026 14:11:28 -0800
+In-Reply-To: <20261225215738.3144-1-ruiyu2020@icloud.com>
+References: <20261225215738.3144-1-ruiyu2020@icloud.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
+ zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
+ ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
+ V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
+ jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
+ dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
+ ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
+ fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
+ p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
+ tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
+ 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
+ ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
+ EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
+ nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
+ p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
+ pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
+ D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
+ VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
+ GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
+ lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
+ Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
+ mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
+ La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
+ jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
+ 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
+ 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
+ sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
+ x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
+ xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
+ D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
+ JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,129 +138,144 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-perf-readahead-empty-batch-v2-1-4b5a499f3cf1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAETPMmsC/42OQQ6DIBBFr2JYd1rAqrGr3qNxATgKTVEDlNQY7
- 16wF+hmkjf5ef9vxKMz6Mmt2IjDaLyZpwT8VBClxTQimD4x4ZTXjHMGC7oBHIpe6HQA7RJWkCI
- oDSVHSetKNqWiJAkWh4P5HPJH92P/lk9UIRtzQgqPIJ2YlM6vjJc4eLD26MkRbXyY3XoMjCyr/
- toSGTBoaHulVduKvqruoxXmdVazJd2+719w2fQ8+QAAAA==
-X-Change-ID: 20261221-perf-readahead-empty-batch-32eb065b73c0
-To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798491980; l=3731;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=3OTzGBVIZ8ORDzdAR2evGh9u50RlQENEChX8Gm9LDGQ=;
- b=Z26tBwth0OhKWdNTT60zHQUs/56GJv5o26lj8tm46XtvruSvkXu3239VjMygxRr6DYADT7Djh
- A4ZMbuA4MRzC0GVs1C6WSPtJXxPQdxNomdnSl0cmz3p/ZJz1QqiVz94
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On Fri, 2026-12-25 at 22:57 +0100, Rui Yu wrote:
+> From: Mikael Heino <mikael@tuxera.com>
+>=20
+> Very large volumes (20TB) would cause an integer overflow in statfs()
+> and display incorrect block counts.
+>=20
+> Statfs structure's f_blocks, f_bfree and f_bavail are stored as a
+> u64,
+> but the promotion to 64-bit happens after the shift has been done.
+> Fix this issue by promoting the value before shifting.
+>=20
+> The problem can be reproduced by creating a 20TB volume for HFS+,
+> mounting and running statfs() on the mounted volume.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Fixes: c6d5f5fa658f ("hfsplus: lift the 2TB size limit")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Anton Altaparmakov <anton@tuxera.com>
+> Signed-off-by: Mikael Heino <mikael@tuxera.com>
+> [Rui: add Fixes tags. On a 26 TB volume with 8 KiB allocation blocks,
+> =C2=A0f_blocks is 2052765680 instead of 6347732976, so df shows a size of
+> =C2=A07.7T and a negative "Used". Cause found and fix tested with the hel=
+p
+> =C2=A0of an AI assistant, Claude Code (claude-opus-5-6).]
+> Signed-off-by: Rui Yu <ruiyu2020@icloud.com>
+> ---
+>=20
+> Notes:
+> =C2=A0=C2=A0=C2=A0 v2: Resend of Mikael's patch, code unchanged. v1 went =
+to Andrew
+> Morton and
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 stable@, not to the HFS+ maint=
+ainers, and I found no reply to
+> it.
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Added Fixes tags, dropped the =
+Cc: linux-fsdevel tag, rebased
+> on
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 hfs.git for-next.
+> =C2=A0=C2=A0=C2=A0 v1:
+> https://lore.kernel.org/all/20250228094133.4755-1-mikael@tuxera.com/
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0 I see this on two 26 TB disks formatted by macOS, on 7=
+.4. Only
+> the
+> =C2=A0=C2=A0=C2=A0 reported numbers are wrong: hfsplus_get_block() alread=
+y widens
+> the block
+> =C2=A0=C2=A0=C2=A0 number before shifting.
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0 Tested in QEMU on for-next (2c73838e66db) with and wit=
+hout the
+> patch, on
+> =C2=A0=C2=A0=C2=A0 sparse images with 8 KiB allocation blocks. f_blocks, =
+in 4 KiB
+> units:
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 volume=C2=A0=C2=A0 correct=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 without=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 with
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 8 TB=C2=A0=C2=A0=C2=A0 1953125000=C2=
+=A0=C2=A0 1953125000=C2=A0=C2=A0 1953125000
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 20 TB=C2=A0=C2=A0=C2=A0 4882812500=C2=A0=
+=C2=A0=C2=A0 587845204=C2=A0=C2=A0 4882812500
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 26 TB=C2=A0=C2=A0=C2=A0 6347732976=C2=A0=
+=C2=A0 2052765680=C2=A0=C2=A0 6347732976
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0 f_bfree is wrong in the same way when more than 16 TiB=
+ is free
+> (20 TB
+> =C2=A0=C2=A0=C2=A0 image, nearly empty) and correct with the patch. On th=
+e 26 TB
+> images,
+> =C2=A0=C2=A0=C2=A0 also wrote a file starting below and one starting abov=
+e the 16
+> TiB mark:
+> =C2=A0=C2=A0=C2=A0 the data read back identical after a remount, and sat =
+at the
+> expected
+> =C2=A0=C2=A0=C2=A0 offset in the image. No new warnings with W=3D1; check=
+patch is
+> clean.
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0 The tests were written and run by the AI assistant (Cl=
+aude Code),
+> after I
+> =C2=A0=C2=A0=C2=A0 asked it why df still showed the wrong size.
+>=20
+> =C2=A0fs/hfsplus/super.c | 4 ++--
+> =C2=A01 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
+> index 61d518559..1d34080d7 100644
+> --- a/fs/hfsplus/super.c
+> +++ b/fs/hfsplus/super.c
+> @@ -439,8 +439,8 @@ static int hfsplus_statfs(struct dentry *dentry,
+> struct kstatfs *buf)
+> =C2=A0
+> =C2=A0	buf->f_type =3D HFSPLUS_SUPER_MAGIC;
+> =C2=A0	buf->f_bsize =3D sb->s_blocksize;
+> -	buf->f_blocks =3D sbi->total_blocks << sbi->fs_shift;
+> -	buf->f_bfree =3D sbi->free_blocks << sbi->fs_shift;
+> +	buf->f_blocks =3D (u64)sbi->total_blocks << sbi->fs_shift;
+> +	buf->f_bfree =3D (u64)sbi->free_blocks << sbi->fs_shift;
 
-page_cache_ra_unbounded() calls read_pages() on every cache hit,
-but only the first hit in a run can have folios to submit. GCC and
-Clang set up a stack frame even when the batch is empty.
+Makes sense.
 
-Move the count check into a small wrapper. Use __always_inline
-because Clang 23.1 otherwise folds __read_pages() into the wrapper
-and leaves the call in the loop.
+> =C2=A0	buf->f_bavail =3D buf->f_bfree;
+> =C2=A0	buf->f_files =3D 0xFFFFFFFF;
+> =C2=A0	buf->f_ffree =3D 0xFFFFFFFF - sbi->next_cnid;
+>=20
+> base-commit: 2c73838e66db9c6fd50f85cda6d1b1fc26b7ae83
 
-On x86-64, I timed repeated POSIX_FADV_WILLNEED calls on a fully
-cached ext4 file. Median time savings over 12 paired runs were
+I tested the patch in a KASAN/lockdep VM on top of 2c73838e66db.
+f_blocks in 4 KiB units, expected values are from the volume header:
 
-                         128 KiB     2 MiB
-  GCC 16.2                 19.5%     22.7%
-  Clang 23.1               11.0%     16.2%
-  Clang 23.1 ThinLTO        4.8%     11.5%
+  volume    alloc block   expected     without      with
+   8 TiB    8 KiB         2147483648   2147483648   2147483648
+  20 TiB    8 KiB         5368709120   1073741824   5368709120
+  26 TiB    8 KiB         6979321856   2684354560   6979321856
+  26 TiB    64 KiB        6979321856   2684354560   6979321856
 
-With GCC the median time per 128 KiB call fell from 205 to 164 ns.
+f_bfree and f_bavail are wrong in the same way without the patch and
+match the volume header with it. df shows 4.0T and 10T without the
+patch, and 20T and 26T with it.
 
-Suggested-by: Andrew Morton <akpm@linux-foundation.org>
-Link: https://lore.kernel.org/r/20261227183714.6ff680df0f82a6f494bfcfb5@linux-foundation.org
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-With GCC on ext4, a 64-page hint with only the second page missing
-took 4.0% longer than v1 and 3.2% less time than the unmodified
-kernel. I saw no consistent speedup in ordinary sequential reads.
----
-Changes in v2:
-- Move the check and kernel-doc to a wrapper as Andrew suggested.
-- Link to v1: https://patch.msgid.link/20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com
----
- mm/readahead.c | 33 ++++++++++++++++++---------------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+I also ran xfstests -g quick on HFS+ with the patch:
 
-diff --git a/mm/readahead.c b/mm/readahead.c
-index 6e5563290287ed..fbb33c0426ddb0 100644
---- a/mm/readahead.c
-+++ b/mm/readahead.c
-@@ -146,26 +146,12 @@ file_ra_state_init(struct file_ra_state *ra, struct address_space *mapping)
- }
- EXPORT_SYMBOL_GPL(file_ra_state_init);
- 
--/**
-- * read_pages() - Start IO for a contiguous range of allocated folios in the
-- *                page cache.
-- * @rac: Readahead control.
-- *
-- * When read_pages() returns, it is guaranteed that all of the folios will have
-- * been processed or removed so that ``readahead_count(rac) == 0``. However,
-- * that does not imply that ``readahead_index(rac)`` will be updated to point
-- * to the end of the originally requested range because, for example, the
-- * filesystem may expand the range upwards.
-- */
--static void read_pages(struct readahead_control *rac)
-+static void __read_pages(struct readahead_control *rac)
- {
- 	const struct address_space_operations *aops = rac->mapping->a_ops;
- 	struct folio *folio;
- 	struct blk_plug plug;
- 
--	if (!readahead_count(rac))
--		return;
--
- 	if (unlikely(rac->_workingset))
- 		psi_memstall_enter(&rac->_pflags);
- 	blk_start_plug(&plug);
-@@ -192,6 +178,23 @@ static void read_pages(struct readahead_control *rac)
- 	BUG_ON(readahead_count(rac));
- }
- 
-+/**
-+ * read_pages() - Start IO for a contiguous range of allocated folios in the
-+ *                page cache.
-+ * @rac: Readahead control.
-+ *
-+ * When read_pages() returns, it is guaranteed that all of the folios will have
-+ * been processed or removed so that ``readahead_count(rac) == 0``. However,
-+ * that does not imply that ``readahead_index(rac)`` will be updated to point
-+ * to the end of the originally requested range because, for example, the
-+ * filesystem may expand the range upwards.
-+ */
-+static __always_inline void read_pages(struct readahead_control *rac)
-+{
-+	if (readahead_count(rac))
-+		__read_pages(rac);
-+}
-+
- static struct folio *ractl_alloc_folio(struct readahead_control *ractl,
- 				       gfp_t gfp_mask, unsigned int order)
- {
+  650 tests: 160 run, 490 not run (features that HFS+ doesn't support)
+  Failed 7 of 650 tests:
+    generic/091 generic/193 generic/263 generic/294
+    generic/634 generic/740 generic/760
 
----
-base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
-change-id: 20261221-perf-readahead-empty-batch-32eb065b73c0
+These are the same 7 failures as on 2c73838e66db without the patch, so
+there are no new failures. KASAN and lockdep reported nothing during
+the run.
 
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
-
+Thanks,
+Slava.
