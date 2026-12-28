@@ -1,99 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441538;
-	b=kItpPozLXFBb2ZjtBTdI0fB4FR4rZqJEZxu2m9WOtebtJVdxry11y1oBR32fK6m0RDGD
-	 P691B10vMJeL7l0rJXY8DiuDqy7KdY7bzaMC9QYdVJXVNfvHONu/UnI/9zLy1Fy4Y/o8x
-	 GVAcKLt/Euv0M3G6FB4qJe9nPGd4cRhQvw2whVwRWdohUhHekuIPd729v4WJm5zij0bEI
-	 UTonzq8/5JQwzd4qRb8LH3ckqlDgtxjFcBdFAQhekAWw4HhHP+xbZtEqKJ49Dfv7IOEfV
-	 FmW3NidzoiLUkAepu7fkgf6Q2HnZ115IG8X9D+av4xwqXLll3UrBrfl82b8PKC8KoeA==
+	t=1798451009;
+	b=luXkyKlWdLZPaFGgEQKE9SJLVfo9YCTndEsGLFUIIvE/YZz0Dd8/+bdjRgHa6sgl3fy4
+	 7HLzShTIIbch1EFuQBT2LI/VC0PwbO2DrOapEAkYWEYGizkL1sh4/xIjYKKIti/sCLHTp
+	 oR5cJ3JKUU1Kcnb/Nl1NYfyBZOTuhwtNPtDQvkZWE30LbRlRn4IvKK7ytCFu1rKPabHzi
+	 f0eU7SMPq7rM10TN/WMbW3J2iXYEuuNIWoQUb247nKS4xiTr1CbkLwWpzBu9mtnHpiYqn
+	 VceTU7t/4eMEQwm1XWmf8cg4tlk9pKA/fU6dGORPWMyg+z3A7u+gHVazJfpWmSmCdJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441538;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FJCapfvB+CTn3q7if6GnAI2NNbus23KZEs09H0PvuPI=;
-	b=YPIQFkOC8HXT7zU8hjkVIAokp4QD/VFBFCu5Z4Nx78t8ZcSRCtna8sSEeJlKv9ufs8YQ
-	 /8Nu8bfYCY0WhFEF48VVxYFo3bC8kkvM8kJwRobdzJxLrQUDHcEmynXBHloLpaO+r4YsG
-	 KVeHjnFCbszraFSsYhI1Uy53vfnhytygkKHfargN3KTQ0RR1bw4Oy2m711bOjR26WaQHI
-	 kaO8EgJQGdYAs6vlXYr0WnocCRCdBuSZFI/m9n86V01oyqQ+JrSyD7QiXf6iusOXlNULy
-	 4WJntAM4ekBAHR7epATPwPR23+YWMhVUhZgnP+0KJksSLwLT3K2iKBlUT3TTAphoGsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451009;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3xWINit0Wl+WN/OLOW2VKCn0ThIjooHVhvujGCsn4iM=;
+	b=KtTBMe+U0HjBH3M1h0ciz3eLb3/OCUzDo8cbVuAzeWclTlRXwN9s3Tqpp3AsB7AErGvs
+	 k0JCeZpqbla3Wa0dl1UhkS+YcXXiAa9l1uisW08YbIgj9j7L+za7ncuJThQdkZi7Nlxy1
+	 V8lFVcBHFEA4CwPksQs8V+OJEjDUpnTa+0B8tqkGTUFBntGGD38nNdL3LRZASKXXBiQpY
+	 GiKoTjIIIq6r+GBCADbyORuWTb8j5apiaka/UzvaHorrdnu8ewPEapwij80nd4ySLj4zE
+	 96uFFfYuvu/4BLl3Uu1QV/Dn37fsXLfXwqfEybdlwc/eluRgaSoE7bSW1jBZC+kBWJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mjDvyrKe;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M67wAdHG;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3EC606A31F
-	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 07:05:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D3EC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217A4606A31F;
+	Mon, 28 Dec 2026 09:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217A4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mjDvyrKe
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9b78c0fffso3176708a91.2
-        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 23:05:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798441537; x=1799046337; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FJCapfvB+CTn3q7if6GnAI2NNbus23KZEs09H0PvuPI=;
-        b=mjDvyrKeTV0sjf5ZrWiVDIlXSlgtz9rk+Dw4h94oG79sM1/cFp5atjx/I8jEgjXrfB
-         ctVYWsiCywf6Pth4u0f2kpKC2s3x//Nl42WIOqskktjane3mN1xik9QLp7tc4lAWIxds
-         sODRZbvYVfraxEJMFhqIK+fdbCjEaWLQrzHp8nfzLWn2Rao12/XlXtZ+H7BudlIm930E
-         a6jPYdgSBCHUJ1Bie4pyD7cnFSVnyLMT6JF9FRwT+XhVHA8SzsMzwSiIIUulZzR6I673
-         IK8Q2XmzsfNKpttIZU87wU83sPZ6GTnXyjGKR1135Gij5IqWnWVO1AJhfKSQFna0zVnF
-         RUmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798441537; x=1799046337;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FJCapfvB+CTn3q7if6GnAI2NNbus23KZEs09H0PvuPI=;
-        b=xkmO71cM17MUZ/BFfPI3ftxSVzrI97qEDQAilPQXl8rc5U7M6YwfLm4mZAGsrPydnU
-         xZs4tuWecWV0TRPJuBRyq5Oe8mDhAMc/tou8FzA8dsivSv2mYRpCO5tPBPmDRuoypxqR
-         +sXhjXw3yrHeDRLuP7zqKmaQ8gwn2LlMR56mCjuC4PGeEJ30fUYz/UVb1l/CFIKRk7kx
-         rniouVX1gK18eIA0OR+Oml8YtpMpeiFvFiwdrfvuD1XHkWGpWj3nxzA84PU7KPuZr+qp
-         cOz0ibZicz8mTs33upJS3DpWJB6Xr+9Fwh2PNdk7/nC8ISZakEETBbbPvt/NOnT9622G
-         iHbw==
-X-Forwarded-Encrypted: i=1; AL+hErH07Dq/X41xiSTqYM5tvu3YBJBeq4Js0Qr1T2+hGEb+fOmSiehCI0NNOKN89U7RpaIfJh+xux+ZIttGF4m8@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5zn1aLRpauKPR7mT0IX2rG54fCW0we/KqPWco+MqQYbUOg8Rd
-	iypL+lueAtjI/GMG5fGzJlqfGR3sYaZywYr6njE8+qHKXlb65IQTFncE
-X-Gm-Gg: AZFdTZfO4xvBklt4Em0yIRDY+Wgsjckxp4sbnzA4jUSNbBXXwoyQrCYhHxKveLO3zxc
-	gIWTtUIlNpb0nIEP0NKw94ULfUzNg15kw1V07ttmpCb//8F3z6STxRxTm1BSan67Nl1CMTpftzd
-	4j2RWd+Y5zDvagrPm+1Snqjqz6yq4CQ6R13lhJR4JvC8fYymHAnuJwXKL7i06pC0NBoEmL6zBh3
-	+0Tj4NRtfUhRTMz0yoeafJNmgJGpFLJj7UANsIsiWKYzGyKAInAE2u4js/hPLhYYTpj/En9OK6f
-	XI1TcMCsvABdELnndtq0o4yU9DirDqQeAOHx6vUxJD/V5HbRw4mEqol5jOMUWVzJUTZ5XTIGtPe
-	X50M/PF9DpNOgX09sKZO6iqO5yjXe+mmBBZLH2MMEV3usnlbic071hZeY1OpS/Y5hslpbofxCW6
-	K+73XzUQbA/WAHZ2ean0WSAcbVkzKefmkw8I9OR/kFaMuFZ0YW++HHWeK7VJe464icqBItrKVjW
-	SDg1edfxxKGvMFPNdgMqyB2xYXfYeGZnhmP1oFDrMIoIYwsYcWVTsSz0bboxf80adG8ld3bsUC9
-	WPitelycj/axCGpilM6eMbZL+6SIPNkBQBzCHHgxoarlshMDVzRzRvOTcw==
-X-Received: by 2002:a17:90a:a115:b0:3b9:b6a7:5e93 with SMTP id 98e67ed59e1d1-3bbbb8e34a0mr11266195a91.59.1798441537506;
-        Sun, 27 Dec 2026 23:05:37 -0800 (PST)
-Received: from tmp.d9fsUt57dl ([221.194.165.155])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm40860706a91.5.2026.12.27.23.05.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:05:37 -0800 (PST)
-From: Diangang Li <diangangli@gmail.com>
-To: tytso@mit.edu,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	adilger.kernel@dilger.ca
-Cc: dlemoal@kernel.org,
-	linux-ext4@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M67wAdHG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798451003; bh=3xWINit0Wl+WN/OLOW2VKCn0ThIjooHVhvujGCsn4iM=;
+	h=From:To:Cc:Subject:Date;
+	b=M67wAdHGhWmfqwew27eD6efNWKgh7Kv750T9exGrBjmSCsCbiJhF379HS1GF9zc9f
+	 teP6K4JLSwdRIt2+9a2HTmacAQxEAzf0hE40GE/j7via9TIA2Iudboqryfx7amdIhk
+	 bvTY19e6WNAF+uBCUwUz44/niPVwJitslF7ECDI8=
+Received: from server36.. ([2001:da8:b000:6213:fa3e:acc2:1112:d8e8])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id AD42C234; Mon, 28 Dec 2026 17:43:20 +0800
+X-QQ-mid: xmsmtpt1798451000twmp6kavj
+Message-ID: <tencent_E21C57DD858C7ED1CF68B799923239DFF107@qq.com>
+X-QQ-XMAILINFO: Npb+f4q7yCDRhKv1OSG0j8emqbnhg5smxD/4GGNZQvgk+INYuq+tbK+rqgCUGf
+	 4O3xAZUezxkUsWRCcfoWqDvgLqYgC5hmjDAZxXFvk1OE2MYMwMYRylbtP6vLUZ6wa/0DVHL5bblO
+	 l+tCga7rDr4NU13GqWZgJBFFSaZ/YjISPZcS4VXopiqUsoLIwqZ5V7OfMIeT5kYA0WPSXolsimKk
+	 Kkgjc0sBY9MimTNzktpcVAbnM+YmHyAUBdNOmxZBtzUESaS+ZcDi3lHKpluEdq5bSSxVSwmnRZk6
+	 CBx+Pbtnzi8CHLo44hGf26CF/637ZpHwxzdCr8HotcgEf0Pp739pK9x0d9ecEtI8UonIva0M/gr3
+	 Aoct0/I50QZyd4plva1iRtcYf4tVt2Zb9/nMtx8syB4ea3wjQbaSMYxIOXj7hVkQYyBuAIp3aIhP
+	 Rklg347iKyo1moIhcU33nVeBCgwex7X+TSDyhSiQ0D7JyrX/OkLyer8H68Q8dFoBCKkVmnR6qTIF
+	 WuuaA9mkMm3qudPQklrv96tyOu9r2Lw7JPDRdSVgqgJE2t4O9RVfLURLiDuQfHarPvRR34cQ1j9H
+	 woOqBLyqGancyrqX6c17pFCeJtM/rjsy3UuHoSX079hejjVAIwQkmrlOHk8LkByvihiu1iIK8gIH
+	 FO8ZsA28bA4rxD1SX6A9AF4Ah+QDR57vl/HkEB6JUFo9nhUnkB8yB18c1g/WgInwM3kUkOwyQED5
+	 rOD6OzmgeOi1HnRP52BsYcOR9mNKM2TLP0zKmTdzHFE1ycwjRc/MBhhTpy9K4vT62vOkfMu07Ka+
+	 92qjO3t19dIFicnIhHxKi5fJkchlA6TbqWBCi94mOIEimIns2YSSkB6ZAJjHJ8YCo7r7NP6tIQok
+	 7HnvD4gfk/Dc11WyMEa9a5PYiw+257hYM2GSasmbJq5Z1Gvi5/ydltFsLB4UqvEWTCbNBoLkF1Zc
+	 zY8yitoVg6qV1UJXGHY6muEX0wlM1KzqS7cO4fqKuWDRhbUaA1tJ+se936sH3L9WVHT48bvTMJMA
+	 mBVoaDisbMXTLWzlkzWXnxa9609AQNAdWNz3HKVHNNOUtnPo4zL/6Vjfvty1OqZfyns92MkIyx53
+	 IhNDEK
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Syh-Xiong <1850029304@qq.com>
+To: brauner@kernel.org
+Cc: ptikhomirov@virtuozzo.com,
+	alexander@mihalicyn.com,
+	linux-kernel@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	Diangang Li <lidiangang@bytedance.com>
-Subject: [PATCH v2 2/2] ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
-Date: Mon, 28 Dec 2026 15:05:09 +0800
-Message-Id: <20261228070509.2988045-3-diangangli@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261228070509.2988045-1-diangangli@gmail.com>
-References: <20261228070509.2988045-1-diangangli@gmail.com>
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH v2] nsproxy: fix pidfd setns() TOCTOU between access check and snapshot
+Date: Mon, 28 Dec 2026 17:43:17 +0800
+X-OQ-MSGID: <20261228094317.41879-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,81 +82,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Diangang Li <lidiangang@bytedance.com>
+validate_nsset() checks access to the target task with
+ptrace_may_access() and then snapshots the target's nsproxy and
+credential user namespace. These operations are not atomic:
 
-On nearly full ext4 filesystems, buffered writers can block for minutes
-(300s to >3000s) in ext4_nonda_switch() while holding inode->i_rwsem,
-which also blocks unlink() on the same file:
+- ptrace_may_access() only holds task_lock() for the duration of the
+  check. The target task can concurrently exec(), setns(), unshare(),
+  change credentials, or transition its LSM credentials between the
+  check and the snapshot.
+- nsproxy is sampled under task_lock(), while cred->user_ns is read
+  afterwards under RCU only. Credentials and nsproxy can change
+  independently, so the resulting namespace set may combine state from
+  different points in time.
+- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
+  thread executes and takes over the thread-group PID in de_thread().
 
-  INFO: task Executor task l:4184830 blocked for more than 327 seconds.
-  Call Trace:
-   <TASK>
-   __schedule+0x9f9/0x10e0
-   schedule+0x51/0xd0
-   wb_wait_for_completion+0x52/0x80
-   __writeback_inodes_sb_nr+0xa1/0xc0
-   try_to_writeback_inodes_sb+0x4d/0x70
-   ext4_nonda_switch+0x7b/0x80 [ext4]
-   ext4_da_write_begin+0x6f/0x2f0 [ext4]
-   generic_perform_write+0xfe/0x1d0
-   ext4_buffered_write_iter+0x73/0xf0 [ext4]
-   ext4_file_write_iter+0x6e/0x6a0 [ext4]
-   new_sync_write+0x119/0x1a0
-   vfs_write+0x181/0x260
-   ksys_write+0x59/0xd0
-   </TASK>
+As a result, the state checked by ptrace_may_access() may differ from
+the state whose namespaces are installed, and by the time commit_nsset()
+runs the target may have changed again. The active pid namespace is
+fixed for a live task (setns()/unshare() with CLONE_NEWPID only update
+nsproxy->pid_ns_for_children); get_pid_ns() is only needed to keep it
+alive during validation.
 
-  INFO: task Thread-2:96674 blocked for more than 327 seconds.
-  Call Trace:
-   <TASK>
-   __schedule+0x9f9/0x10e0
-   schedule+0x51/0xd0
-   rwsem_down_write_slowpath+0x293/0x520
-   vfs_unlink+0x48/0x280
-   do_unlinkat+0x22e/0x2d0
-   __x64_sys_unlink+0x1f/0x30
-   </TASK>
+Fix this by pinning the target's cred and nsproxy before the access
+check, deriving user_ns from the pinned cred, and verifying after
+ptrace_may_access() that the pinned objects are still the current state
+of the task and that @pid still resolves to @tsk. The pinned objects are
+immutable and cannot be recycled while references are held, so pointer
+identity proves that the check and the installation refer to the same
+task state. If a concurrent change is detected, fail with -EAGAIN so
+callers can retry against the new state.
 
-Commit c8afb44682fc ("ext4: flush delalloc blocks when space is low")
-originally added writeback_inodes_sb_if_idle() to kick async writeback
-when free space got low.  Later commit 3c4d716538f3
-("writeback: queue work on stack in writeback_inodes_sb") and
-commit 6e6938b6d313 ("writeback: introduce .tagged_writepages for the
-WB_SYNC_NONE sync stage") made writeback_inodes_sb() wait synchronously
-with tagged_writepages=1.
-
-With tagged_writepages=1, writeback_sb_inodes() sets write_chunk to
-LONG_MAX, so flushing a single large dirty file on a nearly full disk
-can keep writepages() busy for minutes before waking waiters.  Since
-commit 71d4f7d03214 ("ext4: remove metadata reservation checks") already
-dropped per-extent metadata over-reservation, and ext4_nonda_switch()
-still switches callers to non-delalloc mode below the watermark, there
-is no need to wait synchronously here.
-
-Switch ext4_nonda_switch() to wakeup_flusher_threads_bdi() so it only
-kicks async writeback without blocking writers or taking s_umount.
-
-Fixes: 3c4d716538f3 ("writeback: queue work on stack in writeback_inodes_sb")
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Diangang Li <lidiangang@bytedance.com>
+Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
- fs/ext4/inode.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e15b4b001e57..f3e0ecadec87 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -3323,7 +3323,7 @@ int ext4_nonda_switch(struct super_block *sb)
- 	 * Start pushing delalloc when 1/2 of free blocks are dirty.
- 	 */
- 	if (dirty_clusters && (free_clusters < 2 * dirty_clusters))
--		try_to_writeback_inodes_sb(sb, WB_REASON_FS_FREE_SPACE);
-+		wakeup_flusher_threads_bdi(sb->s_bdi, WB_REASON_FS_FREE_SPACE);
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..117cb596e600 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -14,6 +14,7 @@
+ #include <linux/nsproxy.h>
+ #include <linux/ns/ns_common_types.h>
+ #include <linux/init_task.h>
++#include <linux/cred.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/utsname.h>
+ #include <linux/pid_namespace.h>
+@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 	struct pid_namespace *pid_ns = NULL;
+ 	struct nsproxy *nsp;
+ 	struct task_struct *tsk;
++	const struct cred *cred;
  
- 	if (2 * free_clusters < 3 * dirty_clusters ||
- 	    free_clusters < (dirty_clusters + EXT4_FREECLUSTERS_WATERMARK)) {
+ 	/* Take a "snapshot" of the target task's namespaces. */
+ 	rcu_read_lock();
+@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 		return -ESRCH;
+ 	}
+ 
+-	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+-		rcu_read_unlock();
+-		return -EPERM;
+-	}
+-
+ 	task_lock(tsk);
+ 	nsp = tsk->nsproxy;
+ 	if (nsp)
+@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 		return -ESRCH;
+ 	}
+ 
++	cred = get_task_cred(tsk);
++
+ #ifdef CONFIG_PID_NS
+ 	if (flags & CLONE_NEWPID) {
+ 		pid_ns = task_active_pid_ns(tsk);
+ 		if (unlikely(!pid_ns)) {
+-			rcu_read_unlock();
+ 			ret = -ESRCH;
+-			goto out;
++			goto out_unlock;
+ 		}
+ 		get_pid_ns(pid_ns);
+ 	}
+@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 
+ #ifdef CONFIG_USER_NS
+ 	if (flags & CLONE_NEWUSER)
+-		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
++		user_ns = get_user_ns(cred->user_ns);
+ #endif
++	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
++		ret = -EPERM;
++		goto out_unlock;
++	}
++
++	task_lock(tsk);
++	if (tsk->nsproxy != nsp) {
++		task_unlock(tsk);
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
++	task_unlock(tsk);
++
++	if (pid_task(pid, PIDTYPE_PID) != tsk ||
++	    __task_cred(tsk) != cred) {
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
+ 	rcu_read_unlock();
+ 
+ 	/*
+@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ out:
+ 	if (pid_ns)
+ 		put_pid_ns(pid_ns);
+-	if (nsp)
+-		put_nsproxy(nsp);
++	put_nsproxy(nsp);
++	put_cred(cred);
+ 	put_user_ns(user_ns);
+ 
+ 	return ret;
++
++out_unlock:
++	rcu_read_unlock();
++	goto out;
+ }
+ 
+ /*
 -- 
-2.39.5
-
+2.34.1
 
