@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439420;
-	b=P7n4EvPb0JGpfwH0CT84qDZDKUE3C0k8h8Z+vmn4M3o3Zf3tKKCjCbTYO0G+mahOQfJd
-	 HzGisfYEzJxgnGe1Hr7aMnM7eNQExsjgij1z3ORfJXqJci0noPAUO/6CI8GcPp1BMJNAZ
-	 G2bymS6aDn7bdvRrnLx7YGtqInmql5+wasblnGBKvUUGiuCx5XBzw3FQdThhkt90iVajm
-	 fwgQg0hflixNfN3wEIFoHUo813eZ0S4f1pxLj/zWx6W/rpabajbQrWEVnQuov1WSnYp/Q
-	 T4n6WuionMH16f6zKGE/Nv/AqpyvOjibkbuou/w5W0DmxoXd8zx0UVcSLAXCZYFZycw==
+	t=1798439867;
+	b=J8qAJLPWDE6YI6oaqT+v89hzli9Z+A1FaWqWcf9HcUBs/iHwCurGVYqTFgLgMegHF+jF
+	 5YIulu4EjaQCie+SPTdQiliHJa551OrvSQBakz9wdD3ZsXAMRS5UqDtEIaWcDrDWZppir
+	 AXqSHPsIVecfosXsdnX65JGxhPOnIZE81/YnKvrD3P+m0NoAnW+XA/taixdK9/B1z3OJi
+	 2dqKXy/S6upVNMKm7Au2WllqpClKaXnIzBRJJLtWYiNs06foVL83RwFdOegbr7rwGdCCh
+	 YC9BWvUMhXDseqllBz6ydE5siUpsMSxN5P626C6QPPtgSuHdiwRLE2RJfrXRnzOhzGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oH3biAPCyjkQ/T5r17mCA417muDX9CDrVXOkDyqtnUA=;
-	b=nr2d3oPMkYZrVtohKXPuJZ+b4frZZqxfGL3wc2P27Ezdyq6i1R5YD1BF5AhG1oHU37A3
-	 Txiw/HMJ+qXlPvnmcVmZqHAhsST+qjfYYT2VEUqECU/qDAFRtrxNQVXd6mv1IBlN7x1Ei
-	 f3WuqT19BQRBdYClYGtzapG7qI8aFI3ggRFaC6npy7GnLPhm82nu34i0bIXSInRdke6rD
-	 nMVVfYOeG7bp/DXA9ySP2aKBkO3q3iMJkSpvDj01SqGayzm3q4iOlnXB3rd5IUPNe428B
-	 5cLq5HDF2ODcyXo2Ki2zGvLR3GQrigUrHHKIhaaXCKhqMtNviDnTkqWC378EgkKQmew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439867;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xWWiGDmBYBztSeR7GiDG6TvVG4mZej6tWPcXuTLD6vg=;
+	b=1r5kmH/hi7cbC6KSkut39o6jOT1jYsWBA/YEyWaWS4+JJDPgcDvquKi/Ja8QGyw6JAzS
+	 iPu0KAoBxhCqIFmyjljlfSG8AniQH3D+OuHg0vnEqnV5V0GOqjs32EHBfedkTi4SdIfxV
+	 2N/ul+g8CGMiYBLQRayEUlyViboYr6yeUsTplc/R24KleQqSymvPs3+/D/+KdNSblK4Ur
+	 9MsU6qtsyftnonXhCq3plUDUKdI6Qsa94MHze7pmYhEQRjkh4JfNf0tApQ1tPoqek6OPH
+	 vh7y5eOBze0nR0gKnTGWXE5kPBI8X1VTUrAZ6m95TpMICxAgKRsA/fNtqrZrWKe4eIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u06gAQbW;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AF360A261B
-	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 06:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5AF360A261B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u06gAQbW
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bc3322c126so725947a91.2
-        for <linux-fsdevel@vger.kernel.org>; Sun, 27 Dec 2026 22:30:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798439419; x=1799044219; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oH3biAPCyjkQ/T5r17mCA417muDX9CDrVXOkDyqtnUA=;
-        b=u06gAQbWsM+XtCH63/dgqeTWTAYw/b4nh4PLfOiBjoWqkL2aNmsBQ6dpGergGf12Qa
-         VinAV0TnWaHO+I2evxmoEx9tJVcOjHQgeSZMZ/SrLqktfJVZTrudqYOXZqgW69HY4VmF
-         xgvENV4RW3LXD3aV4ba0vS0u4FZsp6FhWyGLZURGgGaazEamLftSCBQ+ttDQJT1srUq5
-         5esCPwlYm1uDyogqpEEUm+vvJTM1WNn9SqUxP60Nc64aMOvjKuooVpWeoQmB+ypXPVIB
-         EakFo4bJ9Hb8czs+aswmZ4OcwC7ldEbFClFRxZ7WXLRtDJnVujWf4GJjCgMbQxd8QERj
-         6yUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798439419; x=1799044219;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oH3biAPCyjkQ/T5r17mCA417muDX9CDrVXOkDyqtnUA=;
-        b=WJEnJan5KsA90FHU46b5+6m+QYDIqmeyrnsSDR4CbcgaOszqgZwSOtuxJlgjDnV+x6
-         doGhy5KcU1iTd4bM1UHGEbcanjqdkBgTB1w8wkUje/jjTfW4QBhGYx95dOsZuTYtB+0p
-         yO6VX7UojxQdugGU1wNoysvZyRRtELAjXm/sfM1r1Mj5x8/VpcG3IOo6ykFJdKU77CYr
-         NjBUQgeSXpQ5XpCpzCvdqIMYXUDN3zMKzPPO6ny0wzrevNRZniquA5rEW4IPiHRSXO2M
-         JO8eO7KwfWqJUMfVaz7HEgY8SxrABVR4n5eXHmwS17Ag7kUiEhsZb2Q55FtPswJsofhP
-         J7+A==
-X-Forwarded-Encrypted: i=1; AL+hErHXUbaMWgwcQWVoAGuSjZQHgVjv1+YF8r6odcFwNWVCSfkjhmnrnhOOQJZGS8y8cThpltz7iLLfVnbj7iNg@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpGgfqch4monkDai2U9RexCOqUZWYBxdFTiT+aZbG3jlLh7Iim
-	+rOuELXraJsTBJ0SWm/4ZBi3+gck5nKebF5FIer3C7myMaHWdMpDul4=
-X-Gm-Gg: AZFdTZdr772dORImwpik3UJ3hJoIlZn91W3jGSE35zyyw3Gq2t9uCirNJv9E+JJ8oAt
-	O0QxDajFn7JszxfUobKkXCOitiy9ubeyh0+qB1k0+K4DrOT9KQsw/zNe6QFk3sk3HL9/4f0my1P
-	u8Dp3Iq3uSedrlGzNdPwYlF2BBOeBPr+2ITgCmx64TLhlVDzr0f1t8wxxB4Vy6aeDpoy5SKiHp3
-	nMTzHbYPK1/irdyyz24XRqxYq8WzmuBUkQX9soOR3+/zlEJzLgk8A/C5cvpgM5Tv0hDtlZzDjGu
-	htzaHSE3dluljxsE8doeHsiGVYVx36ndkXKqVo7NhbKl75NSHuyNXqfKmU6wvymNgvSOx2WNC7A
-	dJPERyooe88ENCRRlvVZjPtJ3ur6b6nt1TE3eY7Y0repJj9e9aGYYR1KYC8PYEyl64CyrctXxpX
-	Ce6rmPAVWrfokOIEmlHoL8p4YmPpBKYOsHG2YHAs5BrCcIxjtAm4D17y4TG4ceGaayLF3Ov8CEE
-	V8m75IDFPua+xcw7CJlOn8j4k6kFRwoJris5J3BO5/1g41I+uMkGVpm264wyEr/Lby8oWQ9dLE0
-	OVNNJUw+hazSovKi/eFbAEzoP19aLfVAAvGMuOk0YAxQ9NGLmBB58Z74jcBNnDyoZeoowFJcabC
-	H5l7/M3EtSAEA
-X-Received: by 2002:a17:90b:51c3:b0:3bb:9904:9a5a with SMTP id 98e67ed59e1d1-3bbbaf8ed88mr14547474a91.4.1798439418998;
-        Sun, 27 Dec 2026 22:30:18 -0800 (PST)
-Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm40459746a91.14.2026.12.27.22.30.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:30:18 -0800 (PST)
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: akpm@linux-foundation.org
-Cc: willy@infradead.org,
-	nickolai@csail.mit.edu,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E19606A31F
+	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 06:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E19606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 28f0fcd8028911f29a56ed5b684f684d-20261228
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:1c1a95ad-7059-4607-a7f9-0d15097af792,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:2a1cafd3b2f1d89a57bd277254dd0bc2,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 28f0fcd8028911f29a56ed5b684f684d-20261228
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1016194582; Mon, 28 Dec 2026 14:37:32 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xarray: clear the parent slot before freeing the node
-Date: Mon, 28 Dec 2026 15:30:13 +0900
-Message-ID: <20261228063013.1878730-1-malhyuk97@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228060024.1838944-1-malhyuk97@gmail.com>
-References: <20261228060024.1838944-1-malhyuk97@gmail.com>
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v2 0/2] ntfs: refresh stale mappings after a runlist change
+Date: Mon, 28 Dec 2026 14:37:26 +0800
+Message-Id: <20261228063728.482560-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,21 +73,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Andrew,
+The first patch only routes the replacement of a runlist array through a
+helper.  The second adds a change counter to the runlist and lets the
+writeback path notice that its cached mapping predates a change.
 
-Thank you for writing the test and for the detailed testing on 2/2.
+Changes since the previous posting:
+- The metadata read patch is dropped.  Readahead fills the folios that
+  the index and $MFT reads ask for and ntfs_readahead() does not look at
+  any counter, so those readers took the folio on the lockless path and
+  never reached the check.  Clearing the folio and reading it again, the
+  first repair I tried, fails as well: iomap tracks uptodate per block in
+  folio->private, so the second read submits no bio and the read fails.
+  A load of concurrent xattr, write and fallocate crossed a release 4381
+  times and all 4381 reads failed that way, where the same load without
+  that patch reported no errors and no warnings.
+- The writeback patch counts runlist changes instead of cluster releases.
+  A cached mapping also goes stale when a runlist is truncated, expanded
+  or repacked without a cluster being released, which a release counter
+  cannot see.  The counter is per runlist, so a change of one attribute
+  no longer disturbs the writeback of another, it is read in the same
+  lock section as the mapping, and it stays alone where more of the
+  on-disk mapping is only decoded.
 
-I read the test in 1/2 and ran it on a79543c10b20 (gcc, with the ASAN
-and UBSAN flags of the suite). I added one printf for the counter:
+Measured on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs, on
+the load above: the counter forced 656 remaps where a cached mapping
+would have been reused, out of 87818 mapping lookups, and each of the 656
+had folios dirty or under writeback beyond the cached offset.  No data
+was lost on re-read after dropping the page cache.  The only reports were
+four maple_tree RCU notices from the mm side with no ntfs frame in the
+backtrace.  Both patches build on their own on the current ntfs-next tip
+and were compile-tested on x86_64 and um with W=1.
 
-  without the fix:     2 linked frees, check_free_unlinked() fails
-  leaf half only:      1, fails
-  root half only:      1, fails
-  with the fix:        0, all tests pass (SHIFT=3 and SHIFT=6)
+The patch that rolls back an attribute left extended by a failed lookup,
+posted as 1/6 of the size_lock series, builds on 5/5 of that series and
+goes out once it is merged.
 
-For 1/2 and 2/2:
+Hongling Zeng (2):
+  ntfs: install runlist arrays through a helper
+  ntfs: don't reuse a cached writeback mapping after a runlist change
 
-Tested-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+ fs/ntfs/attrib.c   | 28 ++++++++++++++--------------
+ fs/ntfs/attrlist.c |  4 ++--
+ fs/ntfs/compress.c |  2 +-
+ fs/ntfs/file.c     |  2 +-
+ fs/ntfs/inode.c    |  4 ++--
+ fs/ntfs/iomap.c    | 10 ++++++++--
+ fs/ntfs/mft.c      |  7 +++++--
+ fs/ntfs/runlist.c  | 32 +++++++++++++++++++++++++++++---
+ fs/ntfs/runlist.h  | 16 ++++++++++++++++
+ 9 files changed, 78 insertions(+), 27 deletions(-)
 
-Thanks,
-JongHyuk
+
+base-commit: d2faffaa16da0376ba82dd6987be0056e8d28244
+-- 
+2.25.1
+
