@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475474;
-	b=fLQliyH8QK9KceYHD8yKcxAmdJAi/Fx/63WCRji7qNWFuqvPx27Y+x1278IClig4vcD5
-	 dNe+kCcVKDswC3S/dbo+Vykl8kEjN/CzI9WsVKUsxKivx8w6srt7KVFPsX5at/VNYWj8V
-	 0W78K/CPi7aZLM+TRebjn+WJOKnYSUcHw/i1GbOZvXNGTar4aj1mRf0CgLsnUax1WOtX6
-	 Jje0yKHlDVtHKpaF4Msdq1UW2Zq/hX4AaJTGBguFmQv6rEEsieosdAlZd856R4s+H+Axp
-	 HD3S8FHCu52hISFtlqvPTpwgN60sfC7ea2etJEV80v6fWquEhTXOVmL4HgzIDPaY1MQ==
+	t=1798475476;
+	b=eNmtOnk0UTcxuZuNYzPYeVhlE3bkrRnt5sp+vhTQpYtlAvZuKxEmIMd0/jQd1HWrXy17
+	 ekDPJfumbDrR7PC/nzXSDhLUzR2vb3aSBMUdXrDWZzVoSlC6MgR+D7skghkCn4664JCoZ
+	 1ThQJ8/6JjND7tgo9nyZ22Alq3cqr0ww+Uk8PkVqHG4q2RLD1frZ8iKLTc9a6GoBrryD1
+	 oohnM8i/JiaZ+qSqcZNZN040ANJ2KdSP3LvLNL7jG/zBOwYw0hnWFlUWl958R/xJLCl18
+	 kHpQZgxcmO+FC0ZyaMZwjOQR83EtUvTtnPfyjmQ7j8SuCnOYwBthQdjrqeOYjq9D7Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475476;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SlAtgjmaLXFMoOXceAXeGdJ7QEiwaw1lELbQQmbTzjM=;
-	b=Bm7Ae8pqBOo6JqQD+sihapA+q8moTMPuDA+UY+xa6cTdfh7QTsal4432WoG4NS1J2Jlv
-	 sF2j5xoz/dTnUI3PaXDVUT6GlgOeTg9gXq9UTwTGq9lkTnZxM9PH6WyJCMNSQSstE/ZJt
-	 D6Kn0fEVe80qKDZ1mCpr8tz7jF+NX5hOkXhy5Hgv0hm5D6x2ECf0xpBYy6enX/L128/dR
-	 Pl5ZUl5C3liQqG8o4HHFBp3SikwVPloZciYsvqX+vStMnb1gf9z9APs/+dO3AhsK4dSCc
-	 PtDbG243cFCv3thtU7pkdhKTIn0m3bWiIG8/Y4prn6WZDte8Q5xnBWVC8LVxeCrZsEg==
+	bh=OA91kqXeisW/rjl35wlrwefBBoym00lcaBSxV7Lc05Y=;
+	b=iAK30VDtw+4dulz1gxlGHBsUvbCScKbAFtcQrG2q2JsOvNsaV+pXxArhpr7eZyipfjpd
+	 f19DUezyGWE65A0IKfLPOZSd8/wC2hMj/F/nC/Oxejfe4WZP+xvJGvSClkLSc0PgZIcPa
+	 BVbJO+v0gvXZPvhgl442iLaseRmXsIPpfwzmvsWZOsvIH9wYxRdy5JfOCpsgzvQreiqCg
+	 V6wpVrNixX3+dr3yibQNfF12D/CwWlHkiDIhWIGxy5BJxLgLb/dASJ+Xl+do9pzbt7bdM
+	 1gV711z5Q0L+bzZHcmUPOwu7JhsEtmo+w4YKPt2TXGRtnx00YrVu6mOrC3X38oxGmiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=aWvabwyr;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vvyFGmfP;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9228606A692;
-	Mon, 28 Dec 2026 16:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9228606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6456606A68A;
+	Mon, 28 Dec 2026 16:31:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6456606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=aWvabwyr
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vvyFGmfP
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id F236FC935A; Tue, 29 Dec 2026 01:31:12 +0900 (JST)
+	id 1868CC92FC; Tue, 29 Dec 2026 01:31:15 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475472;
-	bh=RMSkK12qnBuykQdZG1CtcOtDbM5IpSnxfUXeZMp9oOI=;
+	s=bambi; t=1798475475;
+	bh=bIZ0k/vBMUm9V08O2xF9WXzffgl4szDDenEOIP3FXp8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aWvabwyrZw6s55/N2ZHWfl4Um6no7c/iUaUUNMwgTTnDGxtDSxFWeBh8VXPUVYbIS
-	 oy32KiZUTaTGXxntEfC0mi756ThGRxVY/xoP56cYFXUy8h2PBJYLXc5pHxIQitM5B7
-	 vkqo5MDujGeUOVKxUV50dF5uvflVuQNiMeXUxPM4IGvUf5uQLah9GJ/Uz/qNOnG6jb
-	 8mqHvTb690lTuoQUHJAEhOWA6/o5MqRvIA7cY7XWqOZCe89UZPQYXQRc282RcwDOzk
-	 s1n1JOaBBwe+TRXDTsZygJh5QmhwUXuKm5tHuzBDYwd/n9Hdq7Vv6CV7FaAFGpmGcD
-	 suZjCYGdT0htg==
+	b=vvyFGmfPk5ba2ciwpHIi1t3tOCyL0+LT1YwWNxo9y8v/t3epM9b3cCjVUR9Ea4q85
+	 I2wqjzEcjL2hIx6YRWP/vOSdhT1s1eWrFoMXLv94jQuW+vsIp8bfFINuiWZ0XhshAa
+	 nR+BzcjbPKI+um0vCZEybkbFIxovXIkZYZlv0fpfPso/aIzkInpv7ARGCwVqStYvmI
+	 X1BGW3HfS6CoL7VvF6HrImIswmkdWlSg9x5Wl6h/LRq46LsEZdNURpwRk3I0+IEVUu
+	 ii1oJS6fuS1swL3xPt284Ct1ziPFib1ewHQTm6nr+EVGJ5JsRnxeFhtcH/Chn79UXf
+	 LQF7220XLvgaQ==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 02/13] fs/ntfs3: put the entry back if its replacement does not fit
-Date: Tue, 29 Dec 2026 01:30:50 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-2@snowrabbit.org>
+Subject: [PATCH v2 03/13] fs/ntfs3: do not take a directory for a stream of itself
+Date: Tue, 29 Dec 2026 01:30:51 +0900
+Message-ID: <20261229-ntfs3-stream-names-v2-3@snowrabbit.org>
 In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
@@ -65,178 +65,51 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-indx_delete_entry() replaces an entry of a node or of the root with the
-next entry from a leaf, which can have a longer name. If there is no room
-for it, the root or the node has to be split, and that needs memory and
-clusters. When it failed, unlink() returned an error, but the file of the
-replacement had lost its name. If the entry was in the root, the file to
-delete had lost its name too, and the pointer to the subtree was lost with
-all names in it.
+ntfs_test_inode() does not look at the name if the inode is a directory,
+so the lookup of "dir:x" gave the directory and moved its dentry to that
+name. "mv dir:x other" and "rmdir dir:x" worked on the directory. These
+two fail now, since a directory entry is not made from the name of a
+stream any more, but stat and open still take "dir:x" for the directory.
 
-Keep a copy of the entry. On error put it back, and the replacement into
-its leaf, where the room is still free.
+ntfs3 does not support streams of directories. ntfs_init_ads_node() has a
+check for that, but the inode is always found before. Check it in
+ntfs_iget5_flags(), before there is an inode to clean up.
 
-This helps if there is no free cluster, or if an allocation fails before
-the root is emptied. It does not help if indx_new() fails in
-indx_insert_into_root(). The entries of the root are gone by then, and
-the old entry is not put back. Maciej Sadowniczyk has reported that case,
-and also that the NTFS_DIRTY_ERROR set for it is lost at umount if the
-volume was marked dirty before.
-
-Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: mark the volume with an error if indx_new() fails.
+v2: no change.
 
- fs/ntfs3/index.c | 92 +++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 87 insertions(+), 5 deletions(-)
+ fs/ntfs3/inode.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
-index 520e5a9c..add3a208 100644
---- a/fs/ntfs3/index.c
-+++ b/fs/ntfs3/index.c
-@@ -1781,6 +1781,8 @@ static int indx_insert_into_root(struct ntfs_index *indx, struct ntfs_inode *ni,
- 	/* Now we can create/format the new buffer and copy the entries into. */
- 	n = indx_new(indx, ni, new_vbn, sub_vbn);
- 	if (IS_ERR(n)) {
-+		/* The entries of the root are lost. */
-+		ntfs_set_state(sbi, NTFS_DIRTY_ERROR);
- 		err = PTR_ERR(n);
- 		goto out_free_re;
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 3bb32712..f8d37db3 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -538,9 +538,6 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
+ 	u16 roff, asize;
+ 	u64 svcn;
+ 
+-	if (nb->ni_flags & NI_FLAG_DIR)
+-		return -EINVAL; /* no ADS for directories. */
+-
+ 	ni->mi.sbi = sbi;
+ 	ni->mi.rno = inode->i_ino;
+ 
+@@ -709,6 +706,11 @@ struct inode *ntfs_iget5_flags(struct super_block *sb,
+ 		base = ntfs_iget5_flags(sb, ref, NULL, 0);
+ 		if (IS_ERR(base))
+ 			return base;
++		if (ntfs_i(base)->ni_flags & NI_FLAG_DIR) {
++			/* No ads for directories. */
++			iput(base);
++			return ERR_PTR(-EINVAL);
++		}
  	}
-@@ -2379,6 +2381,61 @@ out:
- 	return err;
- }
  
-+/*
-+ * indx_undo_replace - Put back what indx_delete_entry() took out.
-+ *
-+ * @fnd:	path to the deleted entry.
-+ * @level:	its level, 0 for the root.
-+ * @vbn:	its node, if it was not in the root.
-+ * @used:	bytes in use there without the deleted entry.
-+ * @old_de:	the deleted entry, with its sub_vcn.
-+ * @re:		the entry that was taken from below to replace it.
-+ */
-+static bool indx_undo_replace(struct ntfs_index *indx, struct ntfs_inode *ni,
-+			      struct ntfs_fnd *fnd, int level, __le64 vbn,
-+			      u32 used,
-+			      const struct NTFS_DE *old_de, struct NTFS_DE *re,
-+			      const void *ctx, NTFS_CMP_FUNC cmp)
-+{
-+	struct INDEX_ROOT *root;
-+	struct INDEX_HDR *hdr;
-+	struct mft_inode *mi;
-+	struct indx_node *n = NULL;
-+
-+	if (level) {
-+		/* The failed insert can have cleared or refilled fnd. */
-+		if (fnd->level < level)
-+			return false;
-+		n = fnd->nodes[level - 1];
-+		if (n->index->vbn != vbn)
-+			return false;
-+		hdr = &n->index->ihdr;
-+	} else {
-+		root = indx_get_root(indx, ni, NULL, &mi);
-+		if (!root)
-+			return false;
-+		hdr = &root->ihdr;
-+	}
-+
-+	/* The entries can be in another node now. */
-+	if (le32_to_cpu(hdr->used) != used)
-+		return false;
-+
-+	if (!hdr_insert_de(indx, hdr, old_de, NULL, ctx, cmp))
-+		return false;
-+
-+	if (level)
-+		indx_write(indx, ni, n, 0);
-+	else
-+		mi->dirty = true;
-+
-+	/* Back to the leaf, where no sub_vcn is needed. */
-+	re->flags &= ~NTFS_IE_HAS_SUBNODES;
-+	le16_sub_cpu(&re->size, sizeof(u64));
-+
-+	return !indx_insert_entry(indx, ni, re, ctx, NULL, 1);
-+}
-+
- /*
-  * indx_delete_entry - Delete an entry from the index.
-  */
-@@ -2390,13 +2447,13 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
- 	struct INDEX_HDR *hdr;
- 	struct ntfs_fnd *fnd, *fnd2;
- 	struct INDEX_BUFFER *ib;
--	struct NTFS_DE *e, *re, *next, *prev, *me;
-+	struct NTFS_DE *e, *re, *next, *prev, *me, *old_de;
- 	struct indx_node *n, *n2d = NULL;
--	__le64 sub_vbn;
-+	__le64 sub_vbn, vbn;
- 	int level, level2;
- 	struct ATTRIB *attr;
- 	struct mft_inode *mi;
--	u32 e_size, root_size, new_root_size;
-+	u32 e_size, root_size, new_root_size, used;
- 	size_t trim_bit;
- 	const struct INDEX_NAMES *in;
- 	NTFS_CMP_FUNC cmp;
-@@ -2483,13 +2540,31 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
- 		 */
- 		next = de_get_next(e);
- 
-+		/* The replacement can be longer. Keep a copy for undo. */
-+		old_de = kmemdup(e, e_size, GFP_NOFS);
-+		if (!old_de) {
-+			err = -ENOMEM;
-+			goto out;
-+		}
-+
- 		err = indx_get_entry_to_replace(indx, ni, next, &re, fnd2);
--		if (err)
-+		if (err) {
-+			kfree(old_de);
- 			goto out;
-+		}
- 
- 		if (re) {
- 			de_set_vbn_le(re, de_get_vbn_le(e));
--			hdr_delete_de(hdr, e);
-+			if (!hdr_delete_de(hdr, e)) {
-+				/* The header is corrupt. */
-+				ntfs_set_state(ni->mi.sbi, NTFS_DIRTY_ERROR);
-+				kfree(re);
-+				kfree(old_de);
-+				err = -EINVAL;
-+				goto out;
-+			}
-+			used = le32_to_cpu(hdr->used);
-+			vbn = level ? ib->vbn : 0;
- 
- 			err = level ? indx_insert_into_buffer(indx, ni, root,
- 							      re, ctx,
-@@ -2497,11 +2572,18 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
- 							      fnd, cmp) :
- 				      indx_insert_into_root(indx, ni, re, e,
- 							    ctx, fnd, 0, cmp);
-+			if (err && !indx_undo_replace(indx, ni, fnd, level,
-+						      vbn, used, old_de, re,
-+						      ctx, cmp))
-+				ntfs_set_state(ni->mi.sbi, NTFS_DIRTY_ERROR);
- 			kfree(re);
-+			kfree(old_de);
- 
- 			if (err)
- 				goto out;
- 		} else {
-+			kfree(old_de);
-+
- 			/*
- 			 * There is no replacement for the current entry.
- 			 * This means that the subtree rooted at its node
+ 	inode = iget5_locked(sb, ino, ntfs_test_inode, ntfs_set_inode, &ig5);
 -- 
 2.54.0 (Apple Git-157)
 
