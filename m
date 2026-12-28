@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475498;
-	b=2LisLnRrBBi37MFqLOMKBdrdzfORjbgl2bMxoMnmUan0O90KcHszJ84z82/M8XO8UDVF
-	 bBFxLsEJN/NBFC9tYM6SDlgpg5CSSB/fVQdwtYsgwPSJUuLtX6keYu1cEEQ97PnZm/NaV
-	 SokcUKo/p/uCfAacbZOrIhMknNOvZeRJ0+BwAh0blMRT3Jje/I2oUfbVkjeXZFjD2ZdSA
-	 VJ1jSAjaJ1XW6GUV4fTI6gPYEGSxoz+sL1hqmlEsxTZyKqnivvml3m9X10/YtnaevkQpq
-	 iaPgmv4/MpAyNYR3NmiwnXVdCP4mK5UN71iC+CGAdupPntocZnTZi5fq/a0hPxLm5hw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475498;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=82eLosP/+rNYYrA+RM1Wlbu5jUomfvxOQhGt/Huzefw=;
-	b=BlcgOx/o+ficjytV2EI5RKwHpfbIBEOL3rEEVspqmpIxzD8VG1Bcx5nbe+AHcr6LSOLI
-	 qqwJFzrhLaEymIIS9WtgjQWazrGd4n+sXGkqGHK1CCdrousGwTm2oHbwIKa1/hssXBGZo
-	 SA+H6YuvOsG1ZdvGiy4rUtbGb5gjoKiwHZnCGivPccBnNZ/8kRlJJPD2DxNemtXs9MlGi
-	 Z1fXGV0vensnXcl0vIbzPdrvIzzzxYNFek8R26nlHy17EOv7wquPqDjs5CN5fukt2sSow
-	 MgK0FSQ+J7NiSqueaNNq3ZvPuNsisrv3z0C3IytUTklsjPT3Dz9THbv0iJ6LluxgZ8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=kjpVta+M;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1581A606A6A4;
-	Mon, 28 Dec 2026 16:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1581A606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798477188;
+	b=gyEzEXYOJLR93Yu+NJxUwPvIA5seB1NukX1vIuUeVrBXvjmPxhKDifmgLN8g+3xva3vo
+	 SXiyD+KUOzu4zxhDN6Rdp8X5LnIqXUCYOdUzID7qPAUddnArArTEt6pDDTWTwP2JPhuxu
+	 y76GrTxJc5OWwmKmovIktD2GnyFEd0w7Vbswd9mMKgzm/aOTklnG+ig7CHIU3tQUYmqNs
+	 IDO9jmGLS+Jc0asYjb/IAYVAfiw7NSfdCwXn6gFRsJIlS9T8J43kQ5NQZnZDNLL3n2PL0
+	 Cejx3hcDWTqdiyauR4ASK8O2V+XKoW9+g9PBWfEAhDJG8mY5hFYKzeaWJdn640UC3gA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:Received:Received:Received:Received:
+	 From:X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+	b=jDDDcNezelNbmoz4XwJzLUJOtEHoOFSwta+ad8IicubE2hHMoOuMUkt9+XLNWzw1osLF
+	 D1DNEqjkUIxCD49+ksxXzYa3eCrrENzrSDf8oeHQkwLbEh6mQZPPumrKiOI/sfg50pxLs
+	 F+mtpJuOBcSkJAakwcuF7tBSD5D70rCMW5eH5zCQd/6/KPRr25azGDRWpnxBAX5X8Srw6
+	 nxYE/jwMBm+6T0dGautX7RCJWF/cKrSIxI/LTDm4gA8ZpQebDrWAyBEmpIPizz0FfX6ZG
+	 dBAj02TouaZ7y1L/rDsVQ62otfexKQFW+MUqcoIY7fL+zJnMadxAc6rUIR7ZDaoHlLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IckgOinf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD25A606A31F
+	for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 16:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD25A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=kjpVta+M
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 22C5DC9358; Tue, 29 Dec 2026 01:31:36 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475496;
-	bh=susotc/v0kCfUK6eJXct+XW9DbRhog+AaLU68PeX7u4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kjpVta+MXFL2VLyuvPFrhB9/aPL5jd6lZ9eikOaXcMWfLHXA3FC8fuWva0mnlgZKq
-	 XP1XuPhP+Vl5sLwdh3SO/+M50+iznpKUHldT7ucZXC4WuATm7nzlcMCoVNWDFQkrsn
-	 jEYgQk4JgegqPQGblvcRf07+70Nak5tYm+85oPYjCods/HuZQaeJghMo7kR0QnIc+o
-	 PLJm73lb8E7uM0jyjpLRosxe+ARpgBDWpNg46cuda+seng+Z2Idpbn/t0e3yMid05R
-	 IdPOUBf8BIViJ3LUk8aclKlr60Gm2zxK0TUNeZ76AT9QKFxFmaDWMaGCtlTl4b7Kca
-	 zSL+G+Pxpkn4A==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 13/13] fs/ntfs3: let streams follow the permissions of their file
-Date: Tue, 29 Dec 2026 01:31:01 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-13@snowrabbit.org>
-In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
-References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
-	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IckgOinf
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-930c0f9c1b1so757110785a.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 08:59:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477187; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BSJd+ZeEB6ywoeHe21l5gN92uuS2aKPtBn3zYS8SYMN2ZJrje0dt4hbs9fkkdJCUWr
+         DGH3NFdCxK/19jrlSdar1Q671avgRTpvkzTg10PUPUNbkPdBOOr2oXAKrSCC6yoKpvlJ
+         laLFzx+aBIB5NFAF+o69LHuFutKLj7lRa29c/la1TDlXs58gcLhZtv3mk+d0FSpKv2UN
+         nI4pGx0vP/lgS30Ar0i68tJHwd+0P66lLRD+oPWjSxTJGgXrlLUXINhCFyTvv5E/ak+B
+         vYpBTerHGYNL5oCd2fKCLqZRfEBGdixS/mANdL63pTCWckgeFsS/UvZ4AfG+SipcuLOS
+         3wmQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+        fh=nOflQnO6cZHOu2f3T70ibWp8zH2+pDC4XtFC+TMiYTQ=;
+        b=NGWXxHNCDxfGAkCJpCdu4oRnxvG1mRGSO9uBeWUQaKawICHfTac5xErm/XL7k/4ljR
+         uC76aC2sxiChhYCteNHiajtm1OxRsH3RiHUFHHWgGxnvlkFGPcOnX70Z0FGyGCVsb022
+         3BQ1YD60Sio6p8ncsNz0w40qXqZlIgjc31DhjAYTLFEVU4ainFRtE6JBMr1iJaqDgZk+
+         meDBtmWaouPpTwtNCBAD0U2b1tErExIKG/pwxQttjiTVag75NA9RVuVBTlbFAPZZQ9Cp
+         wqWuYyF+DGaopiSeEgxqSgGXD9Uexkxvvp4iAF0xZTP1sbGdpNoeJPmKIcSHQfv8+iyi
+         t6Dg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798477187; x=1799081987; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+        b=IckgOinfnVXP46XiBC9z7JPNP8m/lHpYCyqZtyA+GcmnA5o+CwpsEX03HFab/5f/kG
+         5OuOuWOehasCDT5nJkwpvITgTFBQN4iCtKKBvzCVuMVEJ8ujNaPLmycQtymhk/BgjXzQ
+         CrW0zt9xvRw0dY+OdmrlNLqIOHSVVwjKJO6utV7nSyqLlre2zt/nAErsoZi2Q8qr9d55
+         ddlyjfRKCZZkLJeft0rz8jcsHvsMZyj1c+ProYJVo8wie4HWYCXn+37nwIugSbwBN7qe
+         TGPC+98iMbt2ktwjPq/vHoZje2r3ZaalsmLXTtpEcppxOAGvyM14jCTJUw7Wq93LtFpo
+         jeSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798477187; x=1799081987;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qQExa8GzO7HFazTHijuAhAPnAlnN2hupFstrYleFxPU=;
+        b=TlhUnBD6f2SAtLNVt0k+5ky5Izh6kA1FiaBswwtFb6HKiST6g7aNmcHnjDja2l4DY/
+         9ixzya0hK3gTeJ1dfr3tghieavKw7g/y7zYuOrz1c0caXI+h8vMdPTnPLA+Rb5wveYnc
+         xU6E2IVdg61Hk82SHlacnpuuV4cs/B44SxJivYNzB8IZUfY4lWVx+nsJ5z+lbAcPEb7/
+         q6C8QM0Tzw0bATCPWyeveKQAX54dudazp9yyDgMcOZY+kpSsrE7s4qh0NQELlZNRn/hk
+         Mwsb4Rh4Ukn/3gJ0/dkWpBeVf9e5mpQyKRh04hP53Dc303vF/6uyBqXx0CHw+mBZBPaa
+         n2mw==
+X-Forwarded-Encrypted: i=1; AL+hErF+Me0dwDJOIDGX9AftiykD83WSZvEGq2kOElJ6QkX0l2TXDZWAJpJXFxO5QpDdbAwn4yK61UqeXajJMelj@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaJJfsdE4QmTS3NJOMyr+q2DnKgWto8OYwZoHl9gv5qteufOv+
+	M5RjiXCJNi94W+kwUah5VvtigJ8XdOoo3gUfaHDlVhERMJgDHV47BrplsUCZlXjCtegRy1Ttgg1
+	XCGfvlMkNp/zXQNVQBOXSiAs+j6tOwF1gUZZDzSg=
+X-Gm-Gg: AZFdTZc7hfSuF622FcqRPe4zRYZI/CwFdq1dK5GrJi9IS642va/f3nGGN3Tcu3gHL1H
+	7iX6gUvUJlDltqA+kZFsPWxYUZK1Jim4ZMVF3myGJGkGv+5AduizHPOF2PolqXtP0I526xCQT+w
+	lBQKGGmDgpigloGJSeai7xuVKAR9o1MoxQ+Lk8wF3B4u01DVwBIMvXKTuF1rI1kMxOmT00IyhGo
+	dlPhyxlpytOvWcF+6Tqr5uoer543owJ4yjtwJPf8O8R6Aj7tAKDnHfmJWmcJ3UitPZHpkN5HefV
+	8KOs/JcRCXX+lfU8benRXNHlss1euxAWOvLIZTnMxJkH9wYimfkvMNHfNGWqskiF0ZJy/p8lYdU
+	/O1N3NeZPVfHRqiTVoMNG5o5dxKqMNIXuLZ/51gcdBz4Ow7i1YeGOd3KxNg==
+X-Received: by 2002:a05:620a:2848:b0:955:3565:6e7 with SMTP id
+ af79cd13be357-9562ac99be5mr3696016485a.36.1798477186663; Mon, 28 Dec 2026
+ 08:59:46 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:59:45 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:56:52 -0500
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,272 +106,97 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:40:15 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:38:44 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:13:25 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 09:05:51 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 08:53:36 -0500
+From: liu1298662399@gmail.com
+X-Google-Nh-Sender: AW_J_UqEIkhYOITZZsRiFt3p4n7MHQ97C68QvQ8MmK9t9GKO6ObrA6Jp0Mu-eIBOimkiFJbRrZpkg6AMRk5Ep4c56QF6ypvWQdoPqpK_mz5sqG5kObk_-qKl3XM0vmtozSyw_eBBvu1ziUwFFN8x9f_uo8YrSqKYZ72q9MEUHArUctoAVgnjLGNKz5BL6eXdpMEwkp294QuojfZmwGVqkRVv2K19Xq0AAnzEaT_uyBiLYY1jYMb2nbFj3IAo4SwhFGLCfg
+Date: Mon, 28 Dec 2026 11:59:45 -0500
+X-Gm-Features: Aa3M54qravSl0cTz9q_tSpglZVD0pgVRiPts9YA7dmLEp1MY9r9-FBqEj0Vr1Gc
+Message-ID: <nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com>
+Subject: [PATCH 6.1.y] exportfs: release get_name() file synchronously
+To: stable@vger.kernel.org
+Cc: cel@kernel.org, jlayton@kernel.org, amir73il@gmail.com, 
+	linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The owner, the mode and the immutable, append-only and nodump flags
-belong to the file. The inode of a stream gets a copy when it is set up,
-and the copy was never updated. While it is in the cache, the stream
-follows the old permissions of the file. A change made through the stream
-does not reach the file until the next mount.
+From: Chuck Lever <cel@kernel.org>
 
-Copy them from the base inode to its stream inodes, in this direction
-only, whenever the base changes. The VFS reads these fields from the
-inode in many places, so a ->permission() that looks at the base would
-not be enough.
+[ Upstream commit 49184daab01674ca400cbef58ee101dba6dbbb9d ]
 
-Refuse chmod, chown, chattr and the system.* attributes on a stream with
-EOPNOTSUPP. They would need the i_rwsem of the base inode, or a chown of
-the file could race with them and leave a setuid bit that the old owner
-has set. The caller already holds the one of the stream, and rename()
-locks both in the order of their addresses, so taking the base here can
-deadlock.
+get_name() opens the parent directory with dentry_open() and
+releases it with fput(). From a kernel thread, fput() defers the
+final __fput() to the delayed_fput work item. NFSD threads are
+kernel threads, and NFSD reaches get_name() through
+exportfs_decode_fh() whenever a file handle's dentry is not
+connected to the root.
 
-setuid, setgid and file capabilities are for the program in the file, not
-for what is in its streams. Do not show them in a stream. Then a stream
-that is executed does not get the rights of the file, and a write to a
-stream has nothing to take away, neither from the stream nor from the
-file.
+On a filesystem with more directories than the dcache retains,
+nearly every READDIRPLUS needs a reconnect. The deferred releases
+arrive faster than the work item retires them, and each pending
+file pins the directory's readdir state. On ext4 that state is the
+htree fname cache for the last leaf block read. A 64-thread NFSv3
+server under a parallel tree walk showed unreclaimable slab growing
+by about 90 MB per second, and the same workload on a 5.15 kernel
+ended in a global OOM.
 
-The VFS changes i_flags of the stream inode before it calls ->setattr()
-or ->set(), and not in one step with the copy made here. Copy the flags
-again there, so that S_IMMUTABLE does not get lost.
+Commit 5ff318f645eb ("nfsd: use __fput_sync() to avoid delayed
+closing of files.") stopped NFSD's own closes from feeding the
+delayed_fput queue but did not cover the exportfs reconnect path.
 
-Copying to a stream with "cp -p" copies the data but then reports an
-error, because it cannot set the mode.
+Release the file with __fput_sync(). get_name() opened the file
+itself, read-only, on a directory, so __fput() involves nothing
+that could wait on the caller.
 
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+Note for LTS backports: Kernels before v6.6 need the __fput_sync()
+call guarded by current->flags & PF_KTHREAD, with a plain fput()
+otherwise.
+
+Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
+Cc: stable@vger.kernel.org # see above, needs adjustments for < v6.2
+Reported-by: Danny Pidutti <danny_pidutti@hotmail.com>
+Closes: https://lore.kernel.org/linux-fsdevel/DS4PR04MB9846BA3C16BC5ACED8B589228D952@DS4PR04MB9846.namprd04.prod.outlook.com/
+Tested-by: Danny Pidutti <danny@lightningiq.io>
+Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261008140903.2784-1-cel@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ jiawen: Guard __fput_sync() with PF_KTHREAD as required in 6.1. ]
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-v2: do not show setuid, setgid and capabilities in a stream, instead of
-taking them from the file on a write to the stream. Refuse the system.*
-attributes too. Copy the flags again after the VFS has changed those of
-the stream, and read nodump from the file.
+Backport validation: A 6.1.196 QEMU probe called get_name() from a kthread
+and observed the final __fput() before return after the fix. It did not
+measure NFSD slab growth under sustained load.
 
- fs/ntfs3/file.c    | 19 +++++++++++++++++--
- fs/ntfs3/inode.c   | 31 ++++++++++++++++++++++++++++---
- fs/ntfs3/ntfs_fs.h |  1 +
- fs/ntfs3/xattr.c   | 35 +++++++++++++++++++++++++++++++++++
- 4 files changed, 81 insertions(+), 5 deletions(-)
+ fs/exportfs/expfs.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 6b6e62b2..e88213ef 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -119,7 +119,7 @@ int ntfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
- 	if (is_encrypted(ni))
- 		flags |= FS_ENCRYPT_FL;
- 
--	if (ni->nodump)
-+	if (ni->base->nodump)
- 		flags |= FS_NODUMP_FL;
- 
- 	fileattr_fill_flags(fa, flags);
-@@ -148,6 +148,11 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (flags & ~(FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL))
- 		return -EOPNOTSUPP;
- 
-+	if (!is_ni_base(ni)) {
-+		/* The flags belong to the file. Change them there. */
-+		return -EOPNOTSUPP;
-+	}
-+
- 	if (flags & FS_IMMUTABLE_FL)
- 		new_fl |= S_IMMUTABLE;
- 
-@@ -155,6 +160,7 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		new_fl |= S_APPEND;
- 
- 	inode_set_flags(inode, new_fl, S_IMMUTABLE | S_APPEND);
-+	ntfs_share_perm(inode);
- 
- 	/* Save nodump flag to return in ntfs_getattr. */
- 	if (flags & FS_NODUMP_FL)
-@@ -289,7 +295,7 @@ int ntfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 	if (inode->i_flags & S_APPEND)
- 		stat->attributes |= STATX_ATTR_APPEND;
- 
--	if (ni->nodump)
-+	if (ni->base->nodump)
- 		stat->attributes |= STATX_ATTR_NODUMP;
- 
- 	if (is_compressed(ni)) {
-@@ -759,6 +765,13 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (unlikely(ntfs3_forced_shutdown(inode->i_sb)))
- 		return -EIO;
- 
-+	if (!is_ni_base(ni) &&
-+	    (ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))) {
-+		/* They belong to the file. Change them there. */
-+		ntfs_share_perm(&ni->base->vfs_inode);
-+		return -EOPNOTSUPP;
-+	}
-+
- 	err = setattr_prepare(idmap, dentry, attr);
- 	if (err)
- 		goto out;
-@@ -791,6 +804,8 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+diff --git a/fs/exportfs/expfs.c b/fs/exportfs/expfs.c
+index 3204bd33e4e8..2ebdf2cc26ca 100644
+--- a/fs/exportfs/expfs.c
++++ b/fs/exportfs/expfs.c
+@@ -337,7 +337,14 @@ static int get_name(const struct path *path, char
+*name, struct dentry *child)
  	}
- 
- 	setattr_copy(idmap, inode, attr);
-+	if (ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))
-+		ntfs_share_perm(inode);
- 
- 	if (!is_ni_base(ni)) {
- 		ia_valid &= ~ATTR_SIZE;
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index f354fe86..89b61657 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -521,6 +521,33 @@ out:
- 	return err;
+
+ out_close:
+-	fput(file);
++	/*
++	 * @file is the read-only directory opened above, so __fput()
++	 * cannot block on anything the caller holds.
++	 */
++	if (current->flags & PF_KTHREAD)
++		__fput_sync(file);
++	else
++		fput(file);
+ out:
+ 	return error;
  }
- 
-+static void ntfs_copy_perm(struct inode *ads, const struct inode *base)
-+{
-+	ads->i_mode = base->i_mode & ~(S_ISUID | S_ISGID);
-+	ads->i_uid = base->i_uid;
-+	ads->i_gid = base->i_gid;
-+	/* Without setuid and capabilities a write has nothing to remove. */
-+	inode_set_flags(ads,
-+			(base->i_flags & (S_IMMUTABLE | S_APPEND)) | S_NOSEC,
-+			S_IMMUTABLE | S_APPEND | S_NOSEC);
-+}
-+
-+/*
-+ * ntfs_share_perm - Copy the permissions of a base inode to its ADS inodes.
-+ *
-+ * The owner, the mode and the flags belong to the file. The VFS reads them
-+ * from the inode it has, so each ADS inode needs a copy.
-+ */
-+void ntfs_share_perm(struct inode *inode)
-+{
-+	struct ntfs_inode *ads;
-+
-+	spin_lock(&inode->i_lock);
-+	list_for_each_entry(ads, &ntfs_i(inode)->ads_list, ads_list)
-+		ntfs_copy_perm(&ads->vfs_inode, inode);
-+	spin_unlock(&inode->i_lock);
-+}
-+
- /*
-  * ntfs_init_ads_node
-  *
-@@ -627,12 +654,10 @@ ok:
- 	inode->i_fop = nb->vfs_inode.i_fop;
- 	inode->i_mapping->a_ops = nb->vfs_inode.i_mapping->a_ops;
- 	inode->i_flags = nb->vfs_inode.i_flags;
--	inode->i_mode = nb->vfs_inode.i_mode;
--	inode->i_uid = nb->vfs_inode.i_uid;
--	inode->i_gid = nb->vfs_inode.i_gid;
- 	inode->i_generation = nb->vfs_inode.i_generation;
- 
- 	spin_lock(&nb->vfs_inode.i_lock);
-+	ntfs_copy_perm(inode, &nb->vfs_inode);
- 	list_add(&ni->ads_list, &nb->ads_list);
- 	spin_unlock(&nb->vfs_inode.i_lock);
- 
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index 4a784f6e..97e877f9 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -835,6 +835,7 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 		      struct dentry *dentry, const struct cpu_str *uni,
- 		      umode_t mode, dev_t dev, const char *symname, u32 size,
- 		      struct ntfs_fnd *fnd);
-+void ntfs_share_perm(struct inode *inode);
- int ntfs_link_inode(struct inode *inode, struct dentry *dentry);
- int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry);
- void ntfs_evict_inode(struct inode *inode);
-diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index b31ea93e..6c60c664 100644
---- a/fs/ntfs3/xattr.c
-+++ b/fs/ntfs3/xattr.c
-@@ -186,6 +186,18 @@ out:
- 	return err;
- }
- 
-+/*
-+ * ntfs_is_file_cap - Are these the capabilities of the file of an ADS?
-+ *
-+ * They are for the program in the file, not for what is in the ADS.
-+ */
-+static bool ntfs_is_file_cap(const struct ntfs_inode *ni, const char *name,
-+			     size_t name_len)
-+{
-+	return !is_ni_base(ni) && name_len == sizeof(XATTR_NAME_CAPS) - 1 &&
-+	       !memcmp(name, XATTR_NAME_CAPS, name_len);
-+}
-+
- /*
-  * ntfs_list_ea
-  *
-@@ -231,6 +243,12 @@ static ssize_t ntfs_list_ea(struct ntfs_inode *ni, char *buffer,
- 			break;
- 		}
- 
-+		if (off + ea_size <= size &&
-+		    ntfs_is_file_cap(ni, ea->name, name_len)) {
-+			off += ea_size;
-+			continue;
-+		}
-+
- 		if (buffer) {
- 			/* Check if we can use field ea->name */
- 			if (off + ea_size > size)
-@@ -694,6 +712,7 @@ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
- 			inode->i_mode = old_mode;
- 			goto out;
- 		}
-+		ntfs_share_perm(inode);
- 	}
- 	set_cached_acl(inode, type, acl);
- 	ntfs_forget_ads_acl(inode, type);
-@@ -876,6 +895,11 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
- 		goto out;
- 	}
- 
-+	if (ntfs_is_file_cap(ni, name, strlen(name))) {
-+		err = -ENODATA;
-+		goto out;
-+	}
-+
- 	/* Deal with NTFS extended attribute. */
- 	err = ntfs_get_ea(inode, name, strlen(name), buffer, size, NULL);
- 
-@@ -902,6 +926,13 @@ static noinline int ntfs_setxattr(const struct xattr_handler *handler,
- 	struct ntfs_inode *ni = ntfs_i(inode);
- 	enum FILE_ATTRIBUTE new_fa;
- 
-+	if (!is_ni_base(ni)) {
-+		/* The VFS may have changed i_flags. */
-+		ntfs_share_perm(&ni->base->vfs_inode);
-+		if (ntfs_is_file_cap(ni, name, strlen(name)))
-+			return -EOPNOTSUPP;
-+	}
-+
- 	/*
- 	 * system.dos_attrib and system.ntfs_attrib affect file permissions
- 	 * because the READONLY flag is mapped to write permission bits.
-@@ -916,6 +947,9 @@ static noinline int ntfs_setxattr(const struct xattr_handler *handler,
- 	    !strcmp(name, SYSTEM_NTFS_SECURITY)) {
- 		if (!inode_owner_or_capable(idmap, inode))
- 			return -EPERM;
-+		/* They belong to the file. Change them there. */
-+		if (!is_ni_base(ni))
-+			return -EOPNOTSUPP;
- 	}
- 
- 	/* Dispatch request. */
-@@ -961,6 +995,7 @@ set_new_fa:
- 				inode->i_mode &= ~0222;
- 			else
- 				inode->i_mode |= 0222;
-+			ntfs_share_perm(inode);
- 			/* Std attribute always in primary record. */
- 			ni->mi.dirty = true;
- 			mark_inode_dirty(inode);
--- 
-2.54.0 (Apple Git-157)
-
