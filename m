@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458175;
-	b=cZgfTyROt34J8aa7BePtWtV/RMlgHntvbXuZnqGQ2hr2bRWYWmXxz19e8rl4mI00zGjZ
-	 dIPWWXF9I8ZLvz6/juBBZ5dexwMSr3q8uRrsDi9lI9VIy6EOSbQOu6iXhcerxnfIavfSQ
-	 3SIRVpsK/K0ffA4cc9O8li7LuKOUU/AewZ64puUjwoPyVorIcCnh0IDntMBbClaFecq2q
-	 38U8xRo6PRKF3qUN5BevwGV+F8+IFlHcsLNdFJebofYct2Fg5xxmMJXgKDFWx233LnQox
-	 ztdshk/9da9JtuLGfYxT2rb0Fx9IZGXGIHclFWjckgX/MsLo9N/f8eZNFzdlUOuWp9g==
+	t=1798458171;
+	b=f8rUkS56jYaAKCSxpLjbKqM+ggGqY5vPtqy98xAQxTYrVrTGMz7skgBZfdMj4ir0ImsX
+	 6SDMaToVzsYQYkWT4Iv42Wo+Ta7kP8jLgPG6b9k/atqNAOvgnDMSuMmjC4//kRnpuwS/t
+	 BR2hDxJZc2gwxcYznm7T3yDqWXIB80IgS97MvS3tno8DV/gCHkTETL3GegjVqV8UYNkmA
+	 o/FXo+8u0ccUY0xVv9EahLTEx9hBKjBVCU4rGWHetjTOdLdqY+Fgctn0tUV3MA+/3uB/E
+	 HnrPe3GGUq5Z8jBi7BjQmUeNwVU556DjAqfYkuDjAM8936DDIF2raSV0cuR2Kai1i8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458171;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FjtjVaJBWtjYxGgVgX5jSYQjo7t18rfKtK52ROYYowg=;
-	b=yOHv9KvResR/FmBdwrVq4dYHp5psnMOK9HyyvxFEKIPbVgaw9Z/qkHsENa1Jdyrns8hw
-	 4c0ifZtjbnlKbsOWrZw2Ig8whL6WFIQVaONLuN7tdD9+f9A53Y1UXOEuxGjOflMbSao6t
-	 OUWuv+l+9vSYA7h3goiWFPBdo5V29SSn0dsGmXJa2nxwhIMiSllfDEJRRH09+jzKUM1q+
-	 bKTO4slt22vc6RcmSz1rYR3WXVmCwyKiu4IWUcOrxxCe+xniObyGBoXd0JgBHfGoJ82cM
-	 X3D8Y/46ziwjidWCxk5ljdoBujKIXM1Qhfuy93jmoIMlqMIdfqsLCElkqTUj+/yaYDA==
+	bh=zcV34JjgDVGGyod8KIvK8ZBq7eQfVMXUfCYb10pyfnI=;
+	b=TdZNb/zfNniWdnnjCcJp/TA3ASSdNMKstFc1yFrLB5Ze0XTk6y2/daeCBmW5IJgUosSs
+	 RWopgYA7HjSsoIP6GrnuyNi35993yvlUNaHSV0Qj3GEBBvXbWaPdBhQ8B9uZEBzA7BYUv
+	 AdPJrtaFhOEJS8sKEyjHyHgckVWjYH+wa9Lx9J0DaHMPLgthtb0dEpwpZehfpTp03f+p9
+	 lweSZFTH/c2h3Y8V9LrjAKYB34zCuD5xx6zCRtIUrSHysoZoINShRuP0Zv51kh6fa5CoS
+	 Dl+AHDlU+1dP+GTajTD93gZfoCG2vm+aUCYZjedmNlEB/BYB1PrxDm4m96HnkRRlg9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QWSr8Thd;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vTJVIlzc;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D034606A692;
-	Mon, 28 Dec 2026 11:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D034606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 138E9606A68E;
+	Mon, 28 Dec 2026 11:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 138E9606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QWSr8Thd
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vTJVIlzc
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 5B2FDC92FC; Mon, 28 Dec 2026 20:42:54 +0900 (JST)
+	id 29114C935C; Mon, 28 Dec 2026 20:42:50 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798458174;
-	bh=GAokVevfVwtceZ6PvP85tPwhQ/eJzSWjGFSi3qvObV0=;
+	s=bambi; t=1798458170;
+	bh=vxx1Q/b5HvnfMshJV9djMS8wMxcob9nopLwqKWSRS7E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=QWSr8ThdCUaPc3yMmqSNuFto4r/XAObRkRwT+uWWLd66uDRhhJ90IrfAWRGE/l4es
-	 vacIget7gsoY+zAsJVa9oO8dPCqOVPe7LFvsjIBFAXDobK+bTgkmbSdEmFA3dmD6ID
-	 sX2MqUibYf7qE4fJeK1j/TPFBkbFwcLEp7iiT5JVfGsy9+TVm8DMdjZmO8pyiPh+2z
-	 btlBqHmAuXnr4mOQzDwfJr72rnwlCd+oy4cIUx0S66+IujV9M0cDDrvg6HpDaxpmKc
-	 qhgE+Foz5VRgdxaOiKKAtlD7181UzQw1aAxkxMi6NRuD/kZhouEhV7Zx/GJziMu5mz
-	 546UN3OBdustQ==
+	b=vTJVIlzcg7tjGLCtBr2bIpLlmnZIViB4gFbzs4y8aHkdPTG+z+c5eMoYVLTmqa4yG
+	 IDRf2KjsR1ruGZ+NXdFQ99A0q2nvo1KOUiMhDBKj8/AomN1/EG9LJzfft02KvlxNr9
+	 eqPrOaDgbp+fE9ZBTo+UbJFuzMk+9D436MtPjfN6RoSfO+n6b/RkXoKH8PUvHEz4xD
+	 KX0G9ZIvwMEhx8OveUDDYixE5dKbVBBQ+c+gBOs9CUR1mphhEMUm4Uwz+AitfFejen
+	 O0UqWMe1Z60d3/22SbXhlEgfuKbxYQdgfihCe4QgwsTSVszkKpe1hRk/hvo2rxX5Pg
+	 uzifmDfBwWUrg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>
 Cc: Jan Kara <jack@suse.cz>, Ali Ahmet Memis <ali@iusegentoo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v4 6/6] ufs: leave fs_clean of a 44bsd filesystem at 0 after an error
-Date: Mon, 28 Dec 2026 20:42:45 +0900
-Message-ID: <20261228-ufs-suj-6-v4@snowrabbit.org>
+Subject: [PATCH v4 4/6] ufs: do not take a filesystem NetBSD has mounted for clean
+Date: Mon, 28 Dec 2026 20:42:43 +0900
+Message-ID: <20261228-ufs-suj-4-v4@snowrabbit.org>
 In-Reply-To: <20261228-ufs-suj-0-v4@snowrabbit.org>
 References: <20261127-ufs-suj-0-v1@snowrabbit.org>
 	<20261223-ufs-suj-0-v2@snowrabbit.org>
@@ -65,47 +65,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-ufs_error() and ufs_panic() set fs_clean to 0xff.  That is a Solaris
-value.  The kernel and fsck of FreeBSD test fs_clean for 0, and those of
-NetBSD test its lowest bit, so that they take it for clean.
-
-Leave it at 0.  With an image whose fragments are marked free, removing
-the files gives the error, and fs_clean is 0 then and after the unmount;
-it was 255.
+NetBSD has fs_clean at 2, FS_WASCLEAN, while a filesystem that was clean
+is mounted read-write, so it is what is left after a crash.  ufs reads
+it as Solaris' "stable" and mounts the filesystem read-write.  Mount it
+read-only, as one with 0.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v4: only moved to where the lock is now.
-v3: in ufs_set_bad() of the second patch.  FreeBSD's fsck does it too.
+v4: unchanged.
+v3: unchanged.
 v2: unchanged.
 
- fs/ufs/super.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ufs/super.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index 4378579b7..365f46310 100644
+index 96b6ccb0b..2cf1021e6 100644
 --- a/fs/ufs/super.c
 +++ b/fs/ufs/super.c
-@@ -277,11 +277,18 @@ static void ufs_set_bad(struct super_block *sb)
- {
- 	struct ufs_sb_info *sbi = UFS_SB(sb);
- 	struct ufs_super_block_first *usb1 = ubh_get_usb_first(sbi->s_uspi);
-+	__s8 bad = UFS_FSBAD;
- 
-+	/*
-+	 * FreeBSD and NetBSD have no such value.  Their kernels and fsck test
-+	 * a bit or compare with 0, and would take UFS_FSBAD for clean.
-+	 */
-+	if ((sbi->s_flags & UFS_ST_MASK) == UFS_ST_44BSD)
-+		bad = UFS_FSACTIVE;
- 	/* A remount to read-only writes this out, or this sees SB_RDONLY. */
- 	spin_lock(&sbi->s_clean_lock);
- 	if (!sb_rdonly(sb) && sb_set_emergency_ro(sb)) {
--		usb1->fs_clean = UFS_FSBAD;
-+		usb1->fs_clean = bad;
- 		ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
- 	}
- 	spin_unlock(&sbi->s_clean_lock);
+@@ -1173,6 +1173,12 @@ magic_found:
+ 			UFSD("fs is clean\n");
+ 			break;
+ 		case UFS_FSSTABLE:
++			/* NetBSD's FS_WASCLEAN: mounted, or not unmounted */
++			if ((flags & UFS_ST_MASK) == UFS_ST_44BSD) {
++				pr_err("%s(): fs is active\n", __func__);
++				sb->s_flags |= SB_RDONLY;
++				break;
++			}
+ 			UFSD("fs is stable\n");
+ 			break;
+ 		case UFS_FSLOG:
 -- 
 2.54.0 (Apple Git-157)
 
