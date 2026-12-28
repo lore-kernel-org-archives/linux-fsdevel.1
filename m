@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475485;
-	b=xeo+uMEIcvl/wdmLLNQavl6oe49rFCjtY7ODrn3RzY4Q/JzblhG1T3cwj5P4HY4xBz1T
-	 hN7XWYYJzaT3AzFlUG02iGS8VWgmQfSbG5JLj8lTgo/kF6u5vYV8vGMNr0xHyBidQy+/e
-	 dwolEW0i1m9VxVww7aT+Xc3ewaWZ+c59xG8NQhVfcXMa7dyDTChoA7XUZr2mxvtMyE2AV
-	 O4R2XxGJV0DqYz9ANvU7IrH18jdsckU7/SXZEsiZeNvxYRyEczi0tYmL7IUxPGhm0RFA4
-	 KT/rCl3RzXAr04BQXZTcOaSUpqTCl2O/BMfsdZSTMuAP7oOgTwrv8UvXpHpwCsD/xvA==
+	t=1798475487;
+	b=tokwRqQc0AeQd5Cbim3MIA0SswHRh/70JsR5eBf2XzLfBAQJ0MQJTHhzgaJKSmM1pDNo
+	 pvplktnEqVff/Pw2csbAbR7xk6MwCDiu6DgFVqlqFxTUkA61t3Sk77/7aSb4vdbJJZzio
+	 toByaenQ6quEDVbfUzxL0BAWAavTlBic8QRzSpZWFqTF3aAPF0WpidFtNABSOGMSs5J8Y
+	 pwFqI5Y4gseyTbr3zKyzfJNT2pVpCk/Aq+V9ukg0sjSldvGrU6A2IW8+ltuK9UqturqeI
+	 U3PTEMM/gd43TswUT8GMk+ch9z1mW1pzZ1bvV5DzEcJ6Qwm3YLTj1ndfZ7JuCWBj5ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475487;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YF4n9wB6uONYGJtqM2DQX+9ecTOSxgt6ynO41c20Bmw=;
-	b=15gjhaRhXikc7JwiSQtpTlak/3dut6UXk+r33CQDMm1A1bOTvsQ8uf5p6pX5pDsxDlJH
-	 9PTGqCjYhggUW7WxH/TTaWhl1nuU626tcYU8B272lDYDHFNYD35sKiLvbCklTaFF9T0Fw
-	 vGwPi6sWHT88aClAIMDD/wX5Lh5WfFji0QAh9QF6tXhtdJZ+oOUsFT4z++/2XW02wrmZZ
-	 Gqq3xUMgWNWf8YihouGN7YinbK6f/QV0e4TEmnvIoomoQSuvRCrSb9dllcwpE5loEYMqv
-	 IwZcvJLKISbTUSIg6X596h1oCqpum18fppvxRttS82PnGszLOLFqjJY2Dav5oAfbt2Q==
+	bh=eTszM4Hio5p5Zrjpyv9zWR065iazLxNUUwuB8xQlxLc=;
+	b=LicG10Iid9iaWTOsySMkW2D4EKO/0ocSqGyVpxvqQkUPQaBtWzTOUrY37danJNnlXR+L
+	 +0ooUNDzQHGZBIZY95UfDV1HkO/TrwaAM9U2Mz5ScMngQB2KjpOwuLVmsNWaKcEB4NNdA
+	 UCIgAGPxEgQjl3T5OupSei25o5ke2r5gAny9L0cuMcA9b0CPrxkIe+lCi5uzwCsJ7B4iL
+	 kUPC5BcKXwREaYG2vIqjQRuhaOF/pVDIkYOIJ9WYL0P1UTsHiGuRFME5yEMO3iPsyOqf7
+	 nElTurUSI0MXxsUNQOG/ysZWoc78I0/yHqjbM4oia9rWE6oGySb6VPU74kzD0+4rWZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=LQZJ8wDj;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PP30HQGB;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71419606A69D;
-	Mon, 28 Dec 2026 16:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71419606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9785B606A685;
+	Mon, 28 Dec 2026 16:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9785B606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=LQZJ8wDj
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=PP30HQGB
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 866DBC92FC; Tue, 29 Dec 2026 01:31:23 +0900 (JST)
+	id 9E8CEC9358; Tue, 29 Dec 2026 01:31:25 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475483;
-	bh=C7YRkeb5Yy+ydB/rJvEo3V23hP42s0luGZ4pPfFKcxg=;
+	s=bambi; t=1798475485;
+	bh=f+uO08a61Kc1isEcoAeEUCqlYCF8wE2CCvchvqlEhNo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LQZJ8wDjzcV+mXPsl9eBmXdzzi7eYsYhZIS16q8qnt/C1JKodBcQseyiYJ/DgtNzx
-	 7yZ6lLoDBahXHz6y3dprpIyHSJoYN2rraj62omPkfnxYw70A0laB6v6gcy5xDPd2yR
-	 qtgIwm8/V0Ag6EL5G/+B3CtbgZsrQmc1fZ+40FcUZu9MADl8OuxYKT72hZeJ2e/pd0
-	 JCils4WihDvVO05wUTe2RUiVUSKE5LgTAalQZc0gURRRgk1xp1SroqV+bE3P9PEwJp
-	 BJtfOag4kmpxmKXfm1OIXVhKlnO0ed+zTLPUanLeUrOVV5LGlePI3lqcCi8uGivXSM
-	 Mey6YuCcZJgPg==
+	b=PP30HQGBAiwXVBd14o73jpCFa+sY6PiLg0lCIUaEtzqUBFuKMWYFAhC/DsVAUwrFH
+	 OXTKj0CeQ+yQz9lJzojxot4YLF7yYzVu7OB7RB045aETn98dO5Goj+b4mXh+RrfZJ0
+	 43uFtxxXyc3jsV9693at6xlj8wnEJz9iKMy3+wbUgc546kZIIqXAoIn3eyCr0YwKK+
+	 2fBPaXaMf3rPff/cdpdatkU3RbNWJ2rFjmFOFUNzkgIx+x+rP3hdfuNFCt8to3A4J5
+	 n5dO7r6yB3LzWmJlOJ69cOqBXK/Q+i8X986ChqhYK54pUziQTxJs3LUhRVgmWn62JT
+	 hlmhZSj4UuTBw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 07/13] fs/ntfs3: give a stream one inode only
-Date: Tue, 29 Dec 2026 01:30:55 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-7@snowrabbit.org>
+Subject: [PATCH v2 08/13] fs/ntfs3: do not find a removed stream by its name
+Date: Tue, 29 Dec 2026 01:30:56 +0900
+Message-ID: <20261229-ntfs3-stream-names-v2-8@snowrabbit.org>
 In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
@@ -65,70 +65,149 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-ntfs_init_ads_node() sets the name of a stream in its new inode at the
-end. Until then the inode is in the hash without a name, so
-ntfs_test_inode() does not match it, and another lookup of the same
-stream makes a second inode, with a page cache of its own. This can
-happen when "f:s" and "d/g:s" are opened at the same time and "d/g" is a
-link to "f". When the stream is removed through one of the two inodes,
-the other one stays, and its names lead to nothing until they are dropped
-from the cache.
+A stream that is removed while it is open keeps its inode in the hash,
+and ntfs_test_inode() still matches it by its name. Creating the stream
+again then gives the removed one. What is written to it is lost with the
+last close. Removing it a second time, through another link of the file,
+takes the link count below zero.
 
-An inode without a name also matches a lookup of the file itself. The
-lookup of "f" then gets the inode of a stream, and ntfs_iget5_flags()
-reads the sequence number from its mrec, which is NULL. Two processes that
-opened 2000 new streams by two names each crashed the kernel this way.
+Mark the inode when its attribute is gone, and skip it in
+ntfs_test_inode(). The new stream has the same name in the same record,
+so ni_find_attr() must not find its attribute for the old inode.
 
-Set the name in ntfs_set_inode(), before the inode goes into the hash.
-A failed allocation is handled by iget5_locked().
+A lookup of "g:s" in another directory can have got the inode just before
+"f:s" is removed, and hash the name after ntfs_unlink() has dropped all
+of them. Look at the mark again after d_splice_alias().
+
+attr_set_size_ex() and attr_force_nonresident() took the missing
+attribute for a corrupted volume, also in the last close of the removed
+stream. Do not make the inode bad in this case.
 
 Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: new.
+v2: new. v1 named this as a remaining case in the cover letter.
 
- fs/ntfs3/inode.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ fs/ntfs3/attrib.c  |  5 ++++-
+ fs/ntfs3/frecord.c |  4 ++++
+ fs/ntfs3/inode.c   |  3 ++-
+ fs/ntfs3/namei.c   | 22 +++++++++++++++++++---
+ fs/ntfs3/ntfs_fs.h |  3 +++
+ 5 files changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 81e78023..503b4e52 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -618,12 +618,6 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index fc13a1a5..e3548d38 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -422,6 +422,8 @@ again:
+ 			      &mi_b);
+ 	if (!attr_b) {
+ 		err = -ENOENT;
++		if (ni->ads_removed)
++			return err; /* The volume is not corrupted. */
+ 		goto bad_inode;
  	}
  
- ok:
--	/* Keep ADS name (little endian). */
--	ni->file.ads.name = kmemdup(ads_name, ads_len * sizeof(u16), GFP_NOFS);
--	if (!ni->file.ads.name)
--		return -ENOMEM;
--	ni->file.ads.len = ads_len;
--
- 	set_nlink(inode, 1);
+@@ -2846,7 +2848,8 @@ int attr_force_nonresident(struct ntfs_inode *ni)
+ 	attr = ni_find_attr(ni, NULL, &le, ATTR_DATA, ni->file.ads.name,
+ 			    ni->file.ads.len, NULL, &mi);
+ 	if (!attr) {
+-		_ntfs_bad_inode(&ni->vfs_inode);
++		if (!ni->ads_removed)
++			_ntfs_bad_inode(&ni->vfs_inode);
+ 		return -ENOENT;
+ 	}
  
- 	init_rwsem(&ni->file.run_lock);
-@@ -684,8 +678,21 @@ static int ntfs_test_inode(struct inode *inode, void *data)
- static int ntfs_set_inode(struct inode *inode, void *data)
- {
- 	const struct IGET5_PARAM *ig5 = data;
-+	struct ntfs_inode *ni = ntfs_i(inode);
-+	const struct cpu_str *name = ig5->name;
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index 4b6d8dd0..029a3dc5 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -210,6 +210,10 @@ struct ATTRIB *ni_find_attr(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 	struct ATTR_LIST_ENTRY *le;
+ 	struct mft_inode *m;
  
- 	inode->i_ino = ino_get(ig5->ref);
++	/* A new stream may have the name of the removed one. */
++	if (type == ATTR_DATA && ni->ads_removed)
++		return NULL;
 +
-+	if (name && name->ads_len) {
-+		/* Keep ADS name (little endian). ntfs_test_inode() needs it. */
-+		ni->file.ads.name = kmemdup(&name->name[name->len + 1],
-+					    name->ads_len * sizeof(u16),
-+					    GFP_ATOMIC);
-+		if (!ni->file.ads.name)
-+			return -ENOMEM;
-+		ni->file.ads.len = name->ads_len;
-+	}
+ 	ni = ni->base;
+ 	if (!ni->attr_list.size ||
+ 	    (!name_len && (type == ATTR_LIST || type == ATTR_STD))) {
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 503b4e52..68874f47 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -665,7 +665,8 @@ static int ntfs_test_inode(struct inode *inode, void *data)
+ 			/* default file (not ads) match. */
+ 			return 1;
+ 		}
+-	} else if (ni->file.ads.len == name->ads_len &&
++	} else if (!READ_ONCE(ni->ads_removed) &&
++		   ni->file.ads.len == name->ads_len &&
+ 		   !memcmp(ni->file.ads.name, &name->name[name->len + 1],
+ 			   name->ads_len * sizeof(u16))) {
+ 		/* ads name match. */
+diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
+index 265e5c93..f733c384 100644
+--- a/fs/ntfs3/namei.c
++++ b/fs/ntfs3/namei.c
+@@ -195,6 +195,7 @@ static struct dentry *ntfs_lookup(struct inode *dir, struct dentry *dentry,
+ 	struct ntfs_inode *ni = ntfs_i(dir);
+ 	struct cpu_str *uni = kmalloc(PATH_MAX, GFP_KERNEL);
+ 	struct inode *inode;
++	struct dentry *alias;
+ 	bool ads;
+ 	int err;
+ 
+@@ -236,7 +237,17 @@ static struct dentry *ntfs_lookup(struct inode *dir, struct dentry *dentry,
+ 	if (!inode && ads)
+ 		return NULL;
+ 
+-	return d_splice_alias(inode, dentry);
++	alias = d_splice_alias(inode, dentry);
 +
- 	return 0;
++	/*
++	 * The stream can have been removed through another link of the file
++	 * after dir_search_flags(). See ntfs_forget_names().
++	 */
++	if (!IS_ERR_OR_NULL(inode) && ads && !IS_ERR(alias) &&
++	    READ_ONCE(ntfs_i(inode)->ads_removed))
++		d_drop(alias ?: dentry);
++
++	return alias;
  }
+ 
+ /*
+@@ -334,8 +345,13 @@ static int ntfs_unlink(struct inode *dir, struct dentry *dentry)
+ 	} else {
+ 		ni_lock(ni);
+ 		/* Remove ADS. */
+-		err = ni_remove_attr(ni, ATTR_DATA, ni->file.ads.name,
+-				     ni->file.ads.len, false, NULL);
++		if (ni->ads_removed)
++			err = -ENOENT; /* By another name. */
++		else
++			err = ni_remove_attr(ni, ATTR_DATA, ni->file.ads.name,
++					     ni->file.ads.len, false, NULL);
++		if (!err)
++			WRITE_ONCE(ni->ads_removed, 1);
+ 		ni_unlock(ni);
+ 
+ 		if (!err) {
+diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+index 6cb5d372..0dce2a2c 100644
+--- a/fs/ntfs3/ntfs_fs.h
++++ b/fs/ntfs3/ntfs_fs.h
+@@ -404,6 +404,9 @@ struct ntfs_inode {
+ 	/* Keep track of FS_NODUMP_FL. */
+ 	u8 nodump;
+ 
++	/* ADS: the stream was removed, but the inode may still be open. */
++	u8 ads_removed;
++
+ 	/* true when delalloc should be disabled. */
+ 	u8 disable_delalloc;
  
 -- 
 2.54.0 (Apple Git-157)
