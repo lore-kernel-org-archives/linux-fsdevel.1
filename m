@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519580;
-	b=oBdPoXTowYgEfVSUti7lRBLM89IbmeIIz1Z6BY+BcVbrrRN3yNz4SWVu69DWsC/HJrpt
-	 vhD978VnKCFpDRfiVXj9MBq8I1dAhE8k3G1FplCCJtyBeOfV/7kYfk3goLi4uhD6BkqDx
-	 up+mt7cO19DDZxAKJQoTzK4KCjR/R4FAovf756hQdRZbTMqIheUJyMVl0df5sJActS35Z
-	 /ynKlcyItwTQvbsJF8zIqlG/p7StyhMSiX8+ThZuof4snrc2v/lJz9Tm++1QtHUcZXXQV
-	 9Y1ZrsY6QXsbOUqnnvN6l4WmJBGpKy5tTwSNMY4cRl4U4R68B+WKLeupWeDBtNr3DLw==
+	t=1798524550;
+	b=lu8VQjaYbZHhYWBiNVWm9S66ZuJwV6EsOsl49zS7TFSth55DJa0WLN7tcsFtshIviRF8
+	 J8FUX0B0zAT1v9GKf7Q15MycbsrnVANQHSsXp05GbcikRLFe6H2CppZpVQYasTe5jBuL4
+	 THulmIAfebuCluu77fHVtUtikpRaQyP4OPYHw1sNcn+2Z5kKZr0fZc/KyuEb3TaLePOCc
+	 4nEOfu1MRUhdRcxreYG12JkT89TXyYj1ziVXrrrwXyd384VYnb3aG9m9L1zrpC1XIMfAC
+	 ztSSRBAuzLkpbolnPguHxzqi+VSx1TTjzYaQnCZgJ78lbIi7LhjetS5bUmPaKj41LQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519580;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mLAWLtJjr/bE9nlPvhnE4GXwPzCgPgXPbFY1GYv0z5k=;
-	b=5ijqVGTUK1NqvvWSKx5UjaRDLuFwujjuYYOnm7QmHDCHxaATibgdfvJhJhiCRfnIGZ37
-	 9wyY2uzkMnWsktDBFC93So86R3KhZUMPmmou4TXXAOVVmklRG+UrUd4k/gTQoTfXn7U01
-	 wjzo25+eKC3TOb6X7wYVaZoPpDT0bpm88MbJtUxAazbDGQahp7zhpVzufZx6zVUbGKFo8
-	 uDhSPD0qUQhZSdMiqe4XQ3ihKMjR0QfmmnaJMvhO+w9D9vN0mRiwh5HRx8sW0LsmRJy5x
-	 poKzyFlshTASnsFkSefo9UoYRZSgtefz0dapTAcolauSYejzxc2AGvjCd3xxffW4UWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524550;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=2BoTvYdWLa6ORryBSOLTazPrPGjVjv0b7ryCIwL4XfE=;
+	b=e4WKhzX94LQTXtRHjqVYjet7afoHzfZQISZ/FKP6QF7WupSM+ipyglZBhAdwAi6rjWt6
+	 kBi5b5srsZOWTMtd3P+nXod/Pj/gtRcfvDV+T/RBECZRzUwTUnw86S8u5EmxQAOWT9mGM
+	 A3ILs4uQlGBr9A4vhpLo4aR0jUFTvrawzZRdNKGY82EV5ZJ2pw7gb4PzGuNgZF4s8d7ex
+	 TO0AFFrSeJ/IwZKDRI5o103leuHA7xXk0E2agvaZm81Mx35+EQPB3JMLuptolxJBGLS3T
+	 gEQ6PYnrj4icViFXmngnvfoTHzaUFPyEvfwrvNCXIYRRlYJcba8aKreatj+u3DDo8JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="B/PiJ2w+";
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D968606A330;
-	Tue, 29 Dec 2026 04:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D968606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0xmV7X2l;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BDCA606A330;
+	Tue, 29 Dec 2026 06:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDCA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=B/PiJ2w+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798519574; bh=mLAWLtJjr/bE9nlPvhnE4GXwPzCgPgXPbFY1GYv0z5k=;
-	h=From:To:Cc:Subject:Date;
-	b=B/PiJ2w+ThfT9R+W23Rs977rraCpTPyi1lN3qJJJp3S2oIUuNuLTwePbRwBiUAxUH
-	 KwPUbR4CQLOA+LNaKkjXK0m6nFugOFRaTe7jOKEsdpWix/6nB/5Q4flWXP98eXwWL4
-	 ApTOw9TEgoeuA9CqTQbTsQeK6xHHQfQRr2J25hPw=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id B8B316E9; Tue, 29 Dec 2026 12:46:11 +0800
-X-QQ-mid: xmsmtpt1798519571tu6u7s5li
-Message-ID: <tencent_8108C5C1DBA0CDB62C9D62B83BE83657DC0A@qq.com>
-X-QQ-XMAILINFO: MOnz+xTS1+9iesNRDlLT36zErnEZV3Ytk9255C4jeQ17VvJjAmxeJj0JqaybTE
-	 5g4vDHsbBfW4Pfi47k9O1Znxfn4vqTiuQZoIYXdY50XLPrdLMfVSyd/nofUWh2hjSMfRAk/gL62H
-	 j4A8TBswznCtiK+EgW5S+VA22nhDHun7gA0cH2OFT1YrA6vB1sybHXunK1lMROHxmhIpf+q9gWyP
-	 HbkcEdfRYjFs2wEu4LQoSR9FYzRcVAxD4vEt/j32oA4oM2PbkKwi5kbQ2eRzSY5BYrzcUFRG0J/S
-	 JMLmh29SvNKT4Nw9z1NqrVhCZzD57HwTKXod1+MTXC84F1e0rSG3+pzq+/8QWNRVd/aAGrcGK9KA
-	 KaF8gCXC9OEdeurgGpRVk5R0eC5rQO7ENarcYB4Hg3t/e9E0eRLSWC3KOW8KKYeBI1M/zboPuG9T
-	 n8eVrUR7XXVTwuNViv3yw5YuJEl5FG6DMfOv4rpkKRG4NqX0R4/tWQuklZwiDHPdjLQI7KfHnC9S
-	 E2+uMtQvG4RvDIiECmPPNz/q+iUIcOMq1nKvn4ljYkDdpy/yLJ//7XFWaUiX1kdnp7A08Bxmfxia
-	 4x6/mzNE5liRLDxwv+PIIDv2XSbhQPAVRfhqQwQM2GR149Btj0gQQxvEW8QgSJ6EY2Bux8Nf8tFI
-	 LNIaQP4RASVELQ+rI6oJPdNIasSuY/EyXZWY8wZK86Z/lPGnh1/y49FOeEZhwv9QbgdeMVvw2qyW
-	 72nfDiRDDBy3VE/goveqzUR/2DVz04lZtYiyAELAjri3lRW7968rBCoCa7BW2hAIY9/BSnwufrnn
-	 rOIKRff0CsGzgeTfe3pzb6xiTHQuHDFXzo0fO0blHnkF6f/h6LwGaS/mqh6dk20YT/LAQj7HLXgh
-	 kSbMyKE8UlDGeZ46hA41zOgLK+sWUX4ZY46anA/1vPIPGH1/vTCZDiQfGWcbRAK7SKDZ30+qLOL2
-	 N1BonRGgA7ZRA/Z9io2KiuwPFwx3bY6RaJpEv5qtxEwY+h2j9SN0WBXEdWteQDTF8gvQrZE4rlly
-	 nfDR2bobPdlhb+JRt6CkTDsBT3upCTJGoSI25say9T9qAqMok/ZCss5MPEPM3fD4R1Tkwga+DNM0
-	 l4Nwiv
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Jingyi Sun <1045704958@qq.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>
-Cc: Baoquan He <bhe@redhat.com>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	kexec@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0xmV7X2l
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id C0321C9314; Tue, 29 Dec 2026 15:09:07 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798524547;
+	bh=N7DbFUkzc8tigVov0SwcHcQrnUdIlBpdapC9o9OjcgA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=0xmV7X2l6rCkmtQOUwzoST8bGzOrWA4A1u67OKFaPBf4h5r2jTDvjVd6fpI0ZUqzJ
+	 PDfdp2LKgGdbb+4IsZjtGAgZKP1sVKAYw1QaCytMA7v8vAxAvREzV//L7MSo5/kez8
+	 tay73kaBFdwcwSzRLMxlnm4LZaNsyR+E7sn2lV9TlPqEAWTP92rvaWyFh2Kf70QtiN
+	 VjKjPweDhVJoryP2v5TVVuw9TAapLMxGalYDMLwsys2xoaz/1Vsf+NLp24BD3fE0dR
+	 RebLyxJq6dLqc+4XMB1z7GQhUATunaIzQY/l6JPROYEgUiyoZYgO8+AG8q/2i+ZQG7
+	 ZKetZzaywSCYw==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>
-Subject: [PATCH] initramfs: use exclusive end address for crashk_res in kexec_free_initrd()
-Date: Tue, 29 Dec 2026 12:46:03 +0800
-X-OQ-MSGID: <20261229044603.23947-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] fs/ntfs3: update the segment in which the frame begins
+Date: Tue, 29 Dec 2026 15:09:05 +0900
+Message-ID: <20261229-ntfs3-segment-frame-1@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -85,67 +58,123 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-struct resource uses an inclusive end address (crashk_res.end =
-crash_base + crash_size - 1), whereas initrd_start/initrd_end and
-free_initrd_mem(start, end) use half-open [start, end) intervals.
+In a compressed file, or a sparse file whose holes are filled in frames,
+attr_data_get_block_locked() allocates a whole frame for a write into a
+hole.  If the frame begins in the segment before the one that has the
+cluster of the write, the runs of that segment are loaded, but the segment
+that is updated is still the later one, and the runs are packed from its
+svcn on.  The new clusters in the earlier segment are then missing on the
+disk.
 
-kexec_free_initrd() sets:
+This needs no crafted volume.  Windows ended the segments of such files at
+a frame on all volumes I have looked at, but ntfs-3g does not, and neither
+does ntfs3 when it writes to a sparse file that ntfs-3g or Windows has
+made and the free space is fragmented.  I made files in both ways, punched
+out the frame at the start of a segment in those written by ntfs3, and
+wrote one cluster into the hole just behind that start.  In some cases the
+write failed with EINVAL.  In the others it returned success, and after the
+next mount read() failed with EINVAL.
 
-	unsigned long crashk_end = (unsigned long)__va(crashk_res.end);
+Update the segment in which the frame begins.  The code below extends it
+over the start of the next segment, as it does after other allocations.
 
-without adding 1, leaving crashk_end 1 byte inside the crashkernel
-reservation and unaligned (typically ending in 0xfff). When initrd
-overlaps crashk_res and initrd_end > crashk_end, calling
-free_initrd_mem(crashk_end, initrd_end) causes:
-- On x86, free_init_pages() hits WARN_ON(begin_aligned != begin ||
-  end_aligned != end) because free_initrd_mem() only page-aligns end.
-- On 32-bit ARM, free_initrd_mem() does not round start when
-  start != initrd_start and calls poison_init_mem() starting at
-  __va(crashk_res.end), poisoning the last byte of the crashkernel area.
-- When initrd is completely contained within crashk_res and ends at
-  crashk_res.end + 1, initrd_end > crashk_end spuriously evaluates true
-  and invokes free_initrd_mem() on a 1-byte unaligned range.
+The second block that goes away came with commit d7ea8495fd30 ("fs/ntfs3:
+fix missing run load for vcn0 in attr_data_get_block_locked()").  The runs
+of the segment that was looked up are loaded before the frame is worked
+out, so on a sound volume the block loaded the runs of the segment with
+vcn0 a second time.  If the segment that was looked up does not have vcn0,
+the volume is damaged, and the block went to look for another segment.
+Fail with EINVAL there, before anything is allocated.
 
-Return false early when !crashk_res.end (avoiding __va(0) when no
-crashkernel is reserved) and compute crashk_end as
-(unsigned long)__va(crashk_res.end) + 1 so the virtual address addition
-yields the page-aligned exclusive end without passing an out-of-range
-physical address to __va().
-
-Discovered by a cross-layer static precondition analysis of
-free_initrd_mem(), validated by code inspection across architectures,
-and compile-tested on x86_64, arm64, and 32-bit ARM. Not dynamically
-tested with an overlapping crashkernel/initrd boot layout.
-
-Fixes: 9c15e852a524 ("[PATCH] kexec: fix in free initrd when overlapped with crashkernel region")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Fixes: c380b52f6c57 ("fs/ntfs3: Change new sparse cluster processing")
+Cc: <stable@vger.kernel.org> # 7.4.x
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- init/initramfs.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Two fixes on the list are for other damage to the same kind of files, and
+I tested this one together with them:
 
-diff --git a/init/initramfs.c b/init/initramfs.c
-index 11030cc..67aef92 100644
---- a/init/initramfs.c
-+++ b/init/initramfs.c
-@@ -670,8 +670,13 @@ void __weak __init free_initrd_mem(unsigned long start, unsigned long end)
- #ifdef CONFIG_CRASH_RESERVE
- static bool __init kexec_free_initrd(void)
- {
--	unsigned long crashk_start = (unsigned long)__va(crashk_res.start);
--	unsigned long crashk_end   = (unsigned long)__va(crashk_res.end);
-+	unsigned long crashk_start, crashk_end;
-+
-+	if (!crashk_res.end)
-+		return false;
-+
-+	crashk_start = (unsigned long)__va(crashk_res.start);
-+	crashk_end   = (unsigned long)__va(crashk_res.end) + 1;
+Shawn Shao, "fs/ntfs3: preserve hole marker when trimming a run",
+26 November 2026.  His mail has a crafted volume, but the files above run
+into it as well, when a hole lies over the start of a segment.  With his
+fix alone, the writes behind that start failed as they do without it.
+With his fix and this one they all went through, and the file could be
+read after a new mount.  Where the frame had some clusters already, its
+contents were still wrong until the next fix was there as well.
+
+Kamil Chojnowski, "fs/ntfs3: do not reallocate clusters of a partly
+allocated sparse frame"
+https://lore.kernel.org/ntfs3/20261030-ntfs3-resident-fixes-v1-6-7b6c857d4330@diath.net/
+It adds a call just above the block that is changed here.  It does not
+apply to the master of today as it was posted, so I carried it over by
+hand for the test.  With all three, the files were right after every write
+and after a new mount.  With the other two alone, one write still failed
+with EINVAL.
+
+ fs/ntfs3/attrib.c | 41 ++++++++++++++++++-----------------------
+ 1 file changed, 18 insertions(+), 23 deletions(-)
+
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index fc13a1a..b2204d3 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1160,34 +1160,29 @@ int attr_data_get_block_locked(struct ntfs_inode *ni, CLST vcn, CLST clen,
+ 		if (vcn != vcn0 || clen < to_alloc)
+ 			zero = true;
  
- 	/*
- 	 * If the initrd region is overlapped with crashkernel reserved region,
+-		/* Check if 'vcn' and 'vcn0' in different attribute segments. */
+-		if (vcn < svcn || evcn1 <= vcn) {
+-			struct ATTRIB *attr2;
+-			/* Load runs for truncated vcn. */
+-			attr2 = ni_find_attr(ni, attr_b, &le_b, ATTR_DATA,
+-					     ni->file.ads.name,
+-					     ni->file.ads.len, &vcn, &mi);
+-			if (!attr2) {
+-				err = -EINVAL;
+-				goto out;
+-			}
+-			evcn1 = le64_to_cpu(attr2->nres.evcn) + 1;
+-			err = attr_load_runs(attr2, ni, run, NULL);
+-			if (err)
+-				goto out;
+-		}
+-
++		/* The segment that was looked up has to be the one with 'vcn0'. */
+ 		if (vcn0 < svcn || evcn1 <= vcn0) {
+-			struct ATTRIB *attr2;
++			err = -EINVAL;
++			goto out;
++		}
+ 
+-			attr2 = ni_find_attr(ni, attr_b, &le_b, ATTR_DATA,
+-					     ni->file.ads.name,
+-					     ni->file.ads.len, &vcn0, &mi);
+-			if (!attr2) {
++		/*
++		 * If the frame starts in a segment before the one with 'vcn0',
++		 * update that one. The code below extends it over the start of
++		 * the next one. The runs of the next one are loaded already.
++		 */
++		if (vcn < svcn) {
++			le = NULL;
++			attr = ni_find_attr(ni, NULL, &le, ATTR_DATA,
++					    ni->file.ads.name,
++					    ni->file.ads.len, &vcn, &mi);
++			if (!attr) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+-			err = attr_load_runs(attr2, ni, run, NULL);
++			svcn = le64_to_cpu(attr->nres.svcn);
++			evcn1 = le64_to_cpu(attr->nres.evcn) + 1;
++			err = attr_load_runs(attr, ni, run, NULL);
+ 			if (err)
+ 				goto out;
+ 		}
+
+base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
 -- 
-2.43.0
+2.54.0 (Apple Git-157)
 
