@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553610;
-	b=gwdV4hIW8C3QwGsAMPGtcvey2Zb7Srj4Gbd38DO5gexVcuciPHElMNXlqh7P238YA3jF
-	 /CaW1WdIw4utnYG0erunYhctDyBB4iVYiWRrrQ8w1m5P2XhvR2Xn15+UquKKgCH+ZL/1v
-	 dUt2RA1KLkBGcaQucsVIQFtAe2jqBIHVf2qkDZkaJ2a66Kg4jcENr3GccqkXo8Im2jOMc
-	 g3QSszKRZmJCjQZ6zFloeyjQjC03VMO//G5JyueafAS4Mbak9NtZtgV9hAI3UDxJB6kgq
-	 9kftColCn9Hk3vXUsOcFF37bPjwn8sXgJIubg5gJp9XqGzKq2yMscdPf96Poy4bE01w==
+	t=1798555684;
+	b=xP9DLklwMuDfof2RDY4DkUQhTmG7IiMe9Fd96l5Hn+H3pkJMY9VUAXvgHPFsLz3VTBFR
+	 urB81j4n8jRZ4TnE/a06UiEYQAg1eLwBtKW9gq85ooSDwGZPNvcEnWSTzW7HzgvCo6e5C
+	 Ft/eWXzr4Nw2grNfcn0Pqv6e51//uyNXkcYdwjooMc7m7xxAEyhTYftkMvCzQDN5/1Lvi
+	 G9BFvPW8LUrKAZOmblfksnA6uqoFnR39yGUaQtlGqf7STKHk13fm0qyArw40Lk3Ja1l3N
+	 g09k+gZsmg3wxgvHjGjHBieRy4ezDa++ofXtvEyMuMgvgPhh1iylUCGkTgG44iBZiBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7LmCQPyH5CBOeBIZ2TVPoZYwe1jNDxXLOEO1hOMZIBE=;
-	b=5K/iJ7ir3+fXv7kaE6R9WS6/kumqvRqNSm2S9X99I7w4MD6Y4DFVCw7VsEd9qh4q8CBi
-	 annCgA1YXuYcxDXqEeNxM2AqN7T2/RzuGMi/+yLYZ+9T+ETO8pyA//u/uH0OQu4q/NZXJ
-	 i0LoC8kEA8qeJaRsjbbTuk1HbhUP0r303jJKD1n6cdeu9gYr7KbCGFG/SEI8pdQMuBOGS
-	 qS09yATD1J0VUB9dNrJK/d/cZMBbaepn9K8rl5raSm8T6RAHd9YH+aB0CDmX72MvPaCpa
-	 YYI5Sj1KI7LcpXE359ITbKpX7zu+2eKvakkJnAmJyxLKBqZG0xd0tCzIJMscMwzIknQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555684;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YmGigCkH2lF0ZvqT0SK8aOCZzwD/lYr8rjOAdK1b6Fs=;
+	b=nGCYAROBcMWzYZZQl1BebCafvjXtbhW6RJx/+QzwcHzDq4nSYCMg/NkBZGRP7JIiqT5g
+	 iOz3UDf/cfAHPtJP+bDeXDzOW0quTIWAYNS3nFxn5ry9FK4WBdJR5nObABVliw7IqpaMg
+	 vNQ9vKI7F952roKLhGnFawv3eEqAS1NZ/yS7yxMzR3F6ZLsObDj89TD+F3KufE3yKXy/X
+	 pu4c//cpMnM0sNxbXFOLec9opPFlAJi3E+9soi+vst4vlF0KyeaU13/TDyjWZ3YU64jc5
+	 pyyAsu2x6+p1/yljd3LbvS9dgVu4nhfy1/K7DMVUEyLMFDEPJgy7LsF/1lQFN3w8GxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XahYlJXF;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kvR5Q72M;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF705606A682
-	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 14:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF705606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA7C606A31F;
+	Tue, 29 Dec 2026 14:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA7C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XahYlJXF
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso11880185eec.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 06:13:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798553609; x=1799158409; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7LmCQPyH5CBOeBIZ2TVPoZYwe1jNDxXLOEO1hOMZIBE=;
-        b=XahYlJXFcZbTRBu39PJQNKV9KMOMtDG883Y9YOXYLi+rfg3FdvDnPT3WPYjIFWY2l9
-         j5cWr53GttEmLaNJs6NVkx0pdMf8Kji7wFrlXHUxz1y9vzRqV1xeyzexRS048njvByt1
-         9CGms5l8eDq79aAQqXNQ809YTIYmv4O0ZdPZqpnvBLhIS6J1W8TKeY/dDzwf49S5NEZY
-         AR+096pKOTkeA+hgDOhBUcp/Q+bNpr7XP8tyDdfvJVzq6z7xIpmLvWah36StMqkmSSFk
-         x0aM5ZLI/VS21PAJmRkd9DjibiHuLL2p+iGgSdYhwxaCYmDzeFsluI4jEBp5ctG993d8
-         3kZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553609; x=1799158409;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7LmCQPyH5CBOeBIZ2TVPoZYwe1jNDxXLOEO1hOMZIBE=;
-        b=nlU1uNk9DrWRPjUrsdqGTQ+9Ml591lhdaH+LZUwEa+yuxhyqTJZk+ysXdPoL+YuGS2
-         VS13ZikIGf/QuyNA2ojQYX/S1cd+MmMxKFPVkckbk6hPut3QU39jQj+HO7qCSWO5jLsR
-         uzXRJiZVPQvQK2PLMVYUWVoycfHdp8yvhrO4gKMeRG/ujsQDIE2qUuutlSZ2wxtfpUs3
-         y1LmHn+Bpp6g8Esd0Z/Bn+fPM6vnRlRsHeYzwdmiVgalJOjpAoj4oRkSg9DJP8rpXUhY
-         kSpk0tp5AbLBXziq6uzkRG8Zs7PUD4DW/xJofdlsCHjqE/FBkKqGPPr0pZUC/okxWQZ0
-         VC+g==
-X-Forwarded-Encrypted: i=1; AL+hErG5Lob3WWW+yKVP61mxdI1S437VcJbkHBIkr4khjauTsK4V5Lan5sOYUtW9DqpdANqz94ZxcwTYAqbSlyXC@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHCFoWYZpACQBjllgW718FsmRSxWdb8CamyKPFNF568FB0GK8D
-	3SMQrQoPDm+5ijmbq/wjc0C95WYiOW1jU+pD5enTMWMwJCJ5SABGdASKjrG7Lv/74yk=
-X-Gm-Gg: AZFdTZcgc/ahBXf4qBDAPniB/I4KsH1u1AQddtVLtrU5Zrh8fGc5j+/b3BXApr2oUzV
-	cTNQl7kbbr2KpMadjbQ1Q3vtgDWUIoCsYgcH48IktH8uiQFt0i65MCiHidrt7QKlWdTGLWeXaXy
-	dQV3S2Hh1fy2eNRAPB84NBNPbRCNMX/S0QqjOfG/1zHoAmiH9RYGf+NFsfv94M5ovpQh/Z45MJ4
-	lKFKk5PvmJspFjzY1bi/lTl5NJ7b9rVzNJrbMZsn5TIDsx2o62upSLK5nvoGcn62Qxz8vI0TLM1
-	xqfsrR+zwSib0K4tz2DtvbXy2PqwhD1TiGZ7GZDouduuF0bAIK/Zmz2vSsRt1kkKIJGeIiH7YWB
-	wHibJyNeb6aT1VqqhHjyumh2YNXl07c6T6gW6Hc8yVFZkWD65PnrQZClOZrn0uMArZAN+0uIAZt
-	vXvWT0DP0wczqq51o/FwsCcJdZqB9zUcC6eLyI3bfYrn67Fd2vblwXepbiuc55MZC3/GXUpXuwJ
-	IrPqU+Zppl/wWrxkwJzTAzcNEl6zejCABE2gAEvlmm63ho5eVIn/of/KWaHGdzqQGlcv0ZhBNRB
-	RXbfDXbENot+Wznr/Waaw/5QEjh+2Gf+FDbHVPftRq4bzJ0iJW+BTRT6ZxlOOMu/3Yzm05UZbLu
-	m6aMvx92QcsWGk0EUl0/xsxCnd+aqygaHbvifwOGMs+uqzeSydQ==
-X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr32389647eec.8.1798553608887;
-        Tue, 29 Dec 2026 06:13:28 -0800 (PST)
-Received: from DESKTOP-2E8F1OB ([2804:1830:101:301:1c3a:2bad:37d6:2b21])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm49378467eec.7.2026.12.29.06.13.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:13:28 -0800 (PST)
-From: Davy Felipe <davyfelipe34@gmail.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kvR5Q72M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ym
+	GigCkH2lF0ZvqT0SK8aOCZzwD/lYr8rjOAdK1b6Fs=; b=kvR5Q72McfzeBjVojX
+	u3yZm0vaJXpuoULgt6aXywMwdfoUMDGy3bsCQMB3ar/niBFhUouAr+JOXnSwbLE+
+	K49KO7wkzz2+R+XLV+Rsdlnyfg68G2ubu+YWXnZ+ZN4KZQNAWjC4hH/jbJH+1UqT
+	eEesZvT320RsY+sjVQTU8x1rQ=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgAXxz0GyDNrr_RSOw--.36926S2;
+	Tue, 29 Dec 2026 22:47:36 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Forest Huang <foresthhys@163.com>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hfs: release allocated blocks when writing the cached extent fails
-Date: Tue, 29 Dec 2026 11:12:45 -0300
-Message-ID: <20261229141307.781-1-davyfelipe34@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261229135901.763-1-davyfelipe34@gmail.com>
-References: <20261229135901.763-1-davyfelipe34@gmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH] fcntl: reattribute f_owner when setting signal
+Date: Tue, 29 Dec 2026 22:47:24 +0800
+Message-ID: <20261229144733.3721486-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,13 +65,82 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgAXxz0GyDNrr_RSOw--.36926S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAryDKFyUXry3CF4rXF18Zrb_yoW5GF4fpF
+	Z3Kr9YqF1kGr9rG3srKw40qrW5uFn5Jr4UKF1rJ3yrJay5tF1Yqryakr4YgF1DKrs3Aws0
+	qrW7X3yfGFWDZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uz89NUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbCzwjb4mszyAiA3gAA34
 
-Hi Slava,
+F_SETSIG changes the signal used for asynchronous notifications on a
+shared open file description.  Unlike __f_setown(), f_owner_sig() only
+updates f_owner->signum.  The credentials and LSM state in f_owner
+therefore continue to describe the process that previously set the
+owner, even when a different process changes the signal.
 
-I did not add Cc: stable to this patch. Commit f278d04be3ac is being
-considered for stable (AUTOSEL), so I think this fix should go there
-too. Could you add the tag when applying it, or should I send a v2?
+An unprivileged process that receives or inherits such a file can set
+F_SETSIG to a signal such as SIGKILL.  When an asynchronous event
+occurs, sigio_perm() checks the selected signal against the stale
+credentials and LSM attribution, and may allow delivery to the old
+owner.  This lets the caller use a more privileged process's ownership
+attribution to bypass signal permission checks.
 
-Thanks,
-Davy=0D
+Update the signal, credentials, and LSM attribution together while
+holding f_owner->lock, as __f_setown() does when changing the owner.
+This keeps the state used by signal delivery in sync and ensures the
+LSM hook observes the same serialized update.  The file owner PID is
+unchanged; only the process making the F_SETSIG change is recorded as
+the attribution for subsequent signal permission checks.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Forest Huang <foresthhys@163.com>
+---
+
+Environment:
+- Base commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7.
+- Kernel: Linux mainline, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0.
+
+Testing:
+- Unmodified kernel: An unprivileged child changed the shared file
+  description to F_SETSIG(SIGKILL) and killed its privileged
+  asynchronous-signal owner (POC_CONFIRMED).
+- Patched kernel: The same trigger did not kill the owner; the owner
+  survived with wait status 2048 (POC_NOT_TRIGGERED).
+- Patch checks: git apply --check passed. checkpatch --strict
+  reported 0 errors and 0 warnings.
+
+Reproducer:
+https://gist.github.com/ForestHYS/2f150f92276e00504992aac7c7c886e2
+
+ fs/fcntl.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index 3b2fb2fa6a4b..2bf9608cdb8b 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -440,10 +440,16 @@ static int f_owner_sig(struct file *filp, int signum, bool setsig)
+ 	}
+ 
+ 	f_owner = file_f_owner(filp);
+-	if (setsig)
++	if (setsig) {
++		write_lock_irq(&f_owner->lock);
++		security_file_set_fowner(filp);
++		put_cred(f_owner->cred);
++		f_owner->cred = get_current_cred();
+ 		f_owner->signum = signum;
+-	else if (f_owner)
++		write_unlock_irq(&f_owner->lock);
++	} else if (f_owner) {
+ 		ret = f_owner->signum;
++	}
+ 	return ret;
+ }
+ 
+-- 
+2.47.1
+
