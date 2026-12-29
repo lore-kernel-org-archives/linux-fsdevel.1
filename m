@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524550;
-	b=lu8VQjaYbZHhYWBiNVWm9S66ZuJwV6EsOsl49zS7TFSth55DJa0WLN7tcsFtshIviRF8
-	 J8FUX0B0zAT1v9GKf7Q15MycbsrnVANQHSsXp05GbcikRLFe6H2CppZpVQYasTe5jBuL4
-	 THulmIAfebuCluu77fHVtUtikpRaQyP4OPYHw1sNcn+2Z5kKZr0fZc/KyuEb3TaLePOCc
-	 4nEOfu1MRUhdRcxreYG12JkT89TXyYj1ziVXrrrwXyd384VYnb3aG9m9L1zrpC1XIMfAC
-	 ztSSRBAuzLkpbolnPguHxzqi+VSx1TTjzYaQnCZgJ78lbIi7LhjetS5bUmPaKj41LQA==
+	t=1798524563;
+	b=M003FmhPujsO3w9K2YAFekU5qfeIwJYwUpptI2tmSsVb0v5SKAtU7PRbOSIYoXMe7331
+	 0HkXE3pxZgY+93Jy+TpcnoYxYQEfZ+FDsEz0Qq3RqJHVn+uOESTWeH+bsx3ZpE+qtpx/1
+	 MX6DJ+WsQl75oztGbEPUwaByj+EgYA/6Xgo5EUsGyqmWnrMxWQanBsRP7EJ7e0gxdjjIv
+	 ZBLLhuSkW08uRsP1MkZs+GLnTfa/rXnBE4Y6VLmEAFqCjdhkTMKyie5ASXN4UQA1c3ezT
+	 8u/4aBXx5bXB2q5tQYnfBSxTHThSp+39IwxGl3Z6ZPKcg/BhRflgCZw2Z+CK731cSmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524563;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2BoTvYdWLa6ORryBSOLTazPrPGjVjv0b7ryCIwL4XfE=;
-	b=e4WKhzX94LQTXtRHjqVYjet7afoHzfZQISZ/FKP6QF7WupSM+ipyglZBhAdwAi6rjWt6
-	 kBi5b5srsZOWTMtd3P+nXod/Pj/gtRcfvDV+T/RBECZRzUwTUnw86S8u5EmxQAOWT9mGM
-	 A3ILs4uQlGBr9A4vhpLo4aR0jUFTvrawzZRdNKGY82EV5ZJ2pw7gb4PzGuNgZF4s8d7ex
-	 TO0AFFrSeJ/IwZKDRI5o103leuHA7xXk0E2agvaZm81Mx35+EQPB3JMLuptolxJBGLS3T
-	 gEQ6PYnrj4icViFXmngnvfoTHzaUFPyEvfwrvNCXIYRRlYJcba8aKreatj+u3DDo8JQ==
+	bh=GrwIyeBZMwAStsafGg68CWEEpLKwMBsKdc9sgjMU7Rw=;
+	b=22/EgGTz97o3d7vX1P5aTKnp2p0rCyPvg1rNapicLvP+k8KkZGyBIspnHm2ks3ihUc9F
+	 WW8LUYMQS2uD2wlml13Ciu48PChiQ5Yn8D7RLsdSCJ6phFNgQuVV4QDvP3uSUi2l/5Dt2
+	 P+bmnMqVB8aXtFKx4JfJYnTsl552NJ1jo0TWYyQDtv6Jhe8C5dyygqisElNxf6CbQvamC
+	 E6uAHvkUJVKXblUcMZgcfzusnefY4vnlvb+3lRtdpQ5JqVYec0eEW9Motmh1OOE2aSYw/
+	 pJB1CJdEEcPiTlhXVPIENjp+gP/3OqN7yk7yzpvGTJBfOAOehbFGZOsORb7tJtCqyig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0xmV7X2l;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vocgSACP;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BDCA606A330;
-	Tue, 29 Dec 2026 06:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDCA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3DBB606A330;
+	Tue, 29 Dec 2026 06:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DBB606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0xmV7X2l
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vocgSACP
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C0321C9314; Tue, 29 Dec 2026 15:09:07 +0900 (JST)
+	id EFF08C9314; Tue, 29 Dec 2026 15:09:21 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798524547;
-	bh=N7DbFUkzc8tigVov0SwcHcQrnUdIlBpdapC9o9OjcgA=;
+	s=bambi; t=1798524561;
+	bh=ckeyzhLJReS/lgAlEnmvPkynil1Ep4pEXenedrS9ytk=;
 	h=From:To:Cc:Subject:Date:From;
-	b=0xmV7X2l6rCkmtQOUwzoST8bGzOrWA4A1u67OKFaPBf4h5r2jTDvjVd6fpI0ZUqzJ
-	 PDfdp2LKgGdbb+4IsZjtGAgZKP1sVKAYw1QaCytMA7v8vAxAvREzV//L7MSo5/kez8
-	 tay73kaBFdwcwSzRLMxlnm4LZaNsyR+E7sn2lV9TlPqEAWTP92rvaWyFh2Kf70QtiN
-	 VjKjPweDhVJoryP2v5TVVuw9TAapLMxGalYDMLwsys2xoaz/1Vsf+NLp24BD3fE0dR
-	 RebLyxJq6dLqc+4XMB1z7GQhUATunaIzQY/l6JPROYEgUiyoZYgO8+AG8q/2i+ZQG7
-	 ZKetZzaywSCYw==
+	b=vocgSACPekTTI6U8r2NJmzZxG6Ka1/BY4YzjKyh6hN8skUEpBNm/72ZT4MONjHB17
+	 VyzXbPygLFA+ubt+l6kRwtKznz3CgjpsQpajHzL6ytIebLAZQTcNgKgRMNF2S0cjS1
+	 C5j/DCZFsHDR6CPzo8PW+IwNnZQhK2ROAeaPCQyvSk4Gt2WvOKPwdwNrwijMAeYxcc
+	 0Fpzp4wVkKgSMW/WN46x60YU+vVsWHEXdLVv9NaIqW83nxyGGVscUjJ9gNBe+k//SY
+	 XV08tsN1t7gZrveU6nXaELqHaMFQLvDhBmor8yWXLlwvwOTFWrsxX3K3+gFWbC326s
+	 p7foi6zacrcvw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: update the segment in which the frame begins
-Date: Tue, 29 Dec 2026 15:09:05 +0900
-Message-ID: <20261229-ntfs3-segment-frame-1@snowrabbit.org>
+Subject: [PATCH] fs/ntfs3: remove the $Reparse entry of a deleted file by its
+ tag
+Date: Tue, 29 Dec 2026 15:09:20 +0900
+Message-ID: <20261229-ntfs3-reparse-index-1@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,120 +62,152 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a compressed file, or a sparse file whose holes are filled in frames,
-attr_data_get_block_locked() allocates a whole frame for a write into a
-hole.  If the frame begins in the segment before the one that has the
-cluster of the write, the runs of that segment are loaded, but the segment
-that is updated is still the later one, and the runs are packed from its
-svcn on.  The new clusters in the earlier segment are then missing on the
-disk.
+The key of an entry in $Extend/$Reparse is the reparse tag followed by
+the file reference, and the index is ordered by the whole key.  When a
+file with a reparse point is deleted, ni_delete_all() calls
+ntfs_remove_reparse() with a tag of 0, which makes it look the entry up
+by the file reference alone.  That search goes through an index ordered
+by tag as if it were ordered by reference, so on a volume that holds more
+than one tag it can end at another entry.  ntfs_remove_reparse() then
+returns without an error, and the entry of the deleted file stays.
 
-This needs no crafted volume.  Windows ended the segments of such files at
-a frame on all volumes I have looked at, but ntfs-3g does not, and neither
-does ntfs3 when it writes to a sparse file that ntfs-3g or Windows has
-made and the free space is fragmented.  I made files in both ways, punched
-out the frame at the start of a segment in those written by ntfs3, and
-wrote one cluster into the hole just behind that start.  In some cases the
-write failed with EINVAL.  In the others it returned success, and after the
-next mount read() failed with EINVAL.
+On a volume from Windows Server 2025 with symbolic links and junctions,
+I removed one junction with ntfs3.  chkdsk then reported
 
-Update the segment in which the frame begins.  The code below extends it
-over the start of the next segment, as it does after other allocations.
+  An index entry from index $R of file 1A is incorrect.
 
-The second block that goes away came with commit d7ea8495fd30 ("fs/ntfs3:
-fix missing run load for vcn0 in attr_data_get_block_locked()").  The runs
-of the segment that was looked up are loaded before the frame is worked
-out, so on a sound volume the block loaded the runs of the segment with
-vcn0 a second time.  If the segment that was looked up does not have vcn0,
-the volume is damaged, and the block went to look for another segment.
-Fail with EINVAL there, before anything is allocated.
+and the same after removing all the links, after renaming a file over
+one, and after removing the last of two hard links to one.  A volume on
+which ntfs3 made all the links has one tag only, and there the entry was
+found.
 
-Fixes: c380b52f6c57 ("fs/ntfs3: Change new sparse cluster processing")
-Cc: <stable@vger.kernel.org> # 7.4.x
+Read the tag with ni_reparse_tag() and pass it, so that the entry is
+removed by its whole key.  If the tag cannot be read, keep the search by
+reference.  ni_decompress_file() removes a reparse point in the same way
+and gets the same change: chkdsk reported the same error after ntfs3
+opened a file for writing that Windows had compressed with
+"compact /exe".
+
+ni_reparse_tag() moves up to its new callers.  It asked for the 24 bytes
+of struct REPARSE_POINT in a resident attribute, which includes a GUID
+that reparse points of Microsoft do not have.  The tag is the first four
+bytes, so ask for those.  For ni_update_parent() this keeps the tag of a
+reparse point with less than 16 bytes of data in the parent, where it
+wrote 0 before.
+
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Cc: <stable@vger.kernel.org> # after "fs/ntfs3: keep the reparse tag of a long symlink in the parent"
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-Two fixes on the list are for other damage to the same kind of files, and
-I tested this one together with them:
+This goes on top of "fs/ntfs3: keep the reparse tag of a long symlink in
+the parent" v2, which adds ni_reparse_tag():
+https://lore.kernel.org/all/20261228-ntfs3-02-v2@snowrabbit.org/
 
-Shawn Shao, "fs/ntfs3: preserve hole marker when trimming a run",
-26 November 2026.  His mail has a crafted volume, but the files above run
-into it as well, when a hole lies over the start of a segment.  With his
-fix alone, the writes behind that start failed as they do without it.
-With his fix and this one they all went through, and the file could be
-read after a new mount.  Where the frame had some clusters already, its
-contents were still wrong until the next fix was there as well.
+ fs/ntfs3/frecord.c | 67 ++++++++++++++++++++++++----------------------
+ 1 file changed, 35 insertions(+), 32 deletions(-)
 
-Kamil Chojnowski, "fs/ntfs3: do not reallocate clusters of a partly
-allocated sparse frame"
-https://lore.kernel.org/ntfs3/20261030-ntfs3-resident-fixes-v1-6-7b6c857d4330@diath.net/
-It adds a call just above the block that is changed here.  It does not
-apply to the master of today as it was posted, so I carried it over by
-hand for the test.  With all three, the files were right after every write
-and after a new mount.  With the other two alone, one write still failed
-with EINVAL.
-
- fs/ntfs3/attrib.c | 41 ++++++++++++++++++-----------------------
- 1 file changed, 18 insertions(+), 23 deletions(-)
-
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index fc13a1a..b2204d3 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1160,34 +1160,29 @@ int attr_data_get_block_locked(struct ntfs_inode *ni, CLST vcn, CLST clen,
- 		if (vcn != vcn0 || clen < to_alloc)
- 			zero = true;
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index fe7667142..fc15e17c0 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -1550,6 +1550,37 @@ void ni_remove_attr_le(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 		al_remove_le(ni, le);
+ }
  
--		/* Check if 'vcn' and 'vcn0' in different attribute segments. */
--		if (vcn < svcn || evcn1 <= vcn) {
--			struct ATTRIB *attr2;
--			/* Load runs for truncated vcn. */
--			attr2 = ni_find_attr(ni, attr_b, &le_b, ATTR_DATA,
--					     ni->file.ads.name,
--					     ni->file.ads.len, &vcn, &mi);
--			if (!attr2) {
--				err = -EINVAL;
--				goto out;
--			}
--			evcn1 = le64_to_cpu(attr2->nres.evcn) + 1;
--			err = attr_load_runs(attr2, ni, run, NULL);
--			if (err)
--				goto out;
--		}
--
-+		/* The segment that was looked up has to be the one with 'vcn0'. */
- 		if (vcn0 < svcn || evcn1 <= vcn0) {
--			struct ATTRIB *attr2;
-+			err = -EINVAL;
-+			goto out;
-+		}
++/*
++ * ni_reparse_tag - Return the tag of the reparse point in @attr.
++ *
++ * The tag is the first field of the reparse data (MS-FSCC 2.1.2.2).
++ * ntfs_create_inode() keeps the reparse data of a long symlink
++ * non-resident, so it may have to be read from disk.  Returns 0 if it
++ * cannot be read.
++ */
++static __le32 ni_reparse_tag(struct ntfs_inode *ni, const struct ATTRIB *attr)
++{
++	struct runs_tree run;
++	const __le32 *res;
++	__le32 tag;
++
++	if (!attr->non_res) {
++		res = resident_data_ex(attr, sizeof(tag));
++		return res ? *res : 0;
++	}
++
++	if (attr->nres.svcn ||
++	    le64_to_cpu(attr->nres.valid_size) < sizeof(tag))
++		return 0;
++
++	run_init(&run);
++	if (attr_load_runs_vcn(ni, ATTR_REPARSE, NULL, 0, &run, 0) ||
++	    ntfs_read_run_nb(ni->mi.sbi, &run, 0, &tag, sizeof(tag), NULL))
++		tag = 0;
++	run_close(&run);
++	return tag;
++}
++
+ /*
+  * ni_delete_all - Remove all attributes and frees allocates space.
+  *
+@@ -1574,7 +1605,8 @@ int ni_delete_all(struct ntfs_inode *ni)
+ 			;
+ 		} else if (attr->type == ATTR_REPARSE) {
+ 			mi_get_ref(&ni->mi, &ref);
+-			ntfs_remove_reparse(sbi, 0, &ref);
++			ntfs_remove_reparse(sbi, ni_reparse_tag(ni, attr),
++					    &ref);
+ 		} else if (attr->type == ATTR_ID && !attr->non_res &&
+ 			   le32_to_cpu(attr->res.data_size) >=
+ 				   sizeof(struct GUID)) {
+@@ -2113,7 +2145,8 @@ remove_wof:
+ 			struct MFT_REF ref;
  
--			attr2 = ni_find_attr(ni, attr_b, &le_b, ATTR_DATA,
--					     ni->file.ads.name,
--					     ni->file.ads.len, &vcn0, &mi);
--			if (!attr2) {
-+		/*
-+		 * If the frame starts in a segment before the one with 'vcn0',
-+		 * update that one. The code below extends it over the start of
-+		 * the next one. The runs of the next one are loaded already.
-+		 */
-+		if (vcn < svcn) {
-+			le = NULL;
-+			attr = ni_find_attr(ni, NULL, &le, ATTR_DATA,
-+					    ni->file.ads.name,
-+					    ni->file.ads.len, &vcn, &mi);
-+			if (!attr) {
- 				err = -EINVAL;
- 				goto out;
- 			}
--			err = attr_load_runs(attr2, ni, run, NULL);
-+			svcn = le64_to_cpu(attr->nres.svcn);
-+			evcn1 = le64_to_cpu(attr->nres.evcn) + 1;
-+			err = attr_load_runs(attr, ni, run, NULL);
- 			if (err)
- 				goto out;
+ 			mi_get_ref(&ni->mi, &ref);
+-			ntfs_remove_reparse(sbi, 0, &ref);
++			ntfs_remove_reparse(sbi, ni_reparse_tag(ni, attr),
++					    &ref);
  		}
+ 
+ 		if (!attr->non_res)
+@@ -3013,36 +3046,6 @@ int ni_write_parents(struct ntfs_inode *ni, int sync)
+ 	return err;
+ }
+ 
+-/*
+- * ni_reparse_tag - Return the tag of the reparse point in @attr.
+- *
+- * The tag is the first field of the reparse data (MS-FSCC 2.1.2.2).
+- * ntfs_create_inode() keeps the reparse data of a long symlink
+- * non-resident, so it may have to be read from disk.  Returns 0 if it
+- * cannot be read.
+- */
+-static __le32 ni_reparse_tag(struct ntfs_inode *ni, struct ATTRIB *attr)
+-{
+-	const struct REPARSE_POINT *rp;
+-	struct runs_tree run;
+-	__le32 tag;
+-
+-	if (!attr->non_res) {
+-		rp = resident_data_ex(attr, sizeof(struct REPARSE_POINT));
+-		return rp ? rp->ReparseTag : 0;
+-	}
+-
+-	if (le64_to_cpu(attr->nres.data_size) < sizeof(tag))
+-		return 0;
+-
+-	run_init(&run);
+-	if (attr_load_runs_vcn(ni, ATTR_REPARSE, NULL, 0, &run, 0) ||
+-	    ntfs_read_run_nb(ni->mi.sbi, &run, 0, &tag, sizeof(tag), NULL))
+-		tag = 0;
+-	run_close(&run);
+-	return tag;
+-}
+-
+ /*
+  * ni_update_parent
+  *
 
 base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
+prerequisite-patch-id: f80a164935576f22aedcf0d5cab0231e0b90bfb9
 -- 
 2.54.0 (Apple Git-157)
 
