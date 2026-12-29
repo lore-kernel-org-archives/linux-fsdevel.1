@@ -1,119 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798575586;
-	b=nA4MXVqFMMdtOmSRQrTRVMXVcV+LgiGQpGfaIHFQkE0NFrivwxdHtCqoJlTWd1DjP6h9
-	 IwUsEcIhLAZZMV30bepB0hHIZOzgagQix4l/9xyM6bvBJY59y5EWQnoczUTFoZUInLE+V
-	 dy4oQWFcJ7x06wiV41vXoVMKgV48ty7a+0G49+Sf2Lt++qZQGKmiRdIeaxwFKaqX6d7MG
-	 BtNrzEn9XoWiJ9cHCCiFHM3nYOy+35VFAIrkdTKKFfao5bdF5psjd6+cMmcAV5Xg5uvxU
-	 wHuW/WKrP32y3nPaVyr3e0/IwPDyYA1HNnfIxQitOrhWTlj9YPteZcvCAJzHfrlOf7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575586;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
-	b=QEEqwp6bNjFOBIunea24WC95P1YiTEiZo3FaFtxh/cQQ1zPz9iEtR0rlPyCUrLl9hrZa
-	 vH6hYywLYopIx8y871SqF5nJ55PvwCpZHREsWf8IxvSlcEtzr8IsbM2r36A9Qyz7x485r
-	 QZKhmzxmtd9ofbFvP5Cba+gRAREALEdakLCOT4JLEORnwMz46bj6S14oJ1K6jDOlqtN/G
-	 IpINAoDJ14Kh28vXGGfk/x+8sNGtBamCq5qzVv/SLFzOCpwKVOyy7iahCWns7xGRUDeRV
-	 ZIQXhiGJGY4ZD+TOujuOKnhWPRzDnurBC8MyYrgvEKABgqe07xZOIf2aDqrPDl0Esrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.8
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010008.outbound.protection.outlook.com [52.101.46.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798576057;
+	b=b7tuj/wKxVsEuvUDkWG0GoSw0bz1QVIV3TBc4lXLbqChHJA3e61hiZMMs95JX+ZErZjB
+	 W1pJpr6FVtbMJqtIrm1te9/W+sKaNC4qFUsTJalbWXGc/E7JKkXLIX1STVuqLukoqptNZ
+	 HX5rXt8mwffzJqfiHzVkJTskPeT1/nnfb0eKMCaWF+Nta9cFKhfoNmjyUmO8Y+L3pASRn
+	 Y/29C251NZYa4J2+lYniaj9kAN7Vw8jRpzi5E97YTmGk8aWgOUPKZ3qdR694HvV1WemJe
+	 N3XdPzQL872sA7t18OyiEneslsfIlPiyUd/AZHP12CgkWSMDrNHG0F8Q1m9+rjJnb5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576057;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=hz6w3ioIehVoczYykhGFLPSI5i7zshAo5N03oalwd0I=;
+	b=VFy6afqwd5fBFP+0SVcQDn9udCDkqGVC968tUS4iHN32wEDqtmpYB3vbwx6+/OASrHOv
+	 Rfvqv/T1MbjDGqLT7eOG2lWvOR9dBnw3eUcrJOw9EMotxrCG8/mpraL9WNNh/2bHfilmx
+	 4bIonY89EpxSOBBvSOFZjg2GBIhwOnyM6FwutduwxZKYmNeSfsNc+mVUq2eKTvWpl+4W1
+	 z2NV8nCMtT9wpU5pS1uhAq06Rn3MlNL2iyUCtEW+WBKRCfO5OMDrz/d5rP+0BKsVg5CHo
+	 sBjTSUav+cKPURiTiGb6o3kO5bXy91f+YcF3c2+ifLpt062/4zX9dMDUnJiY2LbvLKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCinoMsW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DA2606A335;
-	Tue, 29 Dec 2026 20:19:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DA2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE6F606A31F;
+	Tue, 29 Dec 2026 20:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A7NbTfI4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=miR7gQqMiB8AtM4aXP8NWycxUwIiFPPuIpDtbcWtNKH2P9npzS5njb0r8j8BLwdAORRm3BAqqS2gByrOdeRt82sg8Q0Whj6QHKHcqAJgtOE11KG3QbfoG174wbMCb6eGQtXB1fWCqZZ/c3ifxOzedUsoceKBprChEM73aUAG71BgbLLT/F9b/LuP3GP1cbx94VzsVbnp3EeAVpq+0KSgoW6mR/trUotwFgYqaryp8ARhsY7OiqUDv/tlwkrbJba/wCBD1bjI/pGlzin7ggE/QcACVfU+zUn2O4AY4ONfcfPBx74Bs5+nL/x8h8GpP8sAHQlov2rIBmbrUWR8iwW3pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=VhZioXKCYcMI+1cd4dcbNeHMxjYCNUJU4Nu+THesypo7/WLQ5O/6WfKJuS6I/VxyriVMNwng1ZWAQcyy/GDDaa5OkWIIysISGWUqbOLmjV3IbyF1Dm0ZQpkBrH1UdHxY1r+bkQIat/iy6Q8wMSaMfzV6WWJRfzTkJ+qvvTXxWPAqIUL5ylf9QCveI/xw4tfl86tafBavBWaiYOOgDWEcTZ7kompUzdCI6ICp9XpHc021sjuK1yqxE5UGbUqy5tpbw/0WUiMERx/2hNu5Ym6xNuDhG1V+p9SZ10wvLLrdsWUNlH+XF+ehsg9WhFLxLm+g8AQAp4I0xvfVa11wCznPSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4MIuTd80/jTvta0Xuk8C1R1QTVbExweooTM881o+ktM=;
- b=A7NbTfI4HKA5SY7fe2448JGXHOqzSXu5YjFn7QLM/M7ThlTsoOMoql6sXXvb0Fj5JwmjmaxAi6zdUCP1BmTnA/Zwp/CeT/sJFQzJL+kweosbi7AkT58A1njb+MPse7SjwZZZ89Jfj2KJX8w+39pWEH7ELW34bJmdraKVRcX0f7yH3QNgd6OqXP4lMjhrOLvHTt2LDC7qkneZ/5I7VWazoSclAs1ObwXknkpubdL7TK36yW0h512oz67c6fOc3rIzIhwmV4bbWXOLrRwNz3dJMqvy97wmxW0L84ZPVS5L8JFNB8q3f2uc3Sqqh1XrHnYDEufqx0I24E3lIgezQu/y7Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- SN7PR12MB8060.namprd12.prod.outlook.com (2603:10b6:806:343::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 29 Dec
- 2026 20:19:40 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 20:19:39 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
- behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 15:19:35 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <ABA1C00D-405B-4225-BC12-8470001A219A@nvidia.com>
-In-Reply-To: <20261229183546.2500940-1-usama.arif@linux.dev>
-References: <20261229183546.2500940-1-usama.arif@linux.dev>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BL8PEPF00000085.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::6cb) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCinoMsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A15F1F000DA;
+	Tue, 29 Dec 2026 20:27:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798576056;
+	bh=hz6w3ioIehVoczYykhGFLPSI5i7zshAo5N03oalwd0I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MCinoMsW0DMY11QBqVYe6/wpdNtvSS6otwyIVtUk2LmNKFcdY0sRNFGwTX5ACd470
+	 2KwzlDithd5+gXGLtnxcLYb3ux46sMPW7NEFa6I5+rALUgq3v1qUbD4mClXzg2XO3g
+	 5CzMybhYsIafOz9vdvebxCl5awK4DBF+77gF41ftt1389IpipnHaBfYQtzz7qMZRKf
+	 5uo06ftE51D3aF7WuCN/OaT7KdZ7tNCl28A6vI3MjZvsfAZ81lT1qfRB0QZSA7VKks
+	 ahshlTu00xX7wetyEYN2F46+r9STfXV76LUb/SgLH9Io8HqqHyHNYMZ5+l1eFEmE48
+	 HFDPgLhGPu6Tw==
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL 22/21 for v7.5] vfs dentry atomic refcount
+Date: Tue, 29 Dec 2026 21:18:41 +0100
+Message-ID: <20261229-vfs-7.5-rc1.dentry.atomic.refcount-8f42c28f9dba@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
+References: <20261218-vfs-v75-0b0253d279f9@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -123,241 +60,180 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|SN7PR12MB8060:EE_
-X-MS-Office365-Filtering-Correlation-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|1800799024|7416014|376014|366016|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|6133799003|18002099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	1kb/sVr9fIAIx3PzZJHoexxz+Ed/jVfxZffRSawFc5IKAPEx5XDCG4yglm1CQ9J4xQJz69e6ewZsn703+N5FCPYLqSvbPx0hIg37QpgAnmWG2sLsbF2wuDmgppjXGu7tHxhzPIWXbMhiWLIqXjzViithjmykWM19/dO5GWMSpQrYR1GT4l05L+3HJCxwvQfhfbExAmZYfyIbIPRppTVQyFiJ5JiT/SFY2ghT0AH8c0ifaGZuaLU2ERi5cFJbCi9+TB9ZnNuslhg3nIKGHzsCAjUcaM+ZGz4503NPfYbdXfe2zyHDOkhhzoEpbva0iocAQyRDiYeWveFIomHa4EJ0qVQWDMeDWOIW8U7Cl8fpJXlK7D9HTtK3t0H/9HjKmDXqZPVC4hvx95xhA2DCORzbtf3A1MEZok9Mpz+u5IGP64mPlFEdmSDeNkZyVXIfuaqjO5//YyCSwjGTIVed8COU40TOBwSoMBp2L8uz9CGxn26E2VX1A5Ebx3sf+4+mBHW3x4YKi/4IquRoA3p2nd5r8MGA4TocOLmGosHoX25MXiYD3+no1la4tkd4JqFNP9KsZK/dGYXd/ArcRDdVgTx9ebzfojPBJjTOl5XlfhzGad1/Mu6vNBtvFXUebrG8v3d5ATdqpnrFWfRxU2B/OzRpbmWCFGFvt0gePiHRjZJvVoY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB8371.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(7416014)(376014)(366016)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(6133799003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?537dG9elOjjRRoD4AWjF/U+AZrn9km7VSuOzfQZUNTlqEeOaeDU8bzXabbJ7?=
- =?us-ascii?Q?tfseyatEKKOw0Mq3FBNMWfd5wfWpMgW9CMvJ6pssJzp7K6TPCvPVwz7aYC0W?=
- =?us-ascii?Q?xRl+OMU3+yPu24W0J446XzVkq0Rhxp8bJS0HTHEV7VJiZI8ttCOBhL6U8vO1?=
- =?us-ascii?Q?DDB3TiPEgIv20GSDQ+9sR3kL7Kl6mcTE7qiZIghvYwPFYZ+lMxJu3QVC1HaQ?=
- =?us-ascii?Q?1IsbO67qW8H/2MhF4Qx+Tj3IJxriMK4GrXWSLDAcUcXgjBjsPWsB0QbOHrot?=
- =?us-ascii?Q?cYE3xTf88RB/f553fOlORYfX4FjwJfXRDsB6m1qHakHJ/LnPKtFGJSmnQaQW?=
- =?us-ascii?Q?MGXaKU31hH3jS+Q2VIo+jt3gPlcIUEhU6QVQEqnIbEkOeWlX3n7iF8CKiieO?=
- =?us-ascii?Q?f8pG30Cciux9FdOps+NxYf4I+zRcQuukaU8Knty+t6Gisn1FAEUeyZ+aG8xn?=
- =?us-ascii?Q?Zy7qCsmq8G/O5VN5pRfRAgiKs/9k26x6/Oud1/TjjYPuKI3Vkbyyd6yYl7j1?=
- =?us-ascii?Q?sg1MXZxlZtFV1eOJhl6oPo8dsSJhI0c/tE6g79pN3/j5KbDpBKsAe3Nhm5cP?=
- =?us-ascii?Q?kbHeHiQNnG0CohTVBFgcY0wDepHn/Pq/Xco1tat/v//5oM7i1N85EUp9zx4w?=
- =?us-ascii?Q?+qez5iEKpwgxu/x6W9kLy1khbXIHLkX97jmvndciR2lUJRKG0osisYHT26j+?=
- =?us-ascii?Q?gfTmmF+H1BgQ/hOSzCOH/qkOlyqTYbeoSLUc/KNAakqi9VehSdgVCceEpD0T?=
- =?us-ascii?Q?QP21HCuTbY+AJB363h6d720hN6qzl3I7oQ6s37z+pYuZkK9n1G/v1vKdajbK?=
- =?us-ascii?Q?sC8d/mJHxs+i58ZsXhhciabUtJeHFTZsYFTvGvQIE88XOuCHiJvW7FTVDlFa?=
- =?us-ascii?Q?ubok3fbhYU8PAP/3UcLaqjBkUpz8IvWlyrlbvqhB/eRMk9eChcetIfJLgNMJ?=
- =?us-ascii?Q?gvXOb0IjbliPYL20730Mg8nzJx7+Msp0keVE0r21Xst2ymyehFyYba1O20kF?=
- =?us-ascii?Q?yqscwrcVyqRgDF5xj1QqfadGec0jG8AUQ+H/vE+VL6aoZw6S9/aFoypLuz1K?=
- =?us-ascii?Q?InP8u/7KTb8Jllbi2ngzCmMdTUMod0NQqTVDP0X4ZntmNqZ1DQF/37cyubkb?=
- =?us-ascii?Q?oiR1d/nqaV52kigGtPmo6xts/mz4itH8S1ZIgHqs57u2HK8AXXuJHVTZk9MO?=
- =?us-ascii?Q?AccQNcUPzfQNqIQQCMeIAQ0JomdwP7dgGnOX96qfGgsPMSLv2CKkYS85oyff?=
- =?us-ascii?Q?8Jf/DAenVtN1t+45EPj8fkSPAlv9hkIi7PPyCon2/kzru4RTVkvTZh+vafH3?=
- =?us-ascii?Q?X9tnMr8PCGTzO7MapmDGPNECuJ/bc1Qn++5Szq54SWW2rBINeBgi0+4N9U7Z?=
- =?us-ascii?Q?BD9wxYoa3/GGF/42YCNErZabJimk5OVulg5WUyqvusSnJuQzmJdNZOYbRZZT?=
- =?us-ascii?Q?0jsJiwCYUhZrqoGDHwm8V1K+XaSxTWSYLdMFe8PuhmJXKhmn8KLzLyIHO6Yk?=
- =?us-ascii?Q?v4o8/VNr4TXlqPZP5gfkLJ2icXdx9G+N35XIJ8+c02nJDOIbTgb8hknNQ2/1?=
- =?us-ascii?Q?bH+f/1FWVP+AvPL3+5ZA3THbkaIGCOYwPzC+GEG0+O3WKq6BVINM0XcyV269?=
- =?us-ascii?Q?qYhd0nHiFGU2pXCTRoSkrNr3kXcJUCGLJfLqLkk3KN1zwJJWsQngJ3yGTNd2?=
- =?us-ascii?Q?m1snxWdL8dEp/mXfaGo7lgdBpgO1a6wFgJycm5faB2BSQu1J?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06934a70-37ca-452d-2d65-08df65e910cd
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 20:19:39.8902
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6liHLxjx78DlzMpzG4c5YrBmKL1WtoptYR2V4X3Ky4VJLSuW62khGL/K5VBWUNSA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8060
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8007; i=brauner@kernel.org; h=from:subject:message-id; bh=LOvziDuHOfZ9jtPsy/GOFnz5qreS4Dll/IRMIHVLkD4=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrNBW3V1wL3qBRHLbWgnfgNF+DC2jwuI6OE/VFS +x96FwAEwiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCazQVtwAKCRCOsFbVPuyx LRgJD/9ZMktsYpAdMoY8wpKMXNimIpetPDWS2mZZWAZmS2YTDai2Pr+r2G2SFHEOSit6VulI6i7 QMf71PYz3nlU8AZ93UEQN205Qcelf2BX12eUNhSlUcYYk+RjqJiB4HcaBgGaunjcP+lrps9wBoO 3Aei0AWNpf5XaTOSTp4FIa2LhXow9IWf/GuBK76SaePqM0mV6Q8Q3mQ5GetwwQlbx3WBEfTnO0r AkCRmsAiBVIk0wXZl8o2zNQ4qujKnP4Adi5dUsm8uJVoD6VIWw9lNdJI21D9XjWdT/I8ULsgHIC 5o7w2HSQJvk6S15j4M41PYUiBlx8rqJMdvsaIZcK5e2kaUjsOFc79ZVrVoXrgQFEyFy0Qymy20l JfQZ7tQUAXxEgFEYw99qKvMuA16b+XI7lHiDwOTfdCTZzsiydKhBh+Gl91KHXGgzeE4hOwK2/L7 agLBplIkCz+zB1Tfva4/1O/shsbD2Muk3pwnisj+vy4uZo4+t4nWIsFlT/Va2LFJZpsZGCXsaEd c7rkQiNSVFGEDcN1p/ntW6Qs2mdqZ5vrxWB3f9dKJBfaf3uwM8XBoBaSYDNOLLb5OMD0d2z2vGF 0gBsVa59QFI7Rd9dDXwIDJn1XA2EjTMpHULuedGxOK6uT3GimPrdyuRHgOoteFpz5OxpJMgC3SZ Jp/Q3uzjUi
+ hfliQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-On 29 Dec 2026, at 13:35, Usama Arif wrote:
+Hey Linus,
 
-> On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
->
->> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., v=
-DSO
->> or driver-allocated pages mapped into userspace) no longer maintain a
->> mapcount or contribute to NR_FILE_MAPPED.
->>
->> Signed-off-by: Zi Yan <ziy@nvidia.com>
->> To: Andrew Morton <akpm@linux-foundation.org>
->> To: David Hildenbrand <david@kernel.org>
->> To: Jonathan Corbet <corbet@lwn.net>
->> Cc: "Liam R. Howlett" <liam@infradead.org>
->> Cc: Vlastimil Babka <vbabka@kernel.org>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Cc: Suren Baghdasaryan <surenb@google.com>
->> Cc: Michal Hocko <mhocko@suse.com>
->> Cc: Shuah Khan <skhan@linuxfoundation.org>
->> Cc: Randy Dunlap <rdunlap@infradead.org>
->> Cc: linux-mm@kvack.org
->> Cc: linux-doc@vger.kernel.org
->> Cc: linux-kernel@vger.kernel.org
->> Cc: linux-fsdevel@vger.kernel.org
->> ---
->>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->>  2 files changed, 20 insertions(+), 5 deletions(-)
->>
->> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/=
-admin-guide/mm/pagemap.rst
->> index f000296e5ab37..b48960de5d272 100644
->> --- a/Documentation/admin-guide/mm/pagemap.rst
->> +++ b/Documentation/admin-guide/mm/pagemap.rst
->> @@ -50,7 +50,9 @@ There are four components to pagemap:
->>     process. Bit 56 is clear when any page page of the larger allocati=
-on
->>     is *maybe* mapped in a different process. In some cases, a large a=
-llocation
->>     might be treated as "maybe mapped by multiple processes" even thou=
-gh this
->> -   is no longer the case.
->> +   is no longer the case. For pages that are not tracked by reverse m=
-apping
->> +   (e.g., vDSO or certain driver-allocated pages mapped into userspac=
-e), bit 56
->> +   is always clear.
->>
->>     Efficient users of this interface will use ``/proc/pid/maps`` to
->>     determine which areas of memory are actually mapped and llseek to
->> @@ -62,7 +64,9 @@ There are four components to pagemap:
->>     (e.g., THP) is mapped. In these configurations, the average number=
- of
->>     mappings per page in this larger allocation is returned instead. H=
-owever,
->>     if any page of the large allocation is mapped, the returned value =
-will
->> -   be at least 1.
->> +   be at least 1. Pages that are not tracked by reverse mapping (e.g.=
-, vDSO or
->> +   certain driver-allocated pages mapped into userspace) report 0 eve=
-n when
->> +   mapped.
->>
->>  The page-types tool in the tools/mm directory can be used to query th=
-e
->>  number of times a page is mapped.
->> @@ -183,7 +187,9 @@ LRU related page flags
->>  9 - RECLAIM
->>     The page will be reclaimed soon after its pageout IO completed.
->>  11 - MMAP
->> -   A memory mapped page.
->> +   A memory mapped page. Not set for pages that are not tracked by re=
-verse
->> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
->> +   userspace).
->>  12 - ANON
->>     A memory mapped page that is not part of a file.
->>  13 - SWAPCACHE
->> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesy=
-stems/proc.rst
->> index 8696359b06498..5c7c4c3337fd0 100644
->> --- a/Documentation/filesystems/proc.rst
->> +++ b/Documentation/filesystems/proc.rst
->> @@ -525,6 +525,11 @@ average number of mappings per page in this large=
-r allocation might be used
->>  as an approximation for the number of mappings of a page. The PSS cal=
-culation
->>  will be imprecise in this case.
->>
->> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
->> +driver-allocated pages mapped into userspace) do not maintain a mapco=
-unt.
->> +Such pages are accounted as "private" and contribute their full size =
-to PSS
->> +even when mapped multiple times.
->> +
->
-> This makes the vDSO show up as Private_Clean in every process, so it lo=
-oks
-> like memory that only that process uses. Could we account these pages a=
-s
-> shared instead, like smaps_account() already does for non-present entri=
-es
-> ("maybe shared, but not sure how often")? That would also match pagemap=
-,
-> which never reports them as exclusively mapped.
+This work came late in the cycle but as discussed off-list we both would
+like this to go in for this cycle. So here it is.
 
-OK.
+/* Summary */
 
-The code after the change is:
+This contains the work to scale the reference count of dentries.
 
-        if (!present || !folio_test_rmappable(folio)) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ false=
-);
-                return;
-        }
-        if (folio_ref_count(folio) =3D=3D 1) {
-                smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT=
-,
-                                      dirty, locked, /*private=3D*/ true)=
-;
-                return;
-        }
+This looks big, it isn't. The first part just removes the remaining
+users of d_time in struct dentry. Work that was started years ago but
+was never finished. kernfs, vboxsf and nfs use d_fsdata now.
 
-It should match pagemap.
+We've known for a long time that lockref isn't just a scaling bottleneck
+but also that it is easy to overflow. Both points recently came up
+again:
 
->
->>  "Referenced" indicates the amount of memory currently marked as refer=
-enced or
->>  accessed.
->>
->> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->>  Note that some kernel configurations do not track the precise number =
-of times
->>  a page part of a larger allocation (e.g., THP) is mapped. In these
->>  configurations, "mapmax" might correspond to the average number of ma=
-ppings
->> -per page in such a larger allocation instead.
->> +per page in such a larger allocation instead. Pages that are not trac=
-ked by
->> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped =
-into
->> +userspace) do not maintain a mapcount and are not reflected in "mapma=
-x".
->>
->>  1.2 Kernel data
->>  ---------------
->> @@ -1191,7 +1198,9 @@ Mapped
->>                files which have been mmapped, such as libraries. Note =
-that some
->>                kernel configurations might consider all pages part of =
-a larger
->>                allocation (e.g., THP) as "mapped", as soon as a single=
- page is
->> -              mapped.
->> +              mapped. Pages that are not tracked by reverse mapping (=
-e.g.,
->> +              vDSO or certain driver-allocated pages mapped into user=
-space)
->> +              are not included.
->
-> Does Mlocked need the same note? mlock_pte_range() now skips these page=
-s,
-> so an mlocked KVM vCPU mapping, for example, still counts in VmLck but =
-no
-> longer in Mlocked.
->
+- The reference count of a dentry is an int that shares a 64-bit word
+  with ->d_lock. On a machine with enough memory it is possible to take
+  2^32 references to the same dentry. At that point the count is back
+  where it started while all of the references are still held and the
+  dentry gets freed while it is still in use.
 
-Yes. Will add the text below:
+- A reference is taken and dropped with a cmpxchg loop on the whole word
+  which only works as long as ->d_lock isn't held. As soon as someone
+  takes ->d_lock everyone who wants a reference or wants to drop one has
+  to take ->d_lock as well.
 
-    Mlocked
-                  Memory locked with mlock(). Pages that are not tracked =
-by
-                  reverse mapping (e.g., certain driver-allocated pages m=
-apped
-                  into userspace) are not included.
+So this switches dentries to a reference count based on what I did for
+file_ref. file_ref scales well and has held up well. It even has a
+formal model attached to it. Same as for this reference count here. The
+count is an atomic_long_t next to ->d_lock. A get is an unconditional
+increment and a put an unconditional decrement and both only look at the
+result afterwards. Neither of them looks at ->d_lock anymore. On 64-bit
+the count can't overflow anymore. struct dentry stays at 192 bytes
+because d_time is gone.
 
-Thank you for the review.
+It's file_ref for dentries with one addition. The dcache relied on
+->d_lock keeping the count stable and that's gone. What ->d_lock still
+guarantees is that a dentry can't die while you hold it. A caller that
+needs more than that sets D_COUNT_NEED_LOCK with ->d_lock held. While
+the bit is set a task that doesn't hold a reference yet has to take
+->d_lock to get one and a put that drops the last reference takes
+->d_lock as well. Other gets and puts don't care. Only a few places need
+that. Filesystems use d_lock_users() and d_unlock_users() for it.
 
-Best Regards,
-Yan, Zi
+I've been testing this on AMD EPYC 9754 with 256 CPUs, Intel Xeon
+6975P-C with 192 CPUs and Graviton4 with 192 CPUs. Here is how many
+times faster than lockref this is with one process per CPU on the same
+file or directory:
+
+                                 EPYC 9754   Xeon 6975P-C   Graviton4
+  stat()                              2.0x           3.2x        1.7x
+  open(O_PATH), close()               2.1x           4.1x        1.5x
+  open(), close()                     1.3x           1.9x        1.1x
+  stat() next to create+unlink        2.2x           3.9x        1.7x
+  stress-ng chdir                     1.7x           4.2x        2.0x
+
+Processes that each call stat() on a file of their own and a single
+process don't change or get slightly faster. The merge message has all
+of the numbers.
+
+This also fixes a bug in nfs. d_time isn't initialized when a dentry is
+allocated so a name could keep pointing to the wrong inode until the
+directory changed again (cf. [1]).
+
+[1]: https://lore.kernel.org/r/20261213124433.1477416-1-dan.aloni@vastdata.com
+
+There should be a separate stable fix for that backported.
+
+/* Testing */
+
+No build failures or warnings were observed.
+
+/* Conflicts */
+
+Merge conflicts with mainline
+=============================
+
+No known conflicts.
+
+Merge conflicts with other trees
+================================
+
+No known conflicts.
+
+The following changes since commit 64d0b2eb8742862beb59c400a33fafcf924f1165:
+
+  Merge branch 'wait-tail-only' (2026-12-20 21:57:23 -0800)
+
+are available in the Git repository at:
+
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.dentry.atomic.refcount
+
+for you to fetch changes up to c4036a98a2f89219e8cdad627e5532ff7fd45fbd:
+
+  Merge patch series "dcache: scale the reference count" (2026-12-29 20:51:50 +0100)
+
+----------------------------------------------------------------
+vfs-7.5-rc1.dentry.atomic.refcount
+
+Please consider pulling these changes from the signed vfs-7.5-rc1.dentry.atomic.refcount tag.
+
+Thanks!
+Christian
+
+----------------------------------------------------------------
+Christian Brauner (30):
+      vboxsf: set the timestamp of the root dentry
+      kernfs: store the directory revision in d_fsdata
+      cgroup: update outdated comment about d_fsdata
+      vboxsf: store the dentry timestamp in d_fsdata
+      nfs: don't set a verifier on root dentries
+      nfs: block revalidation with DCACHE_PRIVATE
+      nfs: add helpers for the data in d_fsdata
+      nfs: bump the directory cookie in steps of four
+      nfs: store the directory verifier in d_fsdata
+      Documentation: filesystems: stop mentioning d_time
+      dcache: remove d_time
+      dcache: move the locked part of fast_dput() out of line
+      dcache: add dget_not_dead()
+      dcache: use dget_not_dead() in dget_alias_ilocked()
+      dcache: use dget_dlock() where references are taken by hand
+      dcache: let d_count() return the number of references
+      dcache: use d_count() to read the reference count
+      dcache: add d_dead() and d_idle()
+      dcache: use dget_not_dead() in dget_parent()
+      dcache: split dentry_unlink_inode()
+      dcache: add d_lock_users() and d_unlock_users()
+      afs: use d_lock_users() in afs_unlink() and afs_rename()
+      ovl: use d_lock_users() in ovl_lookup_positive_unlocked()
+      fuse: use d_lock_users() in fuse_dentry_tree_work()
+      smb: use d_lock_users() in __cifs_unlink()
+      nfs: use d_lock_users() in nfs_unlink() and nfs_rename()
+      erofs: add missing lockref include
+      dcache: switch to an atomic reference count
+      dcache: don't take rcu_read_lock() in fast_dput()
+      Merge patch series "dcache: scale the reference count"
+
+ Documentation/filesystems/fuse/fuse-caches.rst |   8 +-
+ Documentation/filesystems/orangefs.rst         |   4 +-
+ Documentation/filesystems/path-lookup.rst      |  21 +-
+ Documentation/filesystems/porting.rst          |  29 ++
+ fs/afs/dir.c                                   |  15 +-
+ fs/autofs/root.c                               |   2 +-
+ fs/ceph/dir.c                                  |   8 +-
+ fs/ceph/inode.c                                |   2 +-
+ fs/ceph/mds_client.c                           |   6 +-
+ fs/configfs/dir.c                              |   2 +-
+ fs/dcache.c                                    | 356 ++++++++++++++++++-------
+ fs/erofs/zdata.c                               |   1 +
+ fs/fuse/dir.c                                  |   4 +-
+ fs/kernfs/kernfs-internal.h                    |  10 +-
+ fs/libfs.c                                     |   4 +-
+ fs/namei.c                                     |   6 +-
+ fs/nfs/dir.c                                   | 209 ++++++++++-----
+ fs/nfs/getroot.c                               |   5 +-
+ fs/nfs/internal.h                              |  74 +++++
+ fs/nfs/namespace.c                             |   2 +-
+ fs/nfs/unlink.c                                |  54 +++-
+ fs/orangefs/namei.c                            |   2 +-
+ fs/overlayfs/namei.c                           |   7 +-
+ fs/smb/client/inode.c                          |   6 +-
+ fs/vboxsf/dir.c                                |   2 +-
+ fs/vboxsf/super.c                              |   1 +
+ fs/vboxsf/utils.c                              |   5 +-
+ fs/vboxsf/vfsmod.h                             |  16 ++
+ include/linux/cgroup-defs.h                    |   6 +-
+ include/linux/dcache.h                         | 298 ++++++++++++++++++---
+ include/linux/nfs_fs.h                         |   6 +-
+ include/linux/nfs_xdr.h                        |   2 +
+ 32 files changed, 900 insertions(+), 273 deletions(-)
