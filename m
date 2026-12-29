@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565007;
-	b=jP4ix7l4H3tG+P66IKhV9iosynDxDC/iEC5I9w/YbxnLBAldziF76GItbRr3YRyfY6v8
-	 CwnvVHASLvIR5NX/x1NNPFDa5BuLUlZJU3byTPBe0sbnuRcGNASxDgkjrhd8eXARSkyd1
-	 VKB8vWNE9CJblsLwlDhF/0vlE9B8+C5H/H85ozr7OzjTbfNpzM7DuW/PEprUYHmE+SxYH
-	 ea6Gqsjq3UMCeA02uwh1N6OkJQmzfaorFgXJgGb46/d0eCkV9urT8B19ul/qp8XP6nv3L
-	 LmfKwLDvGSqPRtWK8z2RrhPMIW6zpXCIQ/I4tEv193HvcGROmMO8DP5c9cLOitk3nRw==
+	t=1798567278;
+	b=Iq75/Gqc2ac8i6tt/OwOmWTq3OxRYrZk6EIOfWNPJOtnDYHvV72wBQiYrLM3zGVuuhVh
+	 FaQF/XAdeRUTVrG3VSWLzrjqoQ68VTEPnbAtQEVfhaGShXXqg3GtusmuITGqjavPb2zMt
+	 UW9XqrK+KbvjNlm6Md0e5AIpQF6zs1iIfh31dfZhclFW59CHoaHfRZ2w4sptq6o7Ky9o1
+	 JhQVKQ5GIkFqX0OcqhLA411TzOZZCbwLcQVRr9K2WnF+nqaxLOYsot76ovykMkyo2Ommi
+	 ekd6nYziDRxfD8YaUcUxGH+BrWDj5Kxk36qKPmjPDj1J0g462wPT6Ko1sN6jSRgkECQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=P7dUSAFXJhm14QfzuKZF8tPKi65NWXHj4CIJmdIvHW6/h969WqU1qqlatyawfDqwHeLC
-	 ZWFn1dzbeQyQ/3mjeTawCiGYCdFjkjyy9IKz5YuTlYZaOw2eqf6JUSw4MqPXhWaBcYMr8
-	 2UjrZRvpgTw5/ihv70it+b6u0h8MKkuLrWPRbg1J5WKxGEtzAMTgjhANbI7Pjq8E0jsOK
-	 sMAM+ahmm09Igt5k2VrzIxEIvsZlNuYcnmyC4ybIyFya/LpeNiu2ZIW89peRT0l5zOQjj
-	 evcdEf3GyQdL2B5iHwvCLMAbj4fkY1VY9Qt5CWf6jKcuTDAjB3bCt3ejphj8Ek/48dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567278;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eIZFvLK458PpW+EWTQxQJhsrlGWnUJwe5rd+3H29ptg=;
+	b=ucqXVYqNcFpPPlxwvHGIlxDfcC6z02PQyo8EczdB0lDnCVxcELR8EqhfDweG/8LYWsn5
+	 gey2yP2gkB6IQOwRadYrxLOhQSALX5sG6I9O8QoWotdSTzaEy4E0V93hDtug/FIbi/ZHb
+	 KyJomGQVEbBgu7zmPYo4fGPD7z2lEJgl5rbSv6vCS48+JmC4ZdzjtJGNjCINmPj4g82+7
+	 cUlgOuqC+S7MEevhs6i94wmyTOWHn8Hi/iMBSoZqSRxWNEBkTOOfE/58lvp2ET9kIqzFr
+	 e//R2w2xvDG+cHDgFDYqBDhiLjTd4/ndiwV8Y2M2LvNfQUD4/UGGVDv70alM/Bovsgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
-	arc=none smtp.remote-ip=195.121.94.184
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3Vr5Nq9;
+	arc=none smtp.remote-ip=95.215.58.145
+Received: from out-145.mta1.migadu.com (out-145.mta1.migadu.com [95.215.58.145])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E7A606A335
-	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E7A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CB8606A687
+	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 18:01:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CB8606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
-X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 88c29857-03ac-11f2-98aa-005056994fde;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 88c0649b-03ac-11f2-92cf-0050569977a2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
-	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
-	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
-	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
-	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
-X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
- dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
-X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
- gSwnX7BF2D89DWFEP9VzHiQ==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
-	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
-	"linux-security-module@vger.kernel.org"
- <linux-security-module@vger.kernel.org>,
-	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>
-Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
-Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3Vr5Nq9
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4E17x7O6XqKPZKGUcGI5fHOxncDlk5vrqsKTxVyjkLo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567275; v=1; x=1799172075;
+ b=w3Vr5Nq9V5rvmeq0TSB0iGHG7eVE9r1TG4Zt2xVnFHGMhpbF+CtEFYJYW53NYidWar6QCgg1
+ HSqTN6xL3TTaEOVl0Bnw/coCP8IJgBkKLPAjoVZ3z31h0VsmQxkligRWkBBVY/0HaVfsDVUCkx4
+ iY9mPfJAOjN9mf9ss/xCdYrQ=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 7caa1a5e61bea27a;
+	Tue, 29 Dec 2026 18:01:14 +0000
+X-Mizu-Trace-ID: 7caa1a5e61bea27a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios except hugetlb
+Date: Tue, 29 Dec 2026 10:01:06 -0800
+Message-ID: <20261229180107.906818-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+References: 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,64 +112,136 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
-> Whoever has a file can open it again through /proc/self/fd or with an empty
-> path, and only the mode of the inode decides how.  So the read end of a
-> pipe can become a write end, and a file that was passed read-only can
-> become writable.  The new open file doesn't have the seals either.
+On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
+
+> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+> not set to keep the code separate from normal rmap code.
 > 
-> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
-> to an open file without walking a name, nd_lands_on_file() checks for the
-> seal.  stat(), readlink() and access() with F_OK still work, because they
-> pass LOOKUP_INSPECT.
+> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+> since PG_folio is only set at folio allocation/initialization time and
+> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+> confusion.
 > 
-> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
-> do a lookup, but can also lead to another open file, so they check for it
-> too.
-> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
-> tracers use it.
-
-Presumably, when you open a file read-only, you also want to block any
-kind of write action on it, not just through a reopen.
-
-This specific case has a long history on the LKML. I gave a talk about
-some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
-you are interested. One of the issues is that there are just so many
-ways that an fd may be used within the kernel to circumvent the
-intention of something like your F_OFD_SEAL_REOPEN restriction.
-
-I only took a quick look at the code so far, but you also have to deal
-with truncate(2) and you can do things such as
-
-  char buf[64];
-  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
-  mount(buf, "target", NULL, MS_BIND, NULL);
-
-or
-
-  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
-  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
-
-where fd was opened as read-only.
-
-And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
-to be sure none of those options suddently break your seal.
-
-This is not saying it can't be done (and LLMs make this easier), but
-just to provide some context for other readers.
-
-Please CC me on next iterations, I am very much interested in this work :)
-
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: David Hildenbrand <david@kernel.org>
+> To: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>  mm/huge_memory.c           |  1 +
+>  mm/internal.h              | 11 +++++++++--
+>  3 files changed, 31 insertions(+), 3 deletions(-)
 > 
-> All the other seals are going to add this one as well, or it would be easy
-> to get around them.
-> 
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..0abc933fdb45b 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -101,7 +101,7 @@ enum pageflags {
+>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>  	PG_arch_1,
+>  	PG_reserved,
+> -	PG_folio,		/* Do not use: reserved for folio identification */
+> +	PG_folio,		/* Page belongs to an rmappable folio */
+>  	PG_private_2,		/* If pagecache, has fs aux data */
+>  	PG_reclaim,		/* To be reclaimed asap */
+>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  
+> +/*
+> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+> + * allocation/initialization and cleared when freed to buddy allocator.
+> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+> + */
+> +static __always_inline bool PageFolio(const struct page *page)
+> +{
+> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+> +}
+> +
+> +static __always_inline void __SetPageFolio(struct page *page)
+> +{
+> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+> +}
+> +
+> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+> +{
+> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+> +}
+> +
+>  /*
+>   * Private page markings that may be used by the filesystem that owns the page
+>   * for its own purposes.
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		 */
+>  		new_flags.f |= data_race(folio->flags.f) &
+>  				((1L << PG_referenced) |
+> +				 (1L << PG_folio) |
+>  				 (1L << PG_swapbacked) |
+>  				 (1L << PG_swapcache) |
+>  				 (1L << PG_mlocked) |
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)page;
+>  
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i = 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
+
+Hello Zi!
+
+Do we need this on tail pages already? As far as I can see, the functional
+checks all use folio_test_rmappable(), which only looks at the head page.
+Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+pages. Could marking just the head avoid the +47% on unzeroed order-9
+alloc+put, and the second set of vmemmap templates in patch 16?
+The DEBUG_VM checks would then have to test only the head instead of the
+first and last mapped page, and fsdax could mark all pages at memmap init,
+as you already plan.
 
 Thanks,
-Jori.
+Usama
+
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
+>  
+> 
+> -- 
+> 2.53.0
+> 
+> 
