@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524563;
-	b=M003FmhPujsO3w9K2YAFekU5qfeIwJYwUpptI2tmSsVb0v5SKAtU7PRbOSIYoXMe7331
-	 0HkXE3pxZgY+93Jy+TpcnoYxYQEfZ+FDsEz0Qq3RqJHVn+uOESTWeH+bsx3ZpE+qtpx/1
-	 MX6DJ+WsQl75oztGbEPUwaByj+EgYA/6Xgo5EUsGyqmWnrMxWQanBsRP7EJ7e0gxdjjIv
-	 ZBLLhuSkW08uRsP1MkZs+GLnTfa/rXnBE4Y6VLmEAFqCjdhkTMKyie5ASXN4UQA1c3ezT
-	 8u/4aBXx5bXB2q5tQYnfBSxTHThSp+39IwxGl3Z6ZPKcg/BhRflgCZw2Z+CK731cSmg==
+	t=1798526805;
+	b=H7mPJ7MPzw22A+ha0b8Q+zCWTcJyHzC1qOOvDpzCO/PONc+M5N8lEz9Hgov4ahMv2wNp
+	 lQrYFLWSQDw2bsNvW+CDr8b5p67pKDSIsGvgwQmG+LV/HJVPQZgTmbP7+yNUjrU117Jmn
+	 2GXbUrConZa/6y/g52SEryXh7b4eWxeubD4+honAwPDxOSJaIE/KJopkAgci5h0rJPgQs
+	 OMhm3M7q4Ai+u1ofDf5JSG0gLsj9G4trww6mL46wUsYcOBYHFHvXNvCY2NrWPR4iH0bYb
+	 cpd1DflgqOQ1w0owVX4403jLqosa+bhXz4sNzi+2y1Q0n9+D1sh0YgfnsozAgBfhVCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524563;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GrwIyeBZMwAStsafGg68CWEEpLKwMBsKdc9sgjMU7Rw=;
-	b=22/EgGTz97o3d7vX1P5aTKnp2p0rCyPvg1rNapicLvP+k8KkZGyBIspnHm2ks3ihUc9F
-	 WW8LUYMQS2uD2wlml13Ciu48PChiQ5Yn8D7RLsdSCJ6phFNgQuVV4QDvP3uSUi2l/5Dt2
-	 P+bmnMqVB8aXtFKx4JfJYnTsl552NJ1jo0TWYyQDtv6Jhe8C5dyygqisElNxf6CbQvamC
-	 E6uAHvkUJVKXblUcMZgcfzusnefY4vnlvb+3lRtdpQ5JqVYec0eEW9Motmh1OOE2aSYw/
-	 pJB1CJdEEcPiTlhXVPIENjp+gP/3OqN7yk7yzpvGTJBfOAOehbFGZOsORb7tJtCqyig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526805;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pXq5aC3/8zK761RrBd0iGuwszMCjlZg4I1Eyro2NkzY=;
+	b=q3CAmFmFRnNMmjxU+zWrN8BxVYVbigsUsAVoBGf19Pnv7ZzB77Tja0Vig9KVALB1AH1Z
+	 3fuO8gKwy879hqO0dlAYZj2m3ku+86cI/TqsO/oB20F1i5ANSqRKN7WbUafQ2+329h5Jz
+	 RqFpBYHGS/2Iuzdbefj4Pkhd5lnjdUhF9oij3CyqwEFMC8D3Fd6Bklba6edL9zcULzVJ0
+	 vgzYdsoSHG/fyovAVjRm4BsKTZKg6BaExnQgBMIxlGaMfa0rHaI7bPK0AdNARFwGz4pOl
+	 3EOwt1kTbDcDoJewzCWli/0K88a1F25/l8IsydAY+G5MiMJt9a9ibKc6M/1RV4gHfAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vocgSACP;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3DBB606A330;
-	Tue, 29 Dec 2026 06:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DBB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vocgSACP
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id EFF08C9314; Tue, 29 Dec 2026 15:09:21 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798524561;
-	bh=ckeyzhLJReS/lgAlEnmvPkynil1Ep4pEXenedrS9ytk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=vocgSACPekTTI6U8r2NJmzZxG6Ka1/BY4YzjKyh6hN8skUEpBNm/72ZT4MONjHB17
-	 VyzXbPygLFA+ubt+l6kRwtKznz3CgjpsQpajHzL6ytIebLAZQTcNgKgRMNF2S0cjS1
-	 C5j/DCZFsHDR6CPzo8PW+IwNnZQhK2ROAeaPCQyvSk4Gt2WvOKPwdwNrwijMAeYxcc
-	 0Fpzp4wVkKgSMW/WN46x60YU+vVsWHEXdLVv9NaIqW83nxyGGVscUjJ9gNBe+k//SY
-	 XV08tsN1t7gZrveU6nXaELqHaMFQLvDhBmor8yWXLlwvwOTFWrsxX3K3+gFWbC326s
-	 p7foi6zacrcvw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: remove the $Reparse entry of a deleted file by its
- tag
-Date: Tue, 29 Dec 2026 15:09:20 +0900
-Message-ID: <20261229-ntfs3-reparse-index-1@snowrabbit.org>
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E61F606A330
+	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 06:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E61F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 932aa822035311f29a56ed5b684f684d-20261229
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:5aafc30c-4e9e-45d8-8f1c-ea45cd159211,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:2ffbf2a13129c390b86c76be4ca595e2,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 932aa822035311f29a56ed5b684f684d-20261229
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 106953881; Tue, 29 Dec 2026 14:46:28 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v3 0/3] ntfs: refresh stale mappings after a runlist change
+Date: Tue, 29 Dec 2026 14:46:17 +0800
+Message-Id: <20261229064620.1342428-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,155 +71,61 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The key of an entry in $Extend/$Reparse is the reparse tag followed by
-the file reference, and the index is ordered by the whole key.  When a
-file with a reparse point is deleted, ni_delete_all() calls
-ntfs_remove_reparse() with a tag of 0, which makes it look the entry up
-by the file reference alone.  That search goes through an index ordered
-by tag as if it were ordered by reference, so on a volume that holds more
-than one tag it can end at another entry.  ntfs_remove_reparse() then
-returns without an error, and the entry of the deleted file stays.
+The first patch takes the runlist lock at the last place which stores a
+new runlist array without holding it: the error path of
+__ntfs_attr_make_non_resident() stores NULL after its lock section is
+over.
 
-On a volume from Windows Server 2025 with symbolic links and junctions,
-I removed one junction with ntfs3.  chkdsk then reported
+The second patch only routes the replacement of a runlist array through
+a helper.  The third adds a change counter to the runlist and lets the
+writeback path notice that its cached mapping predates a change.
 
-  An index entry from index $R of file 1A is incorrect.
+Changes since the previous posting:
+- Rebased onto the current ntfs-next tip.  A collapse now keeps the
+  runlist lock across ntfs_attr_make_resident() on its own and removes
+  the other extents when it frees all clusters, so the locking prep is
+  down to the error path of __ntfs_attr_make_non_resident(), which is
+  the one replacement still left outside the lock.
+- The writeback patch no longer treats ntfs_attr_map_cluster() as a
+  decode.  That site installs clusters which were just allocated, and a
+  writeback pass holding a cached hole mapping over them would end
+  their folios without a bio.  It keeps the plain install, where the
+  counter bumps, and only the two decoding sites leave it alone.
+- The helper comment names the init and clear sites as the callers
+  which need no lock.
 
-and the same after removing all the links, after renaming a file over
-one, and after removing the last of two hard links to one.  A volume on
-which ntfs3 made all the links has one tag only, and there the entry was
-found.
+Changes since v1, for the record: the metadata read patch was dropped,
+as readahead serves those readers on the lockless path and a re-read of
+a cleared folio submits no bio; and the writeback patch counts runlist
+changes instead of cluster releases, because truncation, expansion and
+repack go stale a cached mapping without releasing a cluster.
 
-Read the tag with ni_reparse_tag() and pass it, so that the entry is
-removed by its whole key.  If the tag cannot be read, keep the search by
-reference.  ni_decompress_file() removes a reparse point in the same way
-and gets the same change: chkdsk reported the same error after ntfs3
-opened a file for writing that Windows had compressed with
-"compact /exe".
+Measured on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs:
+truncate, whole-file collapse and a concurrent load of mmap readers ran
+with no lockdep report, and a lockdep assertion at the head of
+ntfs_attr_make_resident() stayed silent, which it cannot if an array is
+replaced without the lock.
+All three patches build on their own on the current ntfs-next tip and
+were compile-tested on x86_64 and um with W=1.
 
-ni_reparse_tag() moves up to its new callers.  It asked for the 24 bytes
-of struct REPARSE_POINT in a resident attribute, which includes a GUID
-that reparse points of Microsoft do not have.  The tag is the first four
-bytes, so ask for those.  For ni_update_parent() this keeps the tag of a
-reparse point with less than 16 bytes of data in the parent, where it
-wrote 0 before.
+Hongling Zeng (3):
+  ntfs: take the runlist lock in the make_non_resident error path
+  ntfs: install runlist arrays through a helper
+  ntfs: don't reuse a cached writeback mapping after a runlist change
 
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Cc: <stable@vger.kernel.org> # after "fs/ntfs3: keep the reparse tag of a long symlink in the parent"
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-This goes on top of "fs/ntfs3: keep the reparse tag of a long symlink in
-the parent" v2, which adds ni_reparse_tag():
-https://lore.kernel.org/all/20261228-ntfs3-02-v2@snowrabbit.org/
+ fs/ntfs/attrib.c   | 30 ++++++++++++++++--------------
+ fs/ntfs/attrlist.c |  4 ++--
+ fs/ntfs/compress.c |  2 +-
+ fs/ntfs/file.c     |  2 +-
+ fs/ntfs/inode.c    |  4 ++--
+ fs/ntfs/iomap.c    | 10 ++++++++--
+ fs/ntfs/mft.c      |  7 +++++--
+ fs/ntfs/runlist.c  | 32 +++++++++++++++++++++++++++++---
+ fs/ntfs/runlist.h  | 16 ++++++++++++++++
+ 9 files changed, 80 insertions(+), 27 deletions(-)
 
- fs/ntfs3/frecord.c | 67 ++++++++++++++++++++++++----------------------
- 1 file changed, 35 insertions(+), 32 deletions(-)
-
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index fe7667142..fc15e17c0 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -1550,6 +1550,37 @@ void ni_remove_attr_le(struct ntfs_inode *ni, struct ATTRIB *attr,
- 		al_remove_le(ni, le);
- }
- 
-+/*
-+ * ni_reparse_tag - Return the tag of the reparse point in @attr.
-+ *
-+ * The tag is the first field of the reparse data (MS-FSCC 2.1.2.2).
-+ * ntfs_create_inode() keeps the reparse data of a long symlink
-+ * non-resident, so it may have to be read from disk.  Returns 0 if it
-+ * cannot be read.
-+ */
-+static __le32 ni_reparse_tag(struct ntfs_inode *ni, const struct ATTRIB *attr)
-+{
-+	struct runs_tree run;
-+	const __le32 *res;
-+	__le32 tag;
-+
-+	if (!attr->non_res) {
-+		res = resident_data_ex(attr, sizeof(tag));
-+		return res ? *res : 0;
-+	}
-+
-+	if (attr->nres.svcn ||
-+	    le64_to_cpu(attr->nres.valid_size) < sizeof(tag))
-+		return 0;
-+
-+	run_init(&run);
-+	if (attr_load_runs_vcn(ni, ATTR_REPARSE, NULL, 0, &run, 0) ||
-+	    ntfs_read_run_nb(ni->mi.sbi, &run, 0, &tag, sizeof(tag), NULL))
-+		tag = 0;
-+	run_close(&run);
-+	return tag;
-+}
-+
- /*
-  * ni_delete_all - Remove all attributes and frees allocates space.
-  *
-@@ -1574,7 +1605,8 @@ int ni_delete_all(struct ntfs_inode *ni)
- 			;
- 		} else if (attr->type == ATTR_REPARSE) {
- 			mi_get_ref(&ni->mi, &ref);
--			ntfs_remove_reparse(sbi, 0, &ref);
-+			ntfs_remove_reparse(sbi, ni_reparse_tag(ni, attr),
-+					    &ref);
- 		} else if (attr->type == ATTR_ID && !attr->non_res &&
- 			   le32_to_cpu(attr->res.data_size) >=
- 				   sizeof(struct GUID)) {
-@@ -2113,7 +2145,8 @@ remove_wof:
- 			struct MFT_REF ref;
- 
- 			mi_get_ref(&ni->mi, &ref);
--			ntfs_remove_reparse(sbi, 0, &ref);
-+			ntfs_remove_reparse(sbi, ni_reparse_tag(ni, attr),
-+					    &ref);
- 		}
- 
- 		if (!attr->non_res)
-@@ -3013,36 +3046,6 @@ int ni_write_parents(struct ntfs_inode *ni, int sync)
- 	return err;
- }
- 
--/*
-- * ni_reparse_tag - Return the tag of the reparse point in @attr.
-- *
-- * The tag is the first field of the reparse data (MS-FSCC 2.1.2.2).
-- * ntfs_create_inode() keeps the reparse data of a long symlink
-- * non-resident, so it may have to be read from disk.  Returns 0 if it
-- * cannot be read.
-- */
--static __le32 ni_reparse_tag(struct ntfs_inode *ni, struct ATTRIB *attr)
--{
--	const struct REPARSE_POINT *rp;
--	struct runs_tree run;
--	__le32 tag;
--
--	if (!attr->non_res) {
--		rp = resident_data_ex(attr, sizeof(struct REPARSE_POINT));
--		return rp ? rp->ReparseTag : 0;
--	}
--
--	if (le64_to_cpu(attr->nres.data_size) < sizeof(tag))
--		return 0;
--
--	run_init(&run);
--	if (attr_load_runs_vcn(ni, ATTR_REPARSE, NULL, 0, &run, 0) ||
--	    ntfs_read_run_nb(ni->mi.sbi, &run, 0, &tag, sizeof(tag), NULL))
--		tag = 0;
--	run_close(&run);
--	return tag;
--}
--
- /*
-  * ni_update_parent
-  *
-
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
-prerequisite-patch-id: f80a164935576f22aedcf0d5cab0231e0b90bfb9
--- 
-2.54.0 (Apple Git-157)
-
+base-commit: 2e776dbff0f60554ee49924e7b1937578d0b31a9
+--
+2.25.1
