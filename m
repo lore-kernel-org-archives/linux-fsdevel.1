@@ -1,89 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516600;
-	b=Kq9FIwSsOPdGMrfdjRFsfG2t4wT6isShLxXUDqVLuKoKxPIQ0xH7uIDsUdm8aHasOCCy
-	 tOYJRUUHdCUgdwvs93eSP8dYdGJomYPj5U9Sp/OQBzwGnZFv6K1xTSVH4Tb+LAoZwsxKe
-	 efNt0it+ZzEJSEdQGvNTSvk3F6e5b+fXij5FwBhTTPAdP8fzKwfRxpi+PHqJNOkuQSeOJ
-	 Gur0Iz8cLFVAh/gzwvFxhgnJhP5qlBlBOl9tvw7Km9iS9d4f/+y81qcNUeiD5mKuQ/mrk
-	 ejsFgynAQ8O8zkIMuAIuR7cG2Y5pNBe9iYXetKnnEU3xfWQG4qxDYHePFqd6pH8/KRg==
+	t=1798519580;
+	b=oBdPoXTowYgEfVSUti7lRBLM89IbmeIIz1Z6BY+BcVbrrRN3yNz4SWVu69DWsC/HJrpt
+	 vhD978VnKCFpDRfiVXj9MBq8I1dAhE8k3G1FplCCJtyBeOfV/7kYfk3goLi4uhD6BkqDx
+	 up+mt7cO19DDZxAKJQoTzK4KCjR/R4FAovf756hQdRZbTMqIheUJyMVl0df5sJActS35Z
+	 /ynKlcyItwTQvbsJF8zIqlG/p7StyhMSiX8+ThZuof4snrc2v/lJz9Tm++1QtHUcZXXQV
+	 9Y1ZrsY6QXsbOUqnnvN6l4WmJBGpKy5tTwSNMY4cRl4U4R68B+WKLeupWeDBtNr3DLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516600;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=XJAxEizB1mYCFC3Fw27gP8na5pxtCrnRA8IaacnpoTA=;
-	b=eALPnCKfbFJ5SUmeCoF2pGlKe0+CCA/uZAAWRpoUCVpfQTfsVWPv7blsMc/xDmL7SrVv
-	 JGG0NVcDnMxzokxvqxK4n4H0AcVutOLMlCk2bqw251SGTyGlbn71S98pi/wJkemkj+PeO
-	 Ian+6z2JczptymyhFSkn2+sGIJjCaCqicGRy2m7uCOuqnySj/vZevt5TcmzdSMBw/4tUU
-	 nnUSnrYaaZZ9JOP1ZhStfvylb+T2kYI24hOLd5F/92NAitV4kut7wXcDAuLR+X5sYOJ0v
-	 nIkZkxzpSGGR+Q7vhDzhicO/1K4i59YFb9fxdrsFbvI5oUtdU93fy6Qk7BK2SdACvLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519580;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mLAWLtJjr/bE9nlPvhnE4GXwPzCgPgXPbFY1GYv0z5k=;
+	b=5ijqVGTUK1NqvvWSKx5UjaRDLuFwujjuYYOnm7QmHDCHxaATibgdfvJhJhiCRfnIGZ37
+	 9wyY2uzkMnWsktDBFC93So86R3KhZUMPmmou4TXXAOVVmklRG+UrUd4k/gTQoTfXn7U01
+	 wjzo25+eKC3TOb6X7wYVaZoPpDT0bpm88MbJtUxAazbDGQahp7zhpVzufZx6zVUbGKFo8
+	 uDhSPD0qUQhZSdMiqe4XQ3ihKMjR0QfmmnaJMvhO+w9D9vN0mRiwh5HRx8sW0LsmRJy5x
+	 poKzyFlshTASnsFkSefo9UoYRZSgtefz0dapTAcolauSYejzxc2AGvjCd3xxffW4UWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="B/PiJ2w+";
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DAC606A68A
-	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 03:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DAC606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: d1bb348e033b11f29a56ed5b684f684d-20261229
-X-CTIC-Tags:
-	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
-	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_DIGIT_LEN
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, UD_TRUSTED, CIE_BAD
-	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
-	ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:b73e5682-3444-4956-9304-9895020285dd,IP:10,
-	URL:25,TC:0,Content:-25,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,A
-	CTION:release,TS:-10
-X-CID-INFO: VERSION:1.3.19,REQID:b73e5682-3444-4956-9304-9895020285dd,IP:10,UR
-	L:25,TC:0,Content:-25,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:EDM_GE969F26,AC
-	TION:release,TS:-10
-X-CID-META: VersionHash:7db8b62,CLOUDID:07e94ec2660f0e6d0bb39d75bcd992bc,BulkI
-	D:261229115630Q0YARZ1U,BulkQuantity:0,SF:17|19|38|66|78|81|82|102|127|153|
-	865|898,TC:nil,Content:0|15|50|99,EDM:1|19|-100,IP:-2|1,URL:11|82|1,File:n
-	il,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:
-	0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_AEC,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,
-	TF_CID_SPAM_IBB,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d1bb348e033b11f29a56ed5b684f684d-20261229
-X-User: liwang@kylinos.cn
-Received: from computer.. [(116.128.244.169)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 556133580; Tue, 29 Dec 2026 11:56:25 +0800
-From: Li Wang <liwang@kylinos.cn>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	German Maglione <gmaglione@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	fuse-devel@lists.linux.dev,
-	virtualization@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D968606A330;
+	Tue, 29 Dec 2026 04:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D968606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=B/PiJ2w+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798519574; bh=mLAWLtJjr/bE9nlPvhnE4GXwPzCgPgXPbFY1GYv0z5k=;
+	h=From:To:Cc:Subject:Date;
+	b=B/PiJ2w+ThfT9R+W23Rs977rraCpTPyi1lN3qJJJp3S2oIUuNuLTwePbRwBiUAxUH
+	 KwPUbR4CQLOA+LNaKkjXK0m6nFugOFRaTe7jOKEsdpWix/6nB/5Q4flWXP98eXwWL4
+	 ApTOw9TEgoeuA9CqTQbTsQeK6xHHQfQRr2J25hPw=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id B8B316E9; Tue, 29 Dec 2026 12:46:11 +0800
+X-QQ-mid: xmsmtpt1798519571tu6u7s5li
+Message-ID: <tencent_8108C5C1DBA0CDB62C9D62B83BE83657DC0A@qq.com>
+X-QQ-XMAILINFO: MOnz+xTS1+9iesNRDlLT36zErnEZV3Ytk9255C4jeQ17VvJjAmxeJj0JqaybTE
+	 5g4vDHsbBfW4Pfi47k9O1Znxfn4vqTiuQZoIYXdY50XLPrdLMfVSyd/nofUWh2hjSMfRAk/gL62H
+	 j4A8TBswznCtiK+EgW5S+VA22nhDHun7gA0cH2OFT1YrA6vB1sybHXunK1lMROHxmhIpf+q9gWyP
+	 HbkcEdfRYjFs2wEu4LQoSR9FYzRcVAxD4vEt/j32oA4oM2PbkKwi5kbQ2eRzSY5BYrzcUFRG0J/S
+	 JMLmh29SvNKT4Nw9z1NqrVhCZzD57HwTKXod1+MTXC84F1e0rSG3+pzq+/8QWNRVd/aAGrcGK9KA
+	 KaF8gCXC9OEdeurgGpRVk5R0eC5rQO7ENarcYB4Hg3t/e9E0eRLSWC3KOW8KKYeBI1M/zboPuG9T
+	 n8eVrUR7XXVTwuNViv3yw5YuJEl5FG6DMfOv4rpkKRG4NqX0R4/tWQuklZwiDHPdjLQI7KfHnC9S
+	 E2+uMtQvG4RvDIiECmPPNz/q+iUIcOMq1nKvn4ljYkDdpy/yLJ//7XFWaUiX1kdnp7A08Bxmfxia
+	 4x6/mzNE5liRLDxwv+PIIDv2XSbhQPAVRfhqQwQM2GR149Btj0gQQxvEW8QgSJ6EY2Bux8Nf8tFI
+	 LNIaQP4RASVELQ+rI6oJPdNIasSuY/EyXZWY8wZK86Z/lPGnh1/y49FOeEZhwv9QbgdeMVvw2qyW
+	 72nfDiRDDBy3VE/goveqzUR/2DVz04lZtYiyAELAjri3lRW7968rBCoCa7BW2hAIY9/BSnwufrnn
+	 rOIKRff0CsGzgeTfe3pzb6xiTHQuHDFXzo0fO0blHnkF6f/h6LwGaS/mqh6dk20YT/LAQj7HLXgh
+	 kSbMyKE8UlDGeZ46hA41zOgLK+sWUX4ZY46anA/1vPIPGH1/vTCZDiQfGWcbRAK7SKDZ30+qLOL2
+	 N1BonRGgA7ZRA/Z9io2KiuwPFwx3bY6RaJpEv5qtxEwY+h2j9SN0WBXEdWteQDTF8gvQrZE4rlly
+	 nfDR2bobPdlhb+JRt6CkTDsBT3upCTJGoSI25say9T9qAqMok/ZCss5MPEPM3fD4R1Tkwga+DNM0
+	 l4Nwiv
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>
+Cc: Baoquan He <bhe@redhat.com>,
+	"Eric W . Biederman" <ebiederm@xmission.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	kexec@lists.infradead.org,
 	linux-fsdevel@vger.kernel.org,
-	virtio-fs@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v3] virtiofs: DMA-map the reply header from argbuf
-Date: Tue, 29 Dec 2026 11:55:50 +0800
-Message-Id: <20261229035550.28268-1-liwang@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261125093908.48619-1-liwang@kylinos.cn>
-References: <20261125093908.48619-1-liwang@kylinos.cn>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: [PATCH] initramfs: use exclusive end address for crashk_res in kexec_free_initrd()
+Date: Tue, 29 Dec 2026 12:46:03 +0800
+X-OQ-MSGID: <20261229044603.23947-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -95,167 +87,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-virtio_fs_enqueue_req() maps fuse_req::out.h in place for
-DMA_FROM_DEVICE. The 16-byte header shares a cache line with waitq,
-and request_wait_answer() updates waitq while that mapping is active.
-DMA rules do not allow a DMA_FROM_DEVICE buffer to share a cache line
-with fields the CPU still writes. On a non-coherent DMA path, unmap
-of this DMA buffer can corrupt waitq and/or out.h.
+struct resource uses an inclusive end address (crashk_res.end =
+crash_base + crash_size - 1), whereas initrd_start/initrd_end and
+free_initrd_mem(start, end) use half-open [start, end) intervals.
 
-virtio-fs already allocates a per-request argbuf for arguments that
-cannot be mapped in place. Put out.h in that buffer for reply
-requests, DMA-map it from there, and copy it back to req->out.h when
-the request completes. fuse_req layout is unchanged, so other FUSE
-users are unaffected.
+kexec_free_initrd() sets:
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-41eaaf0f-0eb9-4809-99cf-5f83439eb848
-Signed-off-by: Li Wang <liwang@kylinos.cn>
+	unsigned long crashk_end = (unsigned long)__va(crashk_res.end);
+
+without adding 1, leaving crashk_end 1 byte inside the crashkernel
+reservation and unaligned (typically ending in 0xfff). When initrd
+overlaps crashk_res and initrd_end > crashk_end, calling
+free_initrd_mem(crashk_end, initrd_end) causes:
+- On x86, free_init_pages() hits WARN_ON(begin_aligned != begin ||
+  end_aligned != end) because free_initrd_mem() only page-aligns end.
+- On 32-bit ARM, free_initrd_mem() does not round start when
+  start != initrd_start and calls poison_init_mem() starting at
+  __va(crashk_res.end), poisoning the last byte of the crashkernel area.
+- When initrd is completely contained within crashk_res and ends at
+  crashk_res.end + 1, initrd_end > crashk_end spuriously evaluates true
+  and invokes free_initrd_mem() on a 1-byte unaligned range.
+
+Return false early when !crashk_res.end (avoiding __va(0) when no
+crashkernel is reserved) and compute crashk_end as
+(unsigned long)__va(crashk_res.end) + 1 so the virtual address addition
+yields the page-aligned exclusive end without passing an out-of-range
+physical address to __va().
+
+Discovered by a cross-layer static precondition analysis of
+free_initrd_mem(), validated by code inspection across architectures,
+and compile-tested on x86_64, arm64, and 32-bit ARM. Not dynamically
+tested with an overlapping crashkernel/initrd boot layout.
+
+Fixes: 9c15e852a524 ("[PATCH] kexec: fix in free initrd when overlapped with crashkernel region")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
-Ran basic smoke tests as well as the xfstests "generic" "quick" group.
+ init/initramfs.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-An alternative approach would be to place out.h on its own DMA granule and
-start waitq on the following one, allocating the slab at
-alignof(struct fuse_req) so those offsets are granule-aligned in memory.
-However, this increases struct fuse_req size considerably; for example, on
-arm64 (ARCH_DMA_MINALIGN = 128), it grows struct fuse_req from 152-176
-bytes to 384 bytes. It also drops 4KB slab density from 23-26 to 10
-objects per page, which forces SLUB calculate_order() to allocate order-1
-slabs on systems with 8 or more CPUs. Guarding this with
-IS_ENABLED(CONFIG_VIRTIO_FS) to affect only virtiofs would put
-virtiofs-specific code into common fuse headers. Therefore, v3 does not
-take this approach.
-
-For confidential computing, regarding the previous virtiofs implementation,
-under the current SWIOTLB codes, map copies the original out.h into a bounce 
-buffer, and the device writes to the bounce buffer. Unmap then copies back 
-to the original address based on mapping_size, so confidential bounce buffers 
-do not overwrite waitq.
-
-Changes since v2:
-- Introduce a bounce buffer for out.h allocated in argbuf, avoiding
-  changes to the struct fuse_req layout that could affect other fuse
-  users.
-
-Changes since v1:
-- Use dma_from_device_group_begin/end instead of aligned attributes.
-- Drop Fixes and Cc: stable tags.
-- Update the commit message.
-
- fs/fuse/virtio_fs.c | 39 ++++++++++++++++++++++++++++-----------
- 1 file changed, 28 insertions(+), 11 deletions(-)
-
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index d247a02cdca9..8fec33eac514 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -702,6 +702,7 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 	unsigned int num_in;
- 	unsigned int num_out;
- 	unsigned int in_len;
-+	unsigned int out_hdr_len = 0;
- 	unsigned int out_len;
- 	unsigned int i;
- 
-@@ -710,7 +711,10 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 	in_len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args);
- 	out_len = fuse_len_args(num_out, args->out_args);
- 
--	req->argbuf = kmalloc(in_len + out_len, gfp);
-+	if (test_bit(FR_ISREPLY, &req->flags))
-+		out_hdr_len = sizeof(req->out.h);
-+
-+	req->argbuf = kmalloc(in_len + out_hdr_len + out_len, gfp);
- 	if (!req->argbuf)
- 		return -ENOMEM;
- 
-@@ -727,7 +731,7 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 	 * region so that an unwritten reply yields zeroes rather than stale
- 	 * heap contents.
- 	 */
--	memset(req->argbuf + in_len, 0, out_len);
-+	memset(req->argbuf + in_len, 0, out_hdr_len + out_len);
- 
- 	return 0;
- }
-@@ -749,6 +753,8 @@ static void copy_args_from_argbuf(struct fuse_args *args, struct fuse_req *req)
- 	num_in = args->in_numargs - args->in_pages;
- 	num_out = args->out_numargs - args->out_pages;
- 	offset = fuse_len_args(num_in, (struct fuse_arg *)args->in_args);
-+	if (test_bit(FR_ISREPLY, &req->flags))
-+		offset += sizeof(req->out.h);
- 
- 	for (i = 0; i < num_out; i++) {
- 		unsigned int argsize = args->out_args[i].size;
-@@ -885,6 +891,16 @@ static void virtio_fs_requests_done_work(struct work_struct *work)
- 		virtqueue_disable_cb(vq);
- 
- 		while ((req = virtqueue_get_buf(vq, &len)) != NULL) {
-+			if (test_bit(FR_ISREPLY, &req->flags) && req->argbuf) {
-+				unsigned int num_in;
-+				unsigned int in_len;
-+
-+				num_in = req->args->in_numargs - req->args->in_pages;
-+				in_len = fuse_len_args(num_in,
-+					(struct fuse_arg *)req->args->in_args);
-+				memcpy(&req->out.h, req->argbuf + in_len,
-+				       sizeof(req->out.h));
-+			}
- 			if (!virtio_fs_verify_response(req, len)) {
- 				req->out.h.error = -EIO;
- 				req->out.h.len = sizeof(struct fuse_out_header);
-@@ -1370,10 +1386,11 @@ static unsigned int sg_count_fuse_req(struct fuse_req *req)
- 	if (!test_bit(FR_ISREPLY, &req->flags))
- 		return total_sgs;
- 
--	total_sgs += 1 /* fuse_out_header */;
--
--	if (args->out_numargs - args->out_pages)
--		total_sgs += 1;
-+	/*
-+	 * Reply header and non-page out args are mapped together so they
-+	 * cannot occupy two DMA_FROM_DEVICE mappings that share a cache line.
-+	 */
-+	total_sgs += 1;
- 
- 	if (args->out_pages) {
- 		size = args->out_args[args->out_numargs - 1].size;
-@@ -1411,13 +1428,14 @@ static unsigned int sg_init_fuse_args(struct scatterlist *sg,
- 				      unsigned int numargs,
- 				      bool argpages,
- 				      void *argbuf,
-+				      unsigned int hdr_len,
- 				      unsigned int *len_used)
+diff --git a/init/initramfs.c b/init/initramfs.c
+index 11030cc..67aef92 100644
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -670,8 +670,13 @@ void __weak __init free_initrd_mem(unsigned long start, unsigned long end)
+ #ifdef CONFIG_CRASH_RESERVE
+ static bool __init kexec_free_initrd(void)
  {
- 	struct fuse_args_pages *ap = container_of(req->args, typeof(*ap), args);
- 	unsigned int total_sgs = 0;
- 	unsigned int len;
+-	unsigned long crashk_start = (unsigned long)__va(crashk_res.start);
+-	unsigned long crashk_end   = (unsigned long)__va(crashk_res.end);
++	unsigned long crashk_start, crashk_end;
++
++	if (!crashk_res.end)
++		return false;
++
++	crashk_start = (unsigned long)__va(crashk_res.start);
++	crashk_end   = (unsigned long)__va(crashk_res.end) + 1;
  
--	len = fuse_len_args(numargs - argpages, args);
-+	len = hdr_len + fuse_len_args(numargs - argpages, args);
- 	if (len)
- 		sg_init_one(&sg[total_sgs++], argbuf, len);
- 
-@@ -1475,16 +1493,15 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
- 	out_sgs += sg_init_fuse_args(&sg[out_sgs], req,
- 				     (struct fuse_arg *)args->in_args,
- 				     args->in_numargs, args->in_pages,
--				     req->argbuf, &argbuf_used);
-+				     req->argbuf, 0, &argbuf_used);
- 
- 	/* Reply elements */
- 	if (test_bit(FR_ISREPLY, &req->flags)) {
--		sg_init_one(&sg[out_sgs + in_sgs++],
--			    &req->out.h, sizeof(req->out.h));
- 		in_sgs += sg_init_fuse_args(&sg[out_sgs + in_sgs], req,
- 					    args->out_args, args->out_numargs,
- 					    args->out_pages,
--					    req->argbuf + argbuf_used, NULL);
-+					    req->argbuf + argbuf_used,
-+					    sizeof(req->out.h), NULL);
- 	}
- 
- 	WARN_ON(out_sgs + in_sgs != total_sgs);
+ 	/*
+ 	 * If the initrd region is overlapped with crashkernel reserved region,
 -- 
-2.34.1
+2.43.0
 
