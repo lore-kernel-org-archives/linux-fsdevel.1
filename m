@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798513278;
-	b=D3FzvOUuyKIacMoCIhh8BI3KQRU9glsxroyPpjwmh+sFcl8hr6xMLEmqHVkhKD42tCDJ
-	 n7WeCK0l8+4qwHRitbPj/AZqYIJmoqOlTYuib7540p4Li2N6nDSYpDHnaT4IOaP1ghkZJ
-	 fdax9aOEJ39jPx1yFgiBQ69X3QuCPLWi6p2fYgTsypmZigJ0tR2I32VrfpvNwRQnHHJsJ
-	 LLvf5AXK+sg+AipbRUSFCIH0ir7yGmcoBd7RGR2NeM0TT28asGB/iULXvCDoHo02XZmr7
-	 PxiM0l4v6GXVmxjimOWdXItlpW4h80c/zXP1O9PL6/hsDZtN+uxm2COD7e3WAYb8aLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513278;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-	b=d7Y1oGkBhQb/Wo8uX6dRp3hrsrmRP4CQLPa5eWWnVDcF0hsn2bGQxSdVERNRH1rHclQF
-	 UPWVVzmix5X80A7OMfww3LyLx/SwZli3NOOoYzXrmcVu/mX2cc+4kSEx1U7KOjhkFVgFW
-	 kVEXM+nLbFhMK2FinPG9udGE03mfU+ixR1pvcpTxNjzuV/a+iSEh+tyQ+IWrtDG96pctm
-	 ps8k6l6ZpeoE92XJCEEvMcOabSR/h+27E6g6DfLTiUIqRaPV+9O3sQ7qZ2wP7MU8Yxkyz
-	 hRV/NN6fEIK9IQ0zgnxUGnYY6MMiSREH5ihzmpoP8AF3WFSYHupOj6vE2Nv+Y7X7tJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wWVb65EA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798516600;
+	b=Kq9FIwSsOPdGMrfdjRFsfG2t4wT6isShLxXUDqVLuKoKxPIQ0xH7uIDsUdm8aHasOCCy
+	 tOYJRUUHdCUgdwvs93eSP8dYdGJomYPj5U9Sp/OQBzwGnZFv6K1xTSVH4Tb+LAoZwsxKe
+	 efNt0it+ZzEJSEdQGvNTSvk3F6e5b+fXij5FwBhTTPAdP8fzKwfRxpi+PHqJNOkuQSeOJ
+	 Gur0Iz8cLFVAh/gzwvFxhgnJhP5qlBlBOl9tvw7Km9iS9d4f/+y81qcNUeiD5mKuQ/mrk
+	 ejsFgynAQ8O8zkIMuAIuR7cG2Y5pNBe9iYXetKnnEU3xfWQG4qxDYHePFqd6pH8/KRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516600;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=XJAxEizB1mYCFC3Fw27gP8na5pxtCrnRA8IaacnpoTA=;
+	b=eALPnCKfbFJ5SUmeCoF2pGlKe0+CCA/uZAAWRpoUCVpfQTfsVWPv7blsMc/xDmL7SrVv
+	 JGG0NVcDnMxzokxvqxK4n4H0AcVutOLMlCk2bqw251SGTyGlbn71S98pi/wJkemkj+PeO
+	 Ian+6z2JczptymyhFSkn2+sGIJjCaCqicGRy2m7uCOuqnySj/vZevt5TcmzdSMBw/4tUU
+	 nnUSnrYaaZZ9JOP1ZhStfvylb+T2kYI24hOLd5F/92NAitV4kut7wXcDAuLR+X5sYOJ0v
+	 nIkZkxzpSGGR+Q7vhDzhicO/1K4i59YFb9fxdrsFbvI5oUtdU93fy6Qk7BK2SdACvLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB40606A335
-	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 03:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB40606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wWVb65EA
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5623b93f4bdso16239311cf.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 28 Dec 2026 19:01:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798513277; cv=none;
-        d=google.com; s=arc-20260327;
-        b=L3Hg9kHQbCUhziiQMJZ3uiUqdvBnZh+OzDckB8g6krG8CLaR7bVuwZUd9sNvSmdLUc
-         ftxdulDn1Z3dosvaieF42H2bn6oKa/mrvf454kXDe3vNWZ+xTmkmwVAxCezUmbsOudM6
-         TJHg7AUmp59xraAi2rMoCYnIow1m61pxhM34786fOe0HvZmTddqP1dGYiEqGCioZBf5f
-         2IYPGCG62ntq698KUjGcuwVavu6aByjT9kMiCXYmc3tKA8hD0Sm53bUlnJk+CpepGn/M
-         BklqbLKFaqewjwnLSG1vOSw8CMS6JNxKW5nm+dgzd7NlxM/3fEvVjt6Z1gC55RJcFNYV
-         5paw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-        fh=BV/xNnwmcQD95820/oPGuuusKBmkzwB6Gh/Zma2mfYk=;
-        b=QP8fqo0/Q8qKRHPqEIbm0xCpOlcmPxZo0F3prWmoGUEGACs5qSvyofhZx5A08vSwtQ
-         wtAuHHfNlr5ps1QXjzagQSNbaJuKW3AioI+jZBtrjW7NXjgUqepjtwIXnnrrfchg0CjQ
-         hvhtflsWri+a7A3oSPyXuKgxPD5Is0cs7R8cG9X5FcgyP+d5Q8mAe955V2BpO8ctmzZa
-         oWqOn2B0Cum9UdDHMMvRqXmYOPLd3FKul3Ls6I+hIsI8Lk/bwumjy79SaphB4U4uPys6
-         sNEjpy8JvLQTXEXFA4y8R2A+0QFdIlKHpkKdnLQwzZJEh2zx8NF8MknKveaMcwl/fmve
-         lfxQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798513277; x=1799118077; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-        b=wWVb65EAHv9GA/YryJ3fDMnEi4MA3cHF7zHRQ8qWzt65TRg9T1I555iEsL+xJ9hu1b
-         Aw4Qj13Dt03FASL6f0DmAq1dNyE7KZvmSPaQDqIPzHBEVwhGuDmN3lBGYKQuyrqACbaS
-         5elRrEO0pSVhZryFrHPHY0j7VhTr7koo8+eZx6b/Z0MO0g3YtzQMCTHoqKDS15+CiBT4
-         YGksgBvvmIv4yQmGvRGUJaTRn+v6/JTg0AkpDRQ0MJGc4U+SaLWO7dvvk/dtceIFWWee
-         6JDmRP6cOuuV2SgxsdIuAloJpLE2lQp4sLE6dZBAfXvbhu7D8pzgx9nmdgWBcLP8mq5B
-         7gnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798513277; x=1799118077;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-        b=GgwiT9aqkPgTUMD6dHSbXRFQKcE2OQ35VW7Jjh7AA7roRbA5YEaS4hqMKKFX6CCnFp
-         OAeGZt6mC6HFoafvKbG5wmujNVLsoV+uwYPuxVxr4ZJI8IHXxRudc7yKlrXeQQ50pc0i
-         7zGNYmem/5UE1qaNUsvKKDV1t4N3V1W7viDjTSurzuuGnh8x1x4SZUbynBxCpFh+pP3j
-         dLpd9ltg6Vx27vY5rxtht/+j3/h57uK9v5NlsT7PLtKOD/x63W+3ocYxhPkzaEK3QoMN
-         PmmdgvKOQir7rgfKOC4j+YO9IO7rL2R5TKDQQgONUS+kKen3UGDSXKCOBN0ElWHol9/z
-         y9JA==
-X-Forwarded-Encrypted: i=1; AL+hErGdgIyWwYyRA3mtBXXNwAqh1I8nSXJ9/EjDHmYtgav4mRd/z/Qf+H6qO63MoJ0ksuN+EX+ANXowDx+3gmZU@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmKxH9v3sbyBEEn3JXP1Qvm8yzcIRcG/r0Sw+a1s2BsrDJY/2r
-	lX491z9zk+7AFO3L3nCpl2k1ezTTo4hw6ZBsNlH7khwKpduqEguKbz2e4ay2s+3TaiKTQqJaraK
-	Cu5GSGZ+BG3J0Fl7jygkpWzJr/GzUY1U=
-X-Gm-Gg: AZFdTZdHKzvZz3dJZBuMFaRB9FxpLG/z5jsIhNHE+U49nrSUr2+PL9mJvr5A1IMF9hz
-	msSBXfsWx7AF+9+1WQv7zME0aa9e3HBoRmSrxlUlxr5kkKw0oDDlD6yY/2tLiLDnYkB6yjNWAig
-	HkxazVWUQmA+9DSy9gzfeiYIkg0v1eFaTXxqau40qiJlPY+4dssyOWnSMeJqT9Eon9NDqNQo4pE
-	NyBOtO3VwKzdkgqir4bRhEYQkIAdnZsNaJHD5rcuGv4/4FHxBInPgF5C0bTZhKlaxO4LNDl7pyw
-	j+2SH8CiB2llj9pS2p65dguHmK6U4HCJ+2pj3R9oB2ScPpRNfmY2QQolfOVSt11VUUAkiRAL77t
-	rIS9LQfIw0/TChd2byODEsP4+Nt6Gqqp3JlgphR5D5LlOzB4ciZOAK2yEkKt6L9OxvaU8qEFCU1
-	9HSC10uw==
-X-Received: by 2002:a05:622a:594:b0:549:bbb2:d050 with SMTP id
- d75a77b69052e-5608c97d7a8mr374937281cf.18.1798513277246; Mon, 28 Dec 2026
- 19:01:17 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DAC606A68A
+	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 03:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DAC606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: d1bb348e033b11f29a56ed5b684f684d-20261229
+X-CTIC-Tags:
+	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
+	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_DIGIT_LEN
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
+	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_EXISTED
+	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, UD_TRUSTED, CIE_BAD
+	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
+	ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b73e5682-3444-4956-9304-9895020285dd,IP:10,
+	URL:25,TC:0,Content:-25,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,A
+	CTION:release,TS:-10
+X-CID-INFO: VERSION:1.3.19,REQID:b73e5682-3444-4956-9304-9895020285dd,IP:10,UR
+	L:25,TC:0,Content:-25,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:EDM_GE969F26,AC
+	TION:release,TS:-10
+X-CID-META: VersionHash:7db8b62,CLOUDID:07e94ec2660f0e6d0bb39d75bcd992bc,BulkI
+	D:261229115630Q0YARZ1U,BulkQuantity:0,SF:17|19|38|66|78|81|82|102|127|153|
+	865|898,TC:nil,Content:0|15|50|99,EDM:1|19|-100,IP:-2|1,URL:11|82|1,File:n
+	il,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:
+	0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_AEC,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,
+	TF_CID_SPAM_IBB,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: d1bb348e033b11f29a56ed5b684f684d-20261229
+X-User: liwang@kylinos.cn
+Received: from computer.. [(116.128.244.169)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 556133580; Tue, 29 Dec 2026 11:56:25 +0800
+From: Li Wang <liwang@kylinos.cn>
+To: Miklos Szeredi <miklos@szeredi.hu>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	fuse-devel@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	virtio-fs@lists.linux.dev,
+	Li Wang <liwang@kylinos.cn>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v3] virtiofs: DMA-map the reply header from argbuf
+Date: Tue, 29 Dec 2026 11:55:50 +0800
+Message-Id: <20261229035550.28268-1-liwang@kylinos.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261125093908.48619-1-liwang@kylinos.cn>
+References: <20261125093908.48619-1-liwang@kylinos.cn>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,158 +93,169 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAN9h2y54SuvCw03U_TNb7CQOu2ThQ9hFGmOXnCGKhBX2Gj-8SA@mail.gmail.com>
- <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
-In-Reply-To: <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
-From: Xuewen Yan <xuewen.yan94@gmail.com>
-Date: Tue, 29 Dec 2026 11:01:06 +0800
-X-Gm-Features: Aa3M54qOrA5rP6euFKYVHHgZFTqFS2dgqHk4_Gd1Qw0PpoAfe3mBmf4W_vKMeBo
-Message-ID: <CAB8ipk9EkZuD_xQVyPwwHOqjNqKyjnjs805AnV20CuARfo=0ZA@mail.gmail.com>
-Subject: Re: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36%
- on v7.4
-To: =?UTF-8?B?6KKB5bSH5p2w?= <ychongjie@gmail.com>
-Cc: xuewen.yan@unisoc.com, brauner@kernel.org, vinicius.gomes@intel.com, 
-	krisman@kernel.org, peterz@infradead.org, vincent.guittot@linaro.org, 
-	regressions@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 10:08=E2=80=AFAM Xuewen Yan <xuewen.yan94@gmail.com=
-> wrote:
->
-> Hi chongjie,
->
-> Have you tried reverting preempt_sync to test it out? I suspect this
-> feature might be causing issues. Currently, it doesn't check whether
-> the WF_SYNC task actually gets scheduled on the current CPU. If a
-> wake-up has the sync flag but the task isn't placed on the current
-> CPU, it could trigger unnecessary preemptions.
->
+virtio_fs_enqueue_req() maps fuse_req::out.h in place for
+DMA_FROM_DEVICE. The 16-byte header shares a cache line with waitq,
+and request_wait_answer() updates waitq while that mapping is active.
+DMA rules do not allow a DMA_FROM_DEVICE buffer to share a cache line
+with fields the CPU still writes. On a non-coherent DMA path, unmap
+of this DMA buffer can corrupt waitq and/or out.h.
 
-Or apply this patch:
+virtio-fs already allocates a per-request argbuf for arguments that
+cannot be mapped in place. Put out.h in that buffer for reply
+requests, DMA-map it from there, and copy it back to req->out.h when
+the request completes. fuse_req layout is unchanged, so other FUSE
+users are unaffected.
 
---->
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 580df9545dec..ced40d2a865d 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -10313,7 +10313,7 @@ static void wakeup_preempt_fair(struct rq *rq,
-struct task_struct *p, int wake_f
-                 * buddies are ignored as they may not be relevant to the
-                 * waker and less likely to be cache hot.
-                 */
--               if (wake_flags & WF_SYNC)
-+               if ((wake_flags & WF_SYNC) && cpu_of(rq) =3D=3D
-raw_smp_processor_id())
-                        preempt_action =3D preempt_sync(rq, wake_flags, pse=
-, se);
-        }
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-41eaaf0f-0eb9-4809-99cf-5f83439eb848
+Signed-off-by: Li Wang <liwang@kylinos.cn>
+---
+Ran basic smoke tests as well as the xfstests "generic" "quick" group.
 
+An alternative approach would be to place out.h on its own DMA granule and
+start waitq on the following one, allocating the slab at
+alignof(struct fuse_req) so those offsets are granule-aligned in memory.
+However, this increases struct fuse_req size considerably; for example, on
+arm64 (ARCH_DMA_MINALIGN = 128), it grows struct fuse_req from 152-176
+bytes to 384 bytes. It also drops 4KB slab density from 23-26 to 10
+objects per page, which forces SLUB calculate_order() to allocate order-1
+slabs on systems with 8 or more CPUs. Guarding this with
+IS_ENABLED(CONFIG_VIRTIO_FS) to affect only virtiofs would put
+virtiofs-specific code into common fuse headers. Therefore, v3 does not
+take this approach.
 
+For confidential computing, regarding the previous virtiofs implementation,
+under the current SWIOTLB codes, map copies the original out.h into a bounce 
+buffer, and the device writes to the bounce buffer. Unmap then copies back 
+to the original address based on mapping_size, so confidential bounce buffers 
+do not overwrite waitq.
 
-> Thanks!
->
-> On Mon, Dec 28, 2026 at 2:40=E2=80=AFPM =E8=A2=81=E5=B4=87=E6=9D=B0 <ycho=
-ngjie@gmail.com> wrote:
-> >
-> > Hi,
-> >
-> > Resending as plain text because the lists reject HTML mail. Sorry for t=
-he
-> > duplicate.
-> >
-> > Peak HTTP throughput on an nginx-based proxy is about 13% lower on a
-> > distro 6.8 kernel carrying a backport of 900bbaae67e9 ("epoll: Add
-> > synchronous wakeup support for ep_poll_callback") than on the same
-> > kernel with only that backport reverted.
-> >
-> > The attached AF_UNIX reproducer shows a 36% throughput loss on vanilla
-> > v7.4 (68.4k vs 106.4k req/s). For comparison, I built a second v7.4
-> > kernel with just one change in ep_poll_callback(). I replaced
-> > wake_up_sync(&ep->wq) with wake_up(&ep->wq). The commit first appeared
-> > in v6.13 and the code is unchanged in current mainline.
-> >
-> > This may be related to the OpenResty regression described in Vinicius
-> > Costa Gomes' RFC [1] and the localhost TCP database regression
-> > described by Gabriel Krisman Bertazi [2]. I also tested the scheduler
-> > change from [1] on v7.4. It recovers about half of the loss (87.6k
-> > req/s).
-> >
-> > The reproducer needs no NIC or external traffic.
-> >
-> >   gcc -O2 -pthread -o epoll-sync-repro epoll-sync-repro.c
-> >   ./epoll-sync-repro
-> >
-> > By default, 24 proxy threads use epoll_pwait2() and 24 backend threads
-> > use epoll_wait(). Each of 200 AF_UNIX stream connections carries one
-> > request at a time. A request takes three round trips. The next request
-> > on that connection is due 1.2 ms after the previous one completes.
-> >
-> > I alternated boots A-B-C-A-B-C on one dual-socket Xeon Silver 4214
-> > system (24 cores, 48 logical CPUs, 2 NUMA nodes). All builds used the
-> > same config and default boot options. Each layout ran three times per
-> > boot (six runs per kernel), with 1 s of warm-up and 5 s of measurement.
-> > Throughput is the mean. The other rows are ranges over all layouts.
-> >
-> >                               A: v7.4       B: wake_up()  C: v7.4 + [1]
-> >   req/s, one process (-p 0)   68.1k         106.5k        86.8k
-> >   req/s, two processes (-p 1) 68.5k         106.3k        88.4k
-> >   req/s, process/proxy (-p 2) 68.5k         106.5k        87.6k
-> >   p50 request latency (us)    1545-1695     660-670       865-960
-> >   p99 request latency (us)    3685-3780     1020-1250     2645-3150
-> >   Proxy runqueue delay
-> >     per switch-in (us)        129-148       0.6-2.0       41-59
-> >   Overall CPU utilization     49-51%        78-79%        61-65%
-> >
-> > Latency includes any delay between the scheduled start and the proxy
-> > actually starting the request. Runqueue delay is the sum of the proxy
-> > threads' run_delay deltas divided by the sum of their pcount deltas
-> > from /proc/<tid>/schedstat.
-> >
-> > With 150 connections (-c 150, one run per layout per boot), throughput
-> > was 61.9k, 85.0k and 73.4k req/s respectively.
-> >
-> > About half of the CPU time is idle on A, yet proxy threads wait more
-> > than 100 us per switch-in. The load was also uneven across the two
-> > nodes on A. One 2 s sample per boot showed 27%/71% and 40%/58% busy,
-> > compared with 78%/79% and 81%/76% on B.
-> >
-> > In separate -p 0 runs, I traced select_task_rq_fair() with kprobes for
-> > 0.4 s per boot. These figures are system-wide and include unrelated
-> > tasks.
-> >
-> >                               A: v7.4       B: wake_up()  C: v7.4 + [1]
-> >   Wakeups with WF_SYNC        85-89%        0%            87-88%
-> >   Waker's CPU selected        39%           11%           14-16%
-> >
-> > On C, sched_llc_over_commited() returned true in about 3% of its calls.
-> >
-> > On this path, sock_def_readable() uses a synchronous wakeup and
-> > ep_poll_callback() propagates the hint. A proxy can still have several
-> > other connections to service before it blocks. I suspect that placing
-> > the wakee on the waker's CPU contributes to the longer runqueue delays.
-> > I haven't isolated the effects of CPU selection and wakeup preemption.
-> >
-> > An earlier build of the reproducer lost only about 9% on Ubuntu
-> > 6.8.0-151, where I cleared the hint at runtime with a kprobe. I haven't
-> > looked into why v7.4 is affected more.
-> >
-> > I understand that the commit helps other workloads, so a plain revert
-> > may not be the right answer. Is [1] the preferred direction, or should
-> > the hint be dropped earlier for this kind of wakeup? I can test patches
-> > on this machine.
-> >
-> > I ran olddefconfig and localmodconfig starting from Ubuntu's 6.8
-> > config. All builds had CONFIG_HZ=3D1000, CONFIG_PREEMPT_LAZY=3Dy and
-> > CONFIG_SCHED_CACHE=3Dy. I can share the full config.
-> >
-> > [1] https://lore.kernel.org/all/20260804-epoll-wasync-fix-v1-v1-1-a83b4=
-c8e08ba@intel.com/
-> > [2] https://ratatoskr.run/linux-doc/2026/04/347598
-> >     ("[PATCH] eventpoll: Add sysctl quirk to avoid synchronous wakeup")
-> >
-> > #regzbot introduced: 900bbaae67e9
-> >
-> > Thanks,
-> > Chongjie Yuan
+Changes since v2:
+- Introduce a bounce buffer for out.h allocated in argbuf, avoiding
+  changes to the struct fuse_req layout that could affect other fuse
+  users.
+
+Changes since v1:
+- Use dma_from_device_group_begin/end instead of aligned attributes.
+- Drop Fixes and Cc: stable tags.
+- Update the commit message.
+
+ fs/fuse/virtio_fs.c | 39 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
+
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index d247a02cdca9..8fec33eac514 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -702,6 +702,7 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
+ 	unsigned int num_in;
+ 	unsigned int num_out;
+ 	unsigned int in_len;
++	unsigned int out_hdr_len = 0;
+ 	unsigned int out_len;
+ 	unsigned int i;
+ 
+@@ -710,7 +711,10 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
+ 	in_len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args);
+ 	out_len = fuse_len_args(num_out, args->out_args);
+ 
+-	req->argbuf = kmalloc(in_len + out_len, gfp);
++	if (test_bit(FR_ISREPLY, &req->flags))
++		out_hdr_len = sizeof(req->out.h);
++
++	req->argbuf = kmalloc(in_len + out_hdr_len + out_len, gfp);
+ 	if (!req->argbuf)
+ 		return -ENOMEM;
+ 
+@@ -727,7 +731,7 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
+ 	 * region so that an unwritten reply yields zeroes rather than stale
+ 	 * heap contents.
+ 	 */
+-	memset(req->argbuf + in_len, 0, out_len);
++	memset(req->argbuf + in_len, 0, out_hdr_len + out_len);
+ 
+ 	return 0;
+ }
+@@ -749,6 +753,8 @@ static void copy_args_from_argbuf(struct fuse_args *args, struct fuse_req *req)
+ 	num_in = args->in_numargs - args->in_pages;
+ 	num_out = args->out_numargs - args->out_pages;
+ 	offset = fuse_len_args(num_in, (struct fuse_arg *)args->in_args);
++	if (test_bit(FR_ISREPLY, &req->flags))
++		offset += sizeof(req->out.h);
+ 
+ 	for (i = 0; i < num_out; i++) {
+ 		unsigned int argsize = args->out_args[i].size;
+@@ -885,6 +891,16 @@ static void virtio_fs_requests_done_work(struct work_struct *work)
+ 		virtqueue_disable_cb(vq);
+ 
+ 		while ((req = virtqueue_get_buf(vq, &len)) != NULL) {
++			if (test_bit(FR_ISREPLY, &req->flags) && req->argbuf) {
++				unsigned int num_in;
++				unsigned int in_len;
++
++				num_in = req->args->in_numargs - req->args->in_pages;
++				in_len = fuse_len_args(num_in,
++					(struct fuse_arg *)req->args->in_args);
++				memcpy(&req->out.h, req->argbuf + in_len,
++				       sizeof(req->out.h));
++			}
+ 			if (!virtio_fs_verify_response(req, len)) {
+ 				req->out.h.error = -EIO;
+ 				req->out.h.len = sizeof(struct fuse_out_header);
+@@ -1370,10 +1386,11 @@ static unsigned int sg_count_fuse_req(struct fuse_req *req)
+ 	if (!test_bit(FR_ISREPLY, &req->flags))
+ 		return total_sgs;
+ 
+-	total_sgs += 1 /* fuse_out_header */;
+-
+-	if (args->out_numargs - args->out_pages)
+-		total_sgs += 1;
++	/*
++	 * Reply header and non-page out args are mapped together so they
++	 * cannot occupy two DMA_FROM_DEVICE mappings that share a cache line.
++	 */
++	total_sgs += 1;
+ 
+ 	if (args->out_pages) {
+ 		size = args->out_args[args->out_numargs - 1].size;
+@@ -1411,13 +1428,14 @@ static unsigned int sg_init_fuse_args(struct scatterlist *sg,
+ 				      unsigned int numargs,
+ 				      bool argpages,
+ 				      void *argbuf,
++				      unsigned int hdr_len,
+ 				      unsigned int *len_used)
+ {
+ 	struct fuse_args_pages *ap = container_of(req->args, typeof(*ap), args);
+ 	unsigned int total_sgs = 0;
+ 	unsigned int len;
+ 
+-	len = fuse_len_args(numargs - argpages, args);
++	len = hdr_len + fuse_len_args(numargs - argpages, args);
+ 	if (len)
+ 		sg_init_one(&sg[total_sgs++], argbuf, len);
+ 
+@@ -1475,16 +1493,15 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 	out_sgs += sg_init_fuse_args(&sg[out_sgs], req,
+ 				     (struct fuse_arg *)args->in_args,
+ 				     args->in_numargs, args->in_pages,
+-				     req->argbuf, &argbuf_used);
++				     req->argbuf, 0, &argbuf_used);
+ 
+ 	/* Reply elements */
+ 	if (test_bit(FR_ISREPLY, &req->flags)) {
+-		sg_init_one(&sg[out_sgs + in_sgs++],
+-			    &req->out.h, sizeof(req->out.h));
+ 		in_sgs += sg_init_fuse_args(&sg[out_sgs + in_sgs], req,
+ 					    args->out_args, args->out_numargs,
+ 					    args->out_pages,
+-					    req->argbuf + argbuf_used, NULL);
++					    req->argbuf + argbuf_used,
++					    sizeof(req->out.h), NULL);
+ 	}
+ 
+ 	WARN_ON(out_sgs + in_sgs != total_sgs);
+-- 
+2.34.1
+
