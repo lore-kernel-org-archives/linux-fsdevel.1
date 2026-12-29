@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585064;
-	b=q52zCgAtDCDvbKoSK4uZf+INWhdg2MNdtQ6vWa2+4vZC/dtHuFC7G1G/QSi8zCBMYsHz
-	 E6z9a7bWEQJF1sAUM1Ts5FJvS0Uw9ghbkf3RuUpNkM09xcGKhMgY85KdttBvoC1u9dZjg
-	 l6XW6YpToNEntAPioMED2KkLAMidxLwwOu1g0Rff1YkiO1xNQq6l92j0JyqtQ5KsFirdc
-	 zv1GRozcXK7ov6yV+jHbyKuFSq5Flv55jyXZtszmAaKVKi7M5lx5vUQ4YA4Dq0yN7Nxre
-	 Vf/1fQEZpQYM9djPo1ybTrnmWt0NFJdcJbOycqP+c/BvjXuqX9bBs414ZnnM+/MyyHg==
+	t=1798587252;
+	b=jpNOkv8tvVD+gT0Br+O2Qz8Fg88YyiSQsmkPSpabxLC070F6AUmbPcAbS5XEyG9StuXv
+	 a902au+xdwzKzLZ28t4Y9TtHTyUPuio/iAJNvgBpOEn4cc4jRRxppEKDbjkVgerRHR4aP
+	 bAVcQvdnX39fE0qzMVa4NscYGkmfHYZLnia6ta7nufhXQneTCF7y1tR/y8MG6m86Njwg9
+	 hz0OJynH5ofVHACzWokr2tlR0zLGV8Ltv+HuLhhRhHcF579zTG37BCHO1RdmTHCsp0CAA
+	 tDK4h4AHuGu8RR8rT1UD9+ij19CHIEvVWM9EYFDAzsdHch/fLKcTf3/j1gqOWdDJDng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585064;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=1XoMVcZH+gmM6Qj/Nt36CH7eZ5UY3ck0OTCjYVmJwDc=;
-	b=lPvnmjBG8ZsEzfu9CNR75QV7iGkhgXTyRTedFu/majiZA6lfGWKy5/BFpis/UEDQ8IMU
-	 eR9miu2BowVJg52QSp5Av4NFDYQqAhXDygmEQ4CajpEjBVuyfvx5XpKp7B3FrLRBd6tT3
-	 k/gff6HMaNfgNg1JmSOV2BpbLqXI9hxbU0Igr/Lz3MIx00dONyQ8DSUG5r8Cz63cC0EHp
-	 sWFa0IVDG/DQeH3lFwyiFbeqhs2kklsjQ2f2AnrAu+SY2xDjJFiuOhEtj9nY1QEiBMDEn
-	 TdFd1lLWGLENJZjQBKwgpq7P1Z0GtAhFdwGWQcOMyvzVTzE8Yzg/9Vj3e46Ucn6Oejg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798587252;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
+	 References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
+	b=TiK47nHC1P86A/+8111Idp078Y1tuUsgnl2gWmu7pcE396hBT9ykUib2163mwAt6aICN
+	 7c/sIJ48H1bCW8yIpzE/HYWNY0WADD+wSRS5WEnaY6GKA1qLTGzfSKLoptOIsk97LPZu8
+	 Za9h5JCGHZpQhKyJ6g2aqQ8BpMsIRDIoV8PyEq0lXkT2KTEjxanAdHdJeBhe0Bp41NZx6
+	 SjQnn3O+N0sTK4Xtb8AxwOXSXOY+NzKySarjqr/yZ5Fyom0by0IWCGduvJjZ+tbXz5hAC
+	 TTdIN22NftkGNwK2e7gGnzG5OQuHTKAgPAcyWuPmhnVl+wBeETFGgDmvPk9FMqJ5mRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29743606A682
-	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 22:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29743606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-866c959c722so707062a34.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 14:57:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798585063; x=1799189863;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XoMVcZH+gmM6Qj/Nt36CH7eZ5UY3ck0OTCjYVmJwDc=;
-        b=eyMkYRF7lF4sDO/q3oV9uHZKbrmdaXhDYSPfMVhApPHtVYsAQ0j6JdariAyae8KR1U
-         /oeAH1Uzs4LebplcUGeO1+hcQo6AT+e2JMPqEmrwd1YpglCtEdPW8uSQxi+FXuGO6o3n
-         Tx7mI4nSVztBAQMqB8VvstwefnqLA0IcbvCnq8QIFVqa0ZgHP8gVnXQ7JxM1n0SSeYEV
-         WpMogM5ifHNNtINaiVIL97K6kgAubzKgoxQvbHFufYv02PyN8WheBEAOcmST8qiDvHyB
-         q/241N8pM9K0sGLbqmwdGtf9sN3SFZo61icb2oHbts0ETrJWXW4BuFyS2irue4Ux0Qjg
-         yGPA==
-X-Forwarded-Encrypted: i=1; AL+hErFJfdpPl5yZlh+pGkzWIpUKRIer/FaqFniO1Jqx7kWIQBM3i7BMxHOZPOWsbBSLzmjqlEpe/EZjLWVerKKG@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGEoM9ZzAfmloZD3qmpdQzsz9k/mqgwII6p4RIoaGFN2UAV6x/
-	FthzgsngPxQwoYOm5sJkHpTs9vhh0FH07lZoWqTDdDajN6nlOtBBH0QvK2mUUgaYm2dSs8ggRJ0
-	R7pwplk872SEUfupGOlzqY4GN3WfnepiTsB4XVInajvgfvE5O06XZFg+kf+I=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13625606A31F;
+	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DEA1F000D9;
+	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798587251;
+	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
+	h=Date:From:To:Subject:In-Reply-To:References;
+	b=2O7zxUG2RznZinVd6lkaNZpBNp11NnirQbmvXKlc/WSw7lFRtebQWYY/c+FOhxPwj
+	 zixH2PL8kuc9xHYlEmM+VwURAU49QnR61Zj7v2PSE7B29hUy/bG4l86KCBM6bVgG7p
+	 nLZMqo7bqO+8lC9kOTSiQaj8hNlljHzBjvqjpRFU=
+Date: Tue, 29 Dec 2026 15:34:10 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>, "Matthew Wilcox (Oracle)"
+ <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal Moola
+ <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+In-Reply-To: <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,164 +60,251 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
- 5614622812f47-5899b58e0f6mr21886500b6e.9.1798585063099; Tue, 29 Dec 2026
- 14:57:43 -0800 (PST)
-Date: Tue, 29 Dec 2026 14:57:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b343ae7.c835f8c0.2fdb71.003b.GAE@google.com>
-Subject: [syzbot] [fs?] [lsm?] general protection fault in rcu_do_enqueue
-From: syzbot <syzbot+0b5da9db40b0a5879b8d@syzkaller.appspotmail.com>
-To: brauner@kernel.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com, viro@zeniv.linux.org.uk
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello,
+(a little fyi status update)
 
-syzbot found the following issue on:
+On Sun, 27 Dec 2026 22:46:53 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console+strace: https://syzkaller.appspot.com/x/log.txt?x=12bbde6b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
-dashboard link: https://syzkaller.appspot.com/bug?extid=0b5da9db40b0a5879b8d
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=133ace87580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=119d68ed580000
+> We should be very careful with changes to readahead.  It's total
+> whack-a-mole - improve one thing and another thing worsens.  
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/d05c1db9cfec/mount_0.gz
-  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=178ca511580000)
+And boy I agree with myself now!  I've done ~7 rounds on this and every
+damn thing I tried ended up regressing some other case during testing.
 
-AI-generated root cause summary:
-During `umount2` teardown of a block filesystem (`cleanup_mnt ->
-deactivate_locked_super -> kill_block_super -> generic_shutdown_super ->
-evict_inodes -> evict -> destroy_inode -> __destroy_inode` at `fs/inode.c:362`),
-`security_inode_free()` (`security/security.c:1262`) passes `inode->i_security`
-(`struct inode + 0x38`) to `call_rcu(..., inode_free_by_rcu)`. Although the
-`struct inode` object itself is KASAN-valid and has intact `i_sb` (`+0x28`),
-`i_lock`, `i_state`, `i_lru`, and `i_sb_list`, its `i_security` field contains
-the corrupted non-kernel value `0x0000000c3d0da580`. When `rcu_do_enqueue()`
-(`kernel/rcu/tree.c:3177`) instruments and writes `head->func = func` at
-`0x0000000c3d0da588`, KASAN dereferences the non-canonical shadow address
-`0xdffffc0187a1b4b1` and faults. Because the crash report contains no pre-crash
-logs, reproducer, or filesystem-specific frame in the stack trace, the exact
-upstream writer that corrupted `inode->i_security` remains inconclusive.
+Qiliang, am I correct in believing that we've never adequately handled
+this access pattern?  That there's no known previous kernel which did
+this well?
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0b5da9db40b0a5879b8d
+Here's what I presently have.  It's the only fix I can thus-far find
+which doesn't regress something else.  I don't like that it messes
+around with pte-walking to infer access direction.  This is new to
+readahead.  swap_readahead kinda does this, but it's constrained and is
+more justified with swap.
 
-AI patch candidate, your feedback is welcome:
-jfs: fix dtroot out-of-bounds corruption and lbmRead() race
-https://lore.kernel.org/all/056f09a6-878d-4ad8-9520-6dc4b41abac9@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+0b5da9db40b0a5879b8d@syzkaller.appspotmail.com
-
-Oops: general protection fault, probably for non-canonical address 0xdffffc01864d1817: 0000 [#1] SMP KASAN PTI
-KASAN: probably user-memory-access in range [0x0000000c3268c0b8-0x0000000c3268c0bf]
-CPU: 1 UID: 0 PID: 5637 Comm: syz-executor256 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:rcu_do_enqueue+0x92/0x880 kernel/rcu/tree.c:3182
-Code: 48 c1 e8 03 42 80 3c 28 00 74 08 48 89 df e8 15 21 a2 00 48 c7 03 50 ce ad 81 e9 ad 05 00 00 48 8d 7b 08 48 89 f8 48 c1 e8 03 <42> 80 3c 28 00 74 05 e8 f2 20 a2 00 4c 89 73 08 48 89 d8 48 c1 e8
-RSP: 0018:ffffc90004067898 EFLAGS: 00010206
-RAX: 00000001864d1817 RBX: 0000000c3268c0b0 RCX: ffffffff9b27da01
-RDX: 0000000000000001 RSI: ffffffff8df1475b RDI: 0000000c3268c0b8
-RBP: 0000000000000000 R08: ffffffff9117dabf R09: 1ffffffff222fb57
-R10: dffffc0000000000 R11: fffffbfff222fb58 R12: dffffc0000000000
-R13: dffffc0000000000 R14: ffffffff84b21390 R15: dffffc0000000000
-FS:  000055557b81a400(0000) GS:ffff888124338000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fffe7cc7ff8 CR3: 0000000038704000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- __call_rcu_common kernel/rcu/tree.c:3305 [inline]
- call_rcu+0x20e/0x300 kernel/rcu/tree.c:3400
- __destroy_inode+0x293/0x5c0 fs/inode.c:362
- destroy_inode fs/inode.c:385 [inline]
- evict+0x974/0xc20 fs/inode.c:853
- dispose_list fs/inode.c:871 [inline]
- evict_inodes+0x844/0x8c0 fs/inode.c:924
- generic_shutdown_super+0xad/0x2d0 fs/super.c:812
- kill_block_super+0x44/0xa0 fs/super.c:2142
- deactivate_locked_super+0xbe/0x110 fs/super.c:658
- cleanup_mnt+0x204/0x2a0 fs/namespace.c:1420
- task_work_run+0x1d9/0x260 kernel/task_work.c:233
- ptrace_notify+0x258/0x290 kernel/signal.c:2578
- ptrace_report_syscall include/linux/ptrace.h:416 [inline]
- ptrace_report_syscall_exit+0x2d/0x50 include/linux/ptrace.h:477
- arch_ptrace_report_syscall_exit include/linux/entry-common.h:240 [inline]
- syscall_exit_work include/linux/entry-common.h:273 [inline]
- syscall_exit_to_user_mode_work include/linux/entry-common.h:304 [inline]
- syscall_exit_to_user_mode include/linux/entry-common.h:341 [inline]
- do_syscall_64+0x4c4/0x540 arch/x86/entry/syscall_64.c:107
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f4927547217
-Code: bf 41 4d 56 53 b8 9d 00 00 00 0f 05 83 f8 ea 75 a2 c7 05 74 78 09 00 00 00 00 00 eb 96 e8 81 05 00 00 90 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
-RSP: 002b:00007fffe7cc86e8 EFLAGS: 00000206 ORIG_RAX: 00000000000000a6
-RAX: 0000000000000000 RBX: 0000000000014f3a RCX: 00007f4927547217
-RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007fffe7cc87a0
-RBP: 00007fffe7cc87a0 R08: 00007fffe7cc97a0 R09: 00000000ffffffff
-R10: 0000000000000000 R11: 0000000000000206 R12: 00007fffe7cc9810
-R13: 000055557b81b760 R14: 431bde82d7b634db R15: 00007fffe7cc9830
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:rcu_do_enqueue+0x92/0x880 kernel/rcu/tree.c:3182
-Code: 48 c1 e8 03 42 80 3c 28 00 74 08 48 89 df e8 15 21 a2 00 48 c7 03 50 ce ad 81 e9 ad 05 00 00 48 8d 7b 08 48 89 f8 48 c1 e8 03 <42> 80 3c 28 00 74 05 e8 f2 20 a2 00 4c 89 73 08 48 89 d8 48 c1 e8
-RSP: 0018:ffffc90004067898 EFLAGS: 00010206
-RAX: 00000001864d1817 RBX: 0000000c3268c0b0 RCX: ffffffff9b27da01
-RDX: 0000000000000001 RSI: ffffffff8df1475b RDI: 0000000c3268c0b8
-RBP: 0000000000000000 R08: ffffffff9117dabf R09: 1ffffffff222fb57
-R10: dffffc0000000000 R11: fffffbfff222fb58 R12: dffffc0000000000
-R13: dffffc0000000000 R14: ffffffff84b21390 R15: dffffc0000000000
-FS:  000055557b81a400(0000) GS:ffff888124238000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fffe7cc86fc CR3: 0000000038704000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	48 c1 e8 03          	shr    $0x3,%rax
-   4:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1)
-   9:	74 08                	je     0x13
-   b:	48 89 df             	mov    %rbx,%rdi
-   e:	e8 15 21 a2 00       	call   0xa22128
-  13:	48 c7 03 50 ce ad 81 	movq   $0xffffffff81adce50,(%rbx)
-  1a:	e9 ad 05 00 00       	jmp    0x5cc
-  1f:	48 8d 7b 08          	lea    0x8(%rbx),%rdi
-  23:	48 89 f8             	mov    %rdi,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1) <-- trapping instruction
-  2f:	74 05                	je     0x36
-  31:	e8 f2 20 a2 00       	call   0xa22128
-  36:	4c 89 73 08          	mov    %r14,0x8(%rbx)
-  3a:	48 89 d8             	mov    %rbx,%rax
-  3d:	48                   	rex.W
-  3e:	c1                   	.byte 0xc1
-  3f:	e8                   	.byte 0xe8
+I'm presently trying to find an adequate solution which avoids adding a
+field to the vma to track corner-case readahead mmap access patterns
+and which avoids newly introducing page-table-peeking into readahead.
 
 
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/filemap: read ahead for backwards mmap faults
+Date: Tue, 29 Dec 2026 14:13:21 -0800
+
+Qiliang Yuan reports that reading a cold 2 GiB file backwards through
+a MADV_HUGEPAGE mapping slowed from 0.53 to 42.23 seconds after commit
+0b9c0aeba938 ("mm/filemap: count only the faulting address as a mmap hit").
+A single fault can map a whole large folio with a PMD.  Accesses to
+the rest of the folio then cause no faults to bring mmap_miss back
+down.  Once readahead stops, the reader can take a major fault for
+every base page.
+
+MADV_SEQUENTIAL has a longstanding problem with the same walk, which
+took 52.42 seconds in Qiliang's test.  Readahead goes forwards into
+the part of the file the reader has just visited.  Each read can
+bring in as little as one new page.
+
+This patch reads a window ending at the fault if the next window is
+cached and mapped in this VMA and the page below the fault is absent
+from the page cache.  Keep both windows aligned and inside the VMA.
+Limit their size to the lesser of VM_READAHEAD_PAGES and the file's
+readahead setting.  Leave asynchronous readahead on the file alone.
+
+Another mapping can populate the page cache, and fault-around
+can install PTEs during the fault itself.  Check for
+present PTEs across page table boundaries and skip backwards readahead
+if fault-around just mapped other pages.  These checks are only hints.
+Another thread can populate the same VMA.
+
+For MADV_HUGEPAGE, try this only after mmap_miss has stopped normal
+readahead.  Require the upper window to lie in the same hugepage region
+so that one fault per hugepage cannot sustain backwards readahead.
+
+In tests of the longer version, cold backwards walks were about 9x
+faster with MADV_HUGEPAGE and 18x faster with MADV_SEQUENTIAL.  The
+full walks read the same number of bytes as before.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Closes: https://lore.kernel.org/20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev/
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+The measurements below are from the version before simplification.
+This shorter version has not been run.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+The following are medians of three cold backwards walks of a 2 GiB
+file in an x86-64 guest with 4 KiB pages and 128 KiB readahead.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+                         Seconds             Major faults
+                       Before   After       Before   After
+  ext4 MADV_SEQUENTIAL  69.01    3.85       524288   16415
+  XFS  MADV_SEQUENTIAL  85.51    4.46       524288   16415
+  ext4 MADV_HUGEPAGE    62.80    6.95       473188   43528
+  XFS  MADV_HUGEPAGE    74.63    8.38       473188   43528
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+The amount of data read was unchanged on these walks.  In a separate
+test another mapping first read the window above an isolated fault.
+Both kernels read just 4 KiB at the fault in all 24 trials per kernel.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+A backwards walk stopping 31 pages short of the start of the file
+read an extra 124 KiB, consistent with reading the rest of the final
+window.
 
-If you want to undo deduplication, reply with:
-#syz undup
+In a further 148 trials per kernel, 73 of 74 workload groups had
+identical read_bytes counts.  One concurrent ext4 trial read 44 KiB
+more with the patch.  The repeat showed no difference.
+
+Concurrent faults during remapping, mprotect(), MADV_DONTNEED and
+truncation produced no unexpected signals or stable data errors.
+Separate integrity checks verified all 131072 pages of a 512 MiB file
+on both filesystems.  Tests under memcg reclaim and block cgroup
+congestion completed without kernel warnings.
+
+Instrumentation confirmed the fault-around exclusion and the fallbacks
+for a missing PTE table and a nonpresent PTE.  It did not establish
+that PTE teardown raced with the lockless read or that a huge PMD
+transition occurred during the check.  mm_find_pmd() never returned
+NULL in the boundary tests.
+
+ include/linux/mm.h |    1 
+ mm/filemap.c       |   83 ++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 83 insertions(+), 1 deletion(-)
+
+--- a/include/linux/mm.h~mm-filemap-read-ahead-for-backwards-mmap-faults
++++ a/include/linux/mm.h
+@@ -745,6 +745,7 @@ struct vm_fault {
+ 	};
+ 	enum fault_flag flags;		/* FAULT_FLAG_xxx flags
+ 					 * XXX: should really be 'const' */
++	bool prefaulted;		/* Fault-around mapped only other pages */
+ 	pmd_t *pmd;			/* Pointer to pmd entry matching
+ 					 * the 'address' */
+ 	pud_t *pud;			/* Pointer to pud entry matching
+--- a/mm/filemap.c~mm-filemap-read-ahead-for-backwards-mmap-faults
++++ a/mm/filemap.c
+@@ -31,6 +31,7 @@
+ #include <linux/error-injection.h>
+ #include <linux/hash.h>
+ #include <linux/writeback.h>
++#include <linux/blk-cgroup.h>
+ #include <linux/backing-dev.h>
+ #include <linux/backing-file.h>
+ #include <linux/folio_batch.h>
+@@ -3364,6 +3365,76 @@ static int lock_folio_maybe_drop_mmap(st
+ 	return 1;
+ }
+ 
++/* Check the faulting VMA, since another mapping can fill the cache. */
++static bool mmap_window_mapped(struct vm_fault *vmf, unsigned int nr)
++{
++	unsigned long addr = vmf->address + PAGE_SIZE;
++	pmd_t *pmd = vmf->pmd;
++
++	while (nr) {
++		unsigned int i, count;
++		pte_t *pte;
++
++		/* The window may start in or extend into the next table. */
++		if (!pte_index(addr))
++			pmd = mm_find_pmd(vmf->vma->vm_mm, addr);
++		if (!pmd)
++			return false;
++		pte = pte_offset_map(pmd, addr);
++		if (!pte)
++			return false;
++
++		count = min_t(unsigned int, nr, PTRS_PER_PTE - pte_index(addr));
++		for (i = 0; i < count; i++)
++			if (!pte_present(ptep_get_lockless(pte + i)))
++				break;
++		pte_unmap(pte);
++		if (i != count)
++			return false;
++		nr -= count;
++		addr += count * PAGE_SIZE;
++	}
++	return true;
++}
++
++static bool mmap_read_backwards(struct vm_fault *vmf, struct file **fpin)
++{
++	struct vm_area_struct *vma = vmf->vma;
++	struct file *file = vma->vm_file;
++	struct address_space *mapping = file->f_mapping;
++	struct file_ra_state ra = { .ra_pages = READ_ONCE(file->f_ra.ra_pages) };
++	DEFINE_READAHEAD(ractl, file, &ra, mapping, 0);
++	unsigned int nr = min_t(unsigned int, ra.ra_pages, VM_READAHEAD_PAGES);
++	pgoff_t end = vmf->pgoff + 1;
++
++	/* Fault-around may have installed the very PTEs we'd check. */
++	if (vmf->prefaulted || !end || nr < 2)
++		return false;
++	nr = rounddown_pow_of_two(nr);
++	if (!IS_ALIGNED(end, nr) || end - vma_start_pgoff(vma) < nr ||
++	    vma_end_pgoff(vma) - end < nr || (file->f_mode & FMODE_RANDOM) ||
++	    blk_cgroup_congested())
++		return false;
++
++	/* Look for a hole below the fault and a full window above it. */
++	scoped_guard(rcu) {
++		if (page_cache_prev_miss(mapping, end - 2, 1) != end - 2 ||
++		    page_cache_next_miss(mapping, end, nr) - end != nr)
++			return false;
++	}
++	if (!mmap_window_mapped(vmf, nr))
++		return false;
++
++	/* Leave the file's asynchronous readahead window alone. */
++	ra.start = end - nr;
++	ra.size = nr;
++	ra.order = ilog2(nr);
++	ractl._index = ra.start;
++	*fpin = maybe_unlock_mmap_for_io(vmf, *fpin);
++	page_cache_ra_order(&ractl, &ra);
++	return true;
++}
++
+ /*
+  * Synchronous readahead happens when we don't even find a page in the page
+  * cache at all.  We don't want to perform IO under the mmap sem, so if we have
+@@ -3413,6 +3484,8 @@ static struct file *do_sync_mmap_readahe
+ 			return fpin;
+ 
+ 		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
++			if (mmap_read_backwards(vmf, &fpin))
++				return fpin;
+ 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
+ 			page_cache_sync_ra(&ractl, ra->ra_pages);
+ 			return fpin;
+@@ -3429,8 +3502,14 @@ static struct file *do_sync_mmap_readahe
+ 		 * Do we miss much more than hit in this file? If so,
+ 		 * stop bothering with read-ahead. It will only hurt.
+ 		 */
+-		if (mmap_miss > MMAP_LOTSAMISS)
++		if (mmap_miss > MMAP_LOTSAMISS) {
++			/* One fault per hugepage need not mean a dense walk. */
++			if (force_thp_readahead &&
++			    !vma_test(vma, VMA_RAND_READ_BIT) &&
++			    !IS_ALIGNED(vmf->pgoff + 1, 1UL << thp_order))
++				mmap_read_backwards(vmf, &fpin);
+ 			return fpin;
++		}
+ 	}
+ 
+ 	if (force_thp_readahead) {
+@@ -4060,6 +4139,8 @@ vm_fault_t filemap_map_pages(struct vm_f
+ 	} while ((folio = next_uptodate_folio(&xas, mapping, end_pgoff)) != NULL);
+ 	add_mm_counter(vma->vm_mm, folio_type, rss);
+ 	pte_unmap_unlock(vmf->pte, vmf->ptl);
++	if (!ret && rss)
++		vmf->prefaulted = true;
+ 	trace_mm_filemap_map_pages(mapping, start_pgoff, end_pgoff);
+ out:
+ 	rcu_read_unlock();
+_
+
