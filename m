@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528208;
-	b=m88wjqyKZWHCSTmHdw1sx3ShDyt/nhB/gBjrSx/ANIZ3KtHnW2JLksxs6dMpG29R8DMu
-	 TQtydKmf53IPIRi5GnO+VaKaZ+L++rfXQDjpLPSRr1x/a2NPkdOeB0AHU6YK+cgQ5hG1f
-	 wIN5YqpjBlTH3Mi47DeRA9P4O5Mzv062+afKoD+15TKFOSrlAybAWn1MrJfk97Adt9Ebw
-	 +PX/7bbLvTpVKeh90B2omx37VKSs2/Ds9XKJcyJOS6Wr3yw4R52NMY1rSx0YC5f6XAL3n
-	 VwUgw5MOdaFtSEoTbc6MdkCvAkZj2FTYpqpiKpsP/uGyjfs+9fHcUvos+Ru8ANf5Etg==
+	t=1798532699;
+	b=V4N/J3NaMERWAgZvlHVyimOa+P3k5czaVJ3MwjNpb8fztjfUdWo2VKZBo+iox1xT7/A+
+	 uEe/razEDpBrjHisC4WWiVioJoIvcI9n/0ZEM6KUlXqwhteg+SPvWS5qFueQfnH4uWXyy
+	 QGj8bcYPZbKh7MRw+VVZaq2oWpppZn7vjt/vNTsu/BL/J4ll41vVFwzDi/Fu3KsWVlAcE
+	 fVmyZ0vY8AWtFhlBjlvCU0kvadyFhXfTtGk4dSwXAi8/FvpZjCWulpIeSSiVvc5GAlDlt
+	 O9HZ2aCHfaZ16KaxYubVQuYdrVoLBRVDeUpEDv5tHv8oG4ZAESObGjvevdYHV5oXXAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528208;
-	h=DMARC-Filter:DKIM-Signature:X-Mailer:X-Lms-Return-Path:Cc:From:
-	 Subject:Date:Mime-Version:X-Original-From:To:Message-Id:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=VKzZvxlcSDdncWNFAfTIq6NlFgVNwUB6PILLktb8Mpo=;
-	b=5RS1isYILSO/kCRSu11tFCiWPG+FI7m8xr0HcqU1YOYr8e5I4w2WnNwHSq+Nt/KDXCqx
-	 zMJu2Gz0M+kB9ky2tmlCLRl7zYlpX6mi2H4vAsodaaBWFhbpp8DE5iRX6I+QcEGt6WpYj
-	 n/gO7hW/E5ZwyElcNMdu11PUT27xCkKfCETlw7xAcP3zfoDk33s568PHp1luwWbd5uO6D
-	 KEhHwKN1Z7zPgwQiRS0ExS8ktrOTTNGgBoBG0wq8bWXgh+P+hior6b6DvpvrlYGBJF5+4
-	 WoLzbTmFPoA6qx+n/GpDleRFcprZ3HpN2NY5q/OWAkp/yVCy/8Sf5hkYUR29EaXfRmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532699;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fnxr0ndV1nnckKa7MVDA09+TXz22y44k+By9qgayNB8=;
+	b=p6V3PWvG1nHx+0RzyH+BY+5WYtrbEEI4r+li9uxveyayKUXu+LJpBzD2c0VcC1k+C99S
+	 KgbFVVFtVlv0uckwGYEJ1KbpQz9MKI7TwsxC6yOsiJeV3mqsKMJialbUwSmVUk/Ltqh+r
+	 9Gpspmtm4M6D+qelWs31rKEBWdvSNj9M9cAJj+gGrlmrinjzSvpDpe+clzdfp3RhHWZYd
+	 MEiLz5TNmIOu2MBqjd6Fhd/UGSEC37CVJzoDP5CQna2SDnm9+jBbEtNlRuOGsvFUvbbrj
+	 SH5pzBQaYy+HhxTT00Fa1odEBJSm6PT6i52MLMjlG7Tcp4Zug+cTwJ+m0D5K5st2bIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=clKlJGOk;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WKZg4D8V;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE75606A330
-	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 07:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE75606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCB5606A31F;
+	Tue, 29 Dec 2026 08:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADCB5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=clKlJGOk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798528202; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=VKzZvxlcSDdncWNFAfTIq6NlFgVNwUB6PILLktb8Mpo=;
- b=clKlJGOk5kyRT3eBXvXUfqIvFdF6wNsXxm0YJbp5H6AiCkcDLWMAlvKomFTJ8u2gwI9Ebz
- lwJpX7bveCDvSKKB6UxExbKgg0aU7fQxxbTQwAXoDlK9Duy2ZdqjkkCmYqmM36xHNgQt0u
- Y92YfprtMCshTQXy+bUsErJr/8sDB1g+lOhY3oSZqrqdOS6P5SvPQ6+xV0bmeQSkzIDoaF
- PFxDUXzmwnHQcDgs4dNayK/ACBidWL4U5Sy0WWXY94LJ+LASkssaxXsWS6OcHJQbI72eur
- fuNcF2TktqeOotec7Nrdtz5xwa3vAEoIoxRn2We7n4Gouibfo7GZDjB1022pHw==
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Lms-Return-Path: <lba+26b335cc8+ee7ae7+vger.kernel.org+zhujia.zj@bytedance.com>
-Cc: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, 
-	<linux-mm@kvack.org>, "David Hildenbrand" <david@kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>, 
-	<stable@vger.kernel.org>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Subject: [PATCH] fuse: use FOLL_PIN in fuse_copy_fill()
-Date: Tue, 29 Dec 2026 15:09:56 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WKZg4D8V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=fnxr0ndV1nnckKa7MVDA09+TXz22y44k+By9qgayNB8=;
+	b=WKZg4D8Vf7kfvvm7M5TLYJZRjL5+isps1zES4jK2/jMqoe6hUyajizVaKHaoJh
+	HYsHC/iAQH2VI4vfQ38cNjG4mExOe2IDfwhXg3OX0qIPyuuRKzvyprYJamC5nyOz
+	0g2dYDHnnQ/8itbL++xLz4k6u9JvD5S14SDDCjV4sUrzA=
+From: Forest Huang <foresthhys@163.com>
+To: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] fs: only set MAY_APPEND for writable opens
+Date: Tue, 29 Dec 2026 16:24:37 +0800
+Message-ID: <179853267745.3186645.13438375062951068437@163.com>
+In-Reply-To: <179823131445.17952.11775095514365435534.b4-review@b4>
+References: <20261225025644.1429379-1-foresthhys@163.com>
+ <179823131445.17952.11775095514365435534.b4-review@b4>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,69 +60,26 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-To: "Miklos Szeredi" <miklos@szeredi.hu>
-Message-Id: <20261229070957.34283-1-zhujia.zj@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+X-CM-TRANSID:_____wD3nxJFbjNrEK4VTQ--.16552S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUxRRRDUUUU
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8gZUW2szbka7twAA3H
 
-In production with lxcfs, containers occasionally hang in D state on
-exit (request_wait_answer(), waiting > 0 with idle lxcfs workers) or
-lxcfs crashes with SIGSEGV.
+Hi Jori,
 
-fuse_copy_fill() fetches userspace pages via iov_iter_get_pages2()
-without FOLL_PIN, racing with fork() (e.g. lxcfs scm_init_pid()):
+Thanks for the feedback.
 
-  T1 (read /dev/fuse)     T2 (fork)               T3 (same heap page)
-  iov_iter_get_pages2()
-    -> P_old
-                          copy_present_pte()
-                            wrprotects P_old
-                                                  writes -> do_wp_page()
-                                                    CoW P_old -> P_new
-                                                    (copies stale req)
-  fuse_copy_do() -> P_old
-  returns, sees stale req in P_new (-ENOENT / SIGSEGV)
+Yes, I found this with the help of an LLM. I noticed the inconsistency
+with the comment in inode_permission(), put together an IMA test case
+and thought it was a bug. I haven't encountered an actual security issue
+in practice.
 
-The new request stays queued in fpq->processing and is never delivered.
+If that requirement is no longer intended to hold, I'm fine with
+dropping the patch.
 
-Use iov_iter_extract_pages() to pin user pages with FOLL_PIN, matching
-commit 738adade96b2 ("fuse: Fix missing FOLL_PIN for direct-io").
+As for the testing details, I'll keep them shorter next time.
 
-Fixes: 334f485df85a ("[PATCH] FUSE - device functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
- fs/fuse/dev.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Thanks,
+Forest
 
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index e6a9aab17b2df..b4cde7632013f 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -1014,7 +1014,8 @@ void fuse_copy_finish(struct fuse_copy_state *cs)
- 			flush_dcache_page(cs->pg);
- 			set_page_dirty_lock(cs->pg);
- 		}
--		put_page(cs->pg);
-+		if (iov_iter_extract_will_pin(cs->iter))
-+			unpin_user_page(cs->pg);
- 	}
- 	cs->pg = NULL;
- }
-@@ -1068,8 +1069,11 @@ static int fuse_copy_fill(struct fuse_copy_state *cs)
- 			cs->nr_segs++;
- 		}
- 	} else {
-+		struct page **pages = &page;
- 		size_t off;
--		err = iov_iter_get_pages2(cs->iter, &page, PAGE_SIZE, 1, &off);
-+
-+		err = iov_iter_extract_pages(cs->iter, &pages, PAGE_SIZE, 1, 0,
-+					     &off);
- 		if (err < 0)
- 			return err;
- 		if (!err)
--- 
-2.39.5 (Apple Git-154)
