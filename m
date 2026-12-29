@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546513;
-	b=jzEI651avaEcwIdJLT9No6z1zwGDWgS/9REE0iU9SRUCzn7GydZknH2wbDO0R1Ki0Uf6
-	 QjrytrOj/XFHKKr5LZXRG3tRkvOYx9UM/yeWZfXuyYGcvbzZw+jSFrFSoMM9/WfKyYgpr
-	 sY62cEoms1hZkrYgc9CyAYvjiuf2DL5BRNW9u0KZXtFckmUST6985Tcaj9uZ8e+plcK00
-	 Nc0isoL5es5Lr/2FlNSn9FWSTgQ/T7Zff3P6STT9Rlgh0szvETvBT9cqL8nSBd2rQvBUh
-	 6BRln5xOg4Hz6YtT8B+k62DHwgSEH7joZcJwKUASSIxzjwAVxgB9H7wybggBH6twJwQ==
+	t=1798547039;
+	b=TwreCuZn4lmTOuysgtaWSGlwrV1BXa0ZeuzItxHvoaYYUlad9HsWsEAkQffSM7mXFSYl
+	 pqCI26EyY4QHS3Y345ibyl10LsZx+T00wxTd9eM55WTONeUnWR0kLSoyyg/7mRIb0mhvB
+	 9oqm6ePnabEO6TWkRgmcpfaKVN7czduRhBpCo5XlH22kHPfwxwBCw6NEijrFWEiql91PY
+	 Oz4S3S83agJ30FRuOL72EJbC6nv6hCQlvteOsbQB+v8LX6bGPREWx1Y1SDoan7OFHBqRU
+	 mzxUt7+VxYB3osX4ctaPJsMF+qCLF6rr0Ygnu2nGeltkWG+KbCs7d4ERhPgJUwKDNaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546513;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/WTdIzwIwiHG0F3RBPrCrs+D5ta9euFKGpm2rL4B8Yk=;
-	b=B9uC9PjzZiBTun0ARCrgPuGtehmOVcIFDqolUP3fBuyhxjc1e6hSi8esLc/tggSsr32C
-	 FlPjB6yohJuamJjK/mjHaTRx5GVRQSQNp4/jeES/NTXjzvyCx9CmIO9aH6S6Sk2Tuyl37
-	 YisYvOmfDbBvNpPKVI9I6HSRvosSixuynDrF3O0EUtBoSfWL5Lf5/QU88uAwoom6buy+y
-	 zKYVT/HLOZw40Qcgo6/bAR6n1TWbW/avND1jvIgtX5b532u9YfotTWhWAWZulhK7Oil6U
-	 dcRJEVukrRXnc/iUPNCuVUBTOe7242RlcABkDQGrwg1OXO4RkNEm8kPgj8rYOGn1fDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547039;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iuWMRwbLUKPbXLz7Zn+4NmPNfBxGq2QIz0ODPThPPrw=;
+	b=g+qC/lAVy5kkyUqq+LI0l370XyUXH6ZL9MkREnM3JdKl2Ioe0mecqSGHnGmhEEDWKs3S
+	 RVcgCEsrwG6upBW2G4Kk2ATkO/KWyGrNr1ZDYqOzbqyCwTvEjCbVosHG1TmKQy1cqKwkb
+	 DeqiCobLO79Uywk81Z1IobXbFdZgKmVhbHTRUNYbTNMW+NHUiTFr8fss3DU7shGWfdsYi
+	 JvqrtUsVWY05iMph1em0KksK2IWXJxYdZEkJg3Jk4bZCj8KblT+D04VyGz2t5WvQtI10/
+	 mMP04MRbMgL9wDTENPsWsLVgmzbjR43cyy+tMOh6r9eheHtoaiqmWAuOSHfRHanqVvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcQl0ct0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=siBr98Pu;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B29606A31F;
-	Tue, 29 Dec 2026 12:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253FA606A31F
+	for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 12:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253FA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcQl0ct0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D937E1F000D9;
-	Tue, 29 Dec 2026 12:15:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546513;
-	bh=/WTdIzwIwiHG0F3RBPrCrs+D5ta9euFKGpm2rL4B8Yk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TcQl0ct0oc3ur7o1h8YB9xQtKqKDwQzfxoORxvc6M+9EP8f/tE+shXHcJ4CyBYZUp
-	 s9QBREquhq7OX61033nhyETBYzkboCEyZ27e/Kuxa7Uus7JQiilMc/rVrV9y7TId81
-	 5ytwJxV0/WXVqCclnGqCNFQbRHCjODdD9S7XpKWqv9jqFE73XRULknfcaCsvxZPoMC
-	 K9eg+ZeEE4N+DUEhBp+Kq4CVqh5rBV8PRKObulIwomGE6yXPLlByPtl1fQELjTEMCe
-	 RarHG5SnAyp0iTLxjpWeOfmvukiOrmv661kGbIfWzthBXHt7aAAIzNuMO/vZUrgCVL
-	 ZwjEIFABT+S+Q==
-Date: Tue, 29 Dec 2026 12:15:11 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Astolfo <git@astolfo.dev>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	vbabka@kernel.org, hannes@cmpxchg.org, nat@pixelcluster.dev, 
-	arunpravin.paneerselvam@amd.com, corbet@lwn.net, dri-devel@lists.freedesktop.org, 
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
-Message-ID: <azOcmZFU3T1QxeIC@kernel.org>
-References: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=siBr98Pu
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f84129609cso3063695ad.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 04:23:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798547038; x=1799151838; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iuWMRwbLUKPbXLz7Zn+4NmPNfBxGq2QIz0ODPThPPrw=;
+        b=siBr98PuKkA+Urd1lRSPSItiw5TmbGUQGz096s1iCKHeFbz2VfrW7gT0TExMFgUG69
+         L58P+IOI1F+sV/TAVjKc5ABMQTiMfoWX5FGg9pbmxXOgQmlrY/ViGUi7B14rngchfDbS
+         r5+mYS0UaTOvx+6eTgYVDn5nmtODTCDXCrMEdZdorLQSgQ17miEovbzYllKX2km2rmeA
+         Xf8gmShKmFi1cxyZaS2+MYbKn/yjBrUfkF/GPMcDPGrOV4udD/YZaIfu6W7mbMKfFfkx
+         PA3BvwwzM9izkvyd+/5IX00KWQMtHN9hYZ1h2AiysNBm4Shb6tzY2O0vVZB7fe3L2X+j
+         M93A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798547038; x=1799151838;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iuWMRwbLUKPbXLz7Zn+4NmPNfBxGq2QIz0ODPThPPrw=;
+        b=T9vgBoJdKSKwSAwVMCYrki89rKe3G0TgEPBCmIEKGnootwW6JjPLjdRdVAIvoSi98Q
+         9cdanO9dJxTc+J4Pw/f2C+Pbn7ujLRDQCzoUa2j8Makck0BNclLx3IpCu3HGYF6LcfmC
+         smP9l95VcKz/FkevkURgrSz9iCVlFL0lLp8Z+oBsBlvGOYi2ls6l1Pv7If+O3W80DJ/M
+         ngFKPcIIMB22WpAeiLaRmg1jCMEDLlAuH1yXTs72ZVcUwRNhMtnO/eZKU02RVxZi4Pft
+         Nag5suiPdGtxDdhbKzsPq1p9/a9kBjUmh26OsYqKA1oKCYuaHcVFQ7W6p0KMyKICX+nv
+         sJfw==
+X-Forwarded-Encrypted: i=1; AL+hErFazzZ3k0Yafga0PrHFrYwC/66B+ptCzA/BUQQwdBWNSBZTne0LUq40VKkgkQW3tvkuZAgrkl+qlkE7hvfT@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8WkBeOvrYkCv2kusISIgayAvpZsLMeCTb7WqbmslyqBBm5ZRm
+	v3KYaO5bP1b0rjw/LsaWPR2vAO2uNZaKajAnmKIy0UYbrD1bh+d2xHp7
+X-Gm-Gg: AZFdTZfykTy9x41OXIWc70X7Q5entw7niFvDEqK79nMgeQLZGXLcgbPAMuN8faxpHlW
+	KKivu0+HvdvPLJc5AVI0bkmkp/G33EcUic87wxcYYy83P1mpI9kiF2XOScen/8plFP5CXj1sH2V
+	oO1XpxXriAxqDgSWrVPloOl/B3GeUL6CC1XRNdt1L5AuKm0o3eLRRpBlJrGjC7OxKf08c6nMrib
+	sGhN6zA4lGzTJC4M8DA9CmfCF2ZvZlltAuegNL0RRXOa3tla1XGAsazWWMxK46D08A86bHsmlez
+	CX7IaJn27sUNwmOryRbCrUKUJ3BhUjhun+X7KWQ/SrmOzxacV870SLezM1T6n62/FLDNN0IRWtf
+	ZiFzVRLAFKIaPrBZufIMp57FFVKgwKqot+d60AskUwa7sJlfCGA9Apo9G6Ste6logMKJ83Ge/9W
+	6k6ILN4VnWrBe12g9LBPHVv4cQ3G4TmIuB4hKN+cCP/Iop/ZzIGkvx1Ov8cZw8I2pgS4zfvOi+G
+	Ulf/ClHQCCLSps1bvyrfJr+6OwiKZvU+eD6vfiQ+VQ8zLaG/QekkqRJNSuefw0bJvK5jKL4iVR1
+	jzPbNPeUCeMMX4DWBfu7MRR6pRalJlc47CnAp72Hs8QJMfpC/CnGZqecVNXKxmdO36UDxzY=
+X-Received: by 2002:a17:902:e5c4:b0:2f7:6c4b:e07e with SMTP id d9443c01a7336-2f771d4e23amr297645535ad.1.1798547038314;
+        Tue, 29 Dec 2026 04:23:58 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm206009705ad.59.2026.12.29.04.23.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:23:57 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Tyler Hicks <code@tyhicks.com>
+Cc: ecryptfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] ecryptfs: three truncate paths never notify the lower file, set-user-ID survives truncate(2)
+Date: Tue, 29 Dec 2026 12:23:54 +0000
+Message-ID: <20261229202353.1038675525-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,114 +95,170 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 25, 2026 at 11:33:05PM +0000, Astolfo wrote:
-> When a GPU workload releases its buffers, TTM can keep the backing
-> pages in a pool for reuse. The pool shrinker can return these pages
-> to the page allocator under memory pressure.
-> 
-> The kernel reports these pages as GPUReclaim in /proc/meminfo. They
-> are outside both the file LRUs and KReclaimable, so si_mem_available()
-> misses them. On systems with integrated graphics, the pool can hold a
-> substantial fraction of system RAM.
-> 
-> Include NR_GPU_RECLAIM in the reclaimable kernel memory estimate
-> before applying the existing low-watermark discount. This leaves
-> GPUActive out of the estimate and keeps the reclaim policy unchanged.
-> Update the description of MemAvailable in the proc documentation.
-> 
-> This change depends on fixing TTM's DMA pool accounting first. Stale
-> GPUReclaim charges could otherwise inflate the estimate.
-> 
-> Codex helped investigate the discrepancy, wrote the reproducer and
-> drafted the patch, changelog and validation harness.
-> 
-> Link: https://lore.kernel.org/r/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me
-> Signed-off-by: Astolfo <git@astolfo.dev>
+Hello,
 
-You cannot contribute to the Linux kernel as an anime character.
-Please provide your real identity (as mentioned in the process
-documentation).
+truncate(2) to the current size of an eCryptfs file leaves the
+set-user-ID bit set and mtime/ctime unchanged, on both the eCryptfs file
+and the underlying lower file. Growing truncates and shrinks that stay
+inside one lower extent are affected in the same way in the code, but
+for those two the internal ecryptfs_write() masks it (see below).
 
-> ---
-> I observed that reported memory usage remained high after a local
-> LLM inference process exited. On inspecting /proc/meminfo, I found
-> that GPUReclaim accounted for much of the apparent usage.
-> 
-> To test whether applications could use those pages, I filled and
-> released Vulkan buffers on an Intel Arc B390 running Fedora's
-> unmodified 7.3.11-300.fc45.x86_64 kernel. After three seconds, I
-> began allocating anonymous memory in increments, touching each page
-> and retaining all allocations until the end of the test. I did not
-> invoke drop_caches.
-> 
-> The following measurements are in MiB, rounded down.
-> 
->   Stage                      MemAvailable  GPUActive  GPUReclaim
->   Before GPU allocation             26347        947          50
->   GPU buffers filled                13020      14273          21
->   GPU buffers released              13069        933       13347
->   21504 MiB of CPU memory held       4897        696           0
->   CPU memory released               26441        483          23
-> 
-> The process touched more memory than MemAvailable reported just
-> after the GPU buffers were freed. Sampled swap usage stayed below
-> 1 MiB. A safety stop ended the run before the planned allocation
-> target, by which point GPUReclaim had fallen below 1 MiB.
-> 
-> Is there a particular reason why NR_GPU_RECLAIM is currently
-> excluded from si_mem_available()? Are there any concerns with
-> including it alongside other reclaimable kernel memory?
-> 
-> Please keep me on Cc, as I am not subscribed to the lists.
-> 
-> Thank you for your consideration.
-> 
-> Best regards,
-> Astolfo
-> 
->  Documentation/filesystems/proc.rst | 4 ++--
->  mm/show_mem.c                      | 3 ++-
->  2 files changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index 7d5d3763d..06182ef28 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1130,8 +1130,8 @@ MemFree
->  MemAvailable
->                An estimate of how much memory is available for starting new
->                applications, without swapping. Calculated from MemFree,
-> -              SReclaimable, the size of the file LRU lists, and the low
-> -              watermarks in each zone.
-> +              KReclaimable, GPUReclaim, the size of the file LRU lists,
-> +              and the low watermarks in each zone.
->                The estimate takes into account that the system needs some
->                page cache to function well, and that not all reclaimable
->                slab will be reclaimable, due to items being in use. The
-> diff --git a/mm/show_mem.c b/mm/show_mem.c
-> index ae85ff955..98239387a 100644
-> --- a/mm/show_mem.c
-> +++ b/mm/show_mem.c
-> @@ -64,7 +64,8 @@ long si_mem_available(void)
->  	 * low watermark.
->  	 */
->  	reclaimable = global_node_page_state_pages(NR_SLAB_RECLAIMABLE_B) +
-> -		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE);
-> +		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE) +
-> +		global_node_page_state(NR_GPU_RECLAIM);
->  	reclaimable -= min(reclaimable / 2, wmark_low);
->  	available += reclaimable;
->  
-> 
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-> prerequisite-patch-id: 57400b0d37cb4c4e455b89a9631d79f5b0e9a9da
-> -- 
-> 2.98.0
+Commit e836ec1819b0 ("ecryptfs: keep the lower iattr contained in
+truncate_upper") split ecryptfs_setattr() into an ATTR_SIZE branch that
+delegates to __ecryptfs_truncate() and an else branch that notifies the
+lower file. __ecryptfs_truncate() only calls notify_change() under its
+set_size: label, but three paths return before it:
 
--- 
-Cheers,
-Harry / Hyeonggon
+  - size unchanged:  if (ia->ia_size == i_size) return 0;
+  - growing:         rc = ecryptfs_write(...); goto out;
+  - same-extent shrink: if (lower_size_after >= lower_size_before)
+                          goto out;
+
+truncate(2) arrives via do_truncate() with ATTR_SIZE and -- for a caller
+that may not keep the bits -- ATTR_KILL_SUID/ATTR_KILL_SGID|ATTR_FORCE
+(setattr_should_drop_suidgid() returns nothing for CAP_FSETID, so a
+root truncate never clears the suid bit on any filesystem; the visible
+case is an unprivileged owner). On those three paths nothing of that
+reaches the lower inode, and the fsstack_copy_attr_all() at the end of
+ecryptfs_setattr() copies the untouched lower attributes back over the
+upper inode. stat() on a mode 04755 file owned by uid 1000 after
+truncate(path, st_size):
+
+  mode 04755 -> 04755, mtime/ctime bit-for-bit unchanged   (buggy)
+  mode 0755, mtime/ctime moved                             (expected)
+
+The lower file keeps the stale attributes too, since it is never
+notified. Note the timestamps: truncate(2) does not even put
+ATTR_MTIME|ATTR_CTIME in the iattr (vfs_truncate() passes time_attrs=0
+to do_truncate(), only ftruncate/O_TRUNC pass them); a plain filesystem
+moves the times in its own ATTR_SIZE handling, which eCryptfs emulates
+only by mirroring the lower inode.
+
+Only the size-unchanged path is fully user-visible: the growing and
+same-extent-shrink paths also skip the notify, but the ecryptfs_write()
+calls they perform go through kernel_write() on the lower file, and the
+lower filesystem's write path (file_remove_privs() +
+file_update_time()) incidentally clears the bit and moves the
+timestamps there.
+
+Reproducer
+==========
+
+Mount eCryptfs over an ext4 directory, create a set-user-ID file owned
+by an unprivileged user, truncate(2) it to its current size, then
+stat() it. My reproducer sets up the passphrase auth tok with
+add_key(2) (no ecryptfs-utils needed), runs the truncates as uid 1000
+and prints upper/lower stat() before and after each of the three
+operations plus plain-ext4 controls; happy to post it.
+
+Suggested fix
+=============
+
+Make every exit of __ecryptfs_truncate() notify the lower file, and
+none of them with a size. lower_ia is prepared once, right after
+ecryptfs_iattr_to_lower(): ATTR_SIZE cleared, ATTR_MTIME|ATTR_CTIME
+added (truncate(2) does not carry the time bits, and a plain filesystem
+moves them in its own ATTR_SIZE handling, which eCryptfs emulates only
+by mirroring the lower inode). The three exits that change nothing on
+the lower file call notify_change() themselves -- the size-unchanged one
+returns before ecryptfs_get_lower_file() and so must not run the out:
+block's put -- and the path that really changes the lower size keeps
+setting ATTR_SIZE under set_size: as before.
+
+With this applied, the same-size truncate produces the same mode bits
+and timestamps on the lower file as the plain-ext4 control, and the
+upper file follows through fsstack_copy_attr_all(); growing and
+same-extent truncates leave the data and the lower file's size intact
+(the reproducer checks both).
+
+One pitfall for whoever writes the real patch: do not route the two
+other early exits through set_size:. With ATTR_SIZE cleared before, it
+is set again there, with the upper file's size, which truncates the
+lower file and cuts the eCryptfs header off. My first attempt did
+exactly that and looked right in stat(); only a data check caught it.
+
+Tested on c44104f3642d (v7.4-rc3-803). The three early exits are the same
+on master ec4bfec84a86 (2026-12-29); the freeze-protection series merged
+as d3e6ab68a5c3 only wraps the existing notify calls in
+ecryptfs_notify_change() and does not touch them, so the diff below
+needs that call on master. It also overlaps with the growing and
+same-extent bodies that "ecryptfs: remove the remaining struct page
+usage" (v3, 2026-11-16) rewrites.
+
+I can send the reproducer and the full log if you want them.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: e836ec1819b0 ("ecryptfs: keep the lower iattr contained in truncate_upper")
+---
+ fs/ecryptfs/inode.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
+
+
+
+diff --git a/fs/ecryptfs/inode.c b/fs/ecryptfs/inode.c
+index 48e5209..6a36019 100644
+--- a/fs/ecryptfs/inode.c
++++ b/fs/ecryptfs/inode.c
+@@ -744,8 +744,18 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
+ 
+ 	ecryptfs_iattr_to_lower(&lower_ia, ia);
+ 
++	/*
++	 * truncate(2) comes down with ATTR_SIZE only, while a plain
++	 * filesystem still drops set-user-ID and moves mtime/ctime for it.
++	 * eCryptfs mirrors the lower inode, so the lower file has to be told
++	 * about the times explicitly. The lower size is handled separately,
++	 * on the paths that change it.
++	 */
++	lower_ia.ia_valid &= ~ATTR_SIZE;
++	lower_ia.ia_valid |= ATTR_MTIME | ATTR_CTIME;
++
+ 	if (unlikely((ia->ia_size == i_size)))
+-		return 0;
++		goto notify_lower;
+ 
+ 	crypt_stat = &ecryptfs_inode_to_private(inode)->crypt_stat;
+ 	lower_size_before_truncate =
+@@ -778,7 +788,9 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
+ 		 * new end of the file.
+ 		 */
+ 		rc = ecryptfs_write(inode, zero, ia->ia_size - 1, 1);
+-		goto out;
++		if (rc)
++			goto out;
++		goto notify_lower_put;
+ 	}
+ 
+ 	if (!(crypt_stat->flags & ECRYPTFS_ENCRYPTED)) {
+@@ -815,17 +827,25 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
+ 	 * need to reduce the size of the lower file.
+ 	 */
+ 	if (lower_size_after_truncate >= lower_size_before_truncate)
+-		goto out;
++		goto notify_lower_put;
+ 
+ 	lower_ia.ia_size = lower_size_after_truncate;
+ set_size:
+ 	lower_ia.ia_valid |= ATTR_SIZE;
++notify_lower_put:
+ 	inode_lock(d_inode(lower_dentry));
+ 	rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia, NULL);
+ 	inode_unlock(d_inode(lower_dentry));
+ out:
+ 	ecryptfs_put_lower_file(inode);
+ 	return rc;
++
++notify_lower:
++	/* No lower file reference is held on this path. */
++	inode_lock(d_inode(lower_dentry));
++	rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia, NULL);
++	inode_unlock(d_inode(lower_dentry));
++	return rc;
+ }
+ 
+ /**
