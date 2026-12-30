@@ -1,93 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611492;
-	b=AHeOS0MIqQIr0QgY31oUU7U/uukGCny7LlUiikFcZrbtT7W8MRDsOXZZ5x2rQ0sgioQ7
-	 E7oExmxKkfEQgHfHGNaDdWbvD1XlLqW1ixA7bvETQJ6X4fCobB/BFgMh+4QzEMkvcdAbc
-	 Bn0jNhKoFX2YG7xZ4Z1i/ari+L0Ve/YB7W5+eWjMFPQuxIdWOhiP+2P2OCko9MCXKFt3w
-	 7J5Eyup1yKWE986WJ2Iqrd+C32SA0T/yxkB/hJkchXTu4XeFfyCPbwOmFMRfhOBM517RR
-	 6KvDaLJ5lbHtRm3DewE48b6uI1FAySspwu0wEe7TfqPfw0msCG8aIenS/j7WMPlpw5g==
+	t=1798614888;
+	b=4GTU+MOjRb4REeQ59GGXy8tKGVLkuzzefe/DQxPeyVCDZLW5+JzAnvSiyqfnaKhNFwie
+	 +eVZJsuxq2TTc2HIPPrVc1qn4dUArLsMjynaV+RxFHRgGidrj8aWR37yKbyl55xbVUId8
+	 edW5h40aiuxblSdHwldYCxiD/8WCKUIJYGaBjx6h6JlvikFAsxCgeNWrCPyHrWICdZCg1
+	 7LCyYNiUS8HLI2dW07+zqWWjrJArE0EnTDx2uL8dbEoRcemHcDkONfLYh5FIj7vG/Oqve
+	 84F4VPItSgOVTpPo17QjvQqoVBHiQmkY0NeIXqd4F94RjnQN/x1NQtIUQiOmK11RZXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611492;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614888;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rJB31BDGotHIbWtfc5MQ7HVyvfaLJxv+A/VJTQg47Xk=;
-	b=pfjiMoMVkA7015uCLptzzXtprqmQmD3x3OW71P/0o+q7c1C6RY1u/T5HISo7B+3hoQ9K
-	 PX6787A44IhkwwYUbonOMKmHwbHjLcqvw5/MRj5Z0GLRVIentowOE42a8662LpmIr9Ozo
-	 8kL8Ulc5dSjEM/dF6Vvi23078qioLrBSCvRVu85w3yZ3JuLDuhUHysfppvMh1OPiyziR9
-	 UwmxLM//edBJGB12efZa+Uhb3CQhRXm0Hg6yX4ztPs7ds2Ss6bRJc1/Sgdtt1yJxZuebC
-	 EfrgAUKisfH5kPrziaP44swyiZV1gCMM/cImGsrpMUi6yCuT73Z2Wnbpdl8FN1juK/A==
+	bh=0NJugPK/EHp4WZ3M8tSvkra2lZDdcHpTL5tX0JsSHwI=;
+	b=zqcLmibat9190hpotgUfyE/VdaQnZgyM/NegLnpgSIVCJ86p4E5xm8lOLQ12ASrA0jlv
+	 lLefFjt/v+n8+Ln7XFpVHbILb/7kk2dYShhtShNiEk6TkEybEERADd/W3gCmvl48QF1IV
+	 ZXl5ffIwx7sUvfGH9lF5d1q8k2K05RAy+Rb2Vcsi4aH90VEwLXNfHCH3r4auPg4+zpfqs
+	 ieB/UD7NOvE/abj/amOm1LyRz84ZyocVm9makUWdm3LsNLsETPUndkGUsDpgVtwZC4ROF
+	 04yyB1XQE3zpPnJgGn592b2P5JFoNhCpZJxK7hjoEAxVGk8Sv4gHUF8QATQyyUsKbgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H7qUbiMz;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03B5606A692
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 06:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C03B5606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H7qUbiMz
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so2688209a12.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 22:18:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798611491; x=1799216291; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rJB31BDGotHIbWtfc5MQ7HVyvfaLJxv+A/VJTQg47Xk=;
-        b=H7qUbiMzXMJM9W8z/z2L48l1A9cbQUkNw267M3Vbwobh+hhF2G31igIp52pzvifqcQ
-         Z9hqWLJqUQ1JShc0MsbfGC7FnNOtPT5d1HhPeTQcSNG3E1bwKTBzsx/a43RdcvPiM4Id
-         +wjOlCtZuYZmHZKKPGWWE3Z8/3K+cEr1xKp5XfLHaL3V+XWOfavvvrDB3D8/L8cE2N3z
-         n6kfdiU0K7gbf+V/ICXTSDhJWew0maCJ1tPegDK0rd0AceaHXZtR8rYHmWGeIiZD0zLi
-         ts5/O2nGUo5DFMb8O6Ehg+8ckQT7g+4Nc4ksXNH9gpI+Gri2RmYSA9GtFMQ3uqOb41Ck
-         /ntA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798611491; x=1799216291;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rJB31BDGotHIbWtfc5MQ7HVyvfaLJxv+A/VJTQg47Xk=;
-        b=q5xOscVV/+0ub/sDIlmd2UKhKFh7sUIgB8UE1iTQvINjnOplNgnps7ieRpr7WjxRKI
-         UKnUBdJCiWQftz9+0HNUW1mYFHa4Zus8NYfZ3NS6KfapFSYBDZL+/wGQGQRYkASkcYWX
-         ipGmERpUyVvB04Ye12NHwL8iDcR/JPYOsTqEmrMwgVmyTMb0XBNz0qef3TmSQxeFttSc
-         77uAbBZ5pByKbodaj3XESqIX5sfwVo89k+VBwLiZNWN8viT7vGJd/YdL7SUKIH/u+9nw
-         OwDB9ZVVgycqpAze9dkjWDGxqfnzG822c/JzBNcqoasNrfoVizBr+atB8IYwxf1R5jmD
-         EPig==
-X-Forwarded-Encrypted: i=1; AL+hErGrB9eKE73riMEdkrkINudNs3hzjshzSyPjyCBu9jDyiUaT6v/63oX2nrb/zwpbD0QilyPPW+Fob1R08Xm6@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7zuM0PqcziIF91FvQNKUHkLqHacl+V9HrgtZorF2f40gP2nPX
-	S/saCIqVyAiWaNmRrFSkJCC9AZKFVsAFBdataamxfPB6IcAhxmkVA7s=
-X-Gm-Gg: AZFdTZebQ0POyA6Lq2J9jBjYR34UBAWOGttYz1Kl179s6ynGU8AJV11jTK+INTSRWMC
-	QfFIKmgJgREbY9x7BCLAZ6B5DnejMlCFQdcdP9WkrcBfVtIsGVjx4eGq9NZBT4NkSwsgKmRSX34
-	kV7ACxexVnfz+xgRm5fR6LQhT8BlaDdo/s+gob/aLgiQsXy6dNrWyus6SYogWNUpwxgCUffYLRF
-	v1+Q4m5DBwPXNUJoRIxnolh7WMCu879FWIpnrIYr8sDR3ah8XT/HcU853PICYohOPx+aa83Q2jh
-	4f3H2yEV1BYK4ClxvyXPRte98xpOAPrpzgJPFagzGV313bNn6f9HwKKEyRmfBKpBIvDEg15Avr/
-	Z5HIK0EPN6mjDck+QwaHfGA3t3vkQlHqyvMC8LpduAcNGriKosCczl2XrP+ES1c4kMqMoDc/xjJ
-	4lpJJVtnOk4UHud+dmyWs22NPpnolZgJrhJfvndO1Rq7sjlKaKRRhiJZmS93yQNUy42c5rNC7LS
-	kyBISG24zZKm2I+cZklyRMxRVTKaS3Rpj/Nmne9jJ33OxecHCMkW2obtE7xHtX9WfVyLd3zqwdP
-	C/TAgoUOMnkfMsbCohSqiN0ya0p7W/hQDGPTjZxEEW9WdcLHSimwE0FwnjgcbQ4hkkEMoGkUAeY
-	keoMcEHOCbP41nDwT
-X-Received: by 2002:a05:6a21:2c03:b0:42f:cdd0:a002 with SMTP id adf61e73a8af0-430dd31ee2fmr20897818637.18.1798611490883;
-        Tue, 29 Dec 2026 22:18:10 -0800 (PST)
-Received: from localhost.localdomain ([103.175.98.14])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm13719727a12.25.2026.12.29.22.18.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:18:10 -0800 (PST)
-From: Yuyan Dang <dangyuyan0427@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
-Cc: ntfs3@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776D5606A682
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 07:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776D5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: ab25f3aa042011f29a56ed5b684f684d-20261230
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:c5720490-2ab4-429e-8439-696126ecf315,IP:0,U
+	RL:0,TC:0,Content:23,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:23
+X-CID-META: VersionHash:7db8b62,CLOUDID:98de84e92d8c3d0f5c8c82013cbd9e50,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:4|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ab25f3aa042011f29a56ed5b684f684d-20261230
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 174277802; Wed, 30 Dec 2026 15:14:35 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuyan Dang <dangyuyan0427@gmail.com>
-Subject: [BUG] fs/ntfs3: NULL pointer dereference in run_len() and missing ni_lock() in ntfs_fallocate()
-Date: Wed, 30 Dec 2026 14:17:55 +0800
-Message-Id: <20261230061755.438-1-dangyuyan0427@gmail.com>
-X-Mailer: git-send-email 2.39.2.windows.1
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v4 0/3] ntfs: refresh stale mappings after a runlist change
+Date: Wed, 30 Dec 2026 15:14:27 +0800
+Message-Id: <20261230071430.3255566-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,114 +73,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Konstantin and ntfs3 maintainers,
+The first patch drops a dead runlist store in the error path of
+__ntfs_attr_make_non_resident().  The second routes the replacement of a
+runlist array through a helper.  The third adds a change counter to the
+runlist and lets the writeback path notice that its cached mapping
+predates a change.
 
-While testing and auditing linux-next (next-20261229, 7.4.0-next-20261229)
-containing commit 45ebf3c460d9 ("fs/ntfs3: account for delayed reservations
-in the cluster allocator"), we found two related bugs in the delalloc path:
+Changes in v4:
+- The locking prep became a removal.  Every error path reaches the
+  store with the attribute still resident and the array never
+  installed, so writing NULL there is dead code.  Wrapping it in the
+  runlist lock, as v3 did, took a lock on every failed conversion and
+  bumped the counter of the third patch where nothing changed.
 
-1. Deterministic NULL pointer dereference in run_len() from attr_set_size_ex()
-==============================================================================
+Changes in v3:
+- Rebased onto the current ntfs-next tip.  A collapse now keeps the
+  runlist lock across ntfs_attr_make_resident() on its own and removes
+  the other extents when it frees all clusters, so nothing is left of
+  the locking prep but the dead store above.
+- The writeback patch no longer treats ntfs_attr_map_cluster() as a
+  decode.  That site installs clusters which were just allocated, and a
+  writeback pass holding a cached hole mapping over them would end
+  their folios without a bio.  It keeps the plain install, where the
+  counter bumps, and only the two decoding sites leave it alone.
+- The helper comment names the init and clear sites as the callers
+  which need no lock.
 
-In fs/ntfs3/attrib.c:410-414, attr_set_size_ex() initializes run_da based on
-sbi->options->delalloc and ni->disable_delalloc:
+Measured on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs:
+truncate, whole-file collapse and a concurrent load of mmap readers ran
+with no lockdep report, and a lockdep assertion at the head of
+ntfs_attr_make_resident() stayed silent, which it cannot if an array is
+replaced without the lock.
+All three patches build on their own on the current ntfs-next tip and
+were compile-tested on x86_64 and um with W=1.
 
-  struct runs_tree *run_da = !is_mft && sbi->options->delalloc &&
-                             !ni->disable_delalloc &&
-                             run == &ni->file.run ?
-                             &ni->file.run_da :
-                             NULL;
+Hongling Zeng (3):
+  ntfs: drop the dead runlist store in the make_non_resident error path
+  ntfs: install runlist arrays through a helper
+  ntfs: don't reuse a cached writeback mapping after a runlist change
 
-Then at lines 466-468, when use_da == true, it unconditionally passes run_da
-to run_len():
+ fs/ntfs/attrib.c   | 27 +++++++++++++--------------
+ fs/ntfs/attrlist.c |  4 ++--
+ fs/ntfs/compress.c |  2 +-
+ fs/ntfs/file.c     |  2 +-
+ fs/ntfs/inode.c    |  4 ++--
+ fs/ntfs/iomap.c    | 10 ++++++++--
+ fs/ntfs/mft.c      |  7 +++++--
+ fs/ntfs/runlist.c  | 32 +++++++++++++++++++++++++++++---
+ fs/ntfs/runlist.h  | 16 ++++++++++++++++
+ 9 files changed, 77 insertions(+), 27 deletions(-)
 
-  if (use_da) {
-          /* Request to allocate all delayed clusters. */
-          vcn = run_len(run_da);
-
-However, run_len() in fs/ntfs3/run.c:1483-1493 dereferences run->runs and
-run->count directly without checking for NULL.
-
-This can be triggered deterministically in a single thread:
-
-  1) Mount an ntfs3 volume with -o delalloc.
-  2) Create/open a normal (non-sparse) file and extend it with
-     ftruncate(fd, 65536), which populates ni->file.run_da with delayed
-     clusters without dirtying page cache pages.
-  3) Remount with -o remount,delalloc=0 while fd is still open.
-     ntfs_fs_reconfigure() calls sync_filesystem(sb), which does not flush
-     ni->file.run_da when there are no dirty pages, and switches
-     sbi->options->delalloc to 0.
-  4) close(fd) -> ntfs_file_release() -> ni_allocate_da_blocks() ->
-     ni_allocate_da_blocks_locked() sees ni->file.run_da.count != 0 and
-     calls attr_set_size_ex(..., use_da = true). Because
-     sbi->options->delalloc is now 0, run_da evaluates to NULL and
-     run_len(NULL) immediately oopses.
-
-It can also be reached concurrently when ntfs_fallocate() sets
-ni->disable_delalloc = true while another thread enters ntfs_file_release()
-(which does not hold inode_lock) and calls ni_allocate_da_blocks().
-
-Kernel log (7.4.0-next-20261229, KASAN):
-----------------------------------------
-
-[  181.375600][ T9438] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-[  181.378332][ T9438] KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-[  181.379984][ T9438] CPU: 1 UID: 0 PID: 9438 Comm: test_bug2_remou Not tainted 7.4.0-next-20261229 #1 PREEMPT(full)
-[  181.381922][ T9438] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[  181.383619][ T9438] RIP: 0010:run_len+0x23/0xd0
-[  181.395140][ T9438] Call Trace:
-[  181.395140][ T9438]  <TASK>
-[  181.395140][ T9438]  attr_set_size_ex+0x14ff/0x3250
-[  181.395140][ T9438]  ni_allocate_da_blocks_locked.part.0+0x25f/0x2d0
-[  181.395140][ T9438]  ni_allocate_da_blocks+0xa5/0x110
-[  181.395140][ T9438]  ntfs_file_release+0xfd/0x130
-[  181.395140][ T9438]  __fput+0x3fe/0xb50
-[  181.395140][ T9438]  fput_close_sync+0x10f/0x210
-[  181.425210][ T9438]  filp_close_sync+0x76/0xa0
-[  181.425210][ T9438]  __x64_sys_close+0x84/0x110
-[  181.425210][ T9438]  do_syscall_64+0x112/0x740
-[  181.425210][ T9438]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[  181.449119][ T9438]  </TASK>
-[  181.462719][ T9438] Kernel panic - not syncing: Fatal exception
-
-2. Missing ni_lock(ni) and unsynchronized ni->disable_delalloc in ntfs_fallocate()
-==================================================================================
-
-In fs/ntfs3/file.c:693-711, on the -ENOSPC fallback path under delalloc:
-
-  if (err == -ENOSPC && sbi->options->delalloc) {
-          down_write(&ni->file.run_lock);
-          err = ni_allocate_da_blocks_locked(ni);
-          up_write(&ni->file.run_lock);
-          if (!err) {
-                  ni->disable_delalloc = true;
-                  err = attr_data_get_block(ni, vcn, cend - vcn,
-                                            &lcn, &clen, &new, true,
-                                            NULL, false);
-                  ni->disable_delalloc = false;
-          }
-  }
-
-ni_allocate_da_blocks() (fs/ntfs3/frecord.c:3299-3310) requires holding both
-ni_lock(ni) and down_write(&ni->file.run_lock) before calling
-ni_allocate_da_blocks_locked(), since the latter invokes
-attr_data_get_block_locked() / attr_set_size_ex() to modify MFT records and
-attribute lists. In ntfs_fallocate(), ni_lock(ni) is not held here, which
-can race with paths that rely on ni_lock(ni) without inode_lock (such as
-ntfs3_write_inode() or ntfs_file_release()). In addition, mutating the shared
-ni->disable_delalloc field without locking can race with concurrent callers
-and trigger issue #1 above.
-
-Suggested fix direction
-=======================
-
-- In attr_set_size_ex(), ensure run_da points to &ni->file.run_da whenever
-  use_da is true (regardless of sbi->options->delalloc / ni->disable_delalloc),
-  and guard against NULL in run_len() or before calling it.
-- In ntfs_fallocate(), call ni_allocate_da_blocks(ni) instead of taking only
-  run_lock around ni_allocate_da_blocks_locked(ni), and consider passing
-  disable_delalloc as a parameter rather than mutating a shared field on ni.
-
-Best regards,
-Yuyan Dang
+base-commit: 13d932dbc21119703cfaaa79a6829880738c23d4
+--
+2.25.1
