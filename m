@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614890;
-	b=NPsRB00OOOULMvG7sDi6KgtOVGK18kmFcK1uBgUjHIeB/MWLcmJ9btkTEVe8EFauPKLX
-	 q7srPTgOy+IHK6RwzSzUycM/CjCVXG586j1mHEPyvnFZKfUJn6etp/yuj9Alv+fhPFBC2
-	 5YX2VG8E+FmvO8oHmgC475KQTuRi1SUeVHGJ7yY4GFgREb75DIhZ8WWVJRdJMulTS5kUY
-	 vOsX6HySY/h7jOgneNV8sPmf6TpEjvA8lf5q12Rkyk+Yh2A5fgyTUSh+u5/gW9R1OC8rW
-	 aiJN4wZmJf93N34Rs8Mf07eZHXZJF02dq7dFYw4kQn4M3s3+1YEuw+WTxTkcgPxap5g==
+	t=1798614891;
+	b=Ww16/ZxmG+IjwP5rMH6+Ary8GL9+eS19jBWUQdKpVH2SYkeiDSa8CILTqDSG5tR6TPNw
+	 0PkegzVGfcA5OoUjVuU2mRxjbt0NjIGLQPNO7biLdZxceKZfb3NrglXheGb1p1KozX7KF
+	 p5y0S4cN5YbXA8UZvNoUbsEAzhZA7tUctNx1rxngEuDl50kSziju4gqcxfm13ggwKKSNS
+	 8vl3z0znrw83A60cRbH97asatfEhUqGlrPCMW7rLGHgJe7WAVgdJVZKWvX2zSZ/mRQdAS
+	 VJjddBBd1qsLLaqyWcsZbebmdGhMDsPZsqXAA47VfzoebctsuIc7Vk7lPAyyiFqoNKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614891;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CeIhkvpYOjQ2inEdfy/loRU2EXpGJ5V4fszPeMGSKn4=;
-	b=3wGW3OTO4ZzyRV9m5DNfnBTuQ6FDq5wj6uYTKsL7O2gJ5w7K5yC6NnGZF8xJBRkWB8Vm
-	 yW/xACzcOXZ41qY3rUG06Z/suawuf90q7n54ISJIK7SgwBapBuWzKCfuHBV35jVLpiD/L
-	 FAIcWTsIgjdWS2pRM8g72RwvOvXe0MEzAf9H3qPjItkRb4ixZH2TG6sE9Mv4hF59StsIp
-	 r8AyqF+A7hEoKtIvFbTgF1GVFxIaZJcYm+PRDIK0ZdSN3OLXrnNGdQCiIoFvbfasG0ghj
-	 rNg/RDG7s5miHzezMAoNQLMSfqNRy+4z5x2Imqy9bVjZ3PxYaCe25eQBhJJUn3xXZuQ==
+	bh=XlIEw6VeU51vgrxo6YtvxXu94+f/yyEkd7wy0oOQiLE=;
+	b=LFw3ZGhPtSqqlaMH6JUNXDPmOGUKATHxG4S2uA2Vm89BpWPXxLEDNS/q0/m5Db0gxhaI
+	 Bjq2E+7MUxumVKTUC+5dPZY/c0qvfm9X4EvgPK0s05CF1z62WOt8xf7pdwcNjBGGzwMul
+	 PsePHLvrIbrcCmd6uMkGmOUemM9cwR5uUjAh4XcC69JSAmKdNZVwrQuyYPbA9+LeQD9py
+	 jhR3vVo3KbbY6wh6GTjzB+cKLqdx1grIHTIv0a/vszGHEm3KaDMHGPegylRPtqmSyqyEN
+	 EmvCoVgiLrLDbcmlWrM/zNwMZHFnn5lE3qGM5fWmBzv0Wzhg0fkEi2ZZ0+aKJI384bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,17 +26,17 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C3B606A68B
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 07:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C3B606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FFA606A684
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 07:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FFA606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: ac11242e042011f29a56ed5b684f684d-20261230
+X-UUID: abc26154042011f29a56ed5b684f684d-20261230
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:6c1e2505-8973-442b-acd9-757e84a39c37,IP:0,U
+X-CID-O-INFO: VERSION:1.3.19,REQID:91457542-202a-48a9-9ed1-c6b2af814434,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:303551d4e0b16681de4ad198d7723990,BulkI
+X-CID-META: VersionHash:7db8b62,CLOUDID:f7864ac7a528422057cb0618ff7874f8,BulkI
 	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
 	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
 	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,12 +44,12 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ac11242e042011f29a56ed5b684f684d-20261230
+X-UUID: abc26154042011f29a56ed5b684f684d-20261230
 X-User: zenghongling@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <zenghongling@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 2036471585; Wed, 30 Dec 2026 15:14:37 +0800
+	with ESMTP id 1040186899; Wed, 30 Dec 2026 15:14:36 +0800
 From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
@@ -58,9 +58,9 @@ Cc: ntfs@lists.linux.dev,
 	liubaolin@kylinos.cn,
 	zhongling0719@126.com,
 	Hongling Zeng <zenghongling@kylinos.cn>
-Subject: [PATCH v4 3/3] ntfs: don't reuse a cached writeback mapping after a runlist change
-Date: Wed, 30 Dec 2026 15:14:30 +0800
-Message-Id: <20261230071430.3255566-4-zenghongling@kylinos.cn>
+Subject: [PATCH v4 2/3] ntfs: install runlist arrays through a helper
+Date: Wed, 30 Dec 2026 15:14:29 +0800
+Message-Id: <20261230071430.3255566-3-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230071430.3255566-1-zenghongling@kylinos.cn>
 References: <20261230071430.3255566-1-zenghongling@kylinos.cn>
@@ -75,224 +75,315 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntfs_writeback_range() maps a range once and then keeps using that mapping
-for every folio that falls inside it.  A pass can outlive a change of the
-attribute's runlist: the rollback of a failed attribute write, a
-truncation, an expand, the attribute list repack and the $MFT record
-reservation error path all move the clusters an attribute is mapped to,
-and none of them excludes the pass, which maps under the mft record lock
-but submits the bio after releasing it.  The folios after the change are
-then submitted to clusters the volume no longer gives to the attribute.
+The array that holds the vcn to lcn mapping of an attribute is replaced
+from eight files, each writing runlist.rl by hand.  Route all of them
+through ntfs_runlist_install() so that there is one place where the
+mapping of an attribute changes.
 
-Keep a change counter in the runlist and store it with the cached
-mapping, which is what iomap's validity_cookie is for.  Replacing the
-array changes the counter, and so do the mutators that edit elements in
-place: ntfs_rl_truncate_nolock(), ntfs_rl_insert_hole() and the mft
-bitmap append and its undo in mft.c.  All of them do it under the write
-lock of the runlist, which is the lock the mapping takes too, and the
-counter is read inside that same lock section: read after the lock is
-dropped it could also see a change made after the mapping and hide it.
-A counter per runlist also keeps a change of one attribute from
-disturbing the writeback of the others.
+No functional change.
 
-Decoding more of the on-disk mapping replaces the array without changing
-the clusters of the fragments that were mapped before, so
-ntfs_map_runlist_nolock() and ntfs_attr_map_whole_runlist() use
-ntfs_runlist_install_mapped() and leave the counter alone.  Without that
-the counter changes on every lookup that crosses into a fragment that
-was not decoded yet, and almost no cached mapping is ever reused.  An
-allocation is not a decode: ntfs_attr_map_cluster() turns a hole into
-real clusters and keeps the plain install, so that a writeback pass
-holding a cached hole mapping remaps it.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/attrib.c  |  4 ++--
- fs/ntfs/iomap.c   |  8 +++++++-
- fs/ntfs/mft.c     |  3 +++
- fs/ntfs/runlist.c | 18 +++++++++++++++++-
- fs/ntfs/runlist.h | 13 +++++++++++++
- 5 files changed, 42 insertions(+), 4 deletions(-)
+ fs/ntfs/attrib.c   | 26 +++++++++++++-------------
+ fs/ntfs/attrlist.c |  4 ++--
+ fs/ntfs/compress.c |  2 +-
+ fs/ntfs/file.c     |  2 +-
+ fs/ntfs/inode.c    |  4 ++--
+ fs/ntfs/iomap.c    |  2 +-
+ fs/ntfs/mft.c      |  4 ++--
+ fs/ntfs/runlist.c  | 16 +++++++++++++---
+ fs/ntfs/runlist.h  |  3 +++
+ 9 files changed, 38 insertions(+), 25 deletions(-)
 
 diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index fbe0e140c5cf..44aede3c81ec 100644
+index af3a24101345..fbe0e140c5cf 100644
 --- a/fs/ntfs/attrib.c
 +++ b/fs/ntfs/attrib.c
 @@ -209,7 +209,7 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
  	if (IS_ERR(rl))
  		err = PTR_ERR(rl);
  	else {
--		ntfs_runlist_install(&ni->runlist, rl);
-+		ntfs_runlist_install_mapped(&ni->runlist, rl);
+-		ni->runlist.rl = rl;
++		ntfs_runlist_install(&ni->runlist, rl);
  		ni->runlist.count = new_rl_count;
  	}
  err_out:
+@@ -2250,7 +2250,7 @@ static int __ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_s
+ 	}
+ 
+ 	/* Setup the in-memory attribute structure to be non-resident. */
+-	ni->runlist.rl = rl;
++	ntfs_runlist_install(&ni->runlist, rl);
+ 	if (rl) {
+ 		for (ni->runlist.count = 1; rl->length != 0; rl++)
+ 			ni->runlist.count++;
+@@ -3199,7 +3199,7 @@ int ntfs_attr_add(struct ntfs_inode *ni, __le32 type,
+ static void __ntfs_attr_init(struct ntfs_inode *ni,
+ 		const __le32 type, __le16 *name, const u32 name_len)
+ {
+-	ni->runlist.rl = NULL;
++	ntfs_runlist_install(&ni->runlist, NULL);
+ 	ni->type = type;
+ 	ni->name = name;
+ 	if (name)
 @@ -3502,7 +3502,7 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
  				err = PTR_ERR(rl);
  				goto err_out;
  			}
--			ntfs_runlist_install(&ni->runlist, rl);
-+			ntfs_runlist_install_mapped(&ni->runlist, rl);
+-			ni->runlist.rl = rl;
++			ntfs_runlist_install(&ni->runlist, rl);
  			ni->runlist.count = new_rl_count;
  		}
  
+@@ -4438,7 +4438,7 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+ 
+ 	/* Throw away the now unused runlist. */
+ 	kvfree(ni->runlist.rl);
+-	ni->runlist.rl = NULL;
++	ntfs_runlist_install(&ni->runlist, NULL);
+ 	ni->runlist.count = 0;
+ 	/* Update in-memory struct ntfs_attr. */
+ 	NInoClearNonResident(ni);
+@@ -4611,7 +4611,7 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+ 			 * away, it will be mapped afresh on next use.
+ 			 */
+ 			kvfree(ni->runlist.rl);
+-			ni->runlist.rl = NULL;
++			ntfs_runlist_install(&ni->runlist, NULL);
+ 			ntfs_error(vol->sb, "Eeek! Run list truncation failed.\n");
+ 			err = -EIO;
+ 			goto unlock_runlist;
+@@ -4805,7 +4805,7 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 				rl[last].lcn = LCN_ENOENT;
+ 				rl[last].length = 0;
+ 
+-				ni->runlist.rl = rl;
++				ntfs_runlist_install(&ni->runlist, rl);
+ 				ni->runlist.count += more_entries;
+ 			} else {
+ 				rl = kmalloc(sizeof(struct runlist_element) * 2, GFP_NOFS);
+@@ -4901,7 +4901,7 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 				err = -EIO;
+ 				goto unlock_runlist;
+ 			}
+-			ni->runlist.rl = rln;
++			ntfs_runlist_install(&ni->runlist, rln);
+ 			ni->runlist.count = new_rl_count;
+ 		}
+ 
+@@ -4990,7 +4990,7 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 		 * will be mapped afresh on next use.
+ 		 */
+ 		kvfree(ni->runlist.rl);
+-		ni->runlist.rl = NULL;
++		ntfs_runlist_install(&ni->runlist, NULL);
+ 		ntfs_error(sb, "Couldn't truncate runlist. Rollback failed");
+ 	} else {
+ 		/*
+@@ -5629,7 +5629,7 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+ 		kvfree(rlc);
+ 		goto out;
+ 	}
+-	ni->runlist.rl = rl;
++	ntfs_runlist_install(&ni->runlist, rl);
+ 	ni->runlist.count = new_rl_count;
+ 
+ 	if (!update_mp) {
+@@ -5659,7 +5659,7 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+ 			 * mapping pairs.
+ 			 */
+ 			kvfree(ni->runlist.rl);
+-			ni->runlist.rl = old_rl;
++			ntfs_runlist_install(&ni->runlist, old_rl);
+ 			ni->runlist.count = old_rl_count;
+ 			old_rl = NULL;
+ 			if (ntfs_attr_update_mapping_pairs_locked(
+@@ -5982,7 +5982,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+ 		up_write(&ni->runlist.lock);
+ 		return PTR_ERR(rl);
+ 	}
+-	ni->runlist.rl = rl;
++	ntfs_runlist_install(&ni->runlist, rl);
+ 	ni->runlist.count = new_rl_cnt;
+ 
+ 	ni->allocated_size -= ntfs_cluster_to_bytes(vol, len);
+@@ -6100,7 +6100,7 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+ 		up_write(&ni->runlist.lock);
+ 		return PTR_ERR(rl);
+ 	}
+-	ni->runlist.rl = rl;
++	ntfs_runlist_install(&ni->runlist, rl);
+ 	ni->runlist.count = new_rl_count;
+ 
+ 	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+diff --git a/fs/ntfs/attrlist.c b/fs/ntfs/attrlist.c
+index 7e7440c5f2ba..5d97f5575265 100644
+--- a/fs/ntfs/attrlist.c
++++ b/fs/ntfs/attrlist.c
+@@ -135,7 +135,7 @@ static int ntfs_attrlist_repack(struct inode *attr_vi,
+ 	old_rl = attr_ni->runlist.rl;
+ 	old_rl_count = attr_ni->runlist.count;
+ 	down_write(&attr_ni->runlist.lock);
+-	attr_ni->runlist.rl = new_rl;
++	ntfs_runlist_install(&attr_ni->runlist, new_rl);
+ 	attr_ni->runlist.count = new_rl_count;
+ 	up_write(&attr_ni->runlist.lock);
+ 
+@@ -174,7 +174,7 @@ static int ntfs_attrlist_repack(struct inode *attr_vi,
+ 	 * falls past the end of the runlist.
+ 	 */
+ 	down_write(&attr_ni->runlist.lock);
+-	attr_ni->runlist.rl = old_rl;
++	ntfs_runlist_install(&attr_ni->runlist, old_rl);
+ 	attr_ni->runlist.count = old_rl_count;
+ 	write_lock_irqsave(&attr_ni->size_lock, flags);
+ 	attr_ni->allocated_size = old_alloc_size;
+diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+index 688d13239a8f..20cfbfa0eba5 100644
+--- a/fs/ntfs/compress.c
++++ b/fs/ntfs/compress.c
+@@ -1475,7 +1475,7 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 	}
+ 
+ 	ni->runlist.count = new_rl_count;
+-	ni->runlist.rl = rl;
++	ntfs_runlist_install(&ni->runlist, rl);
+ 	rlc = NULL;
+ 
+ 	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index ab3cf142a005..b47487a2519f 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -123,7 +123,7 @@ static int ntfs_trim_prealloc(struct inode *vi)
+ 		err = ntfs_rl_truncate_nolock(vol, &ni->runlist, vcn_tr);
+ 		if (err) {
+ 			kvfree(ni->runlist.rl);
+-			ni->runlist.rl = NULL;
++			ntfs_runlist_install(&ni->runlist, NULL);
+ 			ntfs_error(vol->sb, "Preallocated block rollback failed");
+ 		} else {
+ 			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 33b23d66a99b..885681a57ac0 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2316,7 +2316,7 @@ int ntfs_read_inode_mount(struct inode *vi)
+ 				PTR_ERR(nrl));
+ 			goto put_err_out;
+ 		}
+-		ni->runlist.rl = nrl;
++		ntfs_runlist_install(&ni->runlist, nrl);
+ 		ni->runlist.count = new_rl_count;
+ 
+ 		/* Are we in the first extent? */
+@@ -2457,7 +2457,7 @@ static void __ntfs_clear_inode(struct ntfs_inode *ni)
+ 	/* Free all alocated memory. */
+ 	if (NInoNonResident(ni) && ni->runlist.rl) {
+ 		kvfree(ni->runlist.rl);
+-		ni->runlist.rl = NULL;
++		ntfs_runlist_install(&ni->runlist, NULL);
+ 	}
+ 
+ 	if (ni->attr_list) {
 diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index aa80b8a61ce4..e2194a64ead2 100644
+index 5a1a51e1c795..aa80b8a61ce4 100644
 --- a/fs/ntfs/iomap.c
 +++ b/fs/ntfs/iomap.c
-@@ -583,6 +583,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			ntfs_base_inode(ni) : ni;
- 	struct ntfs_volume *vol = ni->vol;
- 	loff_t vcn_ofs, rl_length;
-+	u32 seq;
- 	s64 vcn, start_lcn, lcn_count;
- 	bool balloc = false, update_mp;
- 	int err;
-@@ -598,6 +599,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
- 			max_clu_count, &balloc, update_mp,
- 			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK);
-+	seq = READ_ONCE(ni->runlist.seq);
- 	up_write(&ni->runlist.lock);
- 	mutex_unlock(&mrec_ni->mrec_lock);
- 	if (err) {
-@@ -622,6 +624,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 		iomap->flags = IOMAP_F_NEW;
+@@ -497,7 +497,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 				return PTR_ERR(rl);
+ 			}
  
- 	iomap->addr = ntfs_cluster_to_bytes(vol, start_lcn) + vcn_ofs;
-+	iomap->validity_cookie = seq;
- 
- 	if (balloc == true) {
- 		if (flags & IOMAP_DIRECT ||
-@@ -858,7 +861,10 @@ DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
- static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- 		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
- {
--	if (offset < wpc->iomap.offset ||
-+	/* A changed runlist means the cached mapping is stale. */
-+	if (wpc->iomap.validity_cookie !=
-+			READ_ONCE(NTFS_I(wpc->inode)->runlist.seq) ||
-+	    offset < wpc->iomap.offset ||
- 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
- 		int error;
- 
+-			ni->runlist.rl = rl;
++			ntfs_runlist_install(&ni->runlist, rl);
+ 			ni->runlist.count = new_rl_count;
+ 			ni->i_dealloc_clusters += max_clu_count;
+ 		}
 diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
-index 318335c38dff..cdb9633d30bd 100644
+index 2f281b7ece52..318335c38dff 100644
 --- a/fs/ntfs/mft.c
 +++ b/fs/ntfs/mft.c
-@@ -1427,6 +1427,7 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
- 		/* Update the mft bitmap runlist. */
- 		rl->length++;
- 		rl[1].vcn++;
-+		ntfs_runlist_touch(&mftbmp_ni->runlist);
- 		status.added_cluster = 1;
- 		ntfs_debug("Appending one cluster to mft bitmap.");
- 	} else {
-@@ -1599,12 +1600,14 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
- 		/* Truncate the last run in the runlist by one cluster. */
- 		rl->length--;
- 		rl[1].vcn--;
-+		ntfs_runlist_touch(&mftbmp_ni->runlist);
- 	} else if (status.added_run) {
- 		lcn = rl->lcn;
- 		/* Remove the last run from the runlist. */
- 		rl->lcn = rl[1].lcn;
- 		rl->length = 0;
- 		mftbmp_ni->runlist.count--;
-+		ntfs_runlist_touch(&mftbmp_ni->runlist);
+@@ -1458,7 +1458,7 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
+ 			kvfree(rl2);
+ 			return PTR_ERR(rl);
+ 		}
+-		mftbmp_ni->runlist.rl = rl;
++		ntfs_runlist_install(&mftbmp_ni->runlist, rl);
+ 		mftbmp_ni->runlist.count = new_rl_count;
+ 		status.added_run = !status.added_cluster;
+ 		ntfs_debug("Allocated one cluster for mft bitmap.");
+@@ -1903,7 +1903,7 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+ 		kvfree(alloc_rl);
+ 		return PTR_ERR(rl);
  	}
- 	/* Deallocate the cluster. */
- 	down_write(&vol->lcnbmp_lock);
+-	mft_ni->runlist.rl = rl;
++	ntfs_runlist_install(&mft_ni->runlist, rl);
+ 	mft_ni->runlist.count = new_rl_count;
+ 	ntfs_debug("Allocated %lli clusters.", (long long)nr);
+ 	/* Find the last run in the new runlist. */
 diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
-index bdc7f12b0967..b8860ecd2930 100644
+index 33ec452559e8..bdc7f12b0967 100644
 --- a/fs/ntfs/runlist.c
 +++ b/fs/ntfs/runlist.c
-@@ -23,9 +23,23 @@
- /*
-  * The caller must hold the write lock of @runlist, except at the sites
-  * that initialize or clear the inode.  Every replacement of a runlist
-- * array goes through here.
-+ * array goes through here so that @runlist->seq cannot be left behind,
-+ * which is what lets a cached vcn to lcn mapping be checked for
-+ * staleness.
-  */
- void ntfs_runlist_install(struct runlist *runlist, struct runlist_element *rl)
+@@ -20,6 +20,16 @@
+ #include "ntfs.h"
+ #include "attrib.h"
+ 
++/*
++ * The caller must hold the write lock of @runlist, except at the sites
++ * that initialize or clear the inode.  Every replacement of a runlist
++ * array goes through here.
++ */
++void ntfs_runlist_install(struct runlist *runlist, struct runlist_element *rl)
 +{
 +	runlist->rl = rl;
-+	ntfs_runlist_touch(runlist);
 +}
 +
-+/*
-+ * Installs an array in which more of the on-disk mapping is decoded.  The
-+ * fragments that were mapped before keep their clusters, so the change counter
-+ * stays as it is and cached mappings of them remain usable.
-+ */
-+void ntfs_runlist_install_mapped(struct runlist *runlist,
-+				 struct runlist_element *rl)
- {
- 	runlist->rl = rl;
- }
-@@ -1729,6 +1743,7 @@ int ntfs_rl_truncate_nolock(const struct ntfs_volume *vol, struct runlist *const
- 		/* Runlist already has same size as requested. */
- 		rl->lcn = LCN_ENOENT;
+ /*
+  * ntfs_rl_mm - runlist memmove
+  * @base: base runlist array
+@@ -1678,7 +1688,7 @@ int ntfs_rl_truncate_nolock(const struct ntfs_volume *vol, struct runlist *const
+ 				ntfs_warning(vol->sb,
+ 					"Failed to shrink runlist buffer.  This just wastes a bit of memory temporarily so we ignore it and return success.");
+ 			else
+-				runlist->rl = rl;
++				ntfs_runlist_install(runlist, rl);
+ 		}
+ 	} else if (likely(/* !rl->length && */ new_length > rl->vcn)) {
+ 		ntfs_debug("Expanding runlist.");
+@@ -1699,7 +1709,7 @@ int ntfs_rl_truncate_nolock(const struct ntfs_volume *vol, struct runlist *const
+ 				ntfs_error(vol->sb, "Failed to expand runlist buffer, aborting.");
+ 				return PTR_ERR(rl);
+ 			}
+-			runlist->rl = rl;
++			ntfs_runlist_install(runlist, rl);
+ 			/*
+ 			 * Set @rl to the same runlist element in the new
+ 			 * runlist as before in the old runlist.
+@@ -1855,7 +1865,7 @@ int ntfs_rl_insert_hole(struct runlist *runlist, s64 vcn, s64 len)
+ 		new_rl[pos].length = len;
+ 		kvfree(rl);
+ 		rl = new_rl;
+-		runlist->rl = rl;
++		ntfs_runlist_install(runlist, rl);
+ 		runlist->count += extra;
  	}
-+	ntfs_runlist_touch(runlist);
- 	ntfs_debug("Done.");
- 	return 0;
- }
-@@ -1872,6 +1887,7 @@ int ntfs_rl_insert_hole(struct runlist *runlist, s64 vcn, s64 len)
- 	/* Shift the following runs, including the terminator. */
- 	for (i = pos + 1; i < runlist->count; i++)
- 		rl[i].vcn += len;
-+	ntfs_runlist_touch(runlist);
- 	runlist->rl_hint = -1;
- 	return 0;
- }
+ 
 diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
-index 26f1896da95a..ff6ad8f41e1a 100644
+index a61b73d736b3..26f1896da95a 100644
 --- a/fs/ntfs/runlist.h
 +++ b/fs/ntfs/runlist.h
-@@ -39,12 +39,16 @@ struct runlist_element {
-  * @rl:		pointer to an array of runlist elements
-  * @lock:	read/write spinlock for serializing access to @rl
-  * @rl_hint:	hint/cache pointing to the last accessed runlist element
-+ * @seq:	Changed whenever @rl or the elements it points to change, so
-+ *		that a vcn to lcn mapping cached from an older version can be
-+ *		detected.  Read and written with READ_ONCE() and WRITE_ONCE().
-  */
- struct runlist {
- 	struct runlist_element *rl;
- 	struct rw_semaphore lock;
- 	size_t count;
- 	int rl_hint;
-+	u32 seq;
+@@ -65,6 +65,9 @@ enum {
+ 	LCN_EINVAL		= -7,
  };
  
- static inline void ntfs_init_runlist(struct runlist *rl)
-@@ -53,6 +57,13 @@ static inline void ntfs_init_runlist(struct runlist *rl)
- 	init_rwsem(&rl->lock);
- 	rl->count = 0;
- 	rl->rl_hint = -1;
-+	rl->seq = 0;
-+}
++void ntfs_runlist_install(struct runlist *runlist,
++			  struct runlist_element *rl);
 +
-+/* The caller must hold the write lock of @runlist. */
-+static inline void ntfs_runlist_touch(struct runlist *runlist)
-+{
-+	WRITE_ONCE(runlist->seq, READ_ONCE(runlist->seq) + 1);
- }
- 
- enum {
-@@ -67,6 +78,8 @@ enum {
- 
- void ntfs_runlist_install(struct runlist *runlist,
- 			  struct runlist_element *rl);
-+void ntfs_runlist_install_mapped(struct runlist *runlist,
-+				 struct runlist_element *rl);
- 
  struct runlist_element *ntfs_runlists_merge(struct runlist *d_runlist,
  		struct runlist_element *srl, size_t s_rl_count,
+ 		size_t *new_rl_count);
 -- 
 2.25.1
 
