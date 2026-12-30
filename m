@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641662;
-	b=rwfmhMkiJPwsKOHlCX/vaFtocmZWLbTcS9pd/XrE73w3ONiTME5ctZifZmayhE1kUMXl
-	 D6blq0CYtSHWIIZGVB/et7rBgOxgTUdOspIggP4j8MWCyAcZwaGL52QSySj1Xm6mA/W/u
-	 3G98Tf4GcPiy4gHnmS78vEt7h6b9Pcua1NiK+kIgq5EKXocemdTGJzud2RKnJsvV/cFRw
-	 qrtjr+8jbwBWAPqXJU6wNqQufabvygn74TAG4X7eUjcfEzFa49joM28nShWLVvZjdQJdm
-	 lw9JbK1WEAQkfiBCicy5jFnc2wbSG9YKZfTAGR2hX6G6LLmYfgwRrjhYNExKVgQJekg==
+	t=1798642083;
+	b=DxAcp+TxI9Nu6SyK35qpbsdxLkWyTa7pPZI8olb+VdgdVzwDfOBRVxRLi9+fibyie5Q7
+	 XOWORgRsgcMyfF3/eOUDR/wiBGI5SPyUA6PWVzk0AlP6mE5g5oq5ISgrs5emgdStcD9fH
+	 NNtLnitGcB0AMngIJhPZuC9xZNQmdGaNoj81vs/DZ7lEb1PDDsUBs3i6Cq8CCGt2W/d99
+	 Olw22+uUIeH5YWblE641voFUST8OcndYOQNAQXCpG91Q6OJt6iSp5i4DPKVEbxzq07Xhy
+	 vgvpSUtehCIkLtdIL2D7uYzVNCok5nO4kRhxKvQHI8KNdnxXwn+7BO4k/36SQUkdwxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641662;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=/1K+fS6bWHZxCWlX2vt8tLXJ7S8BRrC/JR835iPZlxo=;
-	b=uwhto0EexbRsUcYPKlD9dNQogf1+g6n942pUbLrLRBLUkWmXmE1NzBlB5OMuyDyDT/JD
-	 7zz0udr5Mt7ZCXinde41j3c6ftVOWmSAWzB/A3GS/mVm2PMCeY51dNPnFpTiQc2fX0+e6
-	 w4AKqt4GVijpmW8B9rB8X1iqc5C5GftUy7T9o8D7KCAXeHI1hAroDMYj0FhmBTNaEPgjp
-	 lxlIFlUp/Fckka+yQuclfhJUwibBWkllf9J4X75Mo7PbDGgNncS1koSRSMZSUvm9N6fo0
-	 rMOU1n6N0ipMROGm4MTqv+QkHZJ8MfjVX9QIjwacBvxgBKeBqi5nifBTAMqYijv5P4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642083;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=jYxwmk7tKnB2Gt9n0z42HzlFQqeyrUxWnjh2AOwEpgs=;
+	b=maVtypnXnyefPOip3P5QIroNrmWbU46syeVCpWBSQGRiAvAmezN6B/63l4BJrZDx7cIM
+	 Xcoo67qbmS5amSO/7f+WCKAtBn5Wj861nU3kVBYOCUU5pDYzUOWmr/QBMEptfrQVBC1iM
+	 TyX2L5nEvF/vs1w9LsdGYf4ENb/nnbm1xokNXVUoB6wXj/90rnaiy5AN6k2/k6Gb4CKjT
+	 sToAFA0sRbsJw6J4jt6xVyFAe5POEwplEXT2NE+Kl0vJisOBHbtBFTLa65IQXxQnAX61y
+	 PhZsprwP7FQ0geQrFTpzlHJ9LkAbQ0f4AO9GxKl3ucgHIWOGdOkjM6zQRm6MespoqIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hhGF1l8d;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C30606A31F;
-	Wed, 30 Dec 2026 14:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20C30606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hhGF1l8d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798641660; x=1830177660;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=/1K+fS6bWHZxCWlX2vt8tLXJ7S8BRrC/JR835iPZlxo=;
-  b=hhGF1l8doCFI6p7UiDZT3C9vomT7rRCVvirZU1QiKEgcbPqRg/ZlL8bM
-   8vEQKI6MEIm0p+VbzytMjKtkoGjMU6YJh16jfQ9mH5gpDiR5uVey5eX6N
-   1T3Di8avMlPvLaGwLaVSzVEc2qQa8+EhD//Ll+MZSkYhoY6rYD5oEgYGN
-   ULZ+TURufRWpkER0cwJJR9qwN+WKqKPcuCPDob9xmoRDoaoACDxRQ++TY
-   Vk+UZJ/ZFSBDpWEVH0EynHkCWBUX0fe38LFIwD+920E74MRngSQ/kHqR1
-   PaydJBZOZeMnOfcmcEAtipNlmCJQRPYQx7O/iwez1AAjtefIGyASRvecq
-   Q==;
-X-CSE-ConnectionGUID: Uaq+6SYcTcGQnj4dbYqVLw==
-X-CSE-MsgGUID: JSFl5BzbQISlf71DkGIzyQ==
-X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38488662"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 14:40:59 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:23693]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
- id 28394ea1-56e4-44d1-904c-bee93420f500; Wed, 30 Dec 2026 14:40:59 +0000 (UTC)
-X-Farcaster-Flow-ID: 28394ea1-56e4-44d1-904c-bee93420f500
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 14:40:59 +0000
-Received: from 7cf34ddbb23f.amazon.com (10.1.213.26) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 14:40:57 +0000
-From: Daniel Rubinstein <drrubins@amazon.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-CC: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, "Bernd
- Schubert" <bernd@bsbernd.com>, Jimmy Zuber <jamz@amazon.com>, Joanne Koong
-	<joannelkoong@gmail.com>, <stable@vger.kernel.org>
-Subject: [PATCH v2] fuse: take fi->truncate_sem in cached reads to exclude truncate
-Date: Wed, 30 Dec 2026 09:40:45 -0500
-Message-ID: <20261230144045.58733-1-drrubins@amazon.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223161858.38661-1-drrubins@amazon.com>
-References: <20261223161858.38661-1-drrubins@amazon.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D06606A683
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 14:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D06606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fbeb95fe9so7754481b6e.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 06:48:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798642082; x=1799246882;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jYxwmk7tKnB2Gt9n0z42HzlFQqeyrUxWnjh2AOwEpgs=;
+        b=1GRydzKus1WiH0e+akc21lb+udGui4hyp/wqhOm0/xRKGYEPoDpzD42fCY8lyTErrW
+         JZUc36x0t63fXybD/C9MWcL8/XJ2+SHSm8o7OwHV1WpMpamOGZ1FIfH76XwF9X3/kTEx
+         Bp/4KsjoNapTqx8fyvtPiDu9GEwRh2FVf9Ac+ISXBkz7ItwCyLckpxoYb7rZBtNzO5dj
+         pgueNRzkblwsD69vCaUAI1juEwSNQZ1szXsPzJqI4Vj7f0+7SMz0By+8bi3W7Vh5f522
+         WPGDV227iuPLtVRLemuyLEspwkUBRFZeqPb+C9zHqKXNuIbDZ0N0MPFj7hqh8c/CgtAQ
+         sQcw==
+X-Forwarded-Encrypted: i=1; AL+hErE7htqmpzCBsCWGn/o3IcwnKuRXLp6S2HZqieYta6v+VX+6DiOIqb3XVoxgUOVRubtgTif+v59IpgBXWx0M@vger.kernel.org
+X-Gm-Message-State: AB4q+uG36p9kROSP0ok4ZDje2+6dBzCexmPp90cSswuoFNbWtqgNn8tl
+	7+dgfGerLyZGX/kNnzn9L838btB97+BUnUIOXfsyjsoXATn40mGOTCgb8/0URv2g3ueviLfQiV3
+	YK5LTNmP2ijcxbl8yEqzH7fsaYGrpXJZlarvSphpMxMwNMrEyukqGdRc3e40=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -85,249 +58,211 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Received: by 2002:a05:6808:670d:b0:586:59a8:f47d with SMTP id
+ 5614622812f47-5899d3b1b44mr22307687b6e.39.1798642081858; Wed, 30 Dec 2026
+ 06:48:01 -0800 (PST)
+Date: Wed, 30 Dec 2026 06:48:01 -0800
+In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b3519a1.00b9346b.be1cf.0774.GAE@google.com>
+Subject: [syzbot ci] Re: quota: fix dquot lookup and acquisition against freezing
+From: syzbot ci <syzbot+cif7de03378082d3a2@syzkaller.appspotmail.com>
+To: adilger.kernel@dilger.ca, akpm@linux-foundation.org, 
+	baolin.wang@linux.alibaba.com, chao@kernel.org, david@kernel.org, 
+	hch@infradead.org, heming.zhao@suse.com, hughd@google.com, jack@suse.cz, 
+	jaegeuk@kernel.org, jfs-discussion@lists.sourceforge.net, jlbec@evilplan.org, 
+	joseph.qi@linux.alibaba.com, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, mark@fasheh.com, ocfs2-devel@lists.linux.dev, 
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, shaggy@kernel.org, 
+	tytso@mit.edu, viro@zeniv.linux.org.uk, yebin@huaweicloud.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-A read() racing with a truncate that shrinks the file can return zeroes
-past the new end of the file. Example with a file of 8192 bytes, where
-i_size is the kernel's cached size of the file:
+syzbot ci has tested the following series
 
-CPU0                                CPU1
-ftruncate(6000)
-  set FUSE_I_SIZE_UNSTABLE
-  send FUSE_SETATTR
-    server shortens the file
-                                    read(0, 8192)
-                                      FUSE_READ returns 6000 bytes
-                                      zero-fill 6000-8191
-                                      FUSE_I_SIZE_UNSTABLE is set:
-                                        i_size stays 8192
-                                      return 8192 bytes
-  i_size = 6000
+[v4] quota: fix dquot lookup and acquisition against freezing
+https://lore.kernel.org/all/20261223115636.275396-1-yebin@huaweicloud.com
+* [PATCH v4 01/12] quota: pass read-only flag to ->acquire_dquot()
+* [PATCH v4 02/12] shmem: support read-only dquot lookup
+* [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project()
+* [PATCH v4 04/12] f2fs: use read-only dquot lookup in f2fs_statfs_project()
+* [PATCH v4 05/12] f2fs: protect dquot acquisition against freezing
+* [PATCH v4 06/12] quota: serialize dq_dqb initialization in qtree_read_dquot()
+* [PATCH v4 07/12] ocfs2: support read-only dquot lookup in ->acquire_dquot()
+* [PATCH v4 08/12] jfs: protect dquot acquisition against freezing
+* [PATCH v4 09/12] ext2: protect dquot acquisition against freezing
+* [PATCH v4 10/12] quota: use read-only dquot lookup for quota queries
+* [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
+* [PATCH v4 12/12] ext4: protect ext4_acquire_dquot against freezing
 
-An open with O_TRUNC has the same race if FUSE_OPEN truncates the file
-(FUSE_ATOMIC_O_TRUNC):
+and found the following issue:
+possible deadlock in jbd2_log_wait_commit
 
-CPU0                                CPU1
-                                    read(0, 8192)
-                                      send FUSE_READ
-stat()
-  update fi->attr_version
-open(O_TRUNC)
-  send FUSE_OPEN
-    server truncates the file
-                                      FUSE_READ returns 0 bytes
-                                      zero-fill 0-8191
-                                      fi->attr_version is newer:
-                                        i_size stays 8192
-                                      return 8192 bytes
-  i_size = 0
+Full report is available here:
+https://ci.syzbot.org/series/326f28fa-0a33-4d4f-a4ff-646f89fb3fda
 
-Introduce fi->truncate_sem, a per-inode read/write lock (rw_semaphore).
-A truncate or an open that truncates holds it exclusively until i_size
-and the page cache are updated. Buffered reads, including splice() from
-the page cache, hold it shared, so these reads no longer see the
-shortened file with the old i_size.
+***
 
-Fixes: 06a7c3c27814 ("fuse: hotfix truncate_pagecache() issue")
-Fixes: 6ff958edbf39 ("fuse: add atomic open+truncate support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Rubinstein <drrubins@amazon.com>
+possible deadlock in jbd2_log_wait_commit
+
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm.git
+base:      1d13ac1521613f14596217d28de93389b3cd2924
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/858c866c-95f8-4bdb-8439-9866d36ec28a/config
+
+loop5: detected capacity change from 0 to 4096
+EXT4-fs warning (device sda1): verify_group_input:180: Cannot read last block (266218)
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.5.3996/6913 is trying to acquire lock:
+ffff88810f858950 (jbd2_handle){++++}-{0:0}, at: jbd2_log_wait_commit+0x16c/0x4d0
+
+but task is already holding lock:
+ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_updates+0x2cc/0x370
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #5 (&journal->j_barrier){+.+.}-{4:4}:
+       __mutex_lock+0x197/0x15a0
+       jbd2_journal_lock_updates+0x2cc/0x370
+       __ocfs2_flush_truncate_log+0x2b3/0x1230
+       ocfs2_flush_truncate_log+0x4f/0x70
+       ocfs2_sync_fs+0x11c/0x340
+       sync_filesystem+0x21c/0x280
+       generic_shutdown_super+0x7a/0x2d0
+       kill_block_super+0x44/0xa0
+       deactivate_locked_super+0xbe/0x110
+       cleanup_mnt+0x204/0x2a0
+       task_work_run+0x1d9/0x260
+       exit_to_user_mode_loop+0x204/0x770
+       do_syscall_64+0x336/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #4 (&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]){+.+.}-{4:4}:
+       down_write+0x91/0x200
+       ocfs2_xattr_set+0xc96/0x13f0
+       __vfs_setxattr+0x507/0x560
+       __vfs_setxattr_noperm+0x12a/0x660
+       vfs_setxattr+0x151/0x370
+       ovl_get_workdir+0xd29/0x1ac0
+       ovl_fill_super+0x1a89/0x4d60
+       get_tree_nodev+0xbe/0x150
+       vfs_get_tree+0x92/0x2a0
+       do_new_mount+0x319/0xc10
+       __se_sys_mount+0x31d/0x420
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #3 (&ocfs2_quota_ip_alloc_sem_key){++++}-{4:4}:
+       down_read+0x45/0x320
+       ocfs2_lock_global_qf+0x260/0x400
+       ocfs2_acquire_dquot+0x2ad/0xd80
+       __dqget+0x7a9/0xcd0
+       dquot_get_next_dqblk+0xb7/0x150
+       quota_getnextquota+0x2d7/0x4e0
+       __se_sys_quotactl+0x703/0x820
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&dquot->dq_lock){+.+.}-{4:4}:
+       __mutex_lock+0x197/0x15a0
+       __dqget+0x706/0xcd0
+       dquot_transfer+0x446/0x660
+       ext4_setattr+0x8be/0x1550
+       notify_change+0xd76/0x10a0
+       chown_common+0x45e/0x6e0
+       ksys_fchown+0xe9/0x160
+       __x64_sys_fchown+0x7a/0x90
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&ei->xattr_sem){++++}-{4:4}:
+       down_write+0x91/0x200
+       ext4_xattr_set_handle+0x198/0x15f0
+       ext4_xattr_set+0x257/0x340
+       __vfs_setxattr+0x507/0x560
+       __vfs_setxattr_noperm+0x12a/0x660
+       vfs_setxattr+0x151/0x370
+       file_setxattr+0x1d9/0x2b0
+       __se_sys_fsetxattr+0x331/0x370
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (jbd2_handle){++++}-{0:0}:
+       __lock_acquire+0x164c/0x2de0
+       lock_acquire+0x115/0x350
+       jbd2_log_wait_commit+0x182/0x4d0
+       jbd2_journal_flush+0x224/0xd40
+       ext4_ioctl_group_add+0x231/0x430
+       ext4_ioctl+0x2286/0x4ba0
+       __se_sys_ioctl+0xfc/0x170
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  jbd2_handle --> &ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE] --> &journal->j_barrier
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&journal->j_barrier);
+                               lock(&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]);
+                               lock(&journal->j_barrier);
+  lock(jbd2_handle);
+
+ *** DEADLOCK ***
+
+locks held by syz.5.3996/6913: 2, on CPU#0:
+ #0: ffff88810f842478 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0x60/0x250
+ #1: ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_updates+0x2cc/0x370
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6913 Comm: syz.5.3996 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ print_circular_bug+0x2e2/0x300
+ check_noncircular+0x12f/0x150
+ __lock_acquire+0x164c/0x2de0
+ lock_acquire+0x115/0x350
+ jbd2_log_wait_commit+0x182/0x4d0
+ jbd2_journal_flush+0x224/0xd40
+ ext4_ioctl_group_add+0x231/0x430
+ ext4_ioctl+0x2286/0x4ba0
+ __se_sys_ioctl+0xfc/0x170
+ do_syscall_64+0x171/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7ff1af5a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ff1b0464028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007ff1af835fa0 RCX: 00007ff1af5a9c99
+RDX: 0000200000000300 RSI: 0000000040286608 RDI: 0000000000000003
+RBP: 00007ff1af63b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff1af836038 R14: 00007ff1af835fa0 R15: 00007ffed5d56418
+ </TASK>
+kcov: kcov_task_exit: t = ffff88810e3d9e40, kcov->t = ffff88810e3d9e40
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
 ---
-
-Notes:
-    v2:
-    - Take a separate per-inode rw_semaphore, fi->truncate_sem, instead of
-      i_rwsem, as Bernd suggested. Cached reads no longer wait on i_rwsem
-      for writes and fsync.
-    - Reword the commit message, as Bernd suggested.
-    
-    Tested on User Mode Linux: without this patch, read(), splice() and
-    O_DIRECT reads racing a shrinking truncate can return bytes past the
-    new end of the file; with it they don't. Lockdep reports nothing with
-    this patch.
-
- fs/fuse/dir.c    |  9 ++++++++-
- fs/fuse/file.c   | 51 ++++++++++++++++++++++++++++++++++++++++++------
- fs/fuse/fuse_i.h |  7 +++++++
- 3 files changed, 60 insertions(+), 7 deletions(-)
-
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index 020d30068..fada04d98 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -2494,6 +2494,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		if (WARN_ON(!S_ISREG(inode->i_mode)))
- 			return -EIO;
- 		is_truncate = true;
-+		/* A read racing with truncate could return zeroes past EOF */
-+		down_write(&fi->truncate_sem);
- 	}
- 
- 	if (FUSE_IS_VDAX(inode) && is_truncate) {
-@@ -2504,7 +2506,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 			goto unlock;
- 	} else if (FUSE_IS_EXTMAP_DAX(inode) && is_truncate) {
- 		/* No truncate for DAX yet */
--		return -EINVAL;
-+		err = -EINVAL;
-+		goto unlock;
- 	}
- 
- 	if (attr->ia_valid & ATTR_OPEN) {
-@@ -2639,6 +2642,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- out:
- 	if (fault_blocked)
- 		filemap_invalidate_unlock(mapping);
-+	if (is_truncate)
-+		up_write(&fi->truncate_sem);
- 
- 	return 0;
- 
-@@ -2651,6 +2656,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- unlock:
- 	if (fault_blocked)
- 		filemap_invalidate_unlock(mapping);
-+	if (is_truncate)
-+		up_write(&fi->truncate_sem);
- 	return err;
- }
- 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index f20982e2a..f9e865d9b 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -276,6 +276,10 @@ static int fuse_open(struct inode *inode, struct file *file)
- 	if (is_wb_truncate || vdax_truncate)
- 		inode_lock(inode);
- 
-+	/* A read racing with open(O_TRUNC) could return zeroes past EOF */
-+	if (is_truncate)
-+		down_write(&fi->truncate_sem);
-+
- 	if (vdax_truncate) {
- 		filemap_invalidate_lock(inode->i_mapping);
- 		err = fuse_vdax_break_layouts(inode, 0, -1);
-@@ -307,6 +311,8 @@ static int fuse_open(struct inode *inode, struct file *file)
- out_unlock:
- 	if (vdax_truncate)
- 		filemap_invalidate_unlock(inode->i_mapping);
-+	if (is_truncate)
-+		up_write(&fi->truncate_sem);
- 	if (is_wb_truncate || vdax_truncate)
- 		inode_unlock(inode);
- 
-@@ -1181,6 +1187,8 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	struct inode *inode = iocb->ki_filp->f_mapping->host;
- 	struct fuse_conn *fc = get_fuse_conn(inode);
-+	struct fuse_inode *fi = get_fuse_inode(inode);
-+	ssize_t res;
- 
- 	/*
- 	 * In auto invalidate mode, always update attributes on read.
-@@ -1195,7 +1203,17 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 			return err;
- 	}
- 
--	return generic_file_read_iter(iocb, to);
-+	/* A read racing with truncate could return zeroes past EOF */
-+	if (iocb->ki_flags & IOCB_NOWAIT) {
-+		if (!down_read_trylock(&fi->truncate_sem))
-+			return -EAGAIN;
-+	} else if (down_read_killable(&fi->truncate_sem)) {
-+		return -EINTR;
-+	}
-+	res = generic_file_read_iter(iocb, to);
-+	up_read(&fi->truncate_sem);
-+
-+	return res;
- }
- 
- static void fuse_write_args_fill(struct fuse_io_args *ia, struct fuse_file *ff,
-@@ -1756,11 +1774,23 @@ ssize_t fuse_do_direct_io(struct fuse_io_priv *io, struct iov_iter *iter,
- 		}
- 	}
- 	if (!cuse && filemap_range_has_writeback(mapping, pos, (pos + count - 1))) {
--		if (!write)
-+		if (write) {
-+			fuse_sync_writes(inode);
-+		} else if (fopen_direct_io) {
- 			inode_lock(inode);
--		fuse_sync_writes(inode);
--		if (!write)
-+			fuse_sync_writes(inode);
- 			inode_unlock(inode);
-+		} else {
-+			/*
-+			 * Reached from fuse_cache_read_iter() with
-+			 * fi->truncate_sem held.  fuse_sync_writes() needs
-+			 * i_rwsem, which a truncate holds while waiting for
-+			 * fi->truncate_sem, so wait only for writeback of
-+			 * this read's range instead.
-+			 */
-+			filemap_fdatawait_range_keep_errors(mapping, pos,
-+							    pos + count - 1);
-+		}
- 	}
- 
- 	if (fopen_direct_io && write) {
-@@ -1943,6 +1973,8 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
- 				unsigned int flags)
- {
- 	struct fuse_file *ff = in->private_data;
-+	struct fuse_inode *fi = get_fuse_inode(file_inode(in));
-+	ssize_t res;
- 
- 	/* FOPEN_DIRECT_IO overrides FOPEN_PASSTHROUGH */
- 
-@@ -1950,8 +1982,14 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
- 		return copy_splice_read(in, ppos, pipe, len, flags);
- 	else if (fuse_is_passthrough(ff))
- 		return fuse_passthrough_splice_read(in, ppos, pipe, len, flags);
--	else
--		return filemap_splice_read(in, ppos, pipe, len, flags);
-+
-+	/* A read racing with truncate could return zeroes past EOF */
-+	if (down_read_killable(&fi->truncate_sem))
-+		return -EINTR;
-+	res = filemap_splice_read(in, ppos, pipe, len, flags);
-+	up_read(&fi->truncate_sem);
-+
-+	return res;
- }
- 
- static ssize_t fuse_splice_write(struct pipe_inode_info *pipe, struct file *out,
-@@ -3272,6 +3310,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
- 	fi->iocachectr = 0;
- 	init_waitqueue_head(&fi->page_waitq);
- 	init_waitqueue_head(&fi->direct_io_waitq);
-+	init_rwsem(&fi->truncate_sem);
- 
- 	if (IS_ENABLED(CONFIG_FUSE_VDAX))
- 		fuse_vdax_inode_init(inode, flags);
-diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-index f741c31ea..5168b8a67 100644
---- a/fs/fuse/fuse_i.h
-+++ b/fs/fuse/fuse_i.h
-@@ -193,6 +193,13 @@ struct fuse_inode {
- 
- 			/** @direct_io_waitq: waitq for direct-io completion */
- 			wait_queue_head_t direct_io_waitq;
-+
-+			/**
-+			 * @truncate_sem: Read/write semaphore held exclusively
-+			 * by a truncate until i_size and the page cache are
-+			 * updated, and shared by cached reads
-+			 */
-+			struct rw_semaphore truncate_sem;
- 		};
- 
- 		/** @rdc: readdir cache (directory only) */
-
-base-commit: 485cabb01826ac645a668ca4b652a527142bd063
--- 
-2.47.3
-
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
