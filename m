@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663509;
-	b=ENKG+s48WPc9VXLLUT13hulBBVVaJjlG7TjXhlku/MgXmMNlChbp/hIjdKVG5fJLgorZ
-	 PMf4quXGV3TlV4PDBi41sazkzcvLwu0cfYTD1i+Pqi2eeQ7aMCo8hlEofFUPHmQ58CwDx
-	 9kiPeXWCU0g2WjDIm5abP5Fr8x7vi/spCzUogIgd6DTx5EYHZFSx75ofS7K/XNHaiJjhj
-	 CCK84uLbyl1lYKs0hRbztLKM60lFQQZ8r6r3d001cR6W2VXHk16cBmx0H1RgzIrq44FcY
-	 Nig+wwunBCnzXj0ouV689XPWQ5xahG2I3hcuekyVLTI3j9KTgzhI37PjTzQKs2uiOww==
+	t=1798663511;
+	b=DimSBKLZwmAta3dRvpqYlYeN0XmChzfL9GR7b9VZWCOeBykZCyizEhUDadkCsJtybqDH
+	 yOUsSkh2o0CPhvzwRrzv6F19CxkkvIHitTG4mSszbg7bN8awZy6Exp6b8ewZSqA97w0ZM
+	 7ClRTf82/WzSpxPGMEffL5+mo8UD3U6Rae2lolUoyvH2HyJ1FykCj5B6Du1Rg8thKGrK4
+	 L6MJGJTyybpz17o9fgTnqZ7bNzDfJuvpWTzbimBEYrVRkJHXea3gaPn4d5mZGSY4c5v2g
+	 vcx84BuofYlCq2yhOX0bl1VMzXmnohuMwRooZEW11KqNg6U1gAnIIisYFO2S8L76PfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0mOyTALZjEorxi4VaXemVLc20HLypp+eIin/6ofvMrw=;
-	b=Mlf6fQUEUPbFMUsBTsjLCftP21dTgvQU3fuMTU6iE6UFMd0V4jOGq3qlWxeie52Wa5Mp
-	 pEdPjmojiB+1rHx/j1+fW5s36SoNlsHe7knOhTz7gzVj4G5BWs9TtRlMq6ggnyWiQUput
-	 9duSm+rTe1Xv237Ekf8anLdBjkuecC1BN3vigaIL+i2siXdY01A/saJ+F+vPWAgIKf5jH
-	 Bh/1WVQSObynRfJN8F7cFqp98/+KOPdbv9lHWxW7+Rg1pdE3oaIQx5RM18j9H1sG+kak4
-	 2ieuibvjY2BsM79sPLJh59TpGXlf/P7cY5ZQQEM9AyRR2sjmQbLEccz0oqg4gp7QYTA==
+	bh=AfUqe5UYusJDW42aG0oWoFWtEWIdtpbntq68xGRFP0s=;
+	b=cJ7vuFhm4f7zguCT637eHsowVMGbZCO6cTUJC+ztv+Pj8O7kbERhxoYSRPY5foQ3NaE8
+	 /WCKNbHv9PDfWUoekQXDqv+kO7/JNJckZdaDwTmY3k3Ytq5UgXYBMrhl/Xj0s62ecEjzE
+	 JH/DKVX8kQ6dWVNR2ew7M/VsP/Chqut5iu7QDnZf4HQ/gBtukUwOSRPp763jif5B/qzcw
+	 xTQXCRyIMPGwc6TsTee9B5qCnBU6/ixRYnfL6Q+j+wLpI7gySFEVOBE3WgvtxI52b6xoF
+	 iKT9ORNbWzjcNLZ1txjsRsPJr1wiG5XWL5M/tomiOuhzES2TcDmNywbizIl7S4pdIXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX04D8p7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef315R6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFD2606A684;
-	Wed, 30 Dec 2026 20:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33A8606A31F;
+	Wed, 30 Dec 2026 20:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX04D8p7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EC6B1F000DD;
-	Wed, 30 Dec 2026 20:45:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef315R6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774951F000E4;
+	Wed, 30 Dec 2026 20:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663509;
-	bh=0mOyTALZjEorxi4VaXemVLc20HLypp+eIin/6ofvMrw=;
+	s=k20260515; t=1798663511;
+	bh=AfUqe5UYusJDW42aG0oWoFWtEWIdtpbntq68xGRFP0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bX04D8p7pmYn5RkknMW1RQn3J69fLs1K06hajSzkMNiGEcgyOb3l9MKFwK+J10aux
-	 t6yQWX2TtiqKhO+clPTQMQV7yre7g55PBLDuuqpjAUV6KxjvG6pF+uHTNkaugNwkQA
-	 tlntsw+sr0yZ8pgY6hI6vbW4hmcwjipcMsMjFmPug4asYD442lxtmggSb9NcvRgk1q
-	 c/gM8vT4RC8swc/6G5xMf4o8svL4/mZfX8LwSZbbD5U+Ffc6iXtpVPZzwbl7/0wcZr
-	 M6AVZ9nVKWQXI8q3dYl0eo+9lHMq9RdkazSD1nrwiTVo91yBLh2hNUDO+/OcAXFBHi
-	 RArRLXmghxx4Q==
+	b=Ef315R6xWVc4jyCdsByFAKvWs0vROUxZJ379agYunz4OkrszP9mI4V/97VtZzXGpS
+	 GkdV8D82S26S+QAkte6yaeH2R0gQ3hsAGcrpgbruzJrjQjcoF64uyNmnb7ykx9oLjA
+	 WsLFdLSwzj77H4iMhPSrms5ZFxN/gY+2YrgHtwF3dRYbl9b28hzEEtgvBcoH7Eidwt
+	 AtIiAB5u4LJAygB1FDNXtLn1KbxO06zRWNP1Mpisb5tFIR9+WvhtiFfZoi4Ixnq2HD
+	 IYFelShOLOjeFmU4F6lWWcsr33XYPJyggCs8i/b8pVvsc7e7xS9NLhZas3Qtn2Es0U
+	 Sn48HtkFzxk4Q==
 From: Sasha Levin <sashal@kernel.org>
-To: Valerio Ruggeri <valerio.ruggeri@gmail.com>,
+To: liu1298662399@gmail.com,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	linux-xfs@vger.kernel.org,
+	cel@kernel.org,
+	jlayton@kernel.org,
+	amir73il@gmail.com,
 	linux-fsdevel@vger.kernel.org,
-	wozizhi@huawei.com,
-	hch@lst.de,
-	brauner@kernel.org,
-	cem@kernel.org,
-	djwong@kernel.org
-Subject: Re: Please backport 7e51399bf330 ("iomap: cap DIO reads at the last block of the file"): it also fixes a false -EIO on XFS
-Date: Wed, 30 Dec 2026 15:44:37 -0500
-Message-ID: <2026-12-30-1-daily-reply-0005@kernel.org>
+	linux-nfs@vger.kernel.org
+Subject: Re: [PATCH 6.1.y] exportfs: release get_name() file synchronously
+Date: Wed, 30 Dec 2026 15:44:39 -0500
+Message-ID: <2026-12-30-1-daily-reply-0007@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAEhxtxZ21C6Jdaf0xioFUkvZtjXiVAH_54K8c2hxCPFF4u-HCA@mail.gmail.com>
-References: <CAEhxtxZ21C6Jdaf0xioFUkvZtjXiVAH_54K8c2hxCPFF4u-HCA@mail.gmail.com>
+In-Reply-To: <nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com>
+References: <nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,13 +65,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 02:38:20PM +0100, Valerio Ruggeri wrote:
-> Please backport this mainline commit to 7.4.y, 7.3.y, 6.18.y, 6.12.y,
-> 6.6.y and 6.1.y:
->
->   7e51399bf330 ("iomap: cap DIO reads at the last block of the file")
+On Mon, Dec 28, 2026 at 11:59:45AM -0500, Jiawen Liu wrote:
+> @@ -337,7 +337,14 @@ static int get_name(const struct path *path, char
+> *name, struct dentry *child)
 
-Queued for 7.4, 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+Your mailer wrapped this hunk header, so git rejects the patch as corrupt.
+The subject also differs from upstream's, which is "exportfs: Release the
+get_name() directory file synchronously".
+
+The change itself is right for 6.1. Could you resend it with git
+send-email, unwrapped and with the upstream subject?
 
 -- 
 Thanks,
