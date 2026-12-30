@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798587252;
-	b=jpNOkv8tvVD+gT0Br+O2Qz8Fg88YyiSQsmkPSpabxLC070F6AUmbPcAbS5XEyG9StuXv
-	 a902au+xdwzKzLZ28t4Y9TtHTyUPuio/iAJNvgBpOEn4cc4jRRxppEKDbjkVgerRHR4aP
-	 bAVcQvdnX39fE0qzMVa4NscYGkmfHYZLnia6ta7nufhXQneTCF7y1tR/y8MG6m86Njwg9
-	 hz0OJynH5ofVHACzWokr2tlR0zLGV8Ltv+HuLhhRhHcF579zTG37BCHO1RdmTHCsp0CAA
-	 tDK4h4AHuGu8RR8rT1UD9+ij19CHIEvVWM9EYFDAzsdHch/fLKcTf3/j1gqOWdDJDng==
+	t=1798589445;
+	b=Xxy0RzPk8WWzcWq933Jzn62i7I4RoF67A49lSEFA8CSyHeA1zR2kmeTgqfecm3ttC+RV
+	 tag/1x8l8uCewZq4quzpYV3CxPW74voHHaYK/5uN17gINlXPFRdCN35PHVpS10KGs0rwH
+	 /iUtvDvYA2uYnXJm6iMpSMcoc/RlaXgpnyJ5+DEuBpWOM9cnve/yYIGH+lJv5sJg9RnJK
+	 hcTSrL10pscYHeiukEEbErccV7JjSZsaFRZbGD4pzLc77m1JNLkRww/llB3A/oPquWIji
+	 46DoC+NJ3nU91Ir9D/rc/s6OiKStSBIODD4su9DUwoczlws33P8BlFtJRDNCHtbQhbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798587252;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
-	 References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
-	b=TiK47nHC1P86A/+8111Idp078Y1tuUsgnl2gWmu7pcE396hBT9ykUib2163mwAt6aICN
-	 7c/sIJ48H1bCW8yIpzE/HYWNY0WADD+wSRS5WEnaY6GKA1qLTGzfSKLoptOIsk97LPZu8
-	 Za9h5JCGHZpQhKyJ6g2aqQ8BpMsIRDIoV8PyEq0lXkT2KTEjxanAdHdJeBhe0Bp41NZx6
-	 SjQnn3O+N0sTK4Xtb8AxwOXSXOY+NzKySarjqr/yZ5Fyom0by0IWCGduvJjZ+tbXz5hAC
-	 TTdIN22NftkGNwK2e7gGnzG5OQuHTKAgPAcyWuPmhnVl+wBeETFGgDmvPk9FMqJ5mRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589445;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=YQkYBqdlGS9/0OR6bJMybI4h0jbMv8QddwaIGuRqGW0=;
+	b=HZQL6IJPeybVwnt9YW9lvE+5pBY/HwM+3g7av3dhGil9KKVl2U65iCUweYser0PL7g0H
+	 tG0kQILmmvlZs+Xb6a7xekO18t4+Hx7PVCmOUL5Ru7J+h0x3nGp6H1CRuKZIhxNaQlvHB
+	 blc8NOAMsEFHzvbrU5ojP3fyt9xLYBwHSRiRwyBKvYdDN9rSHwLYbB4oF1vRtyEU0yHBL
+	 WD+qKzWcotECo7R/A2JNlnniwlHSPxhVwpQn53QU5XZw4L6ev6xxAD8j4MByGuYnjV3sW
+	 ZZiq4ysjr8ncOiwr1GZR3NNbWa0tF5dEAb6bZX4YmFTtnPtAmyUdVnTKFkz0z+1lmGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YTDahxgr;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13625606A31F;
-	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439E7606A335
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 00:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439E7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DEA1F000D9;
-	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798587251;
-	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
-	h=Date:From:To:Subject:In-Reply-To:References;
-	b=2O7zxUG2RznZinVd6lkaNZpBNp11NnirQbmvXKlc/WSw7lFRtebQWYY/c+FOhxPwj
-	 zixH2PL8kuc9xHYlEmM+VwURAU49QnR61Zj7v2PSE7B29hUy/bG4l86KCBM6bVgG7p
-	 nLZMqo7bqO+8lC9kOTSiQaj8hNlljHzBjvqjpRFU=
-Date: Tue, 29 Dec 2026 15:34:10 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>, "Matthew Wilcox (Oracle)"
- <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal Moola
- <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
- <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
- move backwards
-Message-Id: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
-In-Reply-To: <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
-	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YTDahxgr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=YQkYBqdlGS9/0OR6bJMybI4h0jbMv8QddwaIGuRqGW0=;
+	b=YTDahxgrxzPLXBssTJYNbFuudIcahorDWPixJuXB1EqYvFdInoh0wAOf/HeHrW
+	ObjIzM99NJdK4+du403q4IyfE9Dq1qdKtlCyTPtQWJBMTU3i2eW4gx+hhaf/xyxp
+	6F4fOmH8Bw3U+gQPq2LQc6SSeSAO7Pnyf44YbSuS8A/1s=
+Received: from [IPV6:2409:8900:18f3:3cfd:c974:c18f:ecb4:1d46] (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgD30jfxSzRrqqabOw--.48231S2;
+	Wed, 30 Dec 2026 08:10:26 +0800 (CST)
+Message-ID: <4c5be9db-7bd0-422f-863b-cab5ce83a757@163.com>
+Date: Wed, 30 Dec 2026 08:10:25 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,251 +53,350 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-
-(a little fyi status update)
-
-On Sun, 27 Dec 2026 22:46:53 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
-
-> We should be very careful with changes to readahead.  It's total
-> whack-a-mole - improve one thing and another thing worsens.  
-
-And boy I agree with myself now!  I've done ~7 rounds on this and every
-damn thing I tried ended up regressing some other case during testing.
-
-Qiliang, am I correct in believing that we've never adequately handled
-this access pattern?  That there's no known previous kernel which did
-this well?
-
-Here's what I presently have.  It's the only fix I can thus-far find
-which doesn't regress something else.  I don't like that it messes
-around with pte-walking to infer access direction.  This is new to
-readahead.  swap_readahead kinda does this, but it's constrained and is
-more justified with swap.
-
-I'm presently trying to find an adequate solution which avoids adding a
-field to the vma to track corner-case readahead mmap access patterns
-and which avoids newly introducing page-table-peeking into readahead.
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] ntfs: install runlist arrays through a helper
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ liubaolin@kylinos.cn, zhongling0719@126.com
+References: <20261229064620.1342428-1-zenghongling@kylinos.cn>
+ <20261229064620.1342428-3-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261229064620.1342428-3-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgD30jfxSzRrqqabOw--.48231S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3KrW7KFW3Jry8uw1fKr13CFg_yoWkCw4Up3
+	sxZrsaqa1rXrn7trn7t3yUKw1Ivw10k34UZr1Uuw4xtws8tw42qF12gr4I9a1rtrW5AryU
+	Jr47ur47JanrXrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UfkuxUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RL2wWs0S-L+XAAA3I
 
 
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/filemap: read ahead for backwards mmap faults
-Date: Tue, 29 Dec 2026 14:13:21 -0800
+在 2026/12/29 14:46, Hongling Zeng 写道:
+> The array that holds the vcn to lcn mapping of an attribute is replaced
+> from eight files, each writing runlist.rl by hand.  Route all of them
+> through ntfs_runlist_install() so that there is one place where the
+> mapping of an attribute changes.
+> 
+> No functional change.
+> 
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+> ---
+>   fs/ntfs/attrib.c   | 28 ++++++++++++++--------------
+>   fs/ntfs/attrlist.c |  4 ++--
+>   fs/ntfs/compress.c |  2 +-
+>   fs/ntfs/file.c     |  2 +-
+>   fs/ntfs/inode.c    |  4 ++--
+>   fs/ntfs/iomap.c    |  2 +-
+>   fs/ntfs/mft.c      |  4 ++--
+>   fs/ntfs/runlist.c  | 16 +++++++++++++---
+>   fs/ntfs/runlist.h  |  3 +++
+>   9 files changed, 39 insertions(+), 26 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 873f78a0efa1..dcfc60f84611 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -209,7 +209,7 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+>   	if (IS_ERR(rl))
+>   		err = PTR_ERR(rl);
+>   	else {
+> -		ni->runlist.rl = rl;
+> +		ntfs_runlist_install(&ni->runlist, rl);
+>   		ni->runlist.count = new_rl_count;
+>   	}
+>   err_out:
+> @@ -2250,7 +2250,7 @@ static int __ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_s
+>   	}
+>   
+>   	/* Setup the in-memory attribute structure to be non-resident. */
+> -	ni->runlist.rl = rl;
+> +	ntfs_runlist_install(&ni->runlist, rl);
+>   	if (rl) {
+>   		for (ni->runlist.count = 1; rl->length != 0; rl++)
+>   			ni->runlist.count++;
+> @@ -2371,7 +2371,7 @@ static int __ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_s
+>   	if (m)
+>   		unmap_mft_record(base_ni);
+>   	down_write(&ni->runlist.lock);
+> -	ni->runlist.rl = NULL;
+> +	ntfs_runlist_install(&ni->runlist, NULL);
+>   	up_write(&ni->runlist.lock);
+>   
+>   	if (err == -EINVAL)
+> @@ -3202,7 +3202,7 @@ int ntfs_attr_add(struct ntfs_inode *ni, __le32 type,
+>   static void __ntfs_attr_init(struct ntfs_inode *ni,
+>   		const __le32 type, __le16 *name, const u32 name_len)
+>   {
+> -	ni->runlist.rl = NULL;
+> +	ntfs_runlist_install(&ni->runlist, NULL);
+>   	ni->type = type;
+>   	ni->name = name;
+>   	if (name)
+> @@ -3505,7 +3505,7 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+>   				err = PTR_ERR(rl);
+>   				goto err_out;
+>   			}
+> -			ni->runlist.rl = rl;
+> +			ntfs_runlist_install(&ni->runlist, rl);
+>   			ni->runlist.count = new_rl_count;
+>   		}
+>   
+> @@ -4441,7 +4441,7 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+>   
+>   	/* Throw away the now unused runlist. */
+>   	kvfree(ni->runlist.rl);
+> -	ni->runlist.rl = NULL;
+> +	ntfs_runlist_install(&ni->runlist, NULL);
+>   	ni->runlist.count = 0;
+>   	/* Update in-memory struct ntfs_attr. */
+>   	NInoClearNonResident(ni);
+> @@ -4614,7 +4614,7 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   			 * away, it will be mapped afresh on next use.
+>   			 */
+>   			kvfree(ni->runlist.rl);
+> -			ni->runlist.rl = NULL;
+> +			ntfs_runlist_install(&ni->runlist, NULL);
+>   			ntfs_error(vol->sb, "Eeek! Run list truncation failed.\n");
+>   			err = -EIO;
+>   			goto unlock_runlist;
+> @@ -4808,7 +4808,7 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+>   				rl[last].lcn = LCN_ENOENT;
+>   				rl[last].length = 0;
+>   
+> -				ni->runlist.rl = rl;
+> +				ntfs_runlist_install(&ni->runlist, rl);
+>   				ni->runlist.count += more_entries;
+>   			} else {
+>   				rl = kmalloc(sizeof(struct runlist_element) * 2, GFP_NOFS);
+> @@ -4904,7 +4904,7 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+>   				err = -EIO;
+>   				goto unlock_runlist;
+>   			}
+> -			ni->runlist.rl = rln;
+> +			ntfs_runlist_install(&ni->runlist, rln);
+>   			ni->runlist.count = new_rl_count;
+>   		}
+>   
+> @@ -4993,7 +4993,7 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+>   		 * will be mapped afresh on next use.
+>   		 */
+>   		kvfree(ni->runlist.rl);
+> -		ni->runlist.rl = NULL;
+> +		ntfs_runlist_install(&ni->runlist, NULL);
+>   		ntfs_error(sb, "Couldn't truncate runlist. Rollback failed");
+>   	} else {
+>   		/*
+> @@ -5632,7 +5632,7 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+>   		kvfree(rlc);
+>   		goto out;
+>   	}
+> -	ni->runlist.rl = rl;
+> +	ntfs_runlist_install(&ni->runlist, rl);
+>   	ni->runlist.count = new_rl_count;
+>   
+>   	if (!update_mp) {
+> @@ -5662,7 +5662,7 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+>   			 * mapping pairs.
+>   			 */
+>   			kvfree(ni->runlist.rl);
+> -			ni->runlist.rl = old_rl;
+> +			ntfs_runlist_install(&ni->runlist, old_rl);
+>   			ni->runlist.count = old_rl_count;
+>   			old_rl = NULL;
+>   			if (ntfs_attr_update_mapping_pairs_locked(
+> @@ -5985,7 +5985,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+>   		up_write(&ni->runlist.lock);
+>   		return PTR_ERR(rl);
+>   	}
+> -	ni->runlist.rl = rl;
+> +	ntfs_runlist_install(&ni->runlist, rl);
+>   	ni->runlist.count = new_rl_cnt;
+>   
+>   	ni->allocated_size -= ntfs_cluster_to_bytes(vol, len);
+> @@ -6103,7 +6103,7 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+>   		up_write(&ni->runlist.lock);
+>   		return PTR_ERR(rl);
+>   	}
+> -	ni->runlist.rl = rl;
+> +	ntfs_runlist_install(&ni->runlist, rl);
+>   	ni->runlist.count = new_rl_count;
+>   
+>   	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+> diff --git a/fs/ntfs/attrlist.c b/fs/ntfs/attrlist.c
+> index 7e7440c5f2ba..5d97f5575265 100644
+> --- a/fs/ntfs/attrlist.c
+> +++ b/fs/ntfs/attrlist.c
+> @@ -135,7 +135,7 @@ static int ntfs_attrlist_repack(struct inode *attr_vi,
+>   	old_rl = attr_ni->runlist.rl;
+>   	old_rl_count = attr_ni->runlist.count;
+>   	down_write(&attr_ni->runlist.lock);
+> -	attr_ni->runlist.rl = new_rl;
+> +	ntfs_runlist_install(&attr_ni->runlist, new_rl);
+>   	attr_ni->runlist.count = new_rl_count;
+>   	up_write(&attr_ni->runlist.lock);
+>   
+> @@ -174,7 +174,7 @@ static int ntfs_attrlist_repack(struct inode *attr_vi,
+>   	 * falls past the end of the runlist.
+>   	 */
+>   	down_write(&attr_ni->runlist.lock);
+> -	attr_ni->runlist.rl = old_rl;
+> +	ntfs_runlist_install(&attr_ni->runlist, old_rl);
+>   	attr_ni->runlist.count = old_rl_count;
+>   	write_lock_irqsave(&attr_ni->size_lock, flags);
+>   	attr_ni->allocated_size = old_alloc_size;
+> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+> index 688d13239a8f..20cfbfa0eba5 100644
+> --- a/fs/ntfs/compress.c
+> +++ b/fs/ntfs/compress.c
+> @@ -1475,7 +1475,7 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+>   	}
+>   
+>   	ni->runlist.count = new_rl_count;
+> -	ni->runlist.rl = rl;
+> +	ntfs_runlist_install(&ni->runlist, rl);
+>   	rlc = NULL;
+>   
+>   	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 0e168ed348be..0fb35cbf000b 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -123,7 +123,7 @@ static int ntfs_trim_prealloc(struct inode *vi)
+>   		err = ntfs_rl_truncate_nolock(vol, &ni->runlist, vcn_tr);
+>   		if (err) {
+>   			kvfree(ni->runlist.rl);
+> -			ni->runlist.rl = NULL;
+> +			ntfs_runlist_install(&ni->runlist, NULL);
+>   			ntfs_error(vol->sb, "Preallocated block rollback failed");
+>   		} else {
+>   			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index d90203024810..b9b0226ea96f 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -2303,7 +2303,7 @@ int ntfs_read_inode_mount(struct inode *vi)
+>   				PTR_ERR(nrl));
+>   			goto put_err_out;
+>   		}
+> -		ni->runlist.rl = nrl;
+> +		ntfs_runlist_install(&ni->runlist, nrl);
+>   		ni->runlist.count = new_rl_count;
+>   
+>   		/* Are we in the first extent? */
+> @@ -2444,7 +2444,7 @@ static void __ntfs_clear_inode(struct ntfs_inode *ni)
+>   	/* Free all alocated memory. */
+>   	if (NInoNonResident(ni) && ni->runlist.rl) {
+>   		kvfree(ni->runlist.rl);
+> -		ni->runlist.rl = NULL;
+> +		ntfs_runlist_install(&ni->runlist, NULL);
+>   	}
+>   
+>   	if (ni->attr_list) {
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 5a1a51e1c795..aa80b8a61ce4 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -497,7 +497,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+>   				return PTR_ERR(rl);
+>   			}
+>   
+> -			ni->runlist.rl = rl;
+> +			ntfs_runlist_install(&ni->runlist, rl);
+>   			ni->runlist.count = new_rl_count;
+>   			ni->i_dealloc_clusters += max_clu_count;
+>   		}
+> diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+> index 2f281b7ece52..318335c38dff 100644
+> --- a/fs/ntfs/mft.c
+> +++ b/fs/ntfs/mft.c
+> @@ -1458,7 +1458,7 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
+>   			kvfree(rl2);
+>   			return PTR_ERR(rl);
+>   		}
+> -		mftbmp_ni->runlist.rl = rl;
+> +		ntfs_runlist_install(&mftbmp_ni->runlist, rl);
+>   		mftbmp_ni->runlist.count = new_rl_count;
+>   		status.added_run = !status.added_cluster;
+>   		ntfs_debug("Allocated one cluster for mft bitmap.");
+> @@ -1903,7 +1903,7 @@ static int ntfs_mft_data_extend_allocation_nolock(struct ntfs_volume *vol)
+>   		kvfree(alloc_rl);
+>   		return PTR_ERR(rl);
+>   	}
+> -	mft_ni->runlist.rl = rl;
+> +	ntfs_runlist_install(&mft_ni->runlist, rl);
+>   	mft_ni->runlist.count = new_rl_count;
+>   	ntfs_debug("Allocated %lli clusters.", (long long)nr);
+>   	/* Find the last run in the new runlist. */
+> diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+> index 33ec452559e8..bdc7f12b0967 100644
+> --- a/fs/ntfs/runlist.c
+> +++ b/fs/ntfs/runlist.c
+> @@ -20,6 +20,16 @@
+>   #include "ntfs.h"
+>   #include "attrib.h"
+>   
+> +/*
+> + * The caller must hold the write lock of @runlist, except at the sites
+> + * that initialize or clear the inode.  Every replacement of a runlist
+> + * array goes through here.
+> + */
+> +void ntfs_runlist_install(struct runlist *runlist, struct runlist_element *rl)
+> +{
+> +	runlist->rl = rl;
+> +}
+> +
+>   /*
+>    * ntfs_rl_mm - runlist memmove
+>    * @base: base runlist array
+> @@ -1678,7 +1688,7 @@ int ntfs_rl_truncate_nolock(const struct ntfs_volume *vol, struct runlist *const
+>   				ntfs_warning(vol->sb,
+>   					"Failed to shrink runlist buffer.  This just wastes a bit of memory temporarily so we ignore it and return success.");
+>   			else
+> -				runlist->rl = rl;
+> +				ntfs_runlist_install(runlist, rl);
+>   		}
+>   	} else if (likely(/* !rl->length && */ new_length > rl->vcn)) {
+>   		ntfs_debug("Expanding runlist.");
+> @@ -1699,7 +1709,7 @@ int ntfs_rl_truncate_nolock(const struct ntfs_volume *vol, struct runlist *const
+>   				ntfs_error(vol->sb, "Failed to expand runlist buffer, aborting.");
+>   				return PTR_ERR(rl);
+>   			}
+> -			runlist->rl = rl;
+> +			ntfs_runlist_install(runlist, rl);
+>   			/*
+>   			 * Set @rl to the same runlist element in the new
+>   			 * runlist as before in the old runlist.
+> @@ -1855,7 +1865,7 @@ int ntfs_rl_insert_hole(struct runlist *runlist, s64 vcn, s64 len)
+>   		new_rl[pos].length = len;
+>   		kvfree(rl);
+>   		rl = new_rl;
+> -		runlist->rl = rl;
+> +		ntfs_runlist_install(runlist, rl);
+>   		runlist->count += extra;
+>   	}
+>   
+> diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
+> index a61b73d736b3..26f1896da95a 100644
+> --- a/fs/ntfs/runlist.h
+> +++ b/fs/ntfs/runlist.h
+> @@ -65,6 +65,9 @@ enum {
+>   	LCN_EINVAL		= -7,
+>   };
+>   
+> +void ntfs_runlist_install(struct runlist *runlist,
+> +			  struct runlist_element *rl);
+> +
+>   struct runlist_element *ntfs_runlists_merge(struct runlist *d_runlist,
+>   		struct runlist_element *srl, size_t s_rl_count,
+>   		size_t *new_rl_count);
 
-Qiliang Yuan reports that reading a cold 2 GiB file backwards through
-a MADV_HUGEPAGE mapping slowed from 0.53 to 42.23 seconds after commit
-0b9c0aeba938 ("mm/filemap: count only the faulting address as a mmap hit").
-A single fault can map a whole large folio with a PMD.  Accesses to
-the rest of the folio then cause no faults to bring mmap_miss back
-down.  Once readahead stops, the reader can take a major fault for
-every base page.
+Hi Hongling,
+    Looks good to me, thanks.
 
-MADV_SEQUENTIAL has a longstanding problem with the same walk, which
-took 52.42 seconds in Qiliang's test.  Readahead goes forwards into
-the part of the file the reader has just visited.  Each read can
-bring in as little as one new page.
-
-This patch reads a window ending at the fault if the next window is
-cached and mapped in this VMA and the page below the fault is absent
-from the page cache.  Keep both windows aligned and inside the VMA.
-Limit their size to the lesser of VM_READAHEAD_PAGES and the file's
-readahead setting.  Leave asynchronous readahead on the file alone.
-
-Another mapping can populate the page cache, and fault-around
-can install PTEs during the fault itself.  Check for
-present PTEs across page table boundaries and skip backwards readahead
-if fault-around just mapped other pages.  These checks are only hints.
-Another thread can populate the same VMA.
-
-For MADV_HUGEPAGE, try this only after mmap_miss has stopped normal
-readahead.  Require the upper window to lie in the same hugepage region
-so that one fault per hugepage cannot sustain backwards readahead.
-
-In tests of the longer version, cold backwards walks were about 9x
-faster with MADV_HUGEPAGE and 18x faster with MADV_SEQUENTIAL.  The
-full walks read the same number of bytes as before.
-
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Closes: https://lore.kernel.org/20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev/
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
----
-The measurements below are from the version before simplification.
-This shorter version has not been run.
-
-The following are medians of three cold backwards walks of a 2 GiB
-file in an x86-64 guest with 4 KiB pages and 128 KiB readahead.
-
-                         Seconds             Major faults
-                       Before   After       Before   After
-  ext4 MADV_SEQUENTIAL  69.01    3.85       524288   16415
-  XFS  MADV_SEQUENTIAL  85.51    4.46       524288   16415
-  ext4 MADV_HUGEPAGE    62.80    6.95       473188   43528
-  XFS  MADV_HUGEPAGE    74.63    8.38       473188   43528
-
-The amount of data read was unchanged on these walks.  In a separate
-test another mapping first read the window above an isolated fault.
-Both kernels read just 4 KiB at the fault in all 24 trials per kernel.
-
-A backwards walk stopping 31 pages short of the start of the file
-read an extra 124 KiB, consistent with reading the rest of the final
-window.
-
-In a further 148 trials per kernel, 73 of 74 workload groups had
-identical read_bytes counts.  One concurrent ext4 trial read 44 KiB
-more with the patch.  The repeat showed no difference.
-
-Concurrent faults during remapping, mprotect(), MADV_DONTNEED and
-truncation produced no unexpected signals or stable data errors.
-Separate integrity checks verified all 131072 pages of a 512 MiB file
-on both filesystems.  Tests under memcg reclaim and block cgroup
-congestion completed without kernel warnings.
-
-Instrumentation confirmed the fault-around exclusion and the fallbacks
-for a missing PTE table and a nonpresent PTE.  It did not establish
-that PTE teardown raced with the lockless read or that a huge PMD
-transition occurred during the check.  mm_find_pmd() never returned
-NULL in the boundary tests.
-
- include/linux/mm.h |    1 
- mm/filemap.c       |   83 ++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 83 insertions(+), 1 deletion(-)
-
---- a/include/linux/mm.h~mm-filemap-read-ahead-for-backwards-mmap-faults
-+++ a/include/linux/mm.h
-@@ -745,6 +745,7 @@ struct vm_fault {
- 	};
- 	enum fault_flag flags;		/* FAULT_FLAG_xxx flags
- 					 * XXX: should really be 'const' */
-+	bool prefaulted;		/* Fault-around mapped only other pages */
- 	pmd_t *pmd;			/* Pointer to pmd entry matching
- 					 * the 'address' */
- 	pud_t *pud;			/* Pointer to pud entry matching
---- a/mm/filemap.c~mm-filemap-read-ahead-for-backwards-mmap-faults
-+++ a/mm/filemap.c
-@@ -31,6 +31,7 @@
- #include <linux/error-injection.h>
- #include <linux/hash.h>
- #include <linux/writeback.h>
-+#include <linux/blk-cgroup.h>
- #include <linux/backing-dev.h>
- #include <linux/backing-file.h>
- #include <linux/folio_batch.h>
-@@ -3364,6 +3365,76 @@ static int lock_folio_maybe_drop_mmap(st
- 	return 1;
- }
- 
-+/* Check the faulting VMA, since another mapping can fill the cache. */
-+static bool mmap_window_mapped(struct vm_fault *vmf, unsigned int nr)
-+{
-+	unsigned long addr = vmf->address + PAGE_SIZE;
-+	pmd_t *pmd = vmf->pmd;
-+
-+	while (nr) {
-+		unsigned int i, count;
-+		pte_t *pte;
-+
-+		/* The window may start in or extend into the next table. */
-+		if (!pte_index(addr))
-+			pmd = mm_find_pmd(vmf->vma->vm_mm, addr);
-+		if (!pmd)
-+			return false;
-+		pte = pte_offset_map(pmd, addr);
-+		if (!pte)
-+			return false;
-+
-+		count = min_t(unsigned int, nr, PTRS_PER_PTE - pte_index(addr));
-+		for (i = 0; i < count; i++)
-+			if (!pte_present(ptep_get_lockless(pte + i)))
-+				break;
-+		pte_unmap(pte);
-+		if (i != count)
-+			return false;
-+		nr -= count;
-+		addr += count * PAGE_SIZE;
-+	}
-+	return true;
-+}
-+
-+static bool mmap_read_backwards(struct vm_fault *vmf, struct file **fpin)
-+{
-+	struct vm_area_struct *vma = vmf->vma;
-+	struct file *file = vma->vm_file;
-+	struct address_space *mapping = file->f_mapping;
-+	struct file_ra_state ra = { .ra_pages = READ_ONCE(file->f_ra.ra_pages) };
-+	DEFINE_READAHEAD(ractl, file, &ra, mapping, 0);
-+	unsigned int nr = min_t(unsigned int, ra.ra_pages, VM_READAHEAD_PAGES);
-+	pgoff_t end = vmf->pgoff + 1;
-+
-+	/* Fault-around may have installed the very PTEs we'd check. */
-+	if (vmf->prefaulted || !end || nr < 2)
-+		return false;
-+	nr = rounddown_pow_of_two(nr);
-+	if (!IS_ALIGNED(end, nr) || end - vma_start_pgoff(vma) < nr ||
-+	    vma_end_pgoff(vma) - end < nr || (file->f_mode & FMODE_RANDOM) ||
-+	    blk_cgroup_congested())
-+		return false;
-+
-+	/* Look for a hole below the fault and a full window above it. */
-+	scoped_guard(rcu) {
-+		if (page_cache_prev_miss(mapping, end - 2, 1) != end - 2 ||
-+		    page_cache_next_miss(mapping, end, nr) - end != nr)
-+			return false;
-+	}
-+	if (!mmap_window_mapped(vmf, nr))
-+		return false;
-+
-+	/* Leave the file's asynchronous readahead window alone. */
-+	ra.start = end - nr;
-+	ra.size = nr;
-+	ra.order = ilog2(nr);
-+	ractl._index = ra.start;
-+	*fpin = maybe_unlock_mmap_for_io(vmf, *fpin);
-+	page_cache_ra_order(&ractl, &ra);
-+	return true;
-+}
-+
- /*
-  * Synchronous readahead happens when we don't even find a page in the page
-  * cache at all.  We don't want to perform IO under the mmap sem, so if we have
-@@ -3413,6 +3484,8 @@ static struct file *do_sync_mmap_readahe
- 			return fpin;
- 
- 		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
-+			if (mmap_read_backwards(vmf, &fpin))
-+				return fpin;
- 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
- 			page_cache_sync_ra(&ractl, ra->ra_pages);
- 			return fpin;
-@@ -3429,8 +3502,14 @@ static struct file *do_sync_mmap_readahe
- 		 * Do we miss much more than hit in this file? If so,
- 		 * stop bothering with read-ahead. It will only hurt.
- 		 */
--		if (mmap_miss > MMAP_LOTSAMISS)
-+		if (mmap_miss > MMAP_LOTSAMISS) {
-+			/* One fault per hugepage need not mean a dense walk. */
-+			if (force_thp_readahead &&
-+			    !vma_test(vma, VMA_RAND_READ_BIT) &&
-+			    !IS_ALIGNED(vmf->pgoff + 1, 1UL << thp_order))
-+				mmap_read_backwards(vmf, &fpin);
- 			return fpin;
-+		}
- 	}
- 
- 	if (force_thp_readahead) {
-@@ -4060,6 +4139,8 @@ vm_fault_t filemap_map_pages(struct vm_f
- 	} while ((folio = next_uptodate_folio(&xas, mapping, end_pgoff)) != NULL);
- 	add_mm_counter(vma->vm_mm, folio_type, rss);
- 	pte_unmap_unlock(vmf->pte, vmf->ptl);
-+	if (!ret && rss)
-+		vmf->prefaulted = true;
- 	trace_mm_filemap_map_pages(mapping, start_pgoff, end_pgoff);
- out:
- 	rcu_read_unlock();
-_
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
