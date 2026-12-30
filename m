@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646283;
-	b=1iMD7l4WnW87ihozKEmQ6Kaak1dWJGeteJzbKi8jvFmdv6BTG2sSpkMTiwR8JiLKztcm
-	 A3OrWrT+bNRtZywSesfe/hsPq/tbphudebYK5TgB66iYV9A6gCVitKvCXHfG7Cv6FVIIb
-	 6YpmZCljIRJnyhQ9mP61/lX+ddORXml56gB0WkVuKCMCVzQO64bURKQRvU0oAJSoNmYpz
-	 z8nWZuyCkXUIZGz7e4OfVbt+U4RNL2+P35YcAlniufOjYwvjaWcC8szYQTymC5E2QFA+B
-	 MzmyP1kimj1TVj9hg4M/yx3sg+e5Dh/QLkHWdVzh3RPv26uIcu/pnHawfKthd9/YkSQ==
+	t=1798651244;
+	b=T2QIx8xeFugoJ4zTYsxr3auhz7k3gwGIEXN9AqUqMV6XPa0rmu6EOWq4OrzHLgDYlmrm
+	 Li3/nItSfrINP/OiL+LxMwQJzatiPjM1micHQlJamTMpEiYI7L8L0OOj7f2JFh7sBbPxA
+	 qZWXr47yKab+QBISp8evJaUJRdAEav4wm3zZieEBIufqJNZxemyPS/RpSrR4OLTWDggnG
+	 Yva4bCq+0Gc5uH/A9LN528MLY5ZT6zTGr2b6Rigi9tu9qkn4sA7tBzNBdi6ATC5wkWd7Z
+	 8r0rR+PTe08z1JB3oN7PyiAAx+nqHFmsdLaLrzqysnFDFqNBBe+RW7k8CYEfY95U3Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646283;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cn0zpjb5QqwGYvg0hmrYpYDtQgxaYP/66Nld+cj8uF0=;
-	b=DToCqfpcIrKlUdxG3YVJKwU3rz7SXJzXmicap9mZlgiK82f/zcM6Oz1RqBs+Yd6cMx7I
-	 Mv3vOA/DqtIf4ECDqHFlS9bqnnxztZygQc0mrpWANseYhUMM2sPprs3jTNg136qAuRDk7
-	 LR0z3y/83L8mG2Wo1N5rgiz917z3voJqNjo1B8enIxTbmIubP5AJG7gg0vpOuSu19KPc6
-	 fCDm3D1f41SHTVF3Bk0WmGBwlep1Iuw09G8YQYYPpbwm2yidqMiXhUu642spePj3gtbnq
-	 A1FgsEJF7L0tr8vmTRgo5r7DFEmouPBR5bR/RWgVPZknb5bmIvk2r9ooZCfBWLbodTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651244;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rj57BkVmUbVik2Mn3qkWWCWq54QQEMq+mjl1UrH2kVk=;
+	b=VY3afia+Hepj2D0oIGOlMzchWX/NiMz7szXe18LSQyr/95n+KeI58OF6AbSKBChTLMDX
+	 G59mLXCseucPsXoHXQbJamccOTXOEAKrcSq5jrbeDdCuFYfcgmZp7ly0HRF4W097KvWtn
+	 pcHXBHz+Q82pwlH5qHDZv1qj4ueYhzS1e9LHy/LCnXMfuK8zLFGlhQr3mlLO1jl2ZUBS/
+	 dT6TRE+tRtZ4L1xfXTF1nBLlHtjXv4sV2KsZFb3keUEIqKSnvylmMA8gzkQ75KVWO1KQ0
+	 6IWVghqkiMKtChYtQS7N1vbeirBz1SPyxoNWs7RTZTSF8Szh38wA+z5n5rj3kk9GuvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uGuyjCs6;
-	arc=none smtp.remote-ip=95.215.58.85
-Received: from out-85.mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrjBITWt;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2364606A688
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 15:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2364606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B91A606A31F
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 17:20:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B91A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uGuyjCs6
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=v06zwdos65lCYHwt7UwipJ4QIduH1fA0IjyVFvCGTyU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798646280; v=1; x=1799251080;
- b=uGuyjCs605+UqYH+vIOtH+Im1dZ/HSghZ9hS3KzQmEtHUN4eUDIlIEeduLsdFpZ36YDtSrBg
- tgamivK5/jzj1umJGgeaXStA9SBfD9tqoWd5xFKd57lYFPl9/fGetEmB4iHERZuDuMzU63LCo90
- I+L+n6u5tqsTPhGERUkZQO+Q=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9ebfe93fe3062277;
-	Wed, 30 Dec 2026 15:57:58 +0000
-X-Mizu-Trace-ID: 9ebfe93fe3062277
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e8f852c8-217e-4f03-98d5-8edcd97ad502@linux.dev>
-Date: Wed, 30 Dec 2026 15:57:53 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrjBITWt
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so22511405e9.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 09:20:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798651242; x=1799256042; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rj57BkVmUbVik2Mn3qkWWCWq54QQEMq+mjl1UrH2kVk=;
+        b=ZrjBITWtNnF3Vi0vpHHAqznB+m+nQYPmuYDxE/j8inzG0HKVepgzNwekEohqlBrgWw
+         UihFC4oWTkBsgldebD6O+Rey0kw00hoh3AbXoSZzk0DsrfVkMlK87spht3aFacgcliaV
+         TwcJyti+0BqEcF+zfHlerFUIaK2j9Zge6dGg48Ew1NjxG6ZpsOEUG2dqQ+XdTu2EN4ha
+         dnT2LabCGooHfS7f6qUCH2UfA7+4281ORx1IW4lRqrGdu+zqQzBWLcZXxtVaT2OCbse6
+         Kkzc8H5lg4BinYdY+QRL0Df1N2VFbcikWiSzajENKrUkDAMWGLxJDH7zZcT8btucZMjE
+         NAUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798651242; x=1799256042;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rj57BkVmUbVik2Mn3qkWWCWq54QQEMq+mjl1UrH2kVk=;
+        b=Yhjj9dAV10J1Iq6XZtUjiAd9lTWlwStoz2W05Z849BTleGHZY4sTs8/MsIoGJ/olti
+         3H4AWWD7DXEQXIVmrDmoKUTfDXRq03fSh0LdeeNsFMLNWAab3BkM/Dqc5Ud/YW18WxKt
+         vEyR5LqqMaEv2zkX9tk9hAfr+cz/Yu7wezrLm7E6nE9PHWwEW5eerihgZN6329tFJgaX
+         K02XmRu0kJUCTnPcF+bdBqF5G5QCI572IEai61H9r6p04L4Tz3+M5xaLJ8VcXczjRSWR
+         oYOlludUQ5CieY68XPUI21g3tKQxI0Nz/r9xdGrbfAW56BaAhBbJFOaob+EjXWvdr352
+         bYJg==
+X-Forwarded-Encrypted: i=1; AL+hErEk0p+qUhjtcBAUB7gCZOpfrWVytX3vLHAnZ/Fx2+vs/JiJ70WHN0b2KxRXBTraqBSSA1N5a6ZNN+SEmLBC@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuNXjdPuTF9I3Bvz8c+MX0Y12BNXxSCfTetg5YKtqk39i43d/d
+	5RKiSPCTPtMfI79jAUKd/ixOo0H3wCmk0KoFC3uje/D1ot9YrxGp+c0=
+X-Gm-Gg: AZFdTZdGmnU+9NkQL3Z9s0kyqjg1ttsEGChNZ+EaIu4313sS7StXMMQv2hp7I4Zj/1J
+	AcoLb62ZvJVJC/KLGzN7TW/zRPoUEEy31V8J/u4PCvKRBJ0/BJv0Hkv6sF5+ZD7yuQ4opaOgGrT
+	jr5OxL7glcFso54Wg74b8bZK4SHl969sYDKEpsev8Sg8m4Us2gkuund7MQFw887YKD/jderrArr
+	Dvtz118dZHCUeIrzotgIepQPjjGZeRytZbMdYKQ4Lxd2odvPVe/dgHwgmBc2+l1d3/1vSiihH3o
+	t1jCq5Ehi/s30wjC9nHQrsBXpzG+EppLz8Y7wQL8Et02GmxdVDrLmJOUzrNPac6a4teYK4YkwDh
+	2eLK4uzg7kgUcPPj78ccID2J7AWTZqTVpM7WBts9t6ZpF1hXUTD6efuAUTH6okZ/w+AuzZVXfTl
+	qLC/udrOyuSYcR2jDiidC6rrRgts4UgAzapd+24/N9ceftrInhPiZeIfcfL3UZi5io7hR+izxJC
+	kTmR5Kvg7nOpntFA4wfOXhEM2NwCx0ZCqx3hPhod9MYbafLBfOlT2kf3yHNVrAh6Vbe7NrUpnf4
+	VgyCKO6r4or0LaKgm4tB3JM8bXd1+HTwV76hRjk+E5oaBF7bWgLkFSOUoArXvOx9DdcTSUcX+TS
+	gKXpCE5+T3oNKsX/eiY8P0Rvm1tLpzQfuR1nAZjqwrnGNKPGDU9u9zCo4YyIesQFT8DfSgQxc9i
+	Z0VUKcv36dGDfCx1VRV6Ajfss0m8izLlmw6BYeU2gf2v/oJ2Ah0XOtz93MVa2y8vT/fCLUPEc6L
+	o+EhR0OulP1HTtP2g==
+X-Received: by 2002:a05:600c:c4ac:b0:4bd:97b3:51e6 with SMTP id 5b1f17b1804b1-4bdcf8f8c55mr439439225e9.35.1798651242125;
+        Wed, 30 Dec 2026 09:20:42 -0800 (PST)
+Received: from sissix.tail48ca4.ts.net (brnt-07-b2-v4wan-169550-cust213.vm7.cable.virginm.net. [82.14.128.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm749901775e9.11.2026.12.30.09.20.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:20:41 -0800 (PST)
+From: Lucas Zampieri <lcasmz54@gmail.com>
+To: Eugene Susla <eugenesusla@gmail.com>
+Cc: almaz.alexandrovich@paragon-software.com,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	swilczek.lx@gmail.com
+Subject: Re: [PATCH] fs/ntfs3: fix ABBA page-lock deadlock in ni_read_folio_cmpr()
+Date: Wed, 30 Dec 2026 17:20:41 +0000
+Message-ID: <20261230172041.1536718-1-lcasmz54@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261013184728.665956-1-eugenesusla@gmail.com>
+References: <20261013184728.665956-1-eugenesusla@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,340 +103,30 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
- except hugetlb
-To: Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261229180107.906818-1-usama.arif@linux.dev>
- <EE247620-6B5E-4419-A219-1EEB0A80AD0A@nvidia.com>
- <a2739dcb-4d32-4f48-b7f1-69d807807f8e@linux.dev>
- <88605889-85A1-4F66-B13B-5FBB54CD22F9@nvidia.com>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <88605889-85A1-4F66-B13B-5FBB54CD22F9@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On Tue, 13 Oct 2026 11:47:28 -0700, Eugene Susla wrote:
+> ni_read_folio_cmpr() is called with the folio being read locked, then
+> locks every other page of the compression frame in ascending order via
+> ntfs_lock_new_page(), sleeping on each page lock.
 
+Hi Eugene,
 
-On 30/12/2026 07:20, Zi Yan wrote:
-> On 30 Dec 2026, at 8:46, Usama Arif wrote:
-> 
->> On 29/12/2026 10:19, Zi Yan wrote:
->>> On 29 Dec 2026, at 13:01, Usama Arif wrote:
->>>
->>>> On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
->>>>
->>>>> PG_folio is used to mark every page of a rmappable folio, except hugetlb
->>>>> folios. hugetlb folios have their own rmap handling code, so PG_folio is
->>>>> not set to keep the code separate from normal rmap code.
->>>>>
->>>>> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
->>>>> since PG_folio is only set at folio allocation/initialization time and
->>>>> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
->>>>> folio_test_rmappable() is added instead of folio_test_folio() to avoid
->>>>> confusion.
->>>>>
->>>>> Signed-off-by: Zi Yan <ziy@nvidia.com>
->>>>> To: David Hildenbrand <david@kernel.org>
->>>>> To: Zi Yan <ziy@nvidia.com>
->>>>> To: Andrew Morton <akpm@linux-foundation.org>
->>>>> Cc: "Liam R. Howlett" <liam@infradead.org>
->>>>> Cc: Vlastimil Babka <vbabka@kernel.org>
->>>>> Cc: Mike Rapoport <rppt@kernel.org>
->>>>> Cc: Suren Baghdasaryan <surenb@google.com>
->>>>> Cc: Michal Hocko <mhocko@suse.com>
->>>>> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
->>>>> Cc: Nico Pache <nico.pache@linux.dev>
->>>>> Cc: Ryan Roberts <ryan.roberts@arm.com>
->>>>> Cc: Dev Jain <dev.jain@arm.com>
->>>>> Cc: Barry Song <baohua@kernel.org>
->>>>> Cc: Lance Yang <lance.yang@linux.dev>
->>>>> Cc: Usama Arif <usama.arif@linux.dev>
->>>>> Cc: Kiryl Shutsemau <kas@kernel.org>
->>>>> Cc: linux-mm@kvack.org
->>>>> Cc: linux-kernel@vger.kernel.org
->>>>> ---
->>>>>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
->>>>>  mm/huge_memory.c           |  1 +
->>>>>  mm/internal.h              | 11 +++++++++--
->>>>>  3 files changed, 31 insertions(+), 3 deletions(-)
->>>>>
->>>>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
->>>>> index 0da1f1ec2e230..0abc933fdb45b 100644
->>>>> --- a/include/linux/page-flags.h
->>>>> +++ b/include/linux/page-flags.h
->>>>> @@ -101,7 +101,7 @@ enum pageflags {
->>>>>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
->>>>>  	PG_arch_1,
->>>>>  	PG_reserved,
->>>>> -	PG_folio,		/* Do not use: reserved for folio identification */
->>>>> +	PG_folio,		/* Page belongs to an rmappable folio */
->>>>>  	PG_private_2,		/* If pagecache, has fs aux data */
->>>>>  	PG_reclaim,		/* To be reclaimed asap */
->>>>>  	PG_swapbacked,		/* Page is backed by RAM/swap */
->>>>> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
->>>>>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
->>>>>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
->>>>>
->>>>> +/*
->>>>> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
->>>>> + * allocation/initialization and cleared when freed to buddy allocator.
->>>>> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
->>>>> + */
->>>>> +static __always_inline bool PageFolio(const struct page *page)
->>>>> +{
->>>>> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
->>>>> +}
->>>>> +
->>>>> +static __always_inline void __SetPageFolio(struct page *page)
->>>>> +{
->>>>> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
->>>>> +}
->>>>> +
->>>>> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
->>>>> +{
->>>>> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
->>>>> +}
->>>>> +
->>>>>  /*
->>>>>   * Private page markings that may be used by the filesystem that owns the page
->>>>>   * for its own purposes.
->>>>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
->>>>> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
->>>>> --- a/mm/huge_memory.c
->>>>> +++ b/mm/huge_memory.c
->>>>> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
->>>>>  		 */
->>>>>  		new_flags.f |= data_race(folio->flags.f) &
->>>>>  				((1L << PG_referenced) |
->>>>> +				 (1L << PG_folio) |
->>>>>  				 (1L << PG_swapbacked) |
->>>>>  				 (1L << PG_swapcache) |
->>>>>  				 (1L << PG_mlocked) |
->>>>> diff --git a/mm/internal.h b/mm/internal.h
->>>>> index 23c6b6d19b6af..eba5cff203763 100644
->>>>> --- a/mm/internal.h
->>>>> +++ b/mm/internal.h
->>>>> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
->>>>>  {
->>>>>  	struct folio *folio = (struct folio *)page;
->>>>>
->>>>> -	if (folio && folio_test_large(folio))
->>>>> -		folio_set_large_rmappable(folio);
->>>>> +	if (folio) {
->>>>> +		int i;
->>>>> +
->>>>> +		for (i = 0; i < folio_nr_pages(folio); i++)
->>>>> +			__SetPageFolio(folio_page(folio, i));
->>>>
->>>> Hello Zi!
->>>>
->>>> Do we need this on tail pages already? As far as I can see, the functional
->>>
->>> Yes. This paves the road to memdesc where each page’s memdesc will have
->>> the page’s type. For folios, pages within a folio will have a folio page
->>> type (to be precise, willy’s memdesc has file folio and anon folio and
->>> hugetlb might be hugetlb folio).
->>>
->>> After this patchset, the plan is to make page_folio() to return NULL
->>> for non-rmappable pages, so a per-page flag is needed.
->>>
->>>> checks all use folio_test_rmappable(), which only looks at the head page.
->>>> Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
->>>> pages. Could marking just the head avoid the +47% on unzeroed order-9
->>>> alloc+put, and the second set of vmemmap templates in patch 16?
->>>
->>> This is the performance cost of the folio page identification,
->>> but in reality, I am not sure when a folio will be allocated without zeroing.
->>> So the cost might not be visible.
->>>
->>
->> Page cache readahead, khugepaged and THP migration all do, although the I/O
->> or the copy probably hides most of it (I havent measured).
-> 
-> Got it.
-> 
->>
->>> If you have a better idea on how to reduce the overhead and keep the per-page
->>> identification, I would love to incorporate it into the patchset.
->>
->>
->> The prep_compound_tail() idea from your cover letter works well. I tried it
->> with a new ALLOC_ flag passed from the folio allocators to prep_new_page(),
->> diff below. Allocating an order-9 folio without zeroing (batches of 128, in a
->> VM) takes 578 ns before PG_folio, 1128 ns with this series, and 683 ns with
->> the diff. Order-0 and order-4 don't change. Maybe this could be folded into
->> this series instead of doing it later? (I have added the diff I used at the
->> end to test, generated by claude)
-> 
-> Great! I will try to incorporate your idea. Instead of adding
-> prep_rmappable_page(), I might change page_rmappable_folio() to call
-> prep_compound_head() and prep_compound_tail() and move page_rmappable_folio()
-> inside prep_new_page(). I can also drop page_rmappable_folio_unfreeze()
-> since folio_ref_unfreeze() will be sufficient.
-> 
+I hit this on 7.4.0 with Counter-Strike 2 installed on a compressed NTFS
+volume. It got stuck in D state at launch, in ntfs_lock_new_page() called
+from ni_read_folio_cmpr(), and only a reboot cleared it. With your patch
+the files it hung on read fine.
 
-Sounds good! Yeah it was just PoC to see if the regression can go away,
-would need to be worked on properly.
+I also ran it in a VM with fadvise, pread and mmap readers on an LZX
+compressed file. Without the patch all three hang, on 7.4.0 and on the
+current ntfs3 tree (1d02cfd37283). With it all three complete and the data
+matches. On the ntfs3 tree Zhan Xusheng's private mmap patch was applied
+too. I used an LLM to write and run the VM tests.
 
-> Thank you for your review and code. :)
+Tested-by: Lucas Zampieri <lcasmz54@gmail.com>
 
-No worries! I will try and review the rest of the patches next week,
-The sashiko feedback on patches 20 and 22 is real, but apart from that most
-of them patches looked good to me.
+It still applies cleanly to the current ntfs3 tree. Would be great to see
+it picked up.
 
-Happy holidays!
-Usama
-
-> 
->>
->>>
->>>> The DEBUG_VM checks would then have to test only the head instead of the
->>>> first and last mapped page, and fsdax could mark all pages at memmap init,
->>>> as you already plan.
->>>
->>>
->>>
->>>>> +
->>>>> +		if (folio_test_large(folio))
->>>>> +			folio_set_large_rmappable(folio);
->>>>> +	}
->>>>>  	return folio;
->>>>>  }
->>>>>
->>>>>
->>>>> -- 
->>>>> 2.53.0
->>>>>
->>>>>
->>>
->>>
->>> Best Regards,
->>> Yan, Zi
->>
->>
->> diff --git a/mm/compaction.c b/mm/compaction.c
->> index 571ab64177ba..b413dcac5559 100644
->> --- a/mm/compaction.c
->> +++ b/mm/compaction.c
->> @@ -1888,16 +1888,17 @@ static struct folio *compaction_alloc_noprof(struct folio *src, unsigned long da
->>  	dst = (struct folio *)freepage;
->>
->>  	post_alloc_hook(&dst->page, order, __GFP_MOVABLE, ALLOC_DEFAULT);
->> -	if (order)
->> -		prep_compound_page(&dst->page, order);
->>  	cc->nr_freepages -= 1 << order;
->>  	cc->nr_migratepages -= 1 << order;
->>
->>  	if (page_has_movable_ops(&src->page)) {
->> +		if (order)
->> +			prep_compound_page(&dst->page, order);
-> 
-> movable_ops has no high order pages, so this can be dropped.
-> 
->>  		set_page_refcounted(&dst->page);
->>  		return page_folio(&dst->page);
->>  	}
->>
->> +	prep_rmappable_page(&dst->page, order);
->>  	return page_rmappable_folio_unfreeze(&dst->page);
->>  }
->>
->> diff --git a/mm/internal.h b/mm/internal.h
->> index ea70b01a1d1b..68874dd4fda0 100644
->> --- a/mm/internal.h
->> +++ b/mm/internal.h
->> @@ -840,17 +840,19 @@ static inline struct folio *page_rmappable_folio(struct page *page)
->>  }
->>
->>  /*
->> - * Turn a freshly allocated, fully prepared page that is still frozen
->> - * (refcount 0) into a rmappable folio with a refcount of 1. The folio is
->> - * set up before it is unfrozen: speculative references (e.g., GUP-fast)
->> + * Turn a freshly allocated page that is still frozen (refcount 0) and already
->> + * has PG_folio set into a rmappable folio with a refcount of 1. PG_folio must
->> + * be set before the folio is unfrozen: speculative references (e.g., GUP-fast)
->>   * can succeed as soon as the refcount is 1.
->>   */
->>  static inline struct folio *page_rmappable_folio_unfreeze(struct page *page)
->>  {
->> -	struct folio *folio = page_rmappable_folio(page);
->> +	struct folio *folio = (struct folio *)page;
->>
->> -	if (folio)
->> +	if (folio) {
->> +		VM_WARN_ON_FOLIO(!folio_test_rmappable(folio), folio);
->>  		folio_ref_unfreeze(folio, 1);
->> +	}
->>  	return folio;
->>  }
-> 
-> this is almost the same as folio_ref_unfreeze(), so can be dropped.
-> 
->>
->> @@ -884,6 +886,15 @@ static inline void prep_compound_tail(struct page *tail,
->>  }
->>
->>  void __prep_compound_page(struct page *page, unsigned int order);
->> +void __prep_rmappable_page(struct page *page, unsigned int order);
->> +
->> +/* Prepare a page of any order as a rmappable folio, with PG_folio set. */
->> +static inline void prep_rmappable_page(struct page *page, unsigned int order)
->> +{
->> +	__SetPageFolio(page);
->> +	if (order)
->> +		__prep_rmappable_page(page, order);
->> +}
-> 
-> Basically, we clearly separate compound page preparation and rmappable folio
-> preparation. I think it is an improvement.
-> 
-> <snip>
-> 
->> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
->> index 5a5a90907ec1..d4632e715074 100644
->> --- a/mm/page_alloc.h
->> +++ b/mm/page_alloc.h
->> @@ -57,6 +57,7 @@
->>   * alloc_tag_sub_check().
->>   */
->>  #define ALLOC_NO_CODETAG       0x1000
->> +#define ALLOC_RMAPPABLE	       0x2000 /* set PG_folio, needs __GFP_COMP */
-> 
-> I think this new ALLOC_ flag clarifies the allocation intention and is a good addition.
-> 
->>
->>  /* Flags that allow allocations below the min watermark. */
->>  #define ALLOC_RESERVES (ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
-> 
-> 
-> Best Regards,
-> Yan, Zi
-
+Thanks,
+Lucas
