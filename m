@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798667674;
-	b=P4XqeG/8TrLJBPnMkJFy1Ok+GKLVeJ809AynhPY8jOj0/5NMLB50MnoIgFGrmDfTaOyx
-	 98U7NH7oa2iK1UvWDmgyJLkDplZb5ZaVZnL6thy6sbQANoZZLHfGRP9ZN2bB7/rA1dfO9
-	 E8XYakfJZ8wVTJG+d2FnXDgjnC8SvLNBUzpoEc02wQV/abprLvqNn/7c3uQTkQVr0EH83
-	 zYwKEANxjMJfOQtd4Ohjp59axsy4aP/gmg5XVHMd09oXK/Em7xBuZCBK3AZWIe90wF/0R
-	 D4+fjVMf0el+2SZ5NXbsSo7pJqgW9FPaQtg76A2qtwbYuvO8pYosRuBxL14mPgaRUpA==
+	t=1798671368;
+	b=xa6/GB9kPHYsG+jZcBqfZtEkl/UN6zHQTseMoSFItnHQEDi6xCZjGU8wXvTn3pmtzsFl
+	 9bnufWrJ2CzmWVF1ygF2Fusztw2m8f/MVMZVHGkyTQK5GOPiJA9hzRgFFNWTpNIY3aYLX
+	 Yp9k6BYCuocBmAZoYZH98dxE8eOuKImoBNLEjXUiC144CqsdLs4pXGfnhIbERWSZU/1lb
+	 jbGdbKjJyvGmWWXnzKupXeqXJEIoRV3ZkU2yg3sth3Cneco/MJGF6GKL4ED8nGnMzvEk5
+	 nnfUVNvbUqEoBv/EieLOYEXpS7Yqp1LVfgjaAXyYViike2ZZh5gUS5WpQx/3cU7d0mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798667674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
-	b=aclKv6knac29JlAwWcDCWZRDC8aaDJhGUmgD1ca0+b2Vnan+mx5hlv573jMGg5ech01d
-	 K3tkS6OmelvUl0CqdxItekitsxf0z+gSyvAUIU+muzayMCzkIqun7YHjymrqcrPCAXAvy
-	 4qe6mUgCjg8/oqczRXLf4gC+2OzrSjq9POlUIgikOibHlfLIsB3gpMH/wL1AfgIxd/4Yi
-	 SsuS5Z7sDe+8graQi7JFlVEFbyp2f5VJl4Gg8CdcBYZJG2JFsGF6NMtk8J3+n1CSYabdR
-	 OcS43uMMIZ6tbmidfPZQl8+scWK3fjoWNFHy8b7LcoPSLPxvtJtUKQgBWuxpxv6XDCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671368;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=AunEnwIe/ltm+Eypqu2VCSfIImoVI+Yf3R0BqACEQSs=;
+	b=Pz5UG/3Y9FvChl2U4xzlGyL1UqEAjo5NNdz3Iu1NHFiepbu2B3an7sCTlzpdsNgoJRAF
+	 qKS+xGpdTxZHJ7RHN+Xiw3KldQddJcbAsqmrjz/nxaQ7RxfK47BmuxbLqzth5XTT0dIr/
+	 81cIA3FPRIzVYOddzkzgX/bDF8hTdzSbrBzWmgk7dLiJ8e8qPqHJAw8H0saXb3rxhRB+0
+	 5+RmwSCgb6etCU+rUialXHkB/zk1HY/loP/CQX2ltdArTdMImmjiCEqBzsV4IGycYCqk7
+	 I2fLNopOeKnCP2IKwlCNAnrI+lnuc5yCAF0DKL+7XI0Nf2Fc9uISifpUrbaVLvMFelw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wfelipe.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gK9l+fuO;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tbnUASh1;
+	arc=none smtp.remote-ip=35.155.198.111
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F29606A31F
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 21:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F29606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wfelipe.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5C2606A31F;
+	Wed, 30 Dec 2026 22:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5C2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gK9l+fuO
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-866b3ce3504so5538415a34.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 13:54:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tbnUASh1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798667673; x=1799272473; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
-        b=gK9l+fuO1JfeJK6cbFvSUxyMc89ZWil08XcsCvVKrxDoqXL5oGlvORT6q5vS+osgBF
-         8DfTDoRAKhiCxricConAYorunb2pYjC2n866ijQtk/yxG1a1pN4eptwt+kkgigO/W+Xq
-         Wub4Ox9JELiz9CTEU5vCwIHs+2XM2J06gEBKyJaQlnhgKjWXAE5OVMOiZxrHJJuKWf0j
-         GjES3sGjeLUsF0rC+KOkJZNmpzVp0aP91m+bAuqWMS2wSNMaeBkA9V1BpPyOOyy9iS9Y
-         EvNFsj+zkae5WZPwjKUWCiwcwK/nvGiyjY0a/rVPfnKfPaGjwZEFXpCAl81r9ZBfjQzd
-         O+Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798667673; x=1799272473;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
-        b=b6Kbmv47HYiMtlQE/BqXa0eM4uHy8BANish6gVeqfwPA8YVnYZhVxN93fQ8G+35ZOj
-         lcK6esQopF3dp/ZolhhEXXdV2FIzpXpyZ2G2RzfIZxtkBMcqkuWGi/r0GqDr0Vp8aATq
-         jQQ9ryDayQDQl+D+lN0VMQAjAfnmv3kRU+6m/QnA6wqX/scHsEBdPHkUdjshNNJaeU72
-         lseB1bVcFx7MMaPSqerqDPIf1mrpHFB4ftvpugYKWjkuvFWqevDGQTYxwHV3iYRQ/GIX
-         DrDoc5CicZudZCNVjmdhnQ4nDkuu4uibFB/6s8zKNoBZ5O/9xFOt/dBGUMOIN/EqL5zQ
-         0WWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGX8sv4ia4eJJQyrFd8SgFfCzRJ6d1lEYGVRhz4fkrr08kgzT91XSl+Y4OpEgQuYkFsyvBnb8jYpkcmjd9o@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLkJb2oxEg9J+2jmweqkhNuLLlOQmxtPvLEqw+rCA/das8OEBg
-	PdFrXdfmX5bZnrkSmU1vYhIyXquzlg1eFoofZ4HW+f1U7kRsadjCQ1QeQ3cK6uX5o9lBoF+3n46
-	pPU2YZqaKyA==
-X-Received: from jabay1.prod.google.com ([2002:a05:6638:4101:b0:624:d051:f90c])
- (user=wfelipe job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c233:b0:582:4a0d:8cd3
- with SMTP id 5614622812f47-589a4a6914cmr22052505b6e.44.1798667672809; Wed, 30
- Dec 2026 13:54:32 -0800 (PST)
-Date: Wed, 30 Dec 2026 21:53:58 +0000
-In-Reply-To: <20250610045321.4030262-2-senozhatsky@chromium.org>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798671368; x=1830207368;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=AunEnwIe/ltm+Eypqu2VCSfIImoVI+Yf3R0BqACEQSs=;
+  b=tbnUASh1dDQrsPptjxpSCbZaEiL9QSVYREU3te8KCjAtjq5rdbAouV2S
+   lzy9syS5CKboLZufIpg/2fqahCpFOxYb+d93EU3dkiFU3C/MZDwO6d9ii
+   XO5sTA1gwUTFFjgqtFHTBiWTM+sBS7jX1oaF/Vj2eL96WHmaKFWOAqRsZ
+   4EP/B75e75m5H0T19NlvUcQzgr162uZQR2t9mmNj8FTy+FVqL+H58ZGus
+   oon1vvJjvsEr5uGaIZgZdJPEakQUuJBeMdM5iWaag+B2flkeZa3QQbWoB
+   gT+hfX0KHlQ21l6bh2tbHaO/d1l77qp47Pn8bUIxAkm12Op/vGcviDlin
+   Q==;
+X-CSE-ConnectionGUID: 1DFro74qQ0OWtl2fmy8feg==
+X-CSE-MsgGUID: 0e0uJDz3Ql+S+ebxhkdjCQ==
+X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
+   d="scan'208";a="38420208"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:56:07 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:15205]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.24:2525] with esmtp (Farcaster)
+ id 0f541297-9b61-476b-adaa-44630433b4aa; Wed, 30 Dec 2026 22:56:07 +0000 (UTC)
+X-Farcaster-Flow-ID: 0f541297-9b61-476b-adaa-44630433b4aa
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 22:56:07 +0000
+Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 22:56:07 +0000
+From: Jay Wang <wanjay@amazon.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>, John Paul Adrian Glaubitz
+	<glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>,
+	<linux-fsdevel@vger.kernel.org>
+CC: <linux-kernel@vger.kernel.org>
+Subject: [PATCH] hfs: mount read-only when the next CNID is below the first user CNID
+Date: Wed, 30 Dec 2026 22:56:00 +0000
+Message-ID: <20261230225600.27990-1-wanjay@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,169 +82,68 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20250610045321.4030262-1-senozhatsky@chromium.org> <20250610045321.4030262-2-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230215400.1072169-1-wfelipe@google.com>
-Subject: Re: [PATCHv2 2/2] fuse: use freezable wait in fuse_get_req()
-From: Wilson Felipe Pereira <wfelipe@google.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: Wilson Felipe Pereira <wfelipe@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, fuse-devel@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi Sergey, Miklos,
+hfs_mdb_get() copies drNxtCNID from the MDB into sbi->next_id, and
+is_hfs_cnid_counts_valid() only checks it against the upper limit.
+A volume whose drNxtCNID is below HFS_FIRSTUSER_CNID (16) is therefore
+accepted read-write.
 
-While investigating syzbot warnings, I found one linked to this patch.
+hfs_new_inode() then gives the next created file or directory
+i_ino = next_id - 1, which is a CNID in the range reserved for the root
+directory, the extents and catalog B-trees and the other special
+files. When that inode is written back, hfs_write_inode() takes the
+reserved-CNID path and hits BUG() in the default case of its switch:
 
-Commit 14cbb72d7595 ("fuse: use freezable wait in fuse_get_req()")
-switched fuse_get_req() to wait with TASK_KILLABLE | TASK_FREEZABLE.
-With CONFIG_LOCKDEP=y, freezing a task blocked in fuse_get_req() while
-it holds VFS or FUSE locks (such as sb_writers, directory/inode i_rwsem,
-fuse_inode->mutex, or folio locks) triggers the locks-held warning in
-__set_task_frozen() at kernel/freezer.c:139:
-
-  WARNING: kernel/freezer.c:139 at __set_task_frozen+0x75/0xb0, CPU#1: repro_fuse_free/80
-  CPU: 1 UID: 0 PID: 80 Comm: repro_fuse_free Not tainted 7.4.0-22496-gf69035c81d74 #47 PREEMPT(lazy)
-  RIP: 0010:__set_task_frozen+0x75/0xb0
+  kernel BUG at fs/hfs/inode.c:638!
+  RIP: 0010:hfs_write_inode+0x92b/0x960
   Call Trace:
-   <TASK>
-   task_call_func+0x7d/0x100
-   freeze_task+0x8c/0xf0
-   try_to_freeze_tasks+0xe6/0x2c0
-   freeze_processes+0x4a/0xc0
-   pm_suspend.cold+0x1e1/0x356
-   state_store+0x6c/0xd0
-   kernfs_fop_write_iter+0x160/0x230
-   vfs_write+0x25a/0x590
-   ksys_write+0x79/0xf0
-   do_syscall_64+0x108/0x600
-   </TASK>
+   __writeback_single_inode
+   writeback_sb_inodes
+   wb_writeback
+   wb_workfn
 
-This happens both before FUSE_INIT completes and after initialization
-when fuse_block_alloc() returns true (for_background && fch->blocked, or
-while io_uring queues are not yet ready).
+Mounting a volume with such an MDB needs privileges, but the result is
+a kernel crash that fsck.hfs would have flagged, not an error for the
+caller.
 
-Syzbot has already been hitting this upstream, though the reports were
-routed to linux-serial rather than FUSE because on kernels without nbcon
-8250 (commit d3539347022a), printing the WARN_ON_ONCE from inside
-task_call_func() while holding &p->pi_lock triggers a secondary serial
-console lockdep cycle:
+The 16 is not a heuristic. Every CNID below it belongs to a special
+file, and a valid volume never has a next CNID that low. Reject the
+value the same way as the other out-of-range counters: warn, mount
+read-only and mark the volume corrupted. A read-only volume cannot
+create files, and hfs_remove() already refuses to remove files on a
+volume that fails this check.
 
-- https://syzkaller.appspot.com/bug?extid=622acb507894a48b2ce9
-  Syzbot bisected this report directly to commit 14cbb72d7595 and
-  generated a moderation-only RFC proposing TASK_FREEZABLE_UNSAFE in
-  fuse_get_req() that was never sent to fuse-devel:
-  https://lore.kernel.org/r/53fcf56a-db74-43f3-81be-bd5bac1c0d4f@mail.kernel.org
-- [syzbot] [serial?] possible deadlock in task_call_func
-  https://lore.kernel.org/r/6a77c53d.01d0871a.3a0d52.0079.GAE@google.com
-  (Later auto-obsoleted once nbcon 8250 stopped the secondary serial
-  lockdep splat.)
-
-I was able to create a small reproducer using AI that works reliably.
-
-Would you prefer reverting 14cbb72d7595 or switching to
-TASK_FREEZABLE_UNSAFE? Happy to send a patch.
-
-Thanks,
-wfelipe
-
+Reported-by: syzbot+f03f7fb4b26088ca7b7c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f03f7fb4b26088ca7b7c
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jay Wang <wanjay@amazon.com>
 ---
-Minimal reproducer (reproduces reliably on mainline with CONFIG_LOCKDEP=y,
-CONFIG_FUSE_FS=y, and CONFIG_PM_DEBUG=y for pm_test):
+ fs/hfs/mdb.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-#define _GNU_SOURCE
-#include <fcntl.h>
-#include <signal.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/mount.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
-#include <unistd.h>
+diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
+index d438b9db7eed..e4b24c28055f 100644
+--- a/fs/hfs/mdb.c
++++ b/fs/hfs/mdb.c
+@@ -73,6 +73,10 @@ bool is_hfs_cnid_counts_valid(struct super_block *sb)
+ 		pr_warn("next CNID exceeds limit\n");
+ 		corrupted = true;
+ 	}
++	if (unlikely(atomic64_read(&sbi->next_id) < HFS_FIRSTUSER_CNID)) {
++		pr_warn("next CNID is below the first user CNID\n");
++		corrupted = true;
++	}
+ 	if (unlikely(atomic64_read(&sbi->file_count) > U32_MAX)) {
+ 		pr_warn("file count exceeds limit\n");
+ 		corrupted = true;
 
-static void write_file(const char *path, const char *val)
-{
-	int fd = open(path, O_WRONLY);
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.47.3
 
-	if (fd >= 0) {
-		if (write(fd, val, strlen(val)) < 0)
-			perror(path);
-		close(fd);
-	}
-}
-
-static void wait_for_wchan(pid_t pid, const char *want)
-{
-	char path[64], buf[128];
-
-	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
-	for (int i = 0; i < 100; i++) {
-		int fd = open(path, O_RDONLY);
-
-		if (fd >= 0) {
-			ssize_t n = read(fd, buf, sizeof(buf) - 1);
-
-			close(fd);
-			if (n > 0) {
-				buf[n] = '\0';
-				if (strstr(buf, want))
-					return;
-			}
-		}
-		usleep(50000);
-	}
-}
-
-int main(void)
-{
-	const char *mnt = "/tmp/fuse_mnt";
-	char opts[128];
-	int fuse_fd;
-	pid_t pid;
-
-	mkdir("/tmp", 0755);
-	mkdir(mnt, 0755);
-	fuse_fd = open("/dev/fuse", O_RDWR);
-	if (fuse_fd < 0) {
-		perror("open /dev/fuse");
-		return 1;
-	}
-
-	snprintf(opts, sizeof(opts),
-		 "fd=%d,rootmode=040000,user_id=0,group_id=0", fuse_fd);
-	if (mount("fuse", mnt, "fuse", 0, opts) < 0) {
-		perror("mount fuse");
-		close(fuse_fd);
-		return 1;
-	}
-
-	pid = fork();
-	if (pid < 0) {
-		perror("fork");
-		close(fuse_fd);
-		umount2(mnt, MNT_DETACH);
-		return 1;
-	}
-	if (pid == 0) {
-		/* Blocks in fuse_get_req() holding sb_writers and i_rwsem */
-		int fd = open("/tmp/fuse_mnt/file0", O_RDWR | O_CREAT, 0600);
-
-		if (fd >= 0)
-			close(fd);
-		_exit(0);
-	}
-
-	wait_for_wchan(pid, "fuse_get_req");
-	write_file("/sys/power/pm_freeze_timeout", "2000\n");
-	write_file("/sys/power/pm_test", "freezer\n");
-	write_file("/sys/power/state", "freeze\n");
-
-	kill(pid, SIGKILL);
-	waitpid(pid, NULL, 0);
-	close(fuse_fd);
-	umount2(mnt, MNT_DETACH);
-	return 0;
-}
