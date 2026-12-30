@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601018;
-	b=N+OGs2qE314pKgILFwb7V8IhCkimNfkvUW8F9O9reEjHs55zQI/f6bYr2O4M+sl5N9yR
-	 IAJcvjIHOjqKg3a/rO2GtJkne2kvFnJwInx6XjbXx5ls7zMP64NUvhheXMenfYi87BePp
-	 M3wSFUF9DGS+FLOcst4ZVRFd1p+Yrkh84WGcLTSajr8EZozH6pfn8Jb86Ou4hyGn3BkE3
-	 4t9gMQGA2mLZH0v5TMcYdcPH8pUlLSp3359MOz/YPE9hiFOBnKrTw+oYkWKIZwbue4uLM
-	 QPSp78vIqbp1aDh4LNBZxarXYbFh/qgMe0a90UnEj1z27wVC1JbAvCidCaFGUkNoG0Q==
+	t=1798601025;
+	b=12qflkDzNRKhCu/MXFKK/2L1lASxgkXMSbh356KPDeDveHk4WCJLTQHMPIrNt3FOk8V0
+	 SOwa/BCRbyw6t20wcbN6s2T29PNo0A53Vs7DcpC0G53k8vYGPsiM3O5fsFU6kaEdZyAMZ
+	 uHUip3/+jg0PsIOdy5Pt+spukK2jd+5EOdUfV6nNjwzIMwns3NKzEQiPMArfg/BnC1CyH
+	 mvzc7YpO7hpNNgBdXW5r3CTOyvvM8uyiNyGk0XVUoy7SjPIkRE6V2ibuPntInDRC4mv0P
+	 LiAh69w8w8Yz+aALM47vx3n4WHaS51J0aXtgyQVvbMxsdp18CNYNkFjS9bR7okEkcoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601018;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xjSr8ZMetUfCMOJuWfZcr7XFv3QFxEoKXYSpwHmLqFU=;
-	b=zaa0v3+8DXfNZUI2EH0c4kXglGs2PToHEuC1hTPAzKRD6qYl0r3WE601lpt6CTGYpIjP
-	 5ibnQZGPBmGQ48DrsVlthXIVjgMMJJtlaOq1W3dUXO06WGKx/gKcQW43j8pfPTurjqpBM
-	 nciznLIptMq7MR9FuAB0PRJeWsZ0x7hMpboh8Z9iLFQrFz5MV94RKPF6l3PXK/9hwkVOL
-	 T5tPgUOQ8KcIzhN7QcBmRYBxg02cLMdQNEwFYUNjsPieKk5NHwo3hxcrDx8UC92yTS2WS
-	 u0eFjCsNg2xNtNza1J7ftJZqWt4yqDOmwQVXQeI5OSiJgH/U24b4r7nC1yz3Y/ArnPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601025;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VflG9x5prHmqr5fCdnH6RxlDsmZViKCzheTKS3jKn8E=;
+	b=jKQJQO9sl8QRTcaYlNYvznHo3/dUCj9Hmh/ByvtncO93lfqWUZ7eSpLZtF8cvcdIl2T+
+	 lQVUaeWFETOXFiL/VWD6HeMmAbbZMVgsZurqILXAcN9xzbLidfmo4tK+aDKBvLYrbCtaR
+	 3zaGpardOC09kaNbX0USe6NTm8e41vARjgr4cND/GgdDoR2u6z6CTuEjCtSu1GtZs4Mks
+	 MVPsOW0sm+bo/6XQMIp7ig4F2srL9IuUBteYQXPQ7r9Dzq7M5siKhW7yfnl2D4CbmgswY
+	 v/Y8sbM2TM8NYejMNhAYtT8N06VXL3+hD44tf62+ESfxVURO8hKvHv+Ur/sUtMG1Jcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1BE606A335
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 03:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA1BE606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D90A606A335
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 03:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D90A606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-38d75e27ae4so285650eec.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 19:23:37 -0800 (PST)
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso1945593eec.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 19:23:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798601017; x=1799205817;
+        d=1e100.net; s=20260707; t=1798601024; x=1799205824;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xjSr8ZMetUfCMOJuWfZcr7XFv3QFxEoKXYSpwHmLqFU=;
-        b=EvHlE/18KeCZcZKvJgtaW9V/UoP8zzV1e5l0bW6SRuKpJMpERIi5YB2hlzdo7/WF0K
-         8UE4Cga5FN1S7gRblryO03twaCB4nC4EQfYjtrT5WRC3jzkMhteGF45bHH65sbaWBPYg
-         4brp5QlP84M3R14S8Jxllnoa1jNKSO1YDXN5eNZkfF0NI5G33Oc52X1iSZ7YllUDH6N3
-         Uth/BPzq6SlMKUMmezVrqsgyPDHSC7G9k1p7HTwy5WmEiqBgyrsOc7/j6ONi2AAsUv6D
-         c5mRILSClnLeJiFKflR/eMZOBPIl2bGX33sUjMcQcEamIijVYCl4dIjVtXVs9SdO+Lbs
-         FqDA==
-X-Forwarded-Encrypted: i=1; AL+hErF9unlv8YChJPzm6bRFTU1MVXdPmZFcx/7As4UEGb1Riecqf0mPIdy185KNtvtumT17DAbd6DPZ/ygZVBs5@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhLuBhm1mqvMsb2tXIbnogdvBYPkYKapXsbFh1kFWXrrZSeMZ0
-	SxzZSC6LXrPMyyQGpNIlrMIXKRctibal+fPgO0XPRQQuXSLAwRxf/9bl
-X-Gm-Gg: AZFdTZfRlQ50nT+v49yHF67FVqcHlPp5+iR9UTnz1KK7SAA7z/dQwYHXn3YeFUXf+Sg
-	bAXdmZZHPV3D0FVNSdojIcton5zOhlsVRo8aFykwnhzppUBCMBK+YRJioXhZIScu9ukaGffkZk6
-	35d3wwzoKw6pMHswEGkDXwY9oMHnBTQM3h1F7jOuII+2tUT2vMQk/wM15Bo0x9B/rzBoJlNlWP0
-	COGfm9ymiNeVYrofVs7ysaWbqJ0GEleoXnZT7lz2bSMYt0peNS1VWmbug/b/MYV4H33Ltb5E05a
-	XaBf5DUrWCMFBFAuxdP0U0pTPaSrepzfHyGOwpyXjpQAtFHNPoaj1WO0BuJOGX2EVBtJbpnfgsG
-	AAMGqibFPpU7FfNWdMV8M1fG5/Hii/uXKTYlvgi4815X7BzEhreUyVoDUOZQ0wXrypSSoIIhyqd
-	oLH1o3iRNxwEs46D0wyzlWJSiKUCgT8jeh0C7RcFKsJCaYG74PqaIs7P28f1ekNj5WHGaC4u1nd
-	jzb2eM5s2v4+LiDabTN3viYK3NMMmgo/pBYPx3x/WktEoGuw250iE/6Kcpo7vnA49r5W4dUQENB
-	frBwMXh9zqO9Qiw3ELqeWIe0eOUHSiUOwwuROQbiwAc9xbaAMK4=
-X-Received: by 2002:a05:693c:23c9:b0:38d:74:dba3 with SMTP id 5a478bee46e88-38d0074dde9mr37004428eec.14.1798601016638;
-        Tue, 29 Dec 2026 19:23:36 -0800 (PST)
+        bh=VflG9x5prHmqr5fCdnH6RxlDsmZViKCzheTKS3jKn8E=;
+        b=O1S2JOunutH+znaJtMXH1gitUvteOaE06eFIFIb6OY8C4oI5ePCDmu+uqgz6eE40Mu
+         LIGe8UPbrQCtZ/ZGTmZMdNuKgBcbvt54ffZrnWzrh/XNfSFR5NgRsu+Cjh+/HEe22xeH
+         sAG+79P/TnC2daKxdvxH5aqXECZhUpOs8vsTh6lqtbLOTyt9nDV4Pqt7gAXvX7NmAob5
+         1Zv+bKmU3SC+xE4xwLFhRfxWgv3JjHfs9UcXtcDItYM3JNA9TASoPIOeAA5lsnV+652e
+         yEkSrFt6dmA/10q7pv4zsILrM5gIH3G7JgRDQSv8r93d47rPJjXsIhye1Qce52ln3wm4
+         lyJA==
+X-Gm-Message-State: AB4q+uH/rWKA+nPuelXImRK+mTTWZqD9t/uDHQrlmC2y3Tayl7Vt9zbS
+	HlXVY/Jat9LYBF60YmsVdZSBwwdyU6EN2oCxQ3BC/hkoIOORX1GuM3Xg
+X-Gm-Gg: AZFdTZc12T2rcvJ4H5bhEU5nux68K7AtZYsgeB9pidoVAC77ZktLbfKfYq2O5Fxhhjf
+	RZF/Wx6RrPEia+7qgzK3CUWk5VEBzhXsYIViaeRtDbeseHfnv5JNm08JBytmNS/g9d8Y0ppIYIl
+	nZD+139rHnUJzx6DyjmfDrw0I2Ak5UALw1A+eW3OlClKFl8ki8ySh5DDr+VqdSIKpsSdGtepOPe
+	V+3iw/KvCoKgetM07eZ7SR/og85p3fsn3eNYdUZ6pd93l9gWg3JkgyfboXxbPDZlQmCw/xox8Jl
+	HKYORsGtYoWV/AZy3WZoZxax5iR0XuRBmXLoxnw2hvgO6XORgK1R0i9v4CEw/dVnJlx+p71ZMJm
+	sTZQwJnp7F5qeAssV2EYB6hSr4fRcUGMONbLF/xtLx9S7/F//Ugq42Piq8D9Bli8tnCGFPGE3lQ
+	aHrCwqpAdhG0NZnz0GHHuMgMcqESEmhNIvcPct3ox8kpxftvkXayNakHGh84BaSy28vS1Qsm/43
+	Ya4JZcCxI4hlkxfrdptAMn7EX5np2DsrqUUiH7TryTpg63jTKBMlshp/aIc9u+kUr8VO7fKnEp1
+	XfoF8RFLYSa0sopHsIcrBlVCM0FWfyC50nzkGfM4qyP/jCFxxek=
+X-Received: by 2002:a05:701a:6959:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1c9b75ff4ecmr24223642c88.8.1798601024132;
+        Tue, 29 Dec 2026 19:23:44 -0800 (PST)
 Received: from [127.0.1.1] ([103.142.140.133])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm49296256eec.13.2026.12.29.19.23.33
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm109160176c88.11.2026.12.29.19.23.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:23:36 -0800 (PST)
+        Tue, 29 Dec 2026 19:23:43 -0800 (PST)
 From: Y.f Chu <yifeichu24@gmail.com>
-To: brauner@kernel.org, ptikhomirov@virtuozzo.com, alexander@mihalicyn.com, viro@zeniv.linux.org.uk, jack@suse.cz, dhowells@redhat.com
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: [PATCH] namespace: prevent cross-userns propagation from detached mounts
-Date: Wed, 30 Dec 2026 11:23:31 +0800
-Message-ID: <20261230032331.903640-1-yifeichu24@gmail.com>
+To: brauner@kernel.org, ptikhomirov@virtuozzo.com, alexander@mihalicyn.com, viro@zeniv.linux.org.uk, jack@suse.cz
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] fs: check ownership of detached mounts in mount_setattr()
+Date: Wed, 30 Dec 2026 11:23:39 +0800
+Message-ID: <20261230032339.903640-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -80,102 +79,117 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A detached mount created with open_tree(OPEN_TREE_CLONE) retains the
-propagation state of its source. In particular, clone_mnt() joins a shared
-clone to its source's peer group unless the clone is explicitly made a
-slave or private.
+mount_setattr() authorizes the caller with may_mount(), which checks
+CAP_SYS_ADMIN in the user namespace owning the caller's mount namespace.
+However, do_mount_setattr() also accepts the root of an anonymous mount
+namespace without checking whether the caller has authority over that
+mount namespace.
 
-move_mount() allows an anonymous mount namespace root to be attached and
-checks mount privileges only for the destination. A task privileged in a
-child user namespace can therefore attach a detached shared mount created
-in a parent user namespace. The mount remains a peer of the original, so
-mounts and unmounts below it can propagate across the user namespace
-boundary.
+A process can pass a detached mount to a task in another user namespace.
+That task can then use mount_setattr() to clear security-relevant mount
+flags or change mount propagation, even though it lacks CAP_SYS_ADMIN in
+the user namespace owning the detached mount. open_tree_attr() is affected
+too, as it uses the same code to change mount attributes.
 
-Require CAP_SYS_ADMIN in the user namespace owning the detached tree when
-that tree contains shared mounts. Private detached mounts remain
-transferable between namespaces, as intended for mount brokers. We also
-remember whether an anonymous source tree crosses a user namespace
-boundary when attaching it: after removing it from the anonymous namespace,
-the parent-based check no longer detects that boundary. Lock the tree so
-its mount flags and covered mounts receive the same protection as other
-cross-userns copies.
+Require CAP_SYS_ADMIN in the user namespace owning an anonymous mount
+namespace before changing its root mount. Do not apply the origin check in
+check_anonymous_mnt() here: its origin check is needed when copying mounts
+between mount namespaces; it would reject a detached clone after the caller
+unshares its mount namespace even when the caller retains authority in the
+mount's owning user namespace.
 
-This leaves same-userns moves unchanged and still permits the transfer of
-private detached mounts. Callers able to administer the source user
-namespace can still move shared trees; an unprivileged receiver can no
-longer use one to affect a privileged namespace.
+Keep namespace_sem out of the fast path for attribute changes to mounts in
+the caller's mount namespace. Detached mounts and propagation changes still
+need namespace_sem while checking authorization and updating the mount. The
+capability check is therefore done outside mount_lock, and the mount's
+attachment is rechecked under mount_lock before applying any changes.
 
-Fixes: 44dfd84a6d54 ("teach move_mount(2) to work with OPEN_TREE_CLONE")
+Fixes: 2a1867219c7b ("fs: add mount_setattr()")
 Cc: stable@vger.kernel.org
-
 Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- fs/namespace.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ fs/namespace.c | 44 ++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -2810,6 +2810,7 @@ static int attach_recursive_mnt(struct mount *source_mnt,
- 	struct mount *top;
- 	struct hlist_node *n;
- 	int err = 0;
-+	bool foreign = false;
- 	bool moving = mnt_has_parent(source_mnt);
- 
- 	/*
-@@ -2827,6 +2828,9 @@ static int attach_recursive_mnt(struct mount *source_mnt,
- 	else
- 		user_ns = ns->user_ns;
- 
-+	if (source_mnt->mnt_ns && is_anon_ns(source_mnt->mnt_ns))
-+		foreign = source_mnt->mnt_ns->user_ns != user_ns;
-+
- 	/*
- 	 * Preallocate a mountpoint in case the new mounts need to be
- 	 * mounted beneath mounts on the same mountpoint.
-@@ -2902,7 +2906,7 @@ static int attach_recursive_mnt(struct mount *source_mnt,
- 		struct mount *q;
- 		hlist_del_init(&child->mnt_hash);
--		/* Notice when we are propagating across user namespaces */
--		if (child->mnt_parent->mnt_ns->user_ns != user_ns)
-+		/* Lock the tree when crossing user namespaces. */
-+		if (foreign || child->mnt_parent->mnt_ns->user_ns != user_ns)
- 			lock_mnt_tree(child);
- 		q = __lookup_mnt(&child->mnt_parent->mnt,
- 				 child->mnt_mountpoint);
-@@ -3745,6 +3749,17 @@ static inline int tree_contains_unbindable(struct mount *mnt)
- 	return 0;
+@@ -5297,9 +5297,24 @@ static void mount_setattr_commit(struct mount_kattr *kattr, struct mount *mnt)
+ 	touch_mnt_namespace(mnt->mnt_ns);
  }
  
-+static bool tree_contains_shared(struct mount *mnt)
++static int may_mount_setattr(struct mount *mnt)
 +{
-+	struct mount *p;
++	if (check_mnt(mnt))
++		return 0;
 +
-+	for (p = mnt; p; p = next_mnt(p, mnt)) {
-+		if (IS_MNT_SHARED(p))
-+			return true;
-+	}
-+	return false;
++	if (!anon_ns_root(mnt))
++		return -EINVAL;
++
++	if (!ns_capable(mnt->mnt_ns->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	return 0;
 +}
 +
- static int do_set_group(const struct path *from_path, const struct path *to_path)
+ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
  {
- 	struct mount *from = real_mount(from_path->mnt);
-@@ -3991,6 +4006,13 @@ static int do_move_mount(const struct path *old_path,
- 		 */
- 		if (!anon_ns_root(old))
- 			return -EINVAL;
-+		/*
-+		 * Shared mounts can propagate changes back into their peer
-+		 * namespaces. Require authority over the detached source.
-+		 */
-+		if (tree_contains_shared(old) &&
-+		    !ns_capable(old->mnt_ns->user_ns, CAP_SYS_ADMIN))
-+			return -EPERM;
+ 	struct mount *mnt = real_mount(path->mnt);
++	bool namespace_locked = false;
+ 	int err = 0;
+ 
+ 	if (!path_mounted(path))
+@@ -5317,13 +5332,14 @@ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
+ 	if (kattr->propagation) {
  		/*
- 		 * Bail out early if the target is within the same namespace -
- 		 * subsequent checks would've rejected that, but they lose
+ 		 * Only take namespace_lock() if we're actually changing
+ 		 * propagation.
+ 		 */
+ 		namespace_lock();
+-		/* invent_group_ids() walks the tree, only walk a mounted one */
+-		if (!anon_ns_root(mnt) && !check_mnt(mnt)) {
++		namespace_locked = true;
++		err = may_mount_setattr(mnt);
++		if (err) {
+ 			namespace_unlock();
+-			return -EINVAL;
++			return err;
+ 		}
+ 		if (kattr->propagation == MS_SHARED) {
+ 			err = invent_group_ids(mnt, kattr->kflags & MOUNT_KATTR_RECURSE);
+@@ -5337,6 +5353,22 @@ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
+ 	err = -EINVAL;
+ 	lock_mount_hash();
+ 
+-	/* Checked under namespace_sem already if the propagation changes. */
++	/*
++	 * Detached mounts need namespace_sem for authorization and revalidation.
++	 * Drop mount_lock before taking it, since the capability check may sleep.
++	 */
++	if (!namespace_locked && !check_mnt(mnt)) {
++		unlock_mount_hash();
++		namespace_lock();
++		namespace_locked = true;
++		err = may_mount_setattr(mnt);
++		if (err) {
++			namespace_unlock();
++			return err;
++		}
++		lock_mount_hash();
++	}
++
++	/* Recheck after taking mount_lock. */
+ 	if (!anon_ns_root(mnt) && !check_mnt(mnt))
+ 		goto out;
+@@ -5353,7 +5385,7 @@ out:
+ 	unlock_mount_hash();
+ 
+-	if (kattr->propagation) {
+-		if (err)
++	if (namespace_locked) {
++		if (kattr->propagation && err)
+ 			cleanup_group_ids(mnt, NULL);
+ 		namespace_unlock();
+ 	}
 -- 
-2.47.1
+2.43.0
