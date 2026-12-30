@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798599211;
-	b=U0YGE2sv27PwLYNaLK5YTKmINrv02+bboFMfgbGLNE8wrq6MgXyAgybUq7l0VIk+75FQ
-	 vukkb+bV/zPYi5NsrGA1o7LjuhlHB9B2MQwaC5VFaA5gFZ1N9rybwX6SX+I3mUiUADewy
-	 CL9wnS8Iaegwl+Gg2ncYAthjQ1hRTuMF9ZB9t85nCFHiDwcQaLBOP2O2SP4ddTo0ApAf0
-	 LuZGKml4s3L3mB9St5g9ZAOKJUj+YuWtLYjbqhOHQhzE7ELUiYv5y+H6VWiOw3bz4VTOD
-	 U1plWLYLu/zY6harZzhdpepMDa1s8VWkvVwZJxO3dACXs6nFZNGgEHtT3npH/RAor0Q==
+	t=1798599290;
+	b=fbFn9sPwdAcuxIvvAlDS3VdRgACFMIsIKgiGqeCbPtKEtUh6sbM7H7j4rWQwEwiZvS9+
+	 I0dXbwwlqArewDYWSCI6IF8/4MqNZZ/1vn8mMY0az5bTPEN0B80ET136AA+/m8dcdN4uq
+	 D8Bcz1JU/7JBg6Azt1IMrOE/m777ZauuBVKYW1Icm5I62Yd1na2VIWOtJboWuhKFzYmNz
+	 5qMhah6ClqvhY3g1OZnPihFxwqyFM4TZDHp4F5V3aWKJtL3/XYhr7PJpadSNI/1OsN9Zw
+	 Nn1kO72CvXReRb8p6QF+G4LeXcpcrhjaRrKC7zrTdizS0k0Jehjd6ncl7NWbpZ89GtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798599211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798599290;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=/Ru4re9oaBrkPd4e8NCoRS6oGGu1qgrlYXdFhX+7Ix8=;
-	b=ymrHXAuKF97nRgppf3DZ9d0vvRawqPq0606VoAUgR1HjNmEoAzY6+qOhOsUcp2TblGEY
-	 ydin3p6JS0tzhs1IZvSSgGCMB5Ln7ZWvKiB6hTFrTQ3/IXiKc6aMv2MGqbqhp5sj/PFSB
-	 oMsjkJdD+jhaDeeO3zdbppz0NFYH7vyPyySVrEO/sBJHduKdWKT9ykvHWJIiBYoTYjMfB
-	 8GpuGBhOCVjMyu7aVcZ5Ukafy1GSpfxUrWU5z33aN9jaO2bjIO721Vooa+gTU7f6Yhwn+
-	 gYXiTiu7q3dSkJX4JYdVMaJRddU+cFphJxFq1wT/HoltXTMJ0uDjkB8QXRF/bArVABw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WZZm5M5O7W57t6+ryN5bfrxLC18/WrztifaZ5Livx3s=;
+	b=u1NkPPFE1V3W6Eot0fBOcHCxuU0/XSlYqrKFKq6ccnMDGe+dTffPjHcoJ3xKaVULY8Zn
+	 hfwBSE+eQOy7fjTgyXhGz5QoLXs6Ot1tDagN3zovDx7foCl2VYthoc8/ALzvPSvIPao/v
+	 JbOIMOBJxGaA5cIVfD7c4h1bsJLuRKHl0kwRIKR/H+Fk62G1Q/zZpzN732yk8EkUfB3ML
+	 yptlsKXV/X6rW+faddnfnegGrIRLGXpzXSPHeqAtPu/lNxBEHKL1VBB1j7L6oVTyU8uNP
+	 NMdzUg27bv+VLSKyFcOKvnUx7T8X43wxFbUN9/w1ZMaOaQMIKLeGPTYjlVlGJptABRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ba7BVNP8;
-	arc=none smtp.remote-ip=95.215.58.36
-Received: from out-36.mta1.migadu.com (out-36.mta1.migadu.com [95.215.58.36])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsfXxPQN;
+	arc=none smtp.remote-ip=91.218.175.32
+Received: from out-32.mta0.migadu.com (out-32.mta0.migadu.com [91.218.175.32])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E133606A686
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 02:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E133606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E24606A682
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 02:54:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E24606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ba7BVNP8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsfXxPQN
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PXz1CWG7JYa+MTp+p9ZJ5HOmIDzI/PHqKqXCViSRp20=;
+DKIM-Signature: a=rsa-sha256; bh=WZZm5M5O7W57t6+ryN5bfrxLC18/WrztifaZ5Livx3s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798599208; v=1; x=1799204008;
- b=ba7BVNP8bVDm3LXFR4ki49qeCfwtZY+87c9X1deE9AKzZC8r1nRfC8ENv6LoTBNq0dF1i6DU
- BseWVRUImNourY3U4eolvsJMsiFfyVLM/0oIa9K2SLBoY0ue5As68icSMIvcQzPb7u8QEAJL25F
- 0TKWkgpBuVpyayVQOE2Dmz8M=
+ t=1798599288; v=1; x=1799204088;
+ b=fsfXxPQNPwPlGYQo1HXKnpZ8/QMsas6ku8uEHQwKDxtc5IZUz/eVsWX1PUbIIZo/4Is/7U9r
+ /mEk/zVMaq64iA7zq1pRaFLp7ormGVW0s9L6u/4vkfwRE+TGo1pdPmUdpfJvBcWPCpuzZjZsJtj
+ XeFjE6Tkx2zYllkj2Ezo5i6w=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 01b2462b07f66fc3;
-	Wed, 30 Dec 2026 02:53:28 +0000
-X-Mizu-Trace-ID: 01b2462b07f66fc3
+Received: by smtp.migadu.com with ESMTPS id 5f26113412a6b853;
+	Wed, 30 Dec 2026 02:54:48 +0000
+X-Mizu-Trace-ID: 5f26113412a6b853
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Wed, 30 Dec 2026 10:53:10 +0800
-Subject: [PATCH v3 2/2] mm/filemap: extend VM_SEQ_READ readahead below
- descending faults
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Vishal Moola <vishal.moola@gmail.com>,
+	fujunjie <fujunjie1@qq.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
+Date: Wed, 30 Dec 2026 10:54:37 +0800
+Message-Id: <20261230025437.1530882-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev> <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org> <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,91 +75,26 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261022-bug-mm-mmap-readahead-descending-v3-2-30401a597474@linux.dev>
-References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
-In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
-To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, 
- Vishal Moola <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.12.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On a VM_SEQ_READ mapping, a synchronous fault reads ahead from the
-faulting page towards higher offsets through page_cache_sync_ra().
+On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-A reader that moves towards lower offsets finds the pages above the
-fault already cached, so each of its faults reads a single new page.
-page_cache_sync_ra() also looks for a stream only below the fault and
-takes it for a small random read.
+[...]
 
-When the fault hits the last page of an aligned block of up to
-VM_READAHEAD_PAGES, the page above is cached and the one below is not,
-read the window of ra_pages that ends at the faulting page instead. Raise
-the folio order each time a window extends the previous one, as readahead
-towards higher offsets does. Leave a congested cgroup to
-page_cache_sync_ra(), which then reads only the faulting page.
+> I'm presently trying to find an adequate solution which avoids adding a
+> field to the vma to track corner-case readahead mmap access patterns
+> and which avoids newly introducing page-table-peeking into readahead.
 
-Reading one byte from each page of a 2 GiB file, last page first, in a
-MADV_SEQUENTIAL mapping with a cold page cache and read_ahead_kb 8192
-(median of six runs):
+I had held v3 back over Christmas, as I expected many people to be on
+holiday. I have now sent it:
 
-                    before     after   change
-  time (s)           43.50      0.52   -98.8%
-  major faults      524288       288   -99.9%
+https://lore.kernel.org/r/20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- mm/filemap.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+It does neither of the two. It also replaces the version I described in my
+previous mail: it takes a fault as part of a backward walk only when it
+hits the last page of an aligned block, and the extra random reads from
+the table in that mail are gone. The numbers are in the cover letter.
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 39f993845b7e..016c8cf301ac 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -3473,8 +3473,36 @@ static struct file *do_sync_mmap_readahead(struct vm_fault *vmf)
- 			return fpin;
- 
- 		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
-+			/*
-+			 * Expect a stream that runs towards lower offsets to
-+			 * fault on the last page of an aligned block. Random
-+			 * reads seldom do.
-+			 */
-+			unsigned long nr = min_t(unsigned long, ra->ra_pages,
-+						 VM_READAHEAD_PAGES);
-+
-+			nr = rounddown_pow_of_two(nr);
- 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
--			page_cache_sync_ra(&ractl, ra->ra_pages);
-+			/* A congested cgroup reads only the faulting page */
-+			if (blk_cgroup_congested() ||
-+			    !IS_ALIGNED(vmf->pgoff + 1, nr) ||
-+			    !filemap_descending(mapping, vmf->pgoff, 1)) {
-+				page_cache_sync_ra(&ractl, ra->ra_pages);
-+				return fpin;
-+			}
-+			/*
-+			 * Read the window that ends at the faulting page, with
-+			 * larger folios each time it extends the previous one.
-+			 */
-+			ra->order = ra->start == vmf->pgoff + 1 ?
-+				    ra->order + 2 : 0;
-+			ra->start = vmf->pgoff + 1 -
-+				    min_t(unsigned long, ra->ra_pages,
-+					  vmf->pgoff + 1);
-+			ra->size = vmf->pgoff + 1 - ra->start;
-+			ra->async_size = 0;
-+			ractl._index = ra->start;
-+			page_cache_ra_order(&ractl, ra);
- 			return fpin;
- 		}
- 	}
-
--- 
-2.39.5
-
+Happy holidays,
+Qiliang
