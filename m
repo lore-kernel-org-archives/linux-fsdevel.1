@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798592844;
-	b=JnWVgWncMQqcfyO8iY/xqgCplx6dy70sTfnspEOPj4i8v77nNtyRvyfbpNaPeZOtI70x
-	 7b7z5B72nkNnGqxDgv4N4D4VB2mBYbQi/iSnEsPeTj1CD2gNnNRrDJU2II01qcicJSZUv
-	 8cHWGyIDtDaxTBaJ3Cu27zaSTCZ6uBWG6bl9CrwqQn2hYCkCjBwG0BPxBkW57uUJ2svGu
-	 gGAjxFxIwLe6aZMdAnkELHXmm6AQnpwTsDKnNWnuEcfy1bP+6bJHf+tX1i7/tAarbaRg3
-	 qkVUakko04giEeU3MAejCpjnIiiYGohFbnfcnM2AGGQ3/phx75jmfD9lIBi3FHL+YeA==
+	b=cB9Vf+ddUYFu2UJA0R18PQoNc0fRTYCcRHzhitaBvqr6rxYUqYv0UYwJVKEDHi597kit
+	 LQb3tA7fzMcgDovnTv8WivYELMpu48bFwPSkcuiEcmzFlwWm7b4tsYlth3j+cF2wbFfwD
+	 WTe/ZtxPbDJFzI8rr2MTbkeimjo3Xvo0Bu7CXFy3OlrvWXdKdOHU++hE7FmlhWU1hL69H
+	 nM5DMtm6LDR8yI1YG+JoeNPtZk3ZwClD1wAOroVe+R5YzUr2ufqCIegJtOcApKP+tsw0i
+	 ATmtM9RIePXGmuTnkiBi8hLep657XbdvVM613lHEqr3GjTNaxmOrDBvg+/IzAk9ctpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798592844;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Dw+tTs0Y4jRpKteezNuJjqQcjI7jQFv1ENSfBydR2gs=;
-	b=UxfZrZWzj65k/qwIMxbkam2k0iJQHYBt0ZTJIBmkpTWUst1LG6xji3gTVisXqCHGUv6V
-	 ID9UjFEr6G79XMHHvNeBKu1HUX3+HwKQvKn49Adp2urbBfqjo0ftgj0vM8ubUUicnEGet
-	 G9D3d63u614ba5aVQwXET/dgGm4/E0MWgOtYZjr2bYrCSIDIYEZIRr9b/OHPvZP4LiMBc
-	 xgSsQOVUErYErrMjAdfQ3pDuP1pQUAFrkAJLROHf/xz/yCq86TSsYx+5mfn0DjeMF9DWg
-	 rW8k/5HlLwTY2KVFPpKa4BlzpF8SG1xhRoohnnJSF745APkPZh0EOCeX1qar5bDDkXw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=AEANO2OfJ1Wed6MCG/GL7WY5Xv+1PfZJpIc0jXAVaaQ=;
+	b=AqtkhDGjQ+kSeF5Okj0oBS8ZC4yPPdVBy0UYtgTENeN1Bvo5zss36YEgwtDZnLLQ5J/u
+	 QLqB4rja7MEVn0GYYlvtL4DGnFe23TqSM/se+gOMNGlIljBFhMO1+JZCs+fCz3TOVckjy
+	 wV3SmipEyIX507yxB0CD5dT7HYLjDdU67aOBYjTjGhePWlz0g45ZV7g6dUxeqISgpn0Hy
+	 4Z54TpGDnshyoJdVASWO6mxfv2hfbCTXkot9/uXHTjPDi/uPcdEHCqY4y/IUW2E425lOJ
+	 rKKdw38U1+Qk0GwmOiLcxoEi6WvAdKdvXF9DIdR3eQN/2cJStv+2Crrx4soyJCnYmWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Hcy6pf3A;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dtVyFMaO;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D9FE606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D953606A31F;
 	Wed, 30 Dec 2026 01:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D9FE606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D953606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Hcy6pf3A
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dtVyFMaO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=Dw+tTs0Y4j
-	RpKteezNuJjqQcjI7jQFv1ENSfBydR2gs=; b=Hcy6pf3AN06u1iMwMEamrdT+xo
-	R5B8Ica/fNY2RccJX775Z53UaIlJ7NiKtaaSI1t9sWsrq8ETDxYIo/8QXBNHCDYO
-	zNR06k3hwjcqL2jZaxjk0kqdU75OdSPG7WtKHxAoqWNGvnzUU6rqMVVQMfMSTHEj
-	RSvwK64M4SZuId3MY=
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=AEANO2OfJ1Wed6MCG/GL7WY5Xv+1PfZJpI
+	c0jXAVaaQ=; b=dtVyFMaOVNze+l3Cun4sqweK1lYOI2iYRCpOFlX/F3Cjk132H+
+	H9fnApmrYu21JYfvjfWtKfryhGZ7jRbHz5G08R2QthLrBrO/s55ZTVjU00SYcWd3
+	kkjBOqVcMZKKv31XOXCMmxUOLi15u65HxsU0dNO7Kh6XKzJAoX6cPUDAw=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHei44WTRrMaasAQ--.3471S2;
-	Wed, 30 Dec 2026 09:07:04 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHei44WTRrMaasAQ--.3471S4;
+	Wed, 30 Dec 2026 09:07:06 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: kees@kernel.org,
 	tony.luck@intel.com,
@@ -50,10 +51,12 @@ Cc: viro@zeniv.linux.org.uk,
 	linux-fsdevel@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] pstore/ram: refuse zones overlapping the initrd
-Date: Wed, 30 Dec 2026 09:07:02 +0800
-Message-ID: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v2 2/2] pstore/ram: skip zones overlapping the initrd
+Date: Wed, 30 Dec 2026 09:07:04 +0800
+Message-ID: <20261230010704.522760-3-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,78 +67,203 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAHei44WTRrMaasAQ--.3471S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw4kJrW7GFWUCw1kWFyDWrg_yoW5XF13pF
-	ZxKw43Jr4ktFWfCw43A3W2qFySkr4rJr45XF17W34rZw15uF18ZrW2qw13WFyDX393G3WU
-	tFWqqryDuFyUZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_
-	GFylc2xSY4AK67AK6w4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
-	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
-	6r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2
-	IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
-	67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf
-	9x07b0dbnUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREQB2sy8SiE4wAvsP
+X-CM-TRANSID:3pYKCgAHei44WTRrMaasAQ--.3471S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxKF4kXF13KFWUGw13JrW5ZFb_yoWxJw4Upr
+	ZrAas5J395tFW5JF43CrnrWayYy3WrAw1DtryUG34v9w1q9r1fZ342y343Cay8trZ5G3W3
+	tFZ8J34fCF13JrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280
+	aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4
+	CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvj
+	eVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCY02
+	Avz4vE14v_KwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
+	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GF
+	ylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
+	1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07br
+	wZxUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREQB2sy8SiE4wAxsR
 
-On this board the bootloader hands the kernel the initrd buffer at a
-physical address it picks itself, and it cannot know about the
-reservations described in the device tree: those only exist in the
-kernel.  When the buffer lands inside a ramoops zone, the zone is
-registered a few milliseconds later, the console zone starts writing to
-it, and the initrd is destroyed before it is unpacked:
-  printk: legacy console [ramoops-1] enabled
-  ...
-  Initramfs unpacking failed: invalid magic at start of compressed archive
-The fix is to refuse to register a zone that overlaps the initrd, and to
-say which one was dropped.  Patch 1 adds a helper that reports the
-physical range of the initrd; patch 2 uses it in the ramoops driver.
+The areas described in the device tree only exist in the kernel, so the
+firmware placing the initrd cannot avoid them and the initrd may end up
+inside one of them.  When that happens, registering the overlapping zone
+silently corrupts the initrd: the console zone in particular is written
+continuously once it is registered as a printk console, so the initrd is
+destroyed within milliseconds of the zone being set up, and the boot
+fails with "Initramfs unpacking failed: invalid magic at start of
+compressed archive".
 
-The check can only see an overlap while the initrd still exists: the
+Refuse to register any zone that overlaps the initrd and log which one
+was dropped.  The dropped zone is not used for this boot only; the initrd
+is freed later, and nothing stops the memory from being used afterwards.
+This can only detect the overlap while the initrd still exists: the
 built-in driver probes at postcore_initcall(), well before the initramfs
-is unpacked, so the normal case is covered; a module loaded later gets
-no protection.  If all zones overlap, the probe returns -ENODEV and
-leaves ramoops disabled for this boot without changing persistent state.
-Tested under QEMU (virt) with a ramoops console zone pinned over the
-initrd, and on an arm64 device with a test DT placing a ramoops region
-over the 64 MB initrd: without the change the initrd is corrupted and
-unpacking fails; with it the overlapping zones are skipped, ramoops is
-disabled for this boot, and the boot reaches userspace with no pstore
-entries.
+is unpacked, so the check covers the normal case; a module loaded later
+cannot see the initrd and gets no protection.
 
-I did not Cc stable, since this requires a bootloader and a device tree
-that disagree about the memory, which seems unusual outside of Qualcomm
-boards.  Happy to add a Cc: stable if maintainers think it belongs there.
-
-Qianhui Xu (2):
-  init: initrd: add initrd_phys_range()
-  pstore/ram: skip zones overlapping the initrd
-
- fs/pstore/ram.c        | 103 +++++++++++++++++++++++++++++++++++-----------
- include/linux/initrd.h |   7 +++
- init/initramfs.c       |  12 ++++++
- 3 files changed, 98 insertions(+), 24 deletions(-)
+Report the zone sizes from the effective context, not from the parsed
+data, so /sys/module/ramoops/parameters/ describes what was registered.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-
-base-commit: 8e6c3adc3a617e5bc13163945af4cbece30ee0f3
 ---
-Prepared with AI assistance (LLM coding assistant); reviewed and edited by
-the author, who takes responsibility for the content.
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ fs/pstore/ram.c | 103 +++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 79 insertions(+), 24 deletions(-)
 
-Changes in v2:
-- 1/2: report the initrd range through struct range with an inclusive
-  end, so the caller can use range_overlaps() (suggested by Guilherme).
-- 2/2: build a struct range per zone and use range_overlaps() instead of
-  the open-coded check; keep the comments to one line each.
-
-Link: https://lore.kernel.org/all/20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn/
-Link: https://lore.kernel.org/all/3e4fd991-3342-a389-9d09-62b456f614a9@igalia.com/
+diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
+index aa056d039..3e3eb5ca8 100644
+--- a/fs/pstore/ram.c
++++ b/fs/pstore/ram.c
+@@ -21,6 +21,8 @@
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/mm.h>
++#include <linux/initrd.h>
++#include <linux/range.h>
+ 
+ #include "internal.h"
+ #include "ram_internal.h"
+@@ -720,6 +722,29 @@ static int ramoops_parse_dt(struct platform_device *pdev,
+ 	return 0;
+ }
+ 
++/* Skip a zone whose physical range overlaps the still-live initrd. */
++static bool ramoops_skip_zone(struct device *dev, const char *name,
++			      phys_addr_t start, size_t size)
++{
++	struct range initrd;
++	struct range zone;
++
++	if (!size || !initrd_phys_range(&initrd))
++		return false;
++
++	zone.start = start;
++	zone.end = start + size - 1;
++	if (!range_overlaps(&zone, &initrd))
++		return false;
++
++	dev_warn(dev, "ignoring %s zone 0x%llx-0x%llx: it overlaps the initrd (0x%llx-0x%llx)\n",
++		 name, (unsigned long long)zone.start,
++		 (unsigned long long)zone.end,
++		 (unsigned long long)initrd.start,
++		 (unsigned long long)initrd.end);
++	return true;
++}
++
+ static int ramoops_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -786,32 +811,60 @@ static int ramoops_probe(struct platform_device *pdev)
+ 
+ 	dump_mem_sz = cxt->size - cxt->console_size - cxt->ftrace_size
+ 			- cxt->pmsg_size;
+-	err = ramoops_init_przs("dmesg", dev, cxt, &cxt->dprzs, &paddr,
+-				dump_mem_sz, cxt->record_size,
+-				&cxt->max_dump_cnt, 0, 0);
+-	if (err)
+-		goto fail_init;
++	if (ramoops_skip_zone(dev, "dmesg", paddr, dump_mem_sz)) {
++		cxt->record_size = 0;
++		paddr += dump_mem_sz;
++	} else {
++		err = ramoops_init_przs("dmesg", dev, cxt, &cxt->dprzs, &paddr,
++					dump_mem_sz, cxt->record_size,
++					&cxt->max_dump_cnt, 0, 0);
++		if (err)
++			goto fail_init;
++	}
+ 
+-	err = ramoops_init_prz("console", dev, cxt, &cxt->cprz, &paddr,
+-			       cxt->console_size, 0);
+-	if (err)
+-		goto fail_init;
++	if (ramoops_skip_zone(dev, "console", paddr, cxt->console_size)) {
++		paddr += cxt->console_size;
++		cxt->console_size = 0;
++	} else {
++		err = ramoops_init_prz("console", dev, cxt, &cxt->cprz, &paddr,
++				       cxt->console_size, 0);
++		if (err)
++			goto fail_init;
++	}
+ 
+-	err = ramoops_init_prz("pmsg", dev, cxt, &cxt->mprz, &paddr,
+-				cxt->pmsg_size, 0);
+-	if (err)
+-		goto fail_init;
++	if (ramoops_skip_zone(dev, "pmsg", paddr, cxt->pmsg_size)) {
++		paddr += cxt->pmsg_size;
++		cxt->pmsg_size = 0;
++	} else {
++		err = ramoops_init_prz("pmsg", dev, cxt, &cxt->mprz, &paddr,
++					cxt->pmsg_size, 0);
++		if (err)
++			goto fail_init;
++	}
+ 
+ 	cxt->max_ftrace_cnt = (cxt->flags & RAMOOPS_FLAG_FTRACE_PER_CPU)
+ 				? nr_cpu_ids
+ 				: 1;
+-	err = ramoops_init_przs("ftrace", dev, cxt, &cxt->fprzs, &paddr,
+-				cxt->ftrace_size, -1,
+-				&cxt->max_ftrace_cnt, LINUX_VERSION_CODE,
+-				(cxt->flags & RAMOOPS_FLAG_FTRACE_PER_CPU)
+-					? PRZ_FLAG_NO_LOCK : 0);
+-	if (err)
++	if (ramoops_skip_zone(dev, "ftrace", paddr, cxt->ftrace_size)) {
++		paddr += cxt->ftrace_size;
++		cxt->ftrace_size = 0;
++		cxt->max_ftrace_cnt = 0;
++	} else {
++		err = ramoops_init_przs("ftrace", dev, cxt, &cxt->fprzs, &paddr,
++					cxt->ftrace_size, -1,
++					&cxt->max_ftrace_cnt, LINUX_VERSION_CODE,
++					(cxt->flags & RAMOOPS_FLAG_FTRACE_PER_CPU)
++						? PRZ_FLAG_NO_LOCK : 0);
++		if (err)
++			goto fail_init;
++	}
++
++	if (!cxt->record_size && !cxt->console_size &&
++	    !cxt->pmsg_size && !cxt->ftrace_size) {
++		dev_err(dev, "every zone overlaps the initrd; ramoops disabled for this boot\n");
++		err = -ENODEV;
+ 		goto fail_init;
++	}
+ 
+ 	cxt->pstore.data = cxt;
+ 	/*
+@@ -855,15 +908,17 @@ static int ramoops_probe(struct platform_device *pdev)
+ 
+ 	/*
+ 	 * Update the module parameter variables as well so they are visible
+-	 * through /sys/module/ramoops/parameters/
++	 * through /sys/module/ramoops/parameters/.  The zone sizes come from
++	 * cxt, not pdata: a zone that was dropped above is reported as 0, so
++	 * the parameters describe what is actually registered.
+ 	 */
+ 	mem_size = pdata->mem_size;
+ 	mem_address = pdata->mem_address;
+-	record_size = pdata->record_size;
++	record_size = cxt->record_size;
+ 	ramoops_max_reason = pdata->max_reason;
+-	ramoops_console_size = pdata->console_size;
+-	ramoops_pmsg_size = pdata->pmsg_size;
+-	ramoops_ftrace_size = pdata->ftrace_size;
++	ramoops_console_size = cxt->console_size;
++	ramoops_pmsg_size = cxt->pmsg_size;
++	ramoops_ftrace_size = cxt->ftrace_size;
+ 	mem_type = pdata->mem_type;
+ 	ramoops_ecc = pdata->ecc_info.ecc_size;
+ 
 -- 
 2.53.0
 
