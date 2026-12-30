@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660081;
-	b=YCLz9lx8Lg0aalGy2/3qSyxcWcP0W8RVOgstMySp/ydh96oy2Xn+tyX2/cP7abFXgHoP
-	 LTxQbfiCB42eBp5KD4y1mTuyMwd9A7B9/ZXb9Wlkd3HEgM7JwIZBvT1P8C8buP+D2TtGd
-	 F+tgtHCLW/qwelpwKTEb1b86HVYO82MB6sAuBZWHA2a7ZyOKUELPPRE1NASKjJwaNmhIS
-	 YwvTks4tJMhcDL1rKAuakjs0x7xhjdy2dZx/mQGPhR87fSGqOe+1FzF6a1EsIX8AEwxlX
-	 viMvl/ykEirBCOBX/eR2lH4Q1D8M89ZZHwK8onmZlX9AsSaziirQ2QpXDRAM470jZjw==
+	t=1798660098;
+	b=yh00+R909XD2KYA8xy0rXxpvtAHAbsd9FLP2p1lOcRmj2VhNghxfWOJVx97cytGZbNcV
+	 XTurp9SmcIYRc8XcVtjJL8tLTAyteYEq7jE4nB6p2C6Ktn5eo1c29P1PfZfGK4dtnhhLY
+	 4qM9yvxJCh2d4vRiTB1K7VQC/447KzqpSnta9tDTOOjlpCRi7OHcyGkFV4GDjywfnS9MA
+	 H2QW3Rr2QS7lyG1z5JHLnMsn2n/Jkb0oQLM5naYwAQl8cQMo9joMsPf0R95l2YFnbHF+9
+	 P06KxohQYgVWHBJRdLIVnxZNJ7eZN7Vd4dC+fqcmPIhDKh5OlLZcCMk0aoUz8tLCD1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660098;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=WPHGwiNlRCX85c3222J0eVAIwiuKATDF/wgLDUN0eNA=;
-	b=Va7I128/orpmqyuDV/SphkHjFTlh7VVYhkqNAHgdzeSGBMjuUzDhOiYfCgkyaGfrkMO9
-	 UE+BlXAJ3qlbvb6PieMAOUX9kJdP0J+h2mjvPWnJsU9h86ahCF1nIcO8RGqgB9VDrRpnX
-	 yLc/toU1pXLPLEqzirEIZT5hCh7FuzU/jD/SHHggnrxj4uUFAjJCjXGSGCsV+YL70QqVE
-	 XS3Ts7AnqKlOrpat/26CvCi0KEoPbZx6GfaCKTTg1qAA7Li8DaydNkArRFxnHB2QyuQoh
-	 JJfKwrjewH7SzVbThCgOJ355sMs99A9lBFKZPrBnAEvHq3/UIi/tVtmHrbxuDtQe6Kg==
+	bh=Nmd1b1YoKjgxDMPMtAyLQjb2cM81EtiLMqoiUTxqmVs=;
+	b=XuEyta3r++HhnxmRMOa2PDNauGEPfrwm2dVB9YNFsg2KTSCbPjmMIreOj6qqRfvYQgGz
+	 D1WAk/lhSaf4ZYAKo0sdZRFSeqLTvsVPq96zNLI3ZL+RIre3mbC8Q+2cee6FpHGCn5FM4
+	 6JmQGWTpw6Wc8sPPd1A9em8GBSyevGqz71IVzZYLjKHHgTcC8/B1pJfrBGH+5xFPajPxi
+	 aMNsBT51HdE89aXdER6lU/ZlRVf3mLcSPkm4gW1RTf7ce4yXC7Xcdr5oj84euWfe/mCss
+	 Bkzjdk9gfeeJwy7N3nIBizN72eAQ0yibJdgTv9dGxKLI9cvVFl3p4Yr62lDNC86RKxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOmVqcVN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmFBzwGK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E4E606A683;
-	Wed, 30 Dec 2026 19:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7690E606A31F;
+	Wed, 30 Dec 2026 19:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOmVqcVN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC731F000DA;
-	Wed, 30 Dec 2026 19:47:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmFBzwGK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0881F000DE;
+	Wed, 30 Dec 2026 19:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660081;
-	bh=WPHGwiNlRCX85c3222J0eVAIwiuKATDF/wgLDUN0eNA=;
+	s=k20260515; t=1798660098;
+	bh=Nmd1b1YoKjgxDMPMtAyLQjb2cM81EtiLMqoiUTxqmVs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GOmVqcVNaJ5ZuDSKDx4SUEkyxoQZ93i7Wv7JXJpohTx4i/6yxAZ2VWLtXuGfen/Yc
-	 yLmSzgqJ1No1tKn+JwEIaRi1JNZESC/yIsF1FqGDBbjI8iRJR+1ZLZMDD/+yXqm5n3
-	 0aGUDhB/cxnQhiCPnd53Or7TTmLy0nWSFn+w1mER7qA8dgEPWpOiIlr5xU0YBXjZhz
-	 8gVRNAhn0efEtU44P5TlwxhZEOJpB225HRtpZYoFEyZpHiZh6J7x9R3QzFYc1U9uMj
-	 y+atyOiorg/uqVX4YRvR/T3oAOQe4E2QXnZQ+8d39e6+x6KeTjJ4/hId7AduZNbON5
-	 YnHfmKblyqc5g==
+	b=FmFBzwGKDENzI+2Ka0fN+00yVKySUD2JuYQhVRLQObwm/QDjLFI0PObMnzNb9awbV
+	 O1clHfCOHwfSLHaCng2Ea1GRySaQDAS6//eZAM5+ZXQUWtYKcXGMOL3xOYtH5mGVpw
+	 /0yN5eGyH+Pq9/HC3dU1wreW8pKT5pg6eWkzHIT0iM2ptgJyBosCkQW7aHpWcPTCIZ
+	 g8zvtWih7wYfy1UmJwF+liG3NKTFP+g+PJfzMRQWGcn4J5al71Q4426WB8Yxvp1xZo
+	 453hVzeQnTlPBeqNtA4I6vTwmtctgQO4xoodsnb4MCZIn23Y1dsoNAomHwPR7ssZVH
+	 Td1vjjPOu3WVg==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Wed, 30 Dec 2026 21:43:47 +0200
-Subject: [PATCH 33/39] mm/migrate: don't export folio_migrate_mapping() to
+Date: Wed, 30 Dec 2026 21:43:49 +0200
+Subject: [PATCH 35/39] mm/util: don't export copy_remote_vm_str() to
  modules
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-mm-drop-unused-exports-v1-33-2b0dde337b57@kernel.org>
+Message-Id: <20261230-mm-drop-unused-exports-v1-35-2b0dde337b57@kernel.org>
 References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
 To: Alexander Potapenko <glider@google.com>, 
@@ -83,27 +83,27 @@ Cc: Alistair Popple <apopple@nvidia.com>,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
 X-Mailer: b4 0.16.1-dev
 
-No in-tree module has ever used folio_migrate_mapping().
+No in-tree module has ever used copy_remote_vm_str().
 
-Remove EXPORT_SYMBOL(folio_migrate_mapping).
+Remove EXPORT_SYMBOL_GPL(copy_remote_vm_str).
 
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/migrate.c | 1 -
+ mm/util.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index f4d0742a721f3..398ac52f4eef9 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -785,7 +785,6 @@ int folio_migrate_mapping(struct address_space *mapping,
+diff --git a/mm/util.c b/mm/util.c
+index 5e40f83966c69..009d8ff85b1b7 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1130,7 +1130,6 @@ int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
  
- 	return __folio_migrate_mapping(mapping, newfolio, folio, expected_count);
+ 	return ret;
  }
--EXPORT_SYMBOL(folio_migrate_mapping);
+-EXPORT_SYMBOL_GPL(copy_remote_vm_str);
  
- /*
-  * The expected number of remaining references is the same as that
+ int __weak memcmp_pages(struct page *page1, struct page *page2)
+ {
 
 -- 
 2.53.0
