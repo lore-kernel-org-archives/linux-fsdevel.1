@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601025;
-	b=12qflkDzNRKhCu/MXFKK/2L1lASxgkXMSbh356KPDeDveHk4WCJLTQHMPIrNt3FOk8V0
-	 SOwa/BCRbyw6t20wcbN6s2T29PNo0A53Vs7DcpC0G53k8vYGPsiM3O5fsFU6kaEdZyAMZ
-	 uHUip3/+jg0PsIOdy5Pt+spukK2jd+5EOdUfV6nNjwzIMwns3NKzEQiPMArfg/BnC1CyH
-	 mvzc7YpO7hpNNgBdXW5r3CTOyvvM8uyiNyGk0XVUoy7SjPIkRE6V2ibuPntInDRC4mv0P
-	 LiAh69w8w8Yz+aALM47vx3n4WHaS51J0aXtgyQVvbMxsdp18CNYNkFjS9bR7okEkcoQ==
+	t=1798603081;
+	b=XJchOQGE3R43EhfhmKGLOXwcHwElRMOeUwTiTwQlOCHJ5xV5dAd5tfvfUmgVs7TK8KIg
+	 G3aWFggSwHBzhUzI4X9/2yZsFmfa9w2PXB/nO09nqTyxxt72PWNiJaA6QyCs+i+ZrwhRw
+	 hOm+Mn8wqU/hHXvc9y7X0wACnPiHXuRVEBLnEvtR8DCBkAaQHANCC0f0R80dpM3Fu6Buj
+	 ZcyxABNWBHTr2rFJQVOXPyXu8csZ33xyc9pwqdmSjd2u3EfWfYdgeNO48M7gvQKJ4YWUX
+	 0imEKRHPk8AwKRkqm4GKGS1LLO0+SQRFmWQdrH40NtEQSGF/FlKSVxGi0Xr9L44ePHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601025;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VflG9x5prHmqr5fCdnH6RxlDsmZViKCzheTKS3jKn8E=;
-	b=jKQJQO9sl8QRTcaYlNYvznHo3/dUCj9Hmh/ByvtncO93lfqWUZ7eSpLZtF8cvcdIl2T+
-	 lQVUaeWFETOXFiL/VWD6HeMmAbbZMVgsZurqILXAcN9xzbLidfmo4tK+aDKBvLYrbCtaR
-	 3zaGpardOC09kaNbX0USe6NTm8e41vARjgr4cND/GgdDoR2u6z6CTuEjCtSu1GtZs4Mks
-	 MVPsOW0sm+bo/6XQMIp7ig4F2srL9IuUBteYQXPQ7r9Dzq7M5siKhW7yfnl2D4CbmgswY
-	 v/Y8sbM2TM8NYejMNhAYtT8N06VXL3+hD44tf62+ESfxVURO8hKvHv+Ur/sUtMG1Jcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798603081;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iI/3ifE1h07ev0+/BWzrHdhlqzYUZ9GUaWOU6HfYJZg=;
+	b=sHrLIV/ZyutqocumE1JzHtU4bcbG/bqURAY644WSJ3gTQfus2V0Alx/Glq2vqzXjl+kY
+	 PxKps2ZM21D7spBG8jeNe9/H5h/D8h58q3vjt5lxeNfwufuX0sRqglu6XKAr67+uJzdTB
+	 ckQcsgCUF7S4jtkDTDqopWRgIbeK8G+Zh0jgKZwrKWkO5CMbARehsGd7qetwGQAoAiT0F
+	 caWcCi1PVTbwKFQoqtJ3/b+M9vRe6bThR/qnfyjIt7skZ+wPHuRGxuOEG3Hid5n1v6hmq
+	 43bMuns9ng07hHhV5DD2X3MpP6LtGTKPCbEtoUSQljwCIbSzEtKVQKwINzuk64sCfdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6PXNznU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D90A606A335
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 03:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D90A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso1945593eec.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 29 Dec 2026 19:23:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798601024; x=1799205824;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VflG9x5prHmqr5fCdnH6RxlDsmZViKCzheTKS3jKn8E=;
-        b=O1S2JOunutH+znaJtMXH1gitUvteOaE06eFIFIb6OY8C4oI5ePCDmu+uqgz6eE40Mu
-         LIGe8UPbrQCtZ/ZGTmZMdNuKgBcbvt54ffZrnWzrh/XNfSFR5NgRsu+Cjh+/HEe22xeH
-         sAG+79P/TnC2daKxdvxH5aqXECZhUpOs8vsTh6lqtbLOTyt9nDV4Pqt7gAXvX7NmAob5
-         1Zv+bKmU3SC+xE4xwLFhRfxWgv3JjHfs9UcXtcDItYM3JNA9TASoPIOeAA5lsnV+652e
-         yEkSrFt6dmA/10q7pv4zsILrM5gIH3G7JgRDQSv8r93d47rPJjXsIhye1Qce52ln3wm4
-         lyJA==
-X-Gm-Message-State: AB4q+uH/rWKA+nPuelXImRK+mTTWZqD9t/uDHQrlmC2y3Tayl7Vt9zbS
-	HlXVY/Jat9LYBF60YmsVdZSBwwdyU6EN2oCxQ3BC/hkoIOORX1GuM3Xg
-X-Gm-Gg: AZFdTZc12T2rcvJ4H5bhEU5nux68K7AtZYsgeB9pidoVAC77ZktLbfKfYq2O5Fxhhjf
-	RZF/Wx6RrPEia+7qgzK3CUWk5VEBzhXsYIViaeRtDbeseHfnv5JNm08JBytmNS/g9d8Y0ppIYIl
-	nZD+139rHnUJzx6DyjmfDrw0I2Ak5UALw1A+eW3OlClKFl8ki8ySh5DDr+VqdSIKpsSdGtepOPe
-	V+3iw/KvCoKgetM07eZ7SR/og85p3fsn3eNYdUZ6pd93l9gWg3JkgyfboXxbPDZlQmCw/xox8Jl
-	HKYORsGtYoWV/AZy3WZoZxax5iR0XuRBmXLoxnw2hvgO6XORgK1R0i9v4CEw/dVnJlx+p71ZMJm
-	sTZQwJnp7F5qeAssV2EYB6hSr4fRcUGMONbLF/xtLx9S7/F//Ugq42Piq8D9Bli8tnCGFPGE3lQ
-	aHrCwqpAdhG0NZnz0GHHuMgMcqESEmhNIvcPct3ox8kpxftvkXayNakHGh84BaSy28vS1Qsm/43
-	Ya4JZcCxI4hlkxfrdptAMn7EX5np2DsrqUUiH7TryTpg63jTKBMlshp/aIc9u+kUr8VO7fKnEp1
-	XfoF8RFLYSa0sopHsIcrBlVCM0FWfyC50nzkGfM4qyP/jCFxxek=
-X-Received: by 2002:a05:701a:6959:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1c9b75ff4ecmr24223642c88.8.1798601024132;
-        Tue, 29 Dec 2026 19:23:44 -0800 (PST)
-Received: from [127.0.1.1] ([103.142.140.133])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm109160176c88.11.2026.12.29.19.23.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:23:43 -0800 (PST)
-From: Y.f Chu <yifeichu24@gmail.com>
-To: brauner@kernel.org, ptikhomirov@virtuozzo.com, alexander@mihalicyn.com, viro@zeniv.linux.org.uk, jack@suse.cz
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] fs: check ownership of detached mounts in mount_setattr()
-Date: Wed, 30 Dec 2026 11:23:39 +0800
-Message-ID: <20261230032339.903640-1-yifeichu24@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE2E1606A31F;
+	Wed, 30 Dec 2026 03:58:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6PXNznU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9B61F000DA;
+	Wed, 30 Dec 2026 03:58:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798603081;
+	bh=iI/3ifE1h07ev0+/BWzrHdhlqzYUZ9GUaWOU6HfYJZg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=r6PXNznULxx+0yKBAGbJKrK5M8+xUk4NgzGi4SK89Jq8f5kYIYAvOLcY4yh89IRtO
+	 XDdQ6zWBTQ+Z1VaHvwSRkge75fuWdEark1tDol5X+h8JTGC/EpcsRovVduPGSorl0D
+	 XwmQhXm5BPIVa122S4inO5SehQedkBYY85cKmCIk=
+Date: Tue, 29 Dec 2026 19:58:00 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal
+ Moola <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261229195800.4346e02d6ae8285f37fe9737@linux-foundation.org>
+In-Reply-To: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+	<20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+	<20261230011901.1318728-1-qiliang.yuan@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -75,121 +62,77 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-mount_setattr() authorizes the caller with may_mount(), which checks
-CAP_SYS_ADMIN in the user namespace owning the caller's mount namespace.
-However, do_mount_setattr() also accepts the root of an anonymous mount
-namespace without checking whether the caller has authority over that
-mount namespace.
+On Wed, 30 Dec 2026 09:19:01 +0800 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
 
-A process can pass a detached mount to a task in another user namespace.
-That task can then use mount_setattr() to clear security-relevant mount
-flags or change mount propagation, even though it lacks CAP_SYS_ADMIN in
-the user namespace owning the detached mount. open_tree_attr() is affected
-too, as it uses the same code to change mount attributes.
+> On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+> 
+> > And boy I agree with myself now!  I've done ~7 rounds on this and every
+> > damn thing I tried ended up regressing some other case during testing.
+> 
+> Thanks for spending that much time on it. I ran into the same thing.
+> 
+> > Qiliang, am I correct in believing that we've never adequately handled
+> > this access pattern?  That there's no known previous kernel which did
+> > this well?
+> 
+> For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
+> on 6.17.
+> 
+> For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
+> on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
+> read_ahead_kb 8192. That part is a regression.
+> 
+> Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
+> faults, because read-around also covers the pages below the fault.
 
-Require CAP_SYS_ADMIN in the user namespace owning an anonymous mount
-namespace before changing its root mount. Do not apply the origin check in
-check_anonymous_mnt() here: its origin check is needed when copying mounts
-between mount namespaces; it would reject a detached clone after the caller
-unshares its mount namespace even when the caller retains authority in the
-mount's owning user namespace.
+Have you done much testing with MADV_NORMAL/MADV_RANDOM?
 
-Keep namespace_sem out of the fast path for attribute changes to mounts in
-the caller's mount namespace. Detached mounts and propagation changes still
-need namespace_sem while checking authorization and updating the mount. The
-capability check is therefore done outside mount_lock, and the mount's
-attachment is rechecked under mount_lock before applying any changes.
+> [...]
+> 
+> > I'm presently trying to find an adequate solution which avoids adding a
+> > field to the vma to track corner-case readahead mmap access patterns
+> > and which avoids newly introducing page-table-peeking into readahead.
+> 
+> I tried something after your first mail that needs neither. When the 2 MiB
+> range above a MADV_HUGEPAGE miss is cached and the one below is not, read
+> the faulting folio, then the one below it in a separate call, and set
+> PG_readahead on the lower one. The fault that reaches the marker reads the
+> next folio down. Misses still count in mmap_miss as they do today, but a
+> backward walk hardly has any.
+> 
+> The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
+> the same day and VM took 16.85 s.
+> 
+> It is not free either. With 8 forked processes reading a cached 2 GiB
+> file at random in a smaller memcg, it reads more than mainline (medians
+> of 10 runs, 20000 reads per process, measured on an earlier prototype of
+> the same idea):
+> 
+>   memcg   mainline (MB)   marker (MB)   change
+>   1536M             928           981    +5.7%
+>   1792M             729           840   +15.2%
+>   1920M             547           622   +13.6%
+> 
+> This comes from random misses that happen to have a cached range above
+> and an uncached one below, until mmap_miss stops them. I can send the
+> code if it is useful to you.
 
-Fixes: 2a1867219c7b ("fs: add mount_setattr()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
----
- fs/namespace.c | 44 ++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 38 insertions(+), 6 deletions(-)
+Please do.
 
-diff --git a/fs/namespace.c b/fs/namespace.c
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -5297,9 +5297,24 @@ static void mount_setattr_commit(struct mount_kattr *kattr, struct mount *mnt)
- 	touch_mnt_namespace(mnt->mnt_ns);
- }
- 
-+static int may_mount_setattr(struct mount *mnt)
-+{
-+	if (check_mnt(mnt))
-+		return 0;
-+
-+	if (!anon_ns_root(mnt))
-+		return -EINVAL;
-+
-+	if (!ns_capable(mnt->mnt_ns->user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	return 0;
-+}
-+
- static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
- {
- 	struct mount *mnt = real_mount(path->mnt);
-+	bool namespace_locked = false;
- 	int err = 0;
- 
- 	if (!path_mounted(path))
-@@ -5317,13 +5332,14 @@ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
- 	if (kattr->propagation) {
- 		/*
- 		 * Only take namespace_lock() if we're actually changing
- 		 * propagation.
- 		 */
- 		namespace_lock();
--		/* invent_group_ids() walks the tree, only walk a mounted one */
--		if (!anon_ns_root(mnt) && !check_mnt(mnt)) {
-+		namespace_locked = true;
-+		err = may_mount_setattr(mnt);
-+		if (err) {
- 			namespace_unlock();
--			return -EINVAL;
-+			return err;
- 		}
- 		if (kattr->propagation == MS_SHARED) {
- 			err = invent_group_ids(mnt, kattr->kflags & MOUNT_KATTR_RECURSE);
-@@ -5337,6 +5353,22 @@ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
- 	err = -EINVAL;
- 	lock_mount_hash();
- 
--	/* Checked under namespace_sem already if the propagation changes. */
-+	/*
-+	 * Detached mounts need namespace_sem for authorization and revalidation.
-+	 * Drop mount_lock before taking it, since the capability check may sleep.
-+	 */
-+	if (!namespace_locked && !check_mnt(mnt)) {
-+		unlock_mount_hash();
-+		namespace_lock();
-+		namespace_locked = true;
-+		err = may_mount_setattr(mnt);
-+		if (err) {
-+			namespace_unlock();
-+			return err;
-+		}
-+		lock_mount_hash();
-+	}
-+
-+	/* Recheck after taking mount_lock. */
- 	if (!anon_ns_root(mnt) && !check_mnt(mnt))
- 		goto out;
-@@ -5353,7 +5385,7 @@ out:
- 	unlock_mount_hash();
- 
--	if (kattr->propagation) {
--		if (err)
-+	if (namespace_locked) {
-+		if (kattr->propagation && err)
- 			cleanup_group_ids(mnt, NULL);
- 		namespace_unlock();
- 	}
--- 
-2.43.0
+> I have not run your patch yet.
+
+Not worth bothering, really.  Let's find a fix which uses the existing
+readahead machinery without introducing that pte-peeking.
+
+> I also have to correct my cover letter. I said that loaders copying large
+> files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
+> file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
+> 0.4 s, because the copy only runs backwards within a chunk while the chunks
+> themselves move forwards. So far I have seen the slowdown only when a
+> whole file is walked backwards.
+
+Well that's the access patterm we're trying to fix, yes?
