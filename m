@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642083;
-	b=DxAcp+TxI9Nu6SyK35qpbsdxLkWyTa7pPZI8olb+VdgdVzwDfOBRVxRLi9+fibyie5Q7
-	 XOWORgRsgcMyfF3/eOUDR/wiBGI5SPyUA6PWVzk0AlP6mE5g5oq5ISgrs5emgdStcD9fH
-	 NNtLnitGcB0AMngIJhPZuC9xZNQmdGaNoj81vs/DZ7lEb1PDDsUBs3i6Cq8CCGt2W/d99
-	 Olw22+uUIeH5YWblE641voFUST8OcndYOQNAQXCpG91Q6OJt6iSp5i4DPKVEbxzq07Xhy
-	 vgvpSUtehCIkLtdIL2D7uYzVNCok5nO4kRhxKvQHI8KNdnxXwn+7BO4k/36SQUkdwxw==
+	t=1798643422;
+	b=zcBI2s4IX1a6FKzo7MF2TJ7mzi7tALnp8CCTuZ9QdG/SHsiJ7h6HhdncmrKedPnBMn1w
+	 MNVCdNg8LyTT06tCtCQIl1BAapGEyKSMbm26JOfjJVszikOVWH3NMJUaTt4R01TluMwSl
+	 W5JNi8QglTzjMeOuWO+qxYSpQ1fxI40tQApUyUftsM3DqKQgo3uYWE034UbTJxJNJsZi5
+	 UsntwelljT4isQTISB9CoeOJEJNzYhVm8HD6at/YwWiAALJGh6ZuAn8kWOR0EzJqmcOLl
+	 FFu1SxrFSZ/x8dMVlE58SXjHKbuDi/m0eeXQdx2ix66jgQjIAwtScxf2Epe8D3c0v3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642083;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=jYxwmk7tKnB2Gt9n0z42HzlFQqeyrUxWnjh2AOwEpgs=;
-	b=maVtypnXnyefPOip3P5QIroNrmWbU46syeVCpWBSQGRiAvAmezN6B/63l4BJrZDx7cIM
-	 Xcoo67qbmS5amSO/7f+WCKAtBn5Wj861nU3kVBYOCUU5pDYzUOWmr/QBMEptfrQVBC1iM
-	 TyX2L5nEvF/vs1w9LsdGYf4ENb/nnbm1xokNXVUoB6wXj/90rnaiy5AN6k2/k6Gb4CKjT
-	 sToAFA0sRbsJw6J4jt6xVyFAe5POEwplEXT2NE+Kl0vJisOBHbtBFTLa65IQXxQnAX61y
-	 PhZsprwP7FQ0geQrFTpzlHJ9LkAbQ0f4AO9GxKl3ucgHIWOGdOkjM6zQRm6MespoqIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject;
+	bh=HbVXQSZ+R1usdFIaPK1+KrElm30/al9OoQ9pRJptxUE=;
+	b=Qvl1xUiF6Vfj9e8k6XyM+BKA0S5Xa9HellYzaX/OxxNZCD4sEhmmHM/TR1Skf7cluIF+
+	 LBZeUkH9OEPfvUbDFhDt0xesqHj68x3PX5YtxAitXLws8ACrEiDpj4br573fWxOzTXQ67
+	 ql/BBR05LEp9MZCLr4hVTIoev8AzUGNqvrvy40gqBQaaeEjFcJZt5NDZ44wPcUbawABrT
+	 N/2BZO0BQO4uPIBMTyxoQNcOyEqp4RHDag0MLaOJSO9LFZP0pQEjj54C5qZURHAUJmrkG
+	 pB+kWtSW2YkDCdxSmadl0c9X9EmaE9H7LnBQCl+cq99Bu1HioQlfSrdxFSMZF8+/L0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=Kun+O8Ne;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D06606A683
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 14:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D06606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fbeb95fe9so7754481b6e.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 06:48:02 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4AA606A31F
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 15:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4AA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=Kun+O8Ne
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d2cbe4d2bso526647eec.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 07:10:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1798643421; x=1799248221; darn=vger.kernel.org;
+        h=subject:cc:to:from:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HbVXQSZ+R1usdFIaPK1+KrElm30/al9OoQ9pRJptxUE=;
+        b=Kun+O8NesE5ymv8AVlKdAM3w1fGwjyOaQMtpAT4TPahfjX/YkVZjAu2yBt+gRrtyj1
+         4FTtefdcXqZ+vwWcDAj8tprAKxssebwvPRlfsiVSCQLOQbXqtkBjJpo73Jp/S3hvPiVx
+         Fxj60MyBmjiuYGCqIKUHWgfgR59A6dXO5p4RKdSB7jxz38i1159ciZVg56HByuQsv1Ye
+         X+uq3hwtsfFKEDOEVIkfyT3hCi3OhQhC3nlC3Mcq5B1cKm9KvJsq7Nak/xLbGsjkhnam
+         6b1MgiVZ9EgxGv5QaytE0cl0pKkbbyvt1ILlpKh05Q2UZrvEGELa/8DA8ON2y37LD/FV
+         cuUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798642082; x=1799246882;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jYxwmk7tKnB2Gt9n0z42HzlFQqeyrUxWnjh2AOwEpgs=;
-        b=1GRydzKus1WiH0e+akc21lb+udGui4hyp/wqhOm0/xRKGYEPoDpzD42fCY8lyTErrW
-         JZUc36x0t63fXybD/C9MWcL8/XJ2+SHSm8o7OwHV1WpMpamOGZ1FIfH76XwF9X3/kTEx
-         Bp/4KsjoNapTqx8fyvtPiDu9GEwRh2FVf9Ac+ISXBkz7ItwCyLckpxoYb7rZBtNzO5dj
-         pgueNRzkblwsD69vCaUAI1juEwSNQZ1szXsPzJqI4Vj7f0+7SMz0By+8bi3W7Vh5f522
-         WPGDV227iuPLtVRLemuyLEspwkUBRFZeqPb+C9zHqKXNuIbDZ0N0MPFj7hqh8c/CgtAQ
-         sQcw==
-X-Forwarded-Encrypted: i=1; AL+hErE7htqmpzCBsCWGn/o3IcwnKuRXLp6S2HZqieYta6v+VX+6DiOIqb3XVoxgUOVRubtgTif+v59IpgBXWx0M@vger.kernel.org
-X-Gm-Message-State: AB4q+uG36p9kROSP0ok4ZDje2+6dBzCexmPp90cSswuoFNbWtqgNn8tl
-	7+dgfGerLyZGX/kNnzn9L838btB97+BUnUIOXfsyjsoXATn40mGOTCgb8/0URv2g3ueviLfQiV3
-	YK5LTNmP2ijcxbl8yEqzH7fsaYGrpXJZlarvSphpMxMwNMrEyukqGdRc3e40=
+        d=1e100.net; s=20260707; t=1798643421; x=1799248221;
+        h=subject:cc:to:from:date:message-id:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HbVXQSZ+R1usdFIaPK1+KrElm30/al9OoQ9pRJptxUE=;
+        b=jMxxLmm/9ju2rAohyWAyXDR6GSEbHLtLRC66VYlvZ1NJzqULc2eL3Dni0PidcwYpaU
+         EdXQm1/xmxsAgBA9FneTf0mZuKI4SVUCAr1b1TL3gMpDQ44sXz1lVpRcUri+uTeXs9by
+         7Uplw5viQKkO8QtU0AkjlrMThYjK/QZ/jeaBVCC9OnWykJUEGImNalG1tmxcYdv1Hs3K
+         PRa4fy3UDaMShddJdI3XbNblvRyrBPy0ZmW9F+bukhfiTcIZ7uCqQRidLLKsROBCQ48c
+         8o+DYRBthcWOg3zQaRqHKwu/TiWEAtk5VFb7+iGa0xFKJYa0ccE8SjKwOJ3+j/AmFhMN
+         niNA==
+X-Gm-Message-State: AB4q+uHuUz/KyJOgHnnclTK1yDvE8uVlS72XSiEkMPYJVc+HQSYc3Eoc
+	S7NAgtb5FeimynyUMS6PnZHIO0l/FARiNB0zAo5DLhwhWeIvUuwqG1Zlw1AVcXQ16/WYgntAti6
+	KqXJjf3XDVRU=
+X-Gm-Gg: AZFdTZclpKaUzAnvTAStsj7s1KiATlKzhB1JmO1E23I5n9W5y8DoSqZzxUimotc9uZQ
+	PQAKpFpPi7o3KIwqT6ttU5Tvn0BtrrvdQrEXWPPPpzWx/473taxs2xSbq8ccpbymPH0Epx+RHF0
+	pUjWU0b7tlSvmhttw481f6u+O74yWIcUI1kUMbv6m+DnueJH7B/Y3nUyzX37Uok2hzGRY0BJ3ZK
+	V2LzPLH9ni3WxKZ5unJBzB/n24YY9f8ezeBzjiHFOVlRasHrivaZlNRdtHWUxcAWMqGEoqJqT4R
+	8Vv+znIetHUj+FRLORCnm82cKiQ1qy0PObekOW+H/tkLLs3QT+hgDsHgriGI+caIEGzxB+mfL5s
+	VOoU8VgEx0SSeZPPzxVhVTH0QHZUyd5hVwVUwt/q8CDY3XuycygEYqVmI2sbuq4ldrYwrhpsW8Y
+	oPeZQ5+BOD2zZXDQGpXmAem0L2Sjzs8AWhoj9ckAu2mArM1lYz5txwb6iInj1HZ2PCN28QdjGY2
+	7Uc8OWRy/WDNDnRcZhX1D1YISeMfhecjmAKLdV9MqFq2XwloxDHkIkDQ9UO9rS7ncHzdGHiatYm
+	Tq7AiIYPtlj6u4W+TuYC67Uz1d9+Iw==
+X-Received: by 2002:a05:7301:1804:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38b182a2445mr35082620eec.2.1798643420822;
+        Wed, 30 Dec 2026 07:10:20 -0800 (PST)
+Received: from 21-vm-dirty-bytes-ratio.eml ([2607:fb91:4185:7cd1:5f20:2b64:a0bc:3a59])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm49236268eec.21.2026.12.30.07.10.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 07:10:20 -0800 (PST)
+Message-ID: <6b351edc.32522e37.a9a05.64ff@mx.google.com>
+Date: Wed, 30 Dec 2026 07:10:20 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>,
+ "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: [BUG] mm/page-writeback: dirty byte and ratio limits can both become zero
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,212 +90,103 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:670d:b0:586:59a8:f47d with SMTP id
- 5614622812f47-5899d3b1b44mr22307687b6e.39.1798642081858; Wed, 30 Dec 2026
- 06:48:01 -0800 (PST)
-Date: Wed, 30 Dec 2026 06:48:01 -0800
-In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b3519a1.00b9346b.be1cf.0774.GAE@google.com>
-Subject: [syzbot ci] Re: quota: fix dquot lookup and acquisition against freezing
-From: syzbot ci <syzbot+cif7de03378082d3a2@syzkaller.appspotmail.com>
-To: adilger.kernel@dilger.ca, akpm@linux-foundation.org, 
-	baolin.wang@linux.alibaba.com, chao@kernel.org, david@kernel.org, 
-	hch@infradead.org, heming.zhao@suse.com, hughd@google.com, jack@suse.cz, 
-	jaegeuk@kernel.org, jfs-discussion@lists.sourceforge.net, jlbec@evilplan.org, 
-	joseph.qi@linux.alibaba.com, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-fsdevel@vger.kernel.org, 
-	linux-mm@kvack.org, mark@fasheh.com, ocfs2-devel@lists.linux.dev, 
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, shaggy@kernel.org, 
-	tytso@mit.edu, viro@zeniv.linux.org.uk, yebin@huaweicloud.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot ci has tested the following series
+Hello,
 
-[v4] quota: fix dquot lookup and acquisition against freezing
-https://lore.kernel.org/all/20261223115636.275396-1-yebin@huaweicloud.com
-* [PATCH v4 01/12] quota: pass read-only flag to ->acquire_dquot()
-* [PATCH v4 02/12] shmem: support read-only dquot lookup
-* [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project()
-* [PATCH v4 04/12] f2fs: use read-only dquot lookup in f2fs_statfs_project()
-* [PATCH v4 05/12] f2fs: protect dquot acquisition against freezing
-* [PATCH v4 06/12] quota: serialize dq_dqb initialization in qtree_read_dquot()
-* [PATCH v4 07/12] ocfs2: support read-only dquot lookup in ->acquire_dquot()
-* [PATCH v4 08/12] jfs: protect dquot acquisition against freezing
-* [PATCH v4 09/12] ext2: protect dquot acquisition against freezing
-* [PATCH v4 10/12] quota: use read-only dquot lookup for quota queries
-* [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
-* [PATCH v4 12/12] ext4: protect ext4_acquire_dquot against freezing
+We have identified a race in the vm.dirty_bytes and vm.dirty_ratio sysctls.
+Concurrent writes by privileged writers to the two limits can leave both
+at zero.
 
-and found the following issue:
-possible deadlock in jbd2_log_wait_commit
+dirty_ratio_handler() stores the new vm_dirty_ratio and then sets
+vm_dirty_bytes to zero, while dirty_bytes_handler() stores the new
+vm_dirty_bytes and then sets vm_dirty_ratio to zero, with no lock
+in either handler. If the two writes overlap, each handler can
+zero the value the other handler has just stored, leaving both
+fields at zero although both writes requested nonzero limits.
+Readers such as domain_dirty_limits() then see both values as
+zero. The dirty_background_bytes/dirty_background_ratio handlers
+follow the same pattern.
 
-Full report is available here:
-https://ci.syzbot.org/series/326f28fa-0a33-4d4f-a4ff-646f89fb3fda
+  T1: write dirty_ratio            T2: write dirty_bytes
+    |                                 |
+    |-- dirty_ratio_handler()         |
+    |   vm_dirty_ratio = R            |
+    |                                 |
+    |                                 |-- dirty_bytes_handler()
+    |                                 |   vm_dirty_bytes = B
+    |                                 |
+    |-- vm_dirty_bytes = 0            |
+    |                                 |
+    |                                 |-- vm_dirty_ratio = 0
 
-***
+Both fields are left at zero.
 
-possible deadlock in jbd2_log_wait_commit
+We reproduced the issue on v7.4 (87b69755cfd3) using x86_64 KVM guests.
+On v7.4, both fields were zero in 2,254 of 20,000 trials, and the derived
+dirty threshold was zero in 3,310 trials. The background limits showed the
+same behaviour: dirty_background_bytes and dirty_background_ratio were both
+zero in 465 of 20,000 trials. None of this occurred with the writes
+serialized.
 
-tree:      mm-new
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm.git
-base:      1d13ac1521613f14596217d28de93389b3cd2924
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/858c866c-95f8-4bdb-8439-9866d36ec28a/config
+[   73.902553][ T2149] BUG: KCSAN: data-race in dirty_bytes_handler / dirty_ratio_handler
+[   73.902565][ T2149] 
+[   73.902568][ T2149] read to 0xffffffff95a880b0 of 8 bytes by task 2148 on cpu 0:
+[   73.902573][ T2149]  dirty_bytes_handler+0xa3/0x2a0
+[   73.902582][ T2149]  proc_sys_call_handler+0x34f/0x580
+[   73.902589][ T2149]  proc_sys_write+0x2c/0x40
+[   73.902594][ T2149]  vfs_write+0x775/0x800
+[   73.902601][ T2149]  ksys_write+0xe9/0x1b0
+[   73.902607][ T2149]  __x64_sys_write+0x4a/0x60
+[   73.902614][ T2149]  x64_sys_call+0x1565/0x2660
+[   73.902621][ T2149]  do_syscall_64+0x171/0x590
+[   73.902628][ T2149]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   73.902634][ T2149] 
+[   73.902636][ T2149] write to 0xffffffff95a880b0 of 8 bytes by task 2149 on cpu 2:
+[   73.902640][ T2149]  dirty_ratio_handler+0xd3/0x250
+[   73.902648][ T2149]  proc_sys_call_handler+0x34f/0x580
+[   73.902654][ T2149]  proc_sys_write+0x2c/0x40
+[   73.902660][ T2149]  vfs_write+0x775/0x800
+[   73.902666][ T2149]  ksys_write+0xe9/0x1b0
+[   73.902673][ T2149]  __x64_sys_write+0x4a/0x60
+[   73.902679][ T2149]  x64_sys_call+0x1565/0x2660
+[   73.902686][ T2149]  do_syscall_64+0x171/0x590
+[   73.902693][ T2149]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   73.902699][ T2149] 
+[   73.902700][ T2149] Reported by Kernel Concurrency Sanitizer on:
+[   73.902704][ T2149] CPU: 2 UID: 0 PID: 2149 Comm: sysctl-pair Not tainted 7.4.0 #1 PREEMPT(full) 
+[   73.902711][ T2149] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
 
-loop5: detected capacity change from 0 to 4096
-EXT4-fs warning (device sda1): verify_group_input:180: Cannot read last block (266218)
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz.5.3996/6913 is trying to acquire lock:
-ffff88810f858950 (jbd2_handle){++++}-{0:0}, at: jbd2_log_wait_commit+0x16c/0x4d0
+The background pair shows the same race:
 
-but task is already holding lock:
-ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_updates+0x2cc/0x370
+[   15.921828][ T5045] BUG: KCSAN: data-race in dirty_background_bytes_handler / dirty_background_ratio_handler
+[   15.921840][ T5045] 
+[   15.921842][ T5045] write to 0xffffffff95a880b8 of 8 bytes by task 5042 on cpu 0:
+[   15.921847][ T5045]  dirty_background_ratio_handler+0x78/0xa0
+[   15.921856][ T5045]  proc_sys_call_handler+0x34f/0x580
+[   15.921863][ T5045]  proc_sys_write+0x2c/0x40
+[   15.921868][ T5045]  vfs_write+0x775/0x800
+[   15.921875][ T5045]  __x64_sys_pwrite64+0x137/0x190
+[   15.921882][ T5045]  x64_sys_call+0x2490/0x2660
+[   15.921889][ T5045]  do_syscall_64+0x171/0x590
+[   15.921897][ T5045]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   15.921902][ T5045] 
+[   15.921904][ T5045] read to 0xffffffff95a880b8 of 8 bytes by task 5045 on cpu 1:
+[   15.921908][ T5045]  dirty_background_bytes_handler+0x38/0x120
+[   15.921916][ T5045]  proc_sys_call_handler+0x34f/0x580
+[   15.921921][ T5045]  proc_sys_write+0x2c/0x40
+[   15.921926][ T5045]  vfs_write+0x775/0x800
+[   15.921932][ T5045]  __x64_sys_pwrite64+0x137/0x190
+[   15.921939][ T5045]  x64_sys_call+0x2490/0x2660
+[   15.921945][ T5045]  do_syscall_64+0x171/0x590
+[   15.921951][ T5045]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   15.921956][ T5045] 
+[   15.921957][ T5045] value changed: 0x0000000004000000 -> 0x0000000000000000
+[   15.921961][ T5045] 
+[   15.921962][ T5045] Reported by Kernel Concurrency Sanitizer on:
+[   15.921968][ T5045] CPU: 1 UID: 0 PID: 5045 Comm: dirty-backgroun Not tainted 7.4.0 #1 PREEMPT(full) 
+[   15.921975][ T5045] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
 
-which lock already depends on the new lock.
+Could you please confirm these findings in the writeback limits?
 
-
-the existing dependency chain (in reverse order) is:
-
--> #5 (&journal->j_barrier){+.+.}-{4:4}:
-       __mutex_lock+0x197/0x15a0
-       jbd2_journal_lock_updates+0x2cc/0x370
-       __ocfs2_flush_truncate_log+0x2b3/0x1230
-       ocfs2_flush_truncate_log+0x4f/0x70
-       ocfs2_sync_fs+0x11c/0x340
-       sync_filesystem+0x21c/0x280
-       generic_shutdown_super+0x7a/0x2d0
-       kill_block_super+0x44/0xa0
-       deactivate_locked_super+0xbe/0x110
-       cleanup_mnt+0x204/0x2a0
-       task_work_run+0x1d9/0x260
-       exit_to_user_mode_loop+0x204/0x770
-       do_syscall_64+0x336/0x540
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #4 (&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]){+.+.}-{4:4}:
-       down_write+0x91/0x200
-       ocfs2_xattr_set+0xc96/0x13f0
-       __vfs_setxattr+0x507/0x560
-       __vfs_setxattr_noperm+0x12a/0x660
-       vfs_setxattr+0x151/0x370
-       ovl_get_workdir+0xd29/0x1ac0
-       ovl_fill_super+0x1a89/0x4d60
-       get_tree_nodev+0xbe/0x150
-       vfs_get_tree+0x92/0x2a0
-       do_new_mount+0x319/0xc10
-       __se_sys_mount+0x31d/0x420
-       do_syscall_64+0x171/0x540
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #3 (&ocfs2_quota_ip_alloc_sem_key){++++}-{4:4}:
-       down_read+0x45/0x320
-       ocfs2_lock_global_qf+0x260/0x400
-       ocfs2_acquire_dquot+0x2ad/0xd80
-       __dqget+0x7a9/0xcd0
-       dquot_get_next_dqblk+0xb7/0x150
-       quota_getnextquota+0x2d7/0x4e0
-       __se_sys_quotactl+0x703/0x820
-       do_syscall_64+0x171/0x540
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #2 (&dquot->dq_lock){+.+.}-{4:4}:
-       __mutex_lock+0x197/0x15a0
-       __dqget+0x706/0xcd0
-       dquot_transfer+0x446/0x660
-       ext4_setattr+0x8be/0x1550
-       notify_change+0xd76/0x10a0
-       chown_common+0x45e/0x6e0
-       ksys_fchown+0xe9/0x160
-       __x64_sys_fchown+0x7a/0x90
-       do_syscall_64+0x171/0x540
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&ei->xattr_sem){++++}-{4:4}:
-       down_write+0x91/0x200
-       ext4_xattr_set_handle+0x198/0x15f0
-       ext4_xattr_set+0x257/0x340
-       __vfs_setxattr+0x507/0x560
-       __vfs_setxattr_noperm+0x12a/0x660
-       vfs_setxattr+0x151/0x370
-       file_setxattr+0x1d9/0x2b0
-       __se_sys_fsetxattr+0x331/0x370
-       do_syscall_64+0x171/0x540
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (jbd2_handle){++++}-{0:0}:
-       __lock_acquire+0x164c/0x2de0
-       lock_acquire+0x115/0x350
-       jbd2_log_wait_commit+0x182/0x4d0
-       jbd2_journal_flush+0x224/0xd40
-       ext4_ioctl_group_add+0x231/0x430
-       ext4_ioctl+0x2286/0x4ba0
-       __se_sys_ioctl+0xfc/0x170
-       do_syscall_64+0x171/0x540
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  jbd2_handle --> &ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE] --> &journal->j_barrier
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&journal->j_barrier);
-                               lock(&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]);
-                               lock(&journal->j_barrier);
-  lock(jbd2_handle);
-
- *** DEADLOCK ***
-
-locks held by syz.5.3996/6913: 2, on CPU#0:
- #0: ffff88810f842478 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0x60/0x250
- #1: ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_updates+0x2cc/0x370
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 6913 Comm: syz.5.3996 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- print_circular_bug+0x2e2/0x300
- check_noncircular+0x12f/0x150
- __lock_acquire+0x164c/0x2de0
- lock_acquire+0x115/0x350
- jbd2_log_wait_commit+0x182/0x4d0
- jbd2_journal_flush+0x224/0xd40
- ext4_ioctl_group_add+0x231/0x430
- ext4_ioctl+0x2286/0x4ba0
- __se_sys_ioctl+0xfc/0x170
- do_syscall_64+0x171/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7ff1af5a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ff1b0464028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007ff1af835fa0 RCX: 00007ff1af5a9c99
-RDX: 0000200000000300 RSI: 0000000040286608 RDI: 0000000000000003
-RBP: 00007ff1af63b203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007ff1af836038 R14: 00007ff1af835fa0 R15: 00007ffed5d56418
- </TASK>
-kcov: kcov_task_exit: t = ffff88810e3d9e40, kcov->t = ffff88810e3d9e40
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Thank you,
+Rahul Priolkar
