@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798599206;
-	b=LV1PaSTtAthwqpOzjzLT/RmJSGmB6MYTLvUOlWFFm8dMPub1Dyrp662aD+EyYvS9pWM5
-	 fxAEPYKm8c6/8JozBZLrt/fJT8ZZwWoM8gGLOx40vPaJY5McVHT9tKIKYcF0+XbUg3HcA
-	 0qpHRnup4UOmFEteh1zoEjQCViduZ+ROnyAYb7w8FoHXnz/kWoicI/3RuN0hmf0cQePE7
-	 lamGlzoR9LjeD8Y1VRKc6/z2eEx73TiV1wkBDdqTLbNcd8lMjWzBL4T0nWjKvcJ+4UhQJ
-	 VHKeIjq0vsSFL0oumRd7PKdEdWIXTDimSQ4r86tTRr3UlXBejuD28tQdp4fVngAY1jg==
+	t=1798599211;
+	b=U0YGE2sv27PwLYNaLK5YTKmINrv02+bboFMfgbGLNE8wrq6MgXyAgybUq7l0VIk+75FQ
+	 vukkb+bV/zPYi5NsrGA1o7LjuhlHB9B2MQwaC5VFaA5gFZ1N9rybwX6SX+I3mUiUADewy
+	 CL9wnS8Iaegwl+Gg2ncYAthjQ1hRTuMF9ZB9t85nCFHiDwcQaLBOP2O2SP4ddTo0ApAf0
+	 LuZGKml4s3L3mB9St5g9ZAOKJUj+YuWtLYjbqhOHQhzE7ELUiYv5y+H6VWiOw3bz4VTOD
+	 U1plWLYLu/zY6harZzhdpepMDa1s8VWkvVwZJxO3dACXs6nFZNGgEHtT3npH/RAor0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798599206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798599211;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=127Qcnc2GMuVm186btPBmgqWn4TRuRKFlMDCin8Z1gs=;
-	b=lbrJxos7CNxGUy2abhw8jpgDR093xpwrXHrBp/KFfJmd3fRZ7JHNR1OvbYBfZDfFyibr
-	 /KTAirBwZHWv5bXHW+Vz7nk8d2b6zsngm7rCcfvZNsVvFeZOvyOXcHMZVxtlB56Nvosxo
-	 yyWO19ijMXE91Nk50IqhEy5wzGecOV48iVO/E0USIsZFKien2NeDaz38ktO18R5Poif4k
-	 e5FoODGqD8j5xJ1L0DykQSvQ2jTS1QPuVusTsyCAb7aU1dcdnjZelkDiJiqfltKho0JgX
-	 xn3dtOy4G4PF/Cm1/dPA5IFqNokSGXYXij72U0d4G8N3FjA09yKy2k3E9o5rJX9NEpA==
+	bh=/Ru4re9oaBrkPd4e8NCoRS6oGGu1qgrlYXdFhX+7Ix8=;
+	b=ymrHXAuKF97nRgppf3DZ9d0vvRawqPq0606VoAUgR1HjNmEoAzY6+qOhOsUcp2TblGEY
+	 ydin3p6JS0tzhs1IZvSSgGCMB5Ln7ZWvKiB6hTFrTQ3/IXiKc6aMv2MGqbqhp5sj/PFSB
+	 oMsjkJdD+jhaDeeO3zdbppz0NFYH7vyPyySVrEO/sBJHduKdWKT9ykvHWJIiBYoTYjMfB
+	 8GpuGBhOCVjMyu7aVcZ5Ukafy1GSpfxUrWU5z33aN9jaO2bjIO721Vooa+gTU7f6Yhwn+
+	 gYXiTiu7q3dSkJX4JYdVMaJRddU+cFphJxFq1wT/HoltXTMJ0uDjkB8QXRF/bArVABw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aDZ8katp;
-	arc=none smtp.remote-ip=95.215.58.34
-Received: from out-34.mta1.migadu.com (out-34.mta1.migadu.com [95.215.58.34])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ba7BVNP8;
+	arc=none smtp.remote-ip=95.215.58.36
+Received: from out-36.mta1.migadu.com (out-36.mta1.migadu.com [95.215.58.36])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806B3606A31F
-	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 02:53:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806B3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E133606A686
+	for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 02:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E133606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aDZ8katp
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ba7BVNP8
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+rnOoCpUolp/MVIWdKQdyy+mZ4kei1wddTj/ABG1+mI=;
+DKIM-Signature: a=rsa-sha256; bh=PXz1CWG7JYa+MTp+p9ZJ5HOmIDzI/PHqKqXCViSRp20=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798599203; v=1; x=1799204003;
- b=aDZ8katpK56ISDy0XeIlM08aTQY7zn2ECJCJnniSzUcbEpdY3eg5sLbCNONyU5VVI61tt+Hc
- QW9aW9FuSHB7CNUIkAQ3Ij2Cxy6stOoMvn2PZjREdNLtjwO9RnpYzfeEo/KH8N7ToYoY23WvuDD
- A+ot7LBm4Z1n8R66mutW89hA=
+ t=1798599208; v=1; x=1799204008;
+ b=ba7BVNP8bVDm3LXFR4ki49qeCfwtZY+87c9X1deE9AKzZC8r1nRfC8ENv6LoTBNq0dF1i6DU
+ BseWVRUImNourY3U4eolvsJMsiFfyVLM/0oIa9K2SLBoY0ue5As68icSMIvcQzPb7u8QEAJL25F
+ 0TKWkgpBuVpyayVQOE2Dmz8M=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 997404e714429680;
-	Wed, 30 Dec 2026 02:53:23 +0000
-X-Mizu-Trace-ID: 997404e714429680
+Received: by smtp.migadu.com with ESMTPS id 01b2462b07f66fc3;
+	Wed, 30 Dec 2026 02:53:28 +0000
+X-Mizu-Trace-ID: 01b2462b07f66fc3
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Wed, 30 Dec 2026 10:53:09 +0800
-Subject: [PATCH v3 1/2] mm/filemap: read ahead downwards on descending
- VM_HUGEPAGE faults
+Date: Wed, 30 Dec 2026 10:53:10 +0800
+Subject: [PATCH v3 2/2] mm/filemap: extend VM_SEQ_READ readahead below
+ descending faults
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261022-bug-mm-mmap-readahead-descending-v3-1-30401a597474@linux.dev>
+Message-Id: <20261022-bug-mm-mmap-readahead-descending-v3-2-30401a597474@linux.dev>
 References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
 In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
 To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
@@ -71,206 +71,79 @@ To: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
 Cc: Roman Gushchin <roman.gushchin@linux.dev>, 
  Usama Arif <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, 
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>, stable@vger.kernel.org
+ Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.12.0
 
-On a VM_HUGEPAGE file mapping, a synchronous fault reads the PMD-sized
-folio that holds the faulting address and the one above it.
-do_sync_mmap_readahead() counts each such fault in mmap_miss and stops
-reading ahead once the count passes MMAP_LOTSAMISS. filemap_map_pages()
-lowers the count for faults served from the page cache, but only when it
-maps them with PTEs.
+On a VM_SEQ_READ mapping, a synchronous fault reads ahead from the
+faulting page towards higher offsets through page_cache_sync_ra().
 
-A reader that moves towards lower offsets never finds its next folio
-cached: the folio above is the one it just read. Every folio is a miss
-and, mapped with a PMD, none is a hit, so after about a hundred folios
-mmap_miss passes the limit and every page after that is read on its own.
+A reader that moves towards lower offsets finds the pages above the
+fault already cached, so each of its faults reads a single new page.
+page_cache_sync_ra() also looks for a stream only below the fault and
+takes it for a small random read.
 
-Take a fault as part of such a stream when it hits the last page of a
-folio, the folio above is cached and the one below is not. Read the
-faulting folio and then the one below it, in a call of its own, so that
-failing to add the lower one does not split the faulting one. Mark the
-lower folio with PG_readahead and have the fault that reaches its last
-page read the next one down. Random reads hit the last page of a folio
-once in 512 times, and keep counting in mmap_miss.
+When the fault hits the last page of an aligned block of up to
+VM_READAHEAD_PAGES, the page above is cached and the one below is not,
+read the window of ra_pages that ends at the faulting page instead. Raise
+the folio order each time a window extends the previous one, as readahead
+towards higher offsets does. Leave a congested cgroup to
+page_cache_sync_ra(), which then reads only the faulting page.
 
 Reading one byte from each page of a 2 GiB file, last page first, in a
-MADV_HUGEPAGE mapping with a cold page cache and read_ahead_kb 8192
-(median of three runs before, six after):
+MADV_SEQUENTIAL mapping with a cold page cache and read_ahead_kb 8192
+(median of six runs):
 
                     before     after   change
-  time (s)           17.58      0.38   -97.9%
-  major faults      473188         2  -100.0%
+  time (s)           43.50      0.52   -98.8%
+  major faults      524288       288   -99.9%
 
-Fixes: 0b9c0aeba938 ("mm/filemap: count only the faulting address as a mmap hit")
-Cc: stable@vger.kernel.org # 7.2.x
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- mm/filemap.c | 109 ++++++++++++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 96 insertions(+), 13 deletions(-)
+ mm/filemap.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/mm/filemap.c b/mm/filemap.c
-index e23d36b6145ba..39f993845b7e7 100644
+index 39f993845b7e..016c8cf301ac 100644
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -33,6 +33,7 @@
- #include <linux/writeback.h>
- #include <linux/backing-dev.h>
- #include <linux/backing-file.h>
-+#include <linux/blk-cgroup.h>
- #include <linux/folio_batch.h>
- #include <linux/security.h>
- #include <linux/cpuset.h>
-@@ -3364,6 +3365,73 @@ static int lock_folio_maybe_drop_mmap(struct vm_fault *vmf, struct folio *folio,
- 	return 1;
- }
+@@ -3473,8 +3473,36 @@ static struct file *do_sync_mmap_readahead(struct vm_fault *vmf)
+ 			return fpin;
  
-+/*
-+ * Whether a miss at @index, right below @nr cached pages and right above
-+ * @nr uncached ones, comes from a stream that runs towards lower offsets.
-+ */
-+static bool filemap_descending(struct address_space *mapping, pgoff_t index,
-+			       unsigned long nr)
-+{
-+	void *entry;
+ 		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
++			/*
++			 * Expect a stream that runs towards lower offsets to
++			 * fault on the last page of an aligned block. Random
++			 * reads seldom do.
++			 */
++			unsigned long nr = min_t(unsigned long, ra->ra_pages,
++						 VM_READAHEAD_PAGES);
 +
-+	if (index < nr)
-+		return false;
-+	rcu_read_lock();
-+	entry = xa_load(&mapping->i_pages, index + nr);
-+	rcu_read_unlock();
-+	if (!entry || xa_is_value(entry))
-+		return false;
-+	return !filemap_range_has_page(mapping,
-+				       (loff_t)(index - nr) << PAGE_SHIFT,
-+				       ((loff_t)index << PAGE_SHIFT) - 1);
-+}
-+
-+/*
-+ * Cap max THP order at 2MB: this is the common PMD-sized hugepage size, and it
-+ * avoids memory pressure from very large forced readahead when
-+ * mapping_max_folio_order() is high (for example, 128MB with 64K base pages on
-+ * arm64).
-+ */
-+static unsigned int filemap_thp_order(const struct address_space *mapping)
-+{
-+	return min_t(unsigned int, mapping_max_folio_order(mapping),
-+		     get_order(SZ_2M));
-+}
-+
-+/*
-+ * Read the folio of @order below @index, and mark it so that the fault that
-+ * reaches it reads the next one below.
-+ */
-+static void filemap_ra_below(struct readahead_control *ractl, pgoff_t index,
-+			     unsigned int order)
-+{
-+	struct file_ra_state *ra = ractl->ra;
-+
-+	ra->size = 1UL << order;
-+	ra->async_size = ra->size;
-+	ra->order = order;
-+	ractl->_index = index - ra->size;
-+	page_cache_ra_order(ractl, ra);
-+}
-+
-+/*
-+ * Whether the fault on marked @folio comes from a VM_HUGEPAGE stream that runs
-+ * towards lower offsets. Leave the cases in which page_cache_async_ra() does
-+ * not read ahead to it.
-+ */
-+static bool filemap_ra_marker_descending(struct vm_fault *vmf,
-+					 struct folio *folio)
-+{
-+	struct address_space *mapping = vmf->vma->vm_file->f_mapping;
-+
-+	return vma_test(vmf->vma, VMA_HUGEPAGE_BIT) &&
-+	       folio_test_large(folio) &&
-+	       folio_order(folio) == filemap_thp_order(mapping) &&
-+	       vmf->pgoff == folio_next_index(folio) - 1 &&
-+	       !folio_test_writeback(folio) && !blk_cgroup_congested() &&
-+	       filemap_descending(mapping, folio->index, folio_nr_pages(folio));
-+}
-+
- /*
-  * Synchronous readahead happens when we don't even find a page in the page
-  * cache at all.  We don't want to perform IO under the mmap sem, so if we have
-@@ -3386,17 +3454,9 @@ static struct file *do_sync_mmap_readahead(struct vm_fault *vmf)
- 	/* Use the readahead code, even if readahead is disabled */
- 	if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE) &&
- 	    vma_test(vma, VMA_HUGEPAGE_BIT)) {
--		/*
--		 * Cap max THP order at 2MB: this is the common PMD-sized
--		 * hugepage size, and it avoids memory pressure from very
--		 * large forced readahead when mapping_max_folio_order() is
--		 * high (for example, 128MB with 64K base pages on arm64).
--		 */
- 		if (mapping_large_folio_support(mapping)) {
- 			force_thp_readahead = true;
--			thp_order = min_t(unsigned int,
--					  mapping_max_folio_order(mapping),
--					  get_order(SZ_2M));
-+			thp_order = filemap_thp_order(mapping);
++			nr = rounddown_pow_of_two(nr);
+ 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
+-			page_cache_sync_ra(&ractl, ra->ra_pages);
++			/* A congested cgroup reads only the faulting page */
++			if (blk_cgroup_congested() ||
++			    !IS_ALIGNED(vmf->pgoff + 1, nr) ||
++			    !filemap_descending(mapping, vmf->pgoff, 1)) {
++				page_cache_sync_ra(&ractl, ra->ra_pages);
++				return fpin;
++			}
++			/*
++			 * Read the window that ends at the faulting page, with
++			 * larger folios each time it extends the previous one.
++			 */
++			ra->order = ra->start == vmf->pgoff + 1 ?
++				    ra->order + 2 : 0;
++			ra->start = vmf->pgoff + 1 -
++				    min_t(unsigned long, ra->ra_pages,
++					  vmf->pgoff + 1);
++			ra->size = vmf->pgoff + 1 - ra->start;
++			ra->async_size = 0;
++			ractl._index = ra->start;
++			page_cache_ra_order(&ractl, ra);
+ 			return fpin;
  		}
  	}
- 
-@@ -3435,20 +3495,35 @@ static struct file *do_sync_mmap_readahead(struct vm_fault *vmf)
- 
- 	if (force_thp_readahead) {
- 		unsigned long folio_nr_pages = 1UL << thp_order;
-+		const pgoff_t index = vmf->pgoff & ~(folio_nr_pages - 1);
- 		const bool random_read = vma_test(vma, VMA_RAND_READ_BIT);
-+		/*
-+		 * A stream that runs towards lower offsets enters each folio
-+		 * through its last page. Random reads seldom hit that page.
-+		 */
-+		const bool descending = !random_read &&
-+			vmf->pgoff == index + folio_nr_pages - 1 &&
-+			filemap_descending(mapping, index, folio_nr_pages);
- 
- 		fpin = maybe_unlock_mmap_for_io(vmf, fpin);
--		ractl._index &= ~(folio_nr_pages - 1);
-+		ractl._index = index;
- 		ra->size = folio_nr_pages;
- 		/*
- 		 * Fetch two folios so we get the chance to actually
- 		 * readahead, unless we've been told not to.
- 		 */
--		if (!random_read)
-+		if (!random_read && !descending)
- 			ra->size *= 2;
--		ra->async_size = folio_nr_pages;
-+		ra->async_size = descending ? 0 : folio_nr_pages;
- 		ra->order = thp_order;
- 		page_cache_ra_order(&ractl, ra);
-+		/*
-+		 * For a stream that runs towards lower offsets, the second
-+		 * folio is the one below. Read it on its own, so that failing
-+		 * to add it does not split the faulting one.
-+		 */
-+		if (descending)
-+			filemap_ra_below(&ractl, index, thp_order);
- 		return fpin;
- 	}
- 
-@@ -3527,8 +3602,16 @@ static struct file *do_async_mmap_readahead(struct vm_fault *vmf,
- 	}
- 
- 	if (folio_test_readahead(folio)) {
-+		bool descending = filemap_ra_marker_descending(vmf, folio);
-+
- 		fpin = maybe_unlock_mmap_for_io(vmf, fpin);
--		page_cache_async_ra(&ractl, folio, ra->ra_pages);
-+		if (descending) {
-+			folio_clear_readahead(folio);
-+			filemap_ra_below(&ractl, folio->index,
-+					 folio_order(folio));
-+		} else {
-+			page_cache_async_ra(&ractl, folio, ra->ra_pages);
-+		}
- 	}
- 	return fpin;
- }
 
 -- 
 2.39.5
