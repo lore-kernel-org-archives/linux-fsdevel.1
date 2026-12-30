@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618120;
-	b=h5+xbIS5Z/Xj/uzdudOmHZJH4/FPhEy0ZVnSUso25C8BUWKAA5oV6yK8BtTukC2Wn4lm
-	 sdgoMFN4y/A0P1mEkgXxuPxj1JYsp08eY4PDxF9zk7tqTF3rRm5eiFxb/ZEuyB8k2+qTl
-	 zb7DVbHjKG66DgkEnVof8U+LkhWeGRWIk4goBZOyBQXhKWeAn74V7KEwFdo1uUrWV4cjl
-	 w5RA0Ujz2AAkhn2sMyC50rGcPMZ175KLt7yft0cZspkhimhrzR0VltT/BLcFZXuxpLO/e
-	 ZB2bR05psIUURHlKTkgdwYqkdkni1qnYByaF88+gUHEhAF37Qe7Lto5mISCcR37Q+dg==
+	t=1798618121;
+	b=mOtROeOHTkBGv6OlOXcMbpSZGiUc7EUOK4urxJm26xM+W1osCFwf8MgDjAuA1i7FpNfD
+	 rUCD8CrhIXO/WiIBfMvLHaIUvHWotiidNgNgIw8f2+vsm5wUTsUkVgW50fO00lnobIwcM
+	 8Y8CkHqHOmmMoV4W9s27CoBVCaIXCtU4lwsI5jt6z4JdNZaTMnXrbcwEXyJVJtMe/lX1z
+	 ayGmsGr05KrVt4ln5P60FvsmKnG6QPh8Wol9793YTNRHDzNni90rJ91Y9Y/i5e9gwf/Td
+	 z3/SvxKDKyLlUw3NfcwtLAxff5NhMdVGn5bYgZwm1wldGrXS8mZkzWm9dTxmuxzO/8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618121;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N7dRH0k54S1E9K+jDfoJ6PYOg3dD8+DSVz1iUmhqDKo=;
-	b=V5i1J7rDTkclpwST/RALANiPShO7ujc8LIxLkiyYMl1+hIxQUY4ggGF4AWm5PdwUcPaA
-	 Soskco97BMwNbUQ+fHnXPhcGRqjmlOuW/evaBgg+Vv411Y7EIr3Jud47EO27/UAxka85a
-	 GrqJ6n2VKNYLmkRDcYE6zKuq8XFzPR4fnwYYFNk3ogtOKlVtSYyTIUkBR7TH4xX6LZymy
-	 IP8VTsdhulWi4utGhINZFDDaQRLUi/iFzH+uBK58GiZNMBk5qRsY2VTXZ2G2xvkT/5lhX
-	 akTBpRpnzFwLi0oqloG/9+eA1weCcgQRBF/sddNvucupvZcL056grZ6vjRqY1aX9IKA==
+	bh=lNoazt+l5toaXU7B/7NW8eQFhwzJ5I8rVeHG0wtL9Wc=;
+	b=l+2ko3AP4IjQjex7TmInrHKFp8WIZgScx+HjFJOYVVzAoL003d6yU5uo3W/ZM+FLgbZj
+	 RVp7Ue+fJRClX0K8kuBJLjDZJos1AuJglsQ16+Ao7NAWebtauFP8w2CvENi2r1ZEeM43v
+	 lg31FBTT6+ZhlEdVdMPavpk56TMWO5HEsXxezQuwgdkeokwYOYaHCo5wIfp29y2KBTTPj
+	 lHC8pi3CeRXgIwa1HHP8nPCVekxpMG4qw6euZAawvknRp0qsjmX/2FuSZsPxgg3dLnrlu
+	 KBy8wmEbaYJD4g3NiBZRAXhNWSGbCo5XfX7LmRXYFvsswhWuOxU9nR1aGO9mBxw9T9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,30 +26,30 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AFC606A682;
-	Wed, 30 Dec 2026 08:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AFC606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97A8606A688;
+	Wed, 30 Dec 2026 08:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97A8606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 34827982042811f29a56ed5b684f684d-20261230
+X-UUID: 337e0c72042811f29a56ed5b684f684d-20261230
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:2f336342-b26e-4942-a66e-a57185a59846,IP:0,U
+X-CID-O-INFO: VERSION:1.3.19,REQID:332acae2-3a85-42c6-918b-af6e36998532,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:d6cc4002c440da858e46d33e41825382,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:530bcb3be67fbe27bde8aa5d0367f929,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
+	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
+	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 34827982042811f29a56ed5b684f684d-20261230
+X-UUID: 337e0c72042811f29a56ed5b684f684d-20261230
 X-User: zenghongling@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <zenghongling@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 30795972; Wed, 30 Dec 2026 16:08:32 +0800
+	with ESMTP id 355660796; Wed, 30 Dec 2026 16:08:31 +0800
 From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com
@@ -59,9 +59,9 @@ Cc: ntfs@lists.linux.dev,
 	zhongling0719@126.com,
 	Hongling Zeng <zenghongling@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] ntfs: read initialized_size under size_lock in the mmap prepare path
-Date: Wed, 30 Dec 2026 16:08:23 +0800
-Message-Id: <20261230080824.95984-5-zenghongling@kylinos.cn>
+Subject: [PATCH v3 2/5] ntfs: update the in-memory sizes under the size lock
+Date: Wed, 30 Dec 2026 16:08:21 +0800
+Message-Id: <20261230080824.95984-3-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230080824.95984-1-zenghongling@kylinos.cn>
 References: <20261230080824.95984-1-zenghongling@kylinos.cn>
@@ -76,52 +76,414 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntfs_file_mmap_prepare() reads ni->initialized_size without the
-size lock when deciding whether a shared writable mapping needs
-its initialized size extended before the faults start. The field
-is published under size_lock, so the read is a data race on the
-protocol the other readers follow: a stale low value causes a
-redundant call that __ntfs_extend_initialized_size() re-checks
-under the lock, and a stale high value skips the extension and
-leaves it to the write faults.
+The runtime mutation paths update data_size, initialized_size and
+allocated_size without size_lock, racing with the readers that use the
+lock to obtain a coherent snapshot.
 
-Take the snapshot under size_lock like the other readers.
+Protect the shrink and expand tails, make-resident and resident-resize
+paths, insert/collapse range, KEEP_SIZE rollback, internal initialized
+size updates, preallocation
+trimming, the index root reparent, the compressed size recalculation,
+and the writers in ntfs_attr_set_data_size() and ntfs_new_attr_flags().
+Group assignments that form one logical size-state update into the same
+critical section where possible.
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
+The attribute record updates and the record dirtying stay outside the
+lock; they are serialized by the mft record lock.  The checks that gate a
+few of the stores, such as the bounds of ntfs_attr_set_data_size(), also
+read the fields without the lock: they run under the same record lock,
+which already serializes them against the other writers, so size_lock is
+still only needed to publish the new value to readers.  The inode load,
+creation and eviction paths are unchanged, because the inode is not
+concurrently visible there.  All the paths here are already serialized
+against one another by the inode lock or the relevant MFT record lock;
+size_lock only publishes the result to readers.
+
+LOCKING PROTOCOL:
+- size_lock protects: data_size, initialized_size, allocated_size,
+  itype.compressed.size (allocated size for compressed files)
+- itype.compressed.block_size, block_size_bits, block_clusters are NOT
+  protected by size_lock (reader and writer access patterns confirmed)
+
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Fixes: 301bd410265e ("ntfs: trim the sizes after a short write")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
- fs/ntfs/file.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ fs/ntfs/attrib.c | 75 +++++++++++++++++++++++++++++++++++++-----------
+ fs/ntfs/ea.c     |  3 ++
+ fs/ntfs/file.c   |  3 ++
+ fs/ntfs/index.c  |  5 ++++
+ fs/ntfs/inode.c  |  7 +++--
+ 5 files changed, 75 insertions(+), 18 deletions(-)
 
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index c9e5e06a3fc7..6395701ea284 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -2439,6 +2439,7 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+ 	int err = 0;
++	unsigned long flags;
+ 
+ 	if (!NInoNonResident(ni))
+ 		return -EINVAL;
+@@ -2453,7 +2454,9 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+ 		goto out_ctx;
+ 
+ 	ctx->attr->data.non_resident.initialized_size = cpu_to_le64(new_size);
++	write_lock_irqsave(&ni->size_lock, flags);
+ 	ni->initialized_size = new_size;
++	write_unlock_irqrestore(&ni->size_lock, flags);
+ 	mark_mft_record_dirty(ctx->ntfs_ino);
+ out_ctx:
+ 	ntfs_attr_put_search_ctx(ctx);
+@@ -2471,6 +2474,7 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+ {
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
++	unsigned long flags;
+ 	int err = 0;
+ 
+ 	if (!NInoNonResident(ni) || new_size < ni->initialized_size ||
+@@ -2487,7 +2491,9 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+ 		goto out_ctx;
+ 
+ 	ctx->attr->data.non_resident.data_size = cpu_to_le64(new_size);
++	write_lock_irqsave(&ni->size_lock, flags);
+ 	ni->data_size = new_size;
++	write_unlock_irqrestore(&ni->size_lock, flags);
+ 	/* Update data size in the index. */
+ 	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+ 		NInoSetFileNameDirty(ni);
+@@ -3779,6 +3785,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
+ 		struct ntfs_inode *locked_ni, bool defer_attrlist)
+ {
+ 	int sparse, err = 0;
++	unsigned long flags;
+ 	struct ntfs_inode *base_ni;
+ 	struct super_block *sb = ni->vol->sb;
+ 
+@@ -3884,7 +3891,9 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
+ 			goto out;
+ 		}
+ 
++		write_lock_irqsave(&ni->size_lock, flags);
+ 		ni->itype.compressed.size = new_compr_size;
++		write_unlock_irqrestore(&ni->size_lock, flags);
+ 		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
+ 	}
+ 
+@@ -4344,6 +4353,7 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+ 	struct attr_record *a = ctx->attr;
+ 	int name_ofs, val_ofs, err;
+ 	s64 arec_size, freed;
++	unsigned long flags;
+ 
+ 	ntfs_debug("Entering for inode 0x%llx, attr 0x%x.\n",
+ 			(unsigned long long)ni->mft_no, ni->type);
+@@ -4449,8 +4459,10 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+ 	ni->flags &= ~FILE_ATTR_SPARSE_FILE;
+ 	NInoClearEncrypted(ni);
+ 	ni->flags &= ~FILE_ATTR_ENCRYPTED;
++	write_lock_irqsave(&ni->size_lock, flags);
+ 	ni->initialized_size = ni->data_size;
+ 	ni->allocated_size = ni->itype.compressed.size = (ni->data_size + 7) & ~7;
++	write_unlock_irqrestore(&ni->size_lock, flags);
+ 	ni->itype.compressed.block_size = 0;
+ 	ni->itype.compressed.block_size_bits = ni->itype.compressed.block_clusters = 0;
+ 	return 0;
+@@ -4474,6 +4486,10 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+ 	s64 first_free_vcn;
+ 	s64 nr_freed_clusters;
+ 	int err;
++	unsigned long flags;
++	s64 allocated_size, blocks;
++	bool update_data, update_initialized;
++	bool compressed, set_blocks;
+ 	struct ntfs_inode *base_ni;
+ 	bool runlist_locked = locked_ni == ni;
+ 
+@@ -4544,14 +4560,18 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+ 	 * above the data size to keep preallocated clusters, so never raise
+ 	 * them.
+ 	 */
+-	if (newsize < ni->data_size) {
++	write_lock_irqsave(&ni->size_lock, flags);
++	update_data = newsize < ni->data_size;
++	update_initialized = newsize < ni->initialized_size;
++	if (update_data)
+ 		ni->data_size = newsize;
+-		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+-	}
+-	if (newsize < ni->initialized_size) {
++	if (update_initialized)
+ 		ni->initialized_size = newsize;
++	write_unlock_irqrestore(&ni->size_lock, flags);
++	if (update_data)
++		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
++	if (update_initialized)
+ 		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+-	}
+ 	mark_mft_record_dirty(ctx->ntfs_ino);
+ 	ntfs_attr_put_search_ctx(ctx);
+ 
+@@ -4619,16 +4639,21 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+ 		}
+ 
+ 		/* Prepare to mapping pairs update. */
+-		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+-
+-		if (NInoSparse(ni) || NInoCompressed(ni)) {
+-			if (nr_freed_clusters) {
+-				ni->itype.compressed.size -=
+-					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
+-				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+-			}
+-		} else
+-			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
++		allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
++		compressed = NInoSparse(ni) || NInoCompressed(ni);
++		set_blocks = !compressed || nr_freed_clusters;
++		write_lock_irqsave(&ni->size_lock, flags);
++		ni->allocated_size = allocated_size;
++		if (compressed && nr_freed_clusters) {
++			ni->itype.compressed.size -=
++				ntfs_cluster_to_bytes(vol, nr_freed_clusters);
++			blocks = ni->itype.compressed.size;
++		} else {
++			blocks = allocated_size;
++		}
++		write_unlock_irqrestore(&ni->size_lock, flags);
++		if (set_blocks)
++			VFS_I(base_ni)->i_blocks = blocks >> 9;
+ 
+ 		/* Write mapping pairs for new runlist. */
+ 		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+@@ -4907,7 +4932,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 		}
+ 
+ 		/* Prepare to mapping pairs update. */
++		write_lock_irqsave(&ni->size_lock, flags);
+ 		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
++		write_unlock_irqrestore(&ni->size_lock, flags);
+ 		if (ni->type == AT_ATTRIBUTE_LIST && !runlist_locked) {
+ 			/*
+ 			 * Making room for the list's mapping pairs can resize
+@@ -4953,7 +4980,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 	}
+ 
+ 	/* Update data size. */
++	write_lock_irqsave(&ni->size_lock, flags);
+ 	ni->data_size = newsize;
++	write_unlock_irqrestore(&ni->size_lock, flags);
+ 	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+ 	/* Update data size in the index. */
+ 	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+@@ -5006,7 +5035,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 		}
+ 
+ 		if (NInoSparse(ni) || NInoCompressed(ni)) {
+-			ni->itype.compressed.size =  org_compressed_size;
++			write_lock_irqsave(&ni->size_lock, flags);
++			ni->itype.compressed.size = org_compressed_size;
++			write_unlock_irqrestore(&ni->size_lock, flags);
+ 			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+ 		} else
+ 			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
+@@ -5042,6 +5073,7 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
+ 	struct ntfs_volume *vol = attr_ni->vol;
+ 	struct super_block *sb = vol->sb;
+ 	int err = -EIO;
++	unsigned long flags;
+ 	struct ntfs_inode *base_ni, *ext_ni = NULL;
+ 
+ attr_resize_again:
+@@ -5090,10 +5122,12 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
+ 					newsize);
+ 		if (!err) {
+ 			/* Update attribute size everywhere. */
++			write_lock_irqsave(&attr_ni->size_lock, flags);
+ 			attr_ni->data_size = attr_ni->initialized_size = newsize;
+ 			attr_ni->allocated_size = (newsize + 7) & ~7;
+ 			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
+ 				attr_ni->itype.compressed.size = attr_ni->allocated_size;
++			write_unlock_irqrestore(&attr_ni->size_lock, flags);
+ 			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
+ 				NInoSetFileNameDirty(attr_ni);
+ 			goto resize_done;
+@@ -5896,6 +5930,7 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
+ 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+ 	struct ntfs_volume *vol = ni->vol;
+ 	struct ntfs_attr_search_ctx *ctx;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	if (ni->type != AT_DATA)
+@@ -5912,10 +5947,12 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
+ 		return ret;
+ 	}
+ 
++	write_lock_irqsave(&ni->size_lock, flags);
+ 	ni->allocated_size += ntfs_cluster_to_bytes(vol, len);
+ 	ni->data_size += ntfs_cluster_to_bytes(vol, len);
+ 	if (ntfs_cluster_to_bytes(vol, start_vcn) < ni->initialized_size)
+ 		ni->initialized_size += ntfs_cluster_to_bytes(vol, len);
++	write_unlock_irqrestore(&ni->size_lock, flags);
+ 	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+ 	up_write(&ni->runlist.lock);
+ 	if (ret)
+@@ -5953,6 +5990,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+ 	int dst_cnt;
+ 	int ret;
+ 	size_t new_rl_cnt;
++	unsigned long flags;
+ 
+ 	if (ni->type != AT_DATA)
+ 		return -EOPNOTSUPP;
+@@ -5986,6 +6024,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+ 	ni->runlist.rl = rl;
+ 	ni->runlist.count = new_rl_cnt;
+ 
++	write_lock_irqsave(&ni->size_lock, flags);
+ 	ni->allocated_size -= ntfs_cluster_to_bytes(vol, len);
+ 	if (ni->data_size > ntfs_cluster_to_bytes(vol, start_vcn)) {
+ 		if (ni->data_size > ntfs_cluster_to_bytes(vol, (start_vcn + len)))
+@@ -6000,6 +6039,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+ 		else
+ 			ni->initialized_size = ntfs_cluster_to_bytes(vol, start_vcn);
+ 	}
++	write_unlock_irqrestore(&ni->size_lock, flags);
+ 
+ 	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+ 	if (IS_ERR(ctx)) {
+@@ -6133,6 +6173,7 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
+ 	int err = 0;
+ 	struct runlist_element *rl;
+ 	bool balloc;
++	unsigned long flags;
+ 
+ 	if (ni->type != AT_DATA)
+ 		return -EINVAL;
+@@ -6180,7 +6221,9 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
+ 				err = -EIO;
+ 				goto out_unmap;
+ 			}
++			write_lock_irqsave(&ni->size_lock, flags);
+ 			ni->data_size = old_data_size;
++			write_unlock_irqrestore(&ni->size_lock, flags);
+ 			i_size_write(VFS_I(ni), old_data_size);
+ 			if (NInoNonResident(ni))
+ 				ctx->attr->data.non_resident.data_size =
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index c3066941f37c..610b95b0ed2b 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -679,6 +679,7 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
+ 	__le16 new_aflags;
+ 	u16 old_name_ofs, old_mp_ofs;
+ 	int mp_size, mp_ofs, name_ofs, old_arec_size, arec_size, err;
++	unsigned long flags;
+ 
+ 	m = map_mft_record(ni);
+ 	if (IS_ERR(m))
+@@ -838,7 +839,9 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
+ 		if (new_aflags & ATTR_IS_COMPRESSED || ni->vol->major_ver < 3)
+ 			a->data.non_resident.compression_unit = 4;
+ 		a->data.non_resident.compressed_size = 0;
++		write_lock_irqsave(&ni->size_lock, flags);
+ 		ni->itype.compressed.size = 0;
++		write_unlock_irqrestore(&ni->size_lock, flags);
+ 		if (a->data.non_resident.compression_unit) {
+ 			ni->itype.compressed.block_size = 1U <<
+ 				(a->data.non_resident.compression_unit +
 diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 640bdbe82a33..b113baa0a94f 100644
+index ab3cf142a005..640bdbe82a33 100644
 --- a/fs/ntfs/file.c
 +++ b/fs/ntfs/file.c
-@@ -1290,14 +1290,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+@@ -100,6 +100,7 @@ static int ntfs_trim_prealloc(struct inode *vi)
+ 	s64 vcn_ds, vcn_tr;
+ 	ssize_t rc;
+ 	int err = 0;
++	unsigned long flags;
  
- 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
- 		struct inode *inode = file_inode(file);
-+		struct ntfs_inode *ni = NTFS_I(inode);
- 		loff_t from, to;
-+		loff_t initialized_size;
-+		unsigned long flags;
- 		int err;
- 
- 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		if (initialized_size < to) {
- 			err = ntfs_extend_initialized_size(inode, to, to);
+ 	inode_lock(vi);
+ 	mutex_lock(&mrec_ni->mrec_lock);
+@@ -126,7 +127,9 @@ static int ntfs_trim_prealloc(struct inode *vi)
+ 			ni->runlist.rl = NULL;
+ 			ntfs_error(vol->sb, "Preallocated block rollback failed");
+ 		} else {
++			write_lock_irqsave(&ni->size_lock, flags);
+ 			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
++			write_unlock_irqrestore(&ni->size_lock, flags);
+ 			err = ntfs_attr_update_mapping_pairs_locked(
+ 					ni, 0, ni);
  			if (err)
- 				return err;
+diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
+index 4edfa02fbfda..4ba02345fcdd 100644
+--- a/fs/ntfs/index.c
++++ b/fs/ntfs/index.c
+@@ -1434,6 +1434,7 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+ 	u32 old_value_length;
+ 	int ix_root_size;
+ 	int ret = 0;
++	unsigned long flags;
+ 
+ 	ntfs_debug("Entering\n");
+ 
+@@ -1489,9 +1490,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+ 		if (ret)
+ 			goto resize_failed;
+ 
++		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
+ 		icx->idx_ni->data_size = ix_root_size;
+ 		icx->idx_ni->initialized_size = ix_root_size;
+ 		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
++		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
+ 		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
+ 	}
+ 
+@@ -1511,9 +1514,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+ 		if (ret)
+ 			goto resize_failed;
+ 
++		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
+ 		icx->idx_ni->data_size = ix_root_size;
+ 		icx->idx_ni->initialized_size = ix_root_size;
+ 		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
++		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
+ 		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
+ 	}
+ 	ntfs_ie_set_vcn(ie, new_ib_vcn);
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 33b23d66a99b..d40c8211a1b3 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -3915,6 +3915,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct super_block *sb = vi->i_sb;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	if (pos + count <= ni->initialized_size)
+@@ -3959,9 +3960,11 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 	if (pos + count > ni->initialized_size) {
+ 		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(pos + count);
+ 		mark_mft_record_dirty(ctx->ntfs_ino);
++		write_lock_irqsave(&ni->size_lock, flags);
+ 		ni->initialized_size = pos + count;
+-		if (i_size_read(vi) < ni->initialized_size)
+-			i_size_write(vi, ni->initialized_size);
++		write_unlock_irqrestore(&ni->size_lock, flags);
++		if (i_size_read(vi) < pos + count)
++			i_size_write(vi, pos + count);
+ 	}
+ 	return 0;
+ }
 -- 
 2.25.1
 
