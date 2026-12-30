@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661846;
-	b=ShzWqevkylLUOwn0J3oV6hE/zRJLe11r5nBB0zJuPNXWEaUJIZUdiiRl9qpOiRRG6iV6
-	 PAKWJJtbIrEnNPs84wW6G6vDA0puaG/2a0j0pPs4O0HN6ce+T1kUO501Kv0gLEq/dqbrH
-	 rsjNvx4ugJ3P4H72wxeucI1FG0+UHpJyoETvXxuQmM9rVzlUq14nUowPMjRBfszbKkzS2
-	 QDkAcJnJAtQvHD7lWdzz3Q0YHdV0fLk3W/yrb3Y1t7e9VV0LcmvEVD2922jhEwWwVeZ9V
-	 elXA9ndfALhLIlpLmgPGIxSZzeB3BdZ0Q5qbSbS6o3/ZoIV7Bee24sPo3Zk9ljTPoiA==
+	t=1798662444;
+	b=EEkkH6du0vEpMESzd4xK3WNtiEmlDskwHaMiMoMdHrso3IlturXfVF7igsD9WJbIbq4g
+	 g0bO+go49EAekAMaHxVXD19tOosgXaYg/WvWxvRJlNjrIyk+lws95Acq3Mezq9LUW14/P
+	 DVr9iLJhlQFq4m9zxQ4pPqi3k9CRr3vdU5pWSLECKafCr4+CytlsUtgel/UuM0mFPPzbJ
+	 /WzOv15uGx4nYdQ+75OB9qemrxr4XYtldNLK1Ibs1mJ1nw4lKDIdzt/xSrSrxb8BqIeEf
+	 qU6iHvtWrf20hloxYf+Bpw62+0WSbkg3/xqimr1SjhPQYMr6kzQWskH6oPn73qtwb+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662444;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=gt01l0GIXEfE3OdtHjVR/LCksQ4eQlBqpvmj3i0A4JU=;
-	b=tkG61L1eo3gS9qjAKSDlz5weB1hm09Rlry+oACPAV+iXH5S5bUcOT31/r/5cnzi8wD/b
-	 5j7zwWYetoPyjCrfNbLZwSKsdc82XyXDch/AA516GA+YpQPs+5EW7w3rTGYXPjuyTqXAz
-	 e0TUXYRqlUKIoow9Wsbr+0XjCpgaSGI3MerFytLK/ug9QphAFawClxhEzrcymSM0ziQsP
-	 1jlI3+OhLZf5KzSw+12MDsAUQA04XIbLhqRXwysyfbB0wg5XkS3IWPE5Z5zAsAvxfoy3e
-	 PpwMPoXTkJI7nk1l/pLEnPtkBtfRE6R8pXw/mP1BaIsPO6+1D1NG/JDs53MY2YbV0vw==
+	bh=elTjBQqgy+edjv8Gyrm2yI22uRRYfa3EUlPnUV90dLM=;
+	b=1I3XqBHG67zWHaCMC1YGliAbmtiHi2LaDkipBWTOyJkzYWRWJ1hLafTCSVDBvxb+9gyp
+	 HLGRdBcksVOAiM55VkTrdEyRj3aOrUiSSmJFu2IEGpAlUX3h/HUK5XCv6+cECUp4rZ+Mp
+	 ISonrMPY/BHHPiqP35kplcqxx9I3tqz/yX65WUx9GgPrKvZsUsOqd1KlVqtPP1lFo18io
+	 QncjkvagC+zjtsrERQQDVbJIzfz0k5l+gd5q8RaW+jjdCFWgx2/Itj3+T1t5hGLK4yE1z
+	 RcS2/MQF211nLPBUn23P8IhNirliygS01wYZi0QkVvZFZaMwCWkJfQwu0DfuJy0UQ5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHDMg8hh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrSbaZtB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8F3606A31F;
-	Wed, 30 Dec 2026 20:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D39A606A31F;
+	Wed, 30 Dec 2026 20:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHDMg8hh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512421F000DA;
-	Wed, 30 Dec 2026 20:17:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrSbaZtB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534821F000DA;
+	Wed, 30 Dec 2026 20:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661846;
-	bh=gt01l0GIXEfE3OdtHjVR/LCksQ4eQlBqpvmj3i0A4JU=;
+	s=k20260515; t=1798662444;
+	bh=elTjBQqgy+edjv8Gyrm2yI22uRRYfa3EUlPnUV90dLM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CHDMg8hhto3UskV6YdMbaBy/GnT2wmZ8CbiIMGQ/0E74028AbnKEHL6qOwvvEzKg3
-	 49e8RR0WOXjIYNIdBLxqqjXCFfZbVSnG6UxlVvr/6Jb0iXO1TXQRhzRCzfn/bXbzrW
-	 wHVe8c60iGZhl0PceAKLiTfBsPqTHiYmvI094wS84rfdi+I4BLYOfy9bxvL8BE7Nez
-	 6MhxJ4pUY9yi16v0jm/fMhJdcY42cf/eF19+qTlCKsPOHqEpJasCw6J3hSH9MotAXI
-	 rxfjIKgnZZwDWL+b/YKVeDmLkraRAAN0MPqTrMJJTlXuh79OrQbTweDdrboYJYr2po
-	 3hgYsySs3rLMw==
-Message-ID: <8a1d70a1-d4c5-4f38-b1ae-a2d2500c7333@kernel.org>
-Date: Wed, 30 Dec 2026 21:17:13 +0100
+	b=PrSbaZtB2jjZfHwduv0fcPsHYPW1OIX2uzaLR0hpn6Bzu+TRhQ0Z/C+CKuZE51ESe
+	 VMgNqYoDJQ1PwI7WKPcBSPpK9SLHPqUTB7wWD2oM0XiorSo/QxWS+BoVad3fl132OJ
+	 dl/pQd/RsFfVsW5gOZovgPnCZV1d9IYxQCpqNI291iOs33SnHmUWY1GZkMk8zZQ4Dw
+	 Xdr+gyB4vi6MhtjE0shzi8GHkWlt/I4VQawgsuTq4GWM1lflhM8akZRENgNEHyN8z4
+	 wN04ntvTPi10TSU6bibgM3FJRMNSSnrmRY7rdSinBOrBMfZ62S3osA/ZZZhPs+sr46
+	 Tg1oLSm2vZs6Q==
+Message-ID: <9662104e-5147-43ac-8b64-e9a6b3ae6144@kernel.org>
+Date: Wed, 30 Dec 2026 21:27:17 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,31 +52,17 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/39] mm: end-of-year tidy: drop unused exports
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- Alexander Potapenko <glider@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, Gregory Price
- <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
- Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Michal Hocko <mhocko@kernel.org>, Oscar Salvador <osalvador@suse.de>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Vlastimil Babka <vbabka@kernel.org>
-Cc: Alistair Popple <apopple@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Dmitry Vyukov <dvyukov@google.com>, Hao Li <hao.li@linux.dev>,
- John Hubbard <jhubbard@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Marco Elver <elver@google.com>,
- Matthew Brost <matthew.brost@intel.com>, Muchun Song
- <muchun.song@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>, Suren Baghdasaryan <surenb@google.com>,
- Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Christoph Hellwig <hch@lst.de>, cgroups@vger.kernel.org,
- kasan-dev@googlegroups.com, linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+Subject: Re: [PATCH 3/3] fs/proc/task_mmu: avoid subpage loop for uniform PMD
+ THPs
+To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222231710.319374-1-colinwsnm@gmail.com>
+ <20261222231710.319374-4-colinwsnm@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -123,18 +109,139 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+In-Reply-To: <20261222231710.319374-4-colinwsnm@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/30/26 20:43, Mike Rapoport (Microsoft) wrote:
-> After looking at Paul's patch [1] that restored CONFIG_BPF_SYSCALL guards
-> for copy_remote_vm_str() I asked an LLM to check for exported symbols that
-> are not used by in-tree module.
+On 12/23/26 00:17, Colin Schäfer wrote:
+> In smaps_account_pmd(), when a PMD THP has folio_ref_count(folio) > 1
+> (e.g. shared across processes after fork or via shmem), the accounting
+> path loops over all nr sub-pages (512 on 4K x86_64, up to 8192 on 64K
+> ARM64):
 > 
-> It found some :)
+> - Under CONFIG_NO_PAGE_MAPCOUNT, mapcount and exclusive are already
+>   computed once outside the loop, yet the loop still executes nr
+>   identical iterations calling smaps_page_accumulate() for each
+>   PAGE_SIZE chunk.
+> - Under CONFIG_PAGE_MAPCOUNT, when the large folio has no sub-page PTE
+>   mappings anywhere (folio_large_mapcount(folio) <=
+>   folio_entire_mapcount(folio)), every sub-page has the exact same
+>   mapcount equal to folio_entire_mapcount(folio), yet the loop still
+>   reads page->_mapcount across nr struct page entries.
+> 
+> Introduce smaps_account_uniform() to compute the per-base-page PSS once
+> (preserving exact integer-division rounding without 64-bit division) and
+> accumulate the full nr * PAGE_SIZE range in a single
+> smaps_page_accumulate() call. Use it for CONFIG_NO_PAGE_MAPCOUNT and for
+> uniformly mapped large folios under CONFIG_PAGE_MAPCOUNT, mirroring
+> folio_average_page_mapcount()'s unlocked <= comparison so transient
+> unlocked mapcount races remain safe. Partially PTE-mapped folios
+> (large > entire) still fall back to the exact per-subpage loop.
+> 
+> Also widen smaps_page_accumulate()'s pss parameter to u64 and cast
+> (u64)size << PSS_SHIFT on the refcount == 1 / !present fast path, fixing
+> a pre-existing 32-bit unsigned long overflow for >= 2 MiB THPs
+> (2 MiB << 12 == 2^33) while accommodating (u64)pss * nr safely
+> (fs/proc/task_mmu.o .text: 28195 -> 28371 bytes, +176 bytes).
+> 
+> Benchmarking /proc/<pid>/smaps_rollup on a 256 MiB anonymous PMD-THP
+> mapping shared across 2 processes (128 PMD THPs, CONFIG_XEN_PV=y,
+> GCC 16.2.1) in QEMU/KVM (-cpu host, 2 vCPUs, AMD Ryzen 5 7600, median of
+> 40 runs, on top of the preceding patch):
+> 
+>   workload             before      after    delta   (mitigations=off)
+>   pmd_thp_sh2_256M    0.123 ms   0.017 ms  -86.2%   0.110 -> 0.008 ms
+> 
+> Google Antigravity (Gemini) assisted with profiling analysis, code
+> drafting, changelog writing, and the QEMU/KVM test harness.
+> 
+> Signed-off-by: Colin Schäfer <colinwsnm@gmail.com>
+> ---
+>  fs/proc/task_mmu.c | 74 ++++++++++++++++++++++++++++++++--------------
+>  1 file changed, 51 insertions(+), 23 deletions(-)
+> 
+> diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+> index 1c58b6864228..d25ddbc6f902 100644
+> --- a/fs/proc/task_mmu.c
+> +++ b/fs/proc/task_mmu.c
+> @@ -836,7 +836,7 @@ struct mem_size_stats {
+>  
+>  static inline void
+>  smaps_page_accumulate(struct mem_size_stats *mss, struct folio *folio,
+> -		      unsigned long size, unsigned long pss, bool dirty,
+> +		      unsigned long size, u64 pss, bool dirty,
+>  		      bool locked, bool private)
+>  {
+>  	mss->pss += pss;
+> @@ -1011,45 +1011,73 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+>  }
+>  
+>  #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+> +static inline void smaps_account_uniform(struct mem_size_stats *mss,
+> +					 struct folio *folio, unsigned long nr,
+> +					 int mapcount, bool dirty, bool locked,
+> +					 bool exclusive)
+> +{
+> +	unsigned long pss = PAGE_SIZE << PSS_SHIFT;
+> +
+> +	if (mapcount >= 2)
+> +		pss /= mapcount;
+> +	smaps_page_accumulate(mss, folio, nr * PAGE_SIZE, (u64)pss * nr,
+> +			      dirty, locked, exclusive);
+> +}
+> +
+>  static void smaps_account_pmd(struct mem_size_stats *mss, struct page *page,
+>  			      bool young, bool dirty, bool locked, bool present)
+>  {
+>  	struct folio *folio = page_folio(page);
+> -	int i, nr = compound_nr(page);
+> +	unsigned long i, nr = compound_nr(page);
+>  	unsigned long size = nr * PAGE_SIZE;
+> -	bool exclusive;
+> -	int mapcount;
+>  
+>  	smaps_account_common(mss, folio, size, young, dirty);
+>  
+>  	if (folio_ref_count(folio) == 1 || !present) {
+> -		smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT,
+> +		smaps_page_accumulate(mss, folio, size, (u64)size << PSS_SHIFT,
+>  				      dirty, locked, present);
+>  		return;
+>  	}
+>  
+>  	if (IS_ENABLED(CONFIG_NO_PAGE_MAPCOUNT)) {
+> -		mapcount = folio_average_page_mapcount(folio);
+> -		exclusive = !folio_maybe_mapped_shared(folio);
+> -	}
+> +		smaps_account_uniform(mss, folio, nr,
+> +				      folio_average_page_mapcount(folio),
+> +				      dirty, locked,
+> +				      !folio_maybe_mapped_shared(folio));
+> +	} else {
+> +		/*
+> +		 * If a large folio has no sub-page PTE mappings anywhere
+> +		 * (large <= entire), every sub-page has the same mapcount
+> +		 * equal to folio_entire_mapcount(). Account the whole folio in
+> +		 * O(1) without walking every tail struct page.
+> +		 *
+> +		 * Because mapcounts are read without holding the folio lock,
+> +		 * use <= (mirroring folio_average_page_mapcount()) to handle
+> +		 * transient unlocked races safely.
+> +		 */
+> +		if (nr > 1 && folio_test_large(folio)) {
+> +			int large = folio_large_mapcount(folio);
+> +			int entire = folio_entire_mapcount(folio);
+> +
+> +			if (large <= entire) {
+> +				smaps_account_uniform(mss, folio, nr, entire,
+> +						      dirty, locked,
+> +						      entire < 2);
+> +				return;
+> +			}
+> +		}
 
-I'll take a look once I'm back in the new year ;)
+Just stumbled over this, there is way too much going on here just to tweak some
+performance numbers. NAK from my side to the patch as is.
 
 -- 
 Cheers,
