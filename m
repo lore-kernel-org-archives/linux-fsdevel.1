@@ -1,50 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710306;
-	b=WBnQNoyuFRw/BygxxXAnNR14jiyfCDzcqbhTHTf2Pdcck8g1h70B/XQ4hqG8OaEjVSRW
-	 rllhdc5aM3h5vJ1I+ezPihLbmEOte7sMqbdLlrvcUAdXq7HlwqZ/H93B0CF4FxJAOsTM0
-	 3/Qqy0FdV/FEOSQKpyTt2kVCHt2l771GOVNHw6/8YQVUITJ6QOTybbfIaVA79pgfm6qes
-	 sXbc5Ka5SqralLa9oh4xNnR14VDvo2Mr6eKehgLpbMGIZgaOVWuj/S1XBCENihl3b4AO3
-	 zQTliyPA1uXzWKMyALpik56rHDUyJmE7x9J8XYuQzchCyTlrpF7XxJN5esplZMmTUwA==
+	t=1798711598;
+	b=b1liRSAGF4KBMHMp5fzWYILpti/PG24PNDbMwgeFw2F1fxttkhTH0IiOTJrdOnNEenCX
+	 A3FaQ7anjVUJpZ3ZsVt2XJafqmIkdZg0swHnhgda8pdCsK5NK0MKJkAnLyCHlgm6pIcSR
+	 WyIdbJJSOVtDm+EkPfOBBovj4taiUWRAVJ6i+/YCbwVs6gFvu57UEunUS5omCixXQ5olr
+	 muYT4u5crH9ZU4uk6YH0HHhSweoP251MLj/x7aF50p4uiTs4vuLIQhwTiF7f3m5vL7yvV
+	 /bwlujHZM/CbsEJWhEnMvCZWbt2CkcdarcHcyZFWuFPnwUFkL0EGDGjabPT0po73OJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710306;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=qvoPrsRSpGg2/MWn4S0vbZnfjcD2FkIfspOWg0eaGwU=;
-	b=Z7vafzFeiz68tJCmBpOWX4CM5Tt8zhoNCYXaBPxDUq6Z1Zc8/W66+4ifYz4OkUVGCc1p
-	 mCdhZVmO/7tR/wfnni04V8d+8uYR9tA95ocKSCqNY7rviQACwdZMDNxFfo+JpSLMuF6Jq
-	 mb/+3q70jCC6vMw9JaE7kBmyA4+y+HRYiEvHpCuIq7GahH1UPeEZZ5dBdhUySIDEPvJOy
-	 dmVvAeu3KrYLhP990L+7KtHL7UoF+gl33A9CaYyjgw0ZDav3vqiIGNilWm5qN3yc9enpP
-	 gaRapuUC69+xw9NvWcoFMUyuaSq1nuCO8asxB4rd7SfNEcofKpxPMrcYCnwtBRPHCqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711598;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Rli06/ekNBHTw3Zjm/JsTnoJe1qJDKbUTGrAg2t+jac=;
+	b=QX7z7roivs26BNXGdo7qEacyK1bS8XwyWX6cR8KArrXNBElHkMEBY5N1+SXm1Dnu83cA
+	 y91E4Tgn75UKZobIAzoNB46n/z/ZajLzkNMHH94fy3W6gw/E8q2xHGlRGVWVhiJrID3EQ
+	 7Onc8ZYJWhEejueBlVs+C7vcs6lvRhj3NT1fEl+80BdytXq2GOr1nhENvN22U3KUVfNlf
+	 MuDBw3pGaKLNgL6mVZeBnaBHmCPXu5hSNLue6cNTvNZ4UbjJgWhWWsVZzcj4LTVPgRwXr
+	 OFpYZGUtvuPtAKl4hwBrqpuC8klzfl4yDLOdE265+l+YiRWlraFXzJq69yvE+9c7KRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="nED/RFWU";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YWTgmxhT;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9C9606A31F
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 09:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9C9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA1D606A31F
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 10:06:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA1D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nED/RFWU
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YWTgmxhT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=qvoPrsRSpGg2/MWn4S0vbZnfjcD2FkIfspOWg0eaGwU=;
-	b=nED/RFWU9Lfj6b9ZCI4ZbUgGsx/sLHPe5B7cEZ511Z0/66kkgUfDfAjeaSPYJ7
-	KKDp/a282ISHH/v4GOnMhL0/KuHobvsE261PjtE37gAU2W079JRDOjEwQl1LuxgE
-	l9YUxkwv5GhKaHepXsM1OXfMRSJRWwUTXthcq+u0cnZfw=
-Received: from [IPV6:2409:8900:18f3:2b99:7523:d434:4989:3ad6] (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3nxj4IzZr9aN8Sw--.7570S2;
-	Thu, 31 Dec 2026 17:44:26 +0800 (CST)
-Message-ID: <2d5c5740-3d02-4576-8bc6-62c2296bdc6a@163.com>
-Date: Thu, 31 Dec 2026 17:44:24 +0800
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
+	Content-Type; bh=Rli06/ekNBHTw3Zjm/JsTnoJe1qJDKbUTGrAg2t+jac=;
+	b=YWTgmxhT7GLJwN+aq+3hL9E1pIIo1rk3DmJPSL9jMOJ3K07WhmT1U4C4u6MUVb
+	MLzTbZI9cj44acrVx8Zoh82Ue+iRk9ssfVjbvDR5od1C29wSDbS5Us5KVR5IXD3o
+	lN/nzzzxRh8VHaNZLuHaMW1Nh+LKpXI5fehwzHXROEIWY=
+Message-ID: <c352b51c-6572-4157-8f71-72c8137728b1@163.com>
+Date: Thu, 31 Dec 2026 18:06:06 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,61 +52,143 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] ntfs: drop the dead runlist store in the
- make_non_resident error path
-To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- liubaolin@kylinos.cn, zhongling0719@126.com
-References: <20261230071430.3255566-1-zenghongling@kylinos.cn>
- <20261230071430.3255566-2-zenghongling@kylinos.cn>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261230071430.3255566-2-zenghongling@kylinos.cn>
+Subject: Re: [PATCH] exfat: support FIEMAP for regular files
+From: Chi Zhiling <chizhiling@163.com>
+To: Qijun Xie <xqjun0315@gmail.com>, linkinjeon@kernel.org,
+ sj1557.seo@samsung.com
+Cc: yuezhang.mo@sony.com, exfat@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, hch@lst.de, preichl@redhat.com
+References: <20261231010318.257832-1-xqjun0315@gmail.com>
+ <ba81c951-8da6-4fa7-b1af-1b096fabe7a1@163.com>
+In-Reply-To: <ba81c951-8da6-4fa7-b1af-1b096fabe7a1@163.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nxj4IzZr9aN8Sw--.7570S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWDWr4rtw18Zw4rAr48tFb_yoW8Gr1rpF
-	ZIyFZxtw4UXr1xKan3Kr409w1Fqw1fG390qr15Cw47AFZ5J3Z7tFy3KrnYv3Z3trW0yrZ8
-	tF17ury7GFZxXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U6xRgUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hpvOms2I-o3cAAA3m
+X-CM-TRANSID:PigvCgDXlDsOKTZrOg_GPA--.16700S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1xur47WFW7KFW7Jr43Jrb_yoWrKrWDpa
+	95Ka15KF48Xa4fuF1SgFW8XFyF9w1rKF4UCry3Xwn8Zryqvrn7KF1UKFyj9F15Jwn7Cr42
+	qFn0gryUWrnxCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR6nQ8UUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC3A+1U2s2KQ8ZDAAA3b
 
-
-
-在 2026/12/30 15:14, Hongling Zeng 写道:
-> Every path that reaches the err_out label of
-> __ntfs_attr_make_non_resident() arrives with the attribute still
-> resident: the function returns -EINVAL up front for a non-resident one,
-> and the only store of a runlist array happens once the mapping pairs
-> have been built, after the last error check.  The ni->runlist.rl = NULL
-> on that path is dead code.
+On 12/31/26 5:18 PM, Chi Zhiling wrote:
+> On 12/31/26 9:03 AM, Qijun Xie wrote:
+>> Allow tools such as filefrag to query the physical layout of exFAT
+>> files with FS_IOC_FIEMAP. Use iomap_fiemap() as suggested in the
+>> discussion of the earlier generic_block_fiemap() proposal.
+>>
+>> The seek mapping reports a hole at the exact valid data length, even
+>> when the rest of the file is allocated. FIEMAP would skip that space.
+>> Clear IOMAP_REPORT for the lookup, as swap activation does, so that
+>> fully unwritten blocks are reported as FIEMAP_EXTENT_UNWRITTEN.
+>>
+>> Round the lookup out to filesystem block boundaries since exFAT can
+>> return mappings trimmed to the requested byte range. Take the inode
+>> lock shared for each lookup and drop it before copying extents to
+>> userspace.
 > 
-> Wrapping that store in the runlist lock, as an earlier posting of this
-> change did, takes a lock on every failed conversion while nothing looks
-> at the runlist, and bumps the change counter of the later patch on a
-> path where nothing changed.  Drop the store instead.
+> Hi Qijun,
 > 
-> Suggested-by: Baolin Liu <liubaolin@kylinos.cn>
-> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-> ---
->   fs/ntfs/attrib.c | 1 -
->   1 file changed, 1 deletion(-)
+> In exFAT, VDL has byte-level granularity, while the mappings returned by 
+> the current implementation are block-aligned and cannot reflect the 
+> actual unwritten boundaries. So I think whether implementing 
+> FS_IOC_FIEMAP for exFAT is worthwhile still needs further discussion.
+
+I just noticed the FIEMAP_EXTENT_NOT_ALIGNED flag, which seems like a 
+good fit for representing cases where the VDL in exFAT is not block-aligned.
+
+When the VDL is not block-aligned, we could simply return byte-granular 
+mappings and set the FIEMAP_EXTENT_NOT_ALIGNED flag. I think this 
+approach is worth considering.
+
+Thanks,
+
 > 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index c9e5e06a3fc7..af3a24101345 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -2370,7 +2370,6 @@ static int __ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_s
->   		ntfs_attr_put_search_ctx(ctx);
->   	if (m)
->   		unmap_mft_record(base_ni);
-> -	ni->runlist.rl = NULL;
->   
->   	if (err == -EINVAL)
->   		err = -EIO;
-
-Looks good to me, thanks.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> Thanks,
+> 
+>>
+>> Made with an AI coding assistant, reviewed by the submitter.
+>>
+>> Link: https://lore.kernel.org/r/YPao+CL6Cm1ZetBs@infradead.org
+>> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+>> ---
+>> Based on the exfat dev branch. Tested under x86-64 QEMU with lockdep
+>> on six sector/cluster size combinations. Checked filefrag output and
+>> compared the reported physical offsets of a fragmented file against
+>> the unmounted image. Also checked unaligned requests, preallocated
+>> tails, SEEK_DATA/SEEK_HOLE, concurrent truncation and swap activation.
+>>
+>>   fs/exfat/file.c  |  1 +
+>>   fs/exfat/iomap.c | 29 +++++++++++++++++++++++++++++
+>>   fs/exfat/iomap.h |  2 ++
+>>   3 files changed, 32 insertions(+)
+>>
+>> diff --git a/fs/exfat/file.c b/fs/exfat/file.c
+>> index 302e404ba..4ef5bde10 100644
+>> --- a/fs/exfat/file.c
+>> +++ b/fs/exfat/file.c
+>> @@ -1381,5 +1381,6 @@ const struct file_operations 
+>> exfat_file_operations = {
+>>   const struct inode_operations exfat_file_inode_operations = {
+>>       .setattr    = exfat_setattr,
+>>       .getattr    = exfat_getattr,
+>> +    .fiemap        = exfat_fiemap,
+>>       .fileattr_get    = exfat_fileattr_get,
+>>   };
+>> diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+>> index 2479840c6..191761400 100644
+>> --- a/fs/exfat/iomap.c
+>> +++ b/fs/exfat/iomap.c
+>> @@ -192,6 +192,35 @@ static int exfat_write_iomap_begin(struct inode 
+>> *inode, loff_t offset, loff_t le
+>>       return ret;
+>>   }
+>> +static int exfat_fiemap_begin(struct inode *inode, loff_t offset,
+>> +                  loff_t length, unsigned int flags,
+>> +                  struct iomap *iomap, struct iomap *srcmap)
+>> +{
+>> +    unsigned int blocksize = i_blocksize(inode);
+>> +    loff_t start = round_down(offset, blocksize);
+>> +    loff_t end = round_up(offset + length, blocksize);
+>> +    int ret;
+>> +
+>> +    /*
+>> +     * Unlike SEEK_HOLE, FIEMAP needs whole blocks and must report
+>> +     * allocated blocks beyond the valid data length as unwritten.
+>> +     */
+>> +    inode_lock_shared(inode);
+>> +    ret = __exfat_iomap_begin(inode, start, end - start,
+>> +                  flags & ~IOMAP_REPORT, iomap, false,
+>> +                  exfat_get_valid_size(EXFAT_I(inode)));
+>> +    inode_unlock_shared(inode);
+>> +    return ret;
+>> +}
+>> +
+>> +static DEFINE_IOMAP_ITER_NEXT(exfat_fiemap_next, exfat_fiemap_begin);
+>> +
+>> +int exfat_fiemap(struct inode *inode, struct fiemap_extent_info 
+>> *fieinfo,
+>> +         u64 start, u64 len)
+>> +{
+>> +    return iomap_fiemap(inode, fieinfo, start, len, exfat_fiemap_next);
+>> +}
+>> +
+>>   #ifdef CONFIG_SWAP
+>>   static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
+>>           loff_t length, unsigned int flags, struct iomap *iomap,
+>> diff --git a/fs/exfat/iomap.h b/fs/exfat/iomap.h
+>> index 4b3cadf40..cae9e521f 100644
+>> --- a/fs/exfat/iomap.h
+>> +++ b/fs/exfat/iomap.h
+>> @@ -22,6 +22,8 @@ extern const struct iomap_write_ops 
+>> exfat_dio_gap_write_ops;
+>>   extern const struct iomap_writeback_ops exfat_writeback_ops;
+>>   extern const struct iomap_read_ops exfat_iomap_bio_read_ops;
+>> +int exfat_fiemap(struct inode *inode, struct fiemap_extent_info 
+>> *fieinfo,
+>> +         u64 start, u64 len);
+>>   int exfat_iomap_swap_activate(struct swap_info_struct *sis,
+>>                      struct file *file, sector_t *span);
+>>
+>> base-commit: 5dc3ce679ee3f4328953a3c9cb9ecdb6220adddb
+> 
 
