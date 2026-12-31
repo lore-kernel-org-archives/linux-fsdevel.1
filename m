@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798691181;
-	b=Xnsmd5nCMxPK9HihbuYqjRl70oXA56e0b2SgguyuxPyyNAWlQcLTXe0jke1dC8FKxPvs
-	 9Fz6xPFQYDeL+7vGGGr33+4bSX35zvKRRoOPnEApWc3WUZ2eeI1R2/OXFw+AQORqKrNlD
-	 0OdabXjz3Unx6X0Q0HoSvAhTuzYwYRtqJ2BzmenH7hm1CjSK5IoiD3TssPRW7W5Y66kiD
-	 2slQ53CjN8pF4ooiR86oAW8Vk5/Ji86QuflEdajvhrxSnPEZmLtypnFyp/3T41XmTsLuz
-	 rp9mblULsQebglQhZgiacbnRqivCXDgDroJQnFU/Nd2eHsB/TsrGGT6hqKg1p24mbsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798691181;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LPaEKjPQWOOwarHBR+efRwEO6Tiw7mH4rWgNnmpnpNU=;
-	b=VJ9wGeWvZGv/LhojN3CilAgth9WdhJ+MpPbu3SK+NP+pt78rz1Piqw2Y25snAQFZsO0d
-	 evr6XiHPUExKGtIOJsUTt4v+i1Hyk+EPc2osub4grebsB3HUGxHy3bSRrvkVcZPgVm+wD
-	 +8gvs8Yxh7tQMekU12k9ort5x3Yq+L8cVttfX6Roz6EjYCOnIX0ixMRULDzdwbwty/zi3
-	 xXAtxdrdDQoNjxopAABIxDgyEvHK31ex2sVmJqSIk4PjTv1V+qqHFMDSQrNmwcPkkMTOD
-	 8IENBQlItHfQdpzrUKswHgMI0HDmnAheQEDGnqGwmSH/lxgCWjTRu/5Q33duH7c7xzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJMIkiH1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1492606A683
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 04:26:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJMIkiH1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798691181;
-	b=aqEWXzI3UhHx00qEzfztpp4oNpmplL5yNKVd4AQG0JvVxA76wd8ecqTUt/ZVSi3ulzQr
-	 4eSWUSyerVb1KUV9lvm2C7I8/A3xPySU4f6UURpG3mtlkeujjUBxvZ+ZHaJRndYX0T7tx
-	 mAbvSVzOdtEih/V/WYK2hZFejj1neD2Wenu8K/TDCHfPeUSiKTUaCBINCrPHGoa6DM5uE
-	 ofpo3Lq3wY17rkJT5VcuFWrHiqEUzCecNMiKNbGNVUsEAOSNhgMkVOPwozniTxrtiT1Mw
-	 zvn4a9FRv4DouvNazhnjHjzhX3UFLuwt8PGHWCDg/d7E0sfBEMpgae5M5VJ688tEX0Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798691181;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LPaEKjPQWOOwarHBR+efRwEO6Tiw7mH4rWgNnmpnpNU=;
-	b=H7b+y8drZRv11SYCIxP8bnnhO4X0xqlNlDMi5OizK9PNttATTljftaYJpmyXHyTrwrZv
-	 aLVusbRW/qbvYEINdYm+mxJQOHXntl9Ea4Z1Nen4gtEL/3arnqc58p0Q4y6L9nOW7+iIH
-	 71xOBeyWE1CXdhgrNn40IczKuKeaImPrl0t2Ma164YMnOt6xSLU8wS0/afHHTVj8A1vss
-	 fSjp6w5KnxIP+LRg0CED5NBViRcyv49a/yAr/qBlwSz7vtB58VnHmPbjjnwCbjrhfAMEa
-	 k3BqF051J/RDZF+/6BUYbNG5jbudEsyIHeM9VZhKHbxRfPcfpx+nOpKywA59Iubs+cg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798698697;
+	b=QGSZRSehUjaVDsjciKkE9mDrO9AJL4+7hkK+I+g5fslcCtIgU+ornXIbFnTcXxSbdQZs
+	 KCdPnVg2Agaz8LdOEaVlR3PnBG9yTGCGcQ3y+TOMtAQ3xGT8dwlaNPt+IPE7mDAPQYw7D
+	 pYBnrf59WjbEDK54TR02/3TlGjdUuMbLBAMRCFf94r7ENQY1hiFH0GUn5zttB+1Hwhgyi
+	 mc54V8GTq8Q0vjrSHkvS0Tgn08QZsFCBehSOdK5/WN2haepqyjeUacalnhQOvWwGLy1QJ
+	 JQsPTvUelIpTi8TBhVT0oTZIt5X9ezo77q4SQlXe7r17FalgVYFH+lebh38fS7hkqww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698697;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
+	b=grbHW61+7B0mW3+MYYWVY/YIi273nV7PcFYm7vt8Sf9XbKk/CYiT5dNBgs5k/wKfapHc
+	 DUKU0BA6Y8pbSURDz+K/+f/8QeiT3nMva3swiGSWcZBljZm5h8ugsSlBkdhD7Hi2vrCoN
+	 dNaQYh/+1+beD4b2y1oPVCQy75O/mb8Y4S44gBXJVUk6O2LkDkTncjpeqGFCN+75rRJ85
+	 uDL2Zbs/GcFkjNFFDtrITuQ+mdvE4AItm/S6R2XCBklOpIcHMXIq9bVEBSmNwtAC/t71E
+	 XnwwxuCfz0F/6sam9NyQUnnzGphOr0znhpHFWu1aWL+ezMbWgzxgx/9bVhf6Ub1qpTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.193
+Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CC4371F000DA;
-	Thu, 31 Dec 2026 04:26:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798691181;
-	bh=LPaEKjPQWOOwarHBR+efRwEO6Tiw7mH4rWgNnmpnpNU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UJMIkiH1HCoS3C+GeVa3yDCmO08oF2UgINY/ixYAV9EehxifYUn7HjSGNSrIMFcfc
-	 vmrfO1FO2+ME/ZeMJOwQcaOUO1GWzaqGsKNc9b66Wj97k5DI9b6wEYUwfaXFYLW/b4
-	 vV1P4PSumH0lT6T9Lbx+unqsrqkJKUigxeAx19gouXDNzETxWAJ8JpnZOMzPwSyE62
-	 8asUf9Z5szKeetluykZe00vff+tREWUh+FcQzeJ01/IFp+0wMz7JnRLXFo6oHYh1jN
-	 zqkbGRTpZ0QgPPHvSjLlcg/khMh+OMTiU1q8+6rv5dPU2QDrg6qIuaEjgkjB1lbELf
-	 bKy051eswdEeQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4788058D49;
-	Thu, 31 Dec 2026 04:26:20 +0000 (UTC)
-From: Xuan Zhang via B4 Relay <devnull+zhangxuan.manus.ai@kernel.org>
-Date: Thu, 31 Dec 2026 04:26:16 +0000
-Subject: [PATCH] fs: bound the reverse bitmap scan in close_range()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A2A606A684
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 06:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A2A606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so2821384b6e.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798698695; x=1799303495;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
+        b=0y4tM1jbsgz6OazehFk7NSZ2H0zMrJhPyn6yotvdkTZwdWfkMG9rnfwLaXNLY7atfY
+         iTdnHbGpKle3PNt8chQYaL35uByLAKT5DrRNhwdl/TuoMmaGoy9zSI/69Etw2K/SNcfo
+         bA4u7H4JrYcDnADpSh1h8O6MTdBidaUspMcY5ICeyx33tAiOMvqNsndR6tbhG0uVcpny
+         qy+GMeDwAs2sZ0UG+fGeRIki4GwX7LmaCuXuGU55H+ZhmTMgcfuuOr2qvsrN/K6MJ3R4
+         QmwhwlkxQmdJbZ6ZxbbjTLyKsndCj8BGK68MT58HWWSuC7e8khw9c/cGbsv0Ihw3x58y
+         X/eA==
+X-Forwarded-Encrypted: i=1; AL+hErFa1zJKHfTXQqm8aVyHd8w6SxLbaIgKhQf2a43nAjWYbOJV1ZaqpW18l+5ChGx3lOvf6SHOJJg/oYQJbDA9@vger.kernel.org
+X-Gm-Message-State: AB4q+uHj/L1aeWzASgh7GDWHP/WrQnUghch6gnKWyYLJLNXucZPZu6rA
+	nb3wXyKt/wJUr3OEXo/qrXE3xLFcxf3vQop3PoAnevzxT6KJK6RDDmJKWTkyWibaOZ+YinuZQpP
+	PyDggc/l1B/T5Hha6ayVTQkhHwQQ5PcHcByMnUDPUafTpUYreIifE6+UnUv8=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,125 +58,155 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-close-range-scan-v1-1-39163867e84f@manus.ai>
-X-B4-Tracking: v=1; b=H4sIAGfZNWsC/yXM3QpAQBCG4VvRHNuyq/zdihzYMRhpaQcpuXeLw
- 6ev771AyDMJVNEFng4WXlyAjiPAsXUDKe6CwSQm0ybVCudFSPlvEmydsj1iXtosKUwJ4bZ66vn
- 8knXzW3Y7EW5vB+77AUPK/sV0AAAA
-X-Change-ID: 20261231-close-range-scan-bfcc79b60829
-To: Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798691179; l=3864;
- i=zhangxuan@manus.ai; s=linuxoss20261231; h=from:subject:message-id;
- bh=RyLQr4///YiW5V1WjKS21E+a4ov1ehlRbpJrfSc1IjU=;
- b=IbduvsvmzVG0I0Fg/xofY4yr9vAKfVhS/YrcZjtasXvihPt6MENtE+s9BRd2aamPP+Sd18QWh
- aNqDidBqMpRA7qgmIaitAWcAHFtMtCQ9r+6T2BP49ZxMhMTgxGMWtcr
-X-Developer-Key: i=zhangxuan@manus.ai; a=ed25519;
- pk=d4Gy1pcMpRwOI4KxEYAy9D9AZ6mbJ9NZn+/M7GTjZIU=
-X-Endpoint-Received: by B4 Relay for zhangxuan@manus.ai/linuxoss20261231
- with auth_id=2058
-X-Original-From: Xuan Zhang <zhangxuan@manus.ai>
-Reply-To: zhangxuan@manus.ai
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:3c48:b0:57e:581f:f2df with SMTP id
+ 5614622812f47-5899a08c5e1mr24763870b6e.3.1798698695630; Wed, 30 Dec 2026
+ 22:31:35 -0800 (PST)
+Date: Wed, 30 Dec 2026 22:31:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
+Subject: [syzbot] [fs?] KMSAN: kernel-infoleak in read_kcore_iter
+From: syzbot <syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com>
+To: linux-debuggers@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, osandov@osandov.com, peterz@infradead.org, 
+	syzkaller-bugs@googlegroups.com, tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Xuan Zhang <zhangxuan@manus.ai>
+Hello,
 
-last_fd_to_close() walks open_fds backwards as far as word lo. When
-it finds an empty word i, however, it passes all i preceding words
-to find_last_bit(). On a sparse fdtable, closing a range that covers
-just the last word can thus scan the entire bitmap while holding
-files->file_lock.
+syzbot found the following issue on:
 
-Search only words [lo, i) and stop immediately if i == lo. Add lo
-back to the word index derived from the relative bit number before
-resuming the walk. The existing mask still filters out bits below
-range->from in the first word. For FD_RANGE_EXCEPT, lo remains zero
-since descriptors below the kept range may need to be closed.
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=1768c0ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
+dashboard link: https://syzkaller.appspot.com/bug?extid=a00750b3a4f09c3b8092
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=166ade6b580000
 
-On x86-64 KVM with a 1,048,576-slot fdtable and only fds 0-2 open,
-close_range(1048512, 1048575, 0) went from 7396 to 77 ns in one
-code layout and from 3794 to 77 ns in another. Each comparison kept
-_find_last_bit() at the same address. In both layouts the time for
-close_range(3, UINT_MAX, 0) changed by less than 0.2%.
+The issue was bisected by AI to:
 
-Manus (AI) helped identify the scan, write the patch and benchmarks,
-run the tests and draft this changelog.
+commit d329605287020c3d1c3b0dadc63d8208e7251382
+Author: Tejun Heo <tj@kernel.org>
+Date:   Wed Jun 26 01:29:58 2024 +0000
 
-Signed-off-by: Xuan Zhang <zhangxuan@manus.ai>
+    sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=2daace7e-fa97-49c2-8281-40625d5b7620
+
+AI-generated root cause summary:
+In `set_load_weight()` (`kernel/sched/core.c`), the local stack variable `struct
+load_weight lw` is initialized field-by-field (`lw.weight` and `lw.inv_weight`),
+leaving its 4 bytes of trailing padding (offsets 12-15 of the 16-byte struct on
+64-bit) uninitialized. When `update_load && p->sched_class->reweight_task` is
+false (e.g., via `sched_setscheduler()`), the whole-struct assignment
+`p->se.load = lw;` copies those 4 uninitialized kernel stack bytes into `struct
+task_struct` at offsets 140-143. When `/proc/kcore` is subsequently read,
+`read_kcore_iter()` (`fs/proc/kcore.c`) copies the raw `current` `struct
+task_struct` into an `NT_TASKSTRUCT` ELF note via `append_kcore_note()` and
+copies it to userspace via `copy_to_iter()`, exposing those 4 uninitialized
+bytes at note-segment offsets 672-675.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a00750b3a4f09c3b8092
+
+AI patch candidate, your feedback is welcome:
+sched/core: Avoid copying uninitialized padding in set_load_weight()
+https://lore.kernel.org/all/4e4a3f6c-f530-439e-a3e1-5fb78392643d@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d32960528702 ("sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks")
+
+=====================================================
+BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
+BUG: KMSAN: kernel-infoleak in copy_to_user_iter lib/iov_iter.c:25 [inline]
+BUG: KMSAN: kernel-infoleak in iterate_ubuf include/linux/iov_iter.h:30 [inline]
+BUG: KMSAN: kernel-infoleak in iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
+BUG: KMSAN: kernel-infoleak in iterate_and_advance include/linux/iov_iter.h:344 [inline]
+BUG: KMSAN: kernel-infoleak in _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
+ instrument_copy_to_user include/linux/instrumented.h:131 [inline]
+ copy_to_user_iter lib/iov_iter.c:25 [inline]
+ iterate_ubuf include/linux/iov_iter.h:30 [inline]
+ iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
+ iterate_and_advance include/linux/iov_iter.h:344 [inline]
+ _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
+ copy_to_iter include/linux/uio.h:227 [inline]
+ read_kcore_iter+0x1727/0x35a0 fs/proc/kcore.c:466
+ new_sync_read fs/read_write.c:478 [inline]
+ vfs_read+0x8ea/0xf90 fs/read_write.c:559
+ ksys_read+0x1da/0x470 fs/read_write.c:701
+ __do_sys_read fs/read_write.c:710 [inline]
+ __se_sys_read fs/read_write.c:708 [inline]
+ __x64_sys_read+0x97/0xf0 fs/read_write.c:708
+ x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was stored to memory at:
+ append_kcore_note+0x1de/0x350 fs/proc/kcore.c:321
+ read_kcore_iter+0x1520/0x35a0 fs/proc/kcore.c:451
+ new_sync_read fs/read_write.c:478 [inline]
+ vfs_read+0x8ea/0xf90 fs/read_write.c:559
+ ksys_read+0x1da/0x470 fs/read_write.c:701
+ __do_sys_read fs/read_write.c:710 [inline]
+ __se_sys_read fs/read_write.c:708 [inline]
+ __x64_sys_read+0x97/0xf0 fs/read_write.c:708
+ x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was stored to memory at:
+ set_load_weight+0x238/0x2b0 kernel/sched/core.c:1585
+ __setscheduler_params kernel/sched/syscalls.c:259 [inline]
+ __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
+ _sched_setscheduler kernel/sched/syscalls.c:836 [inline]
+ sched_setscheduler kernel/sched/syscalls.c:853 [inline]
+ do_sched_setscheduler+0x313/0x510 kernel/sched/syscalls.c:958
+ __do_sys_sched_setscheduler kernel/sched/syscalls.c:1031 [inline]
+ __se_sys_sched_setscheduler kernel/sched/syscalls.c:1026 [inline]
+ __x64_sys_sched_setscheduler+0x9c/0x120 kernel/sched/syscalls.c:1026
+ x64_sys_call+0x3237/0x3350 arch/x86/include/generated/asm/syscalls_64.h:145
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Local variable lw created at:
+ set_load_weight+0x48/0x2b0 kernel/sched/core.c:1568
+ __setscheduler_params kernel/sched/syscalls.c:259 [inline]
+ __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
+
+Bytes 672-675 of 12292 are uninitialized
+Memory access of size 12292 starts at ffff88811e114000
+Data copied to user address 000055558a249740
+
+CPU: 1 UID: 0 PID: 6124 Comm: syz-executor376 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
-Leaving one fd open immediately below the range makes the old code
-almost as fast as the new code: the backward search stops at that fd
-instead of scanning down to fd 2.
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-To reproduce the empty case, start with only fds 0-2 open and set
-RLIMIT_NOFILE to 1048576. Grow the table with these two calls:
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-    dup3(1, 1048575, O_CLOEXEC);
-    close(1048575);
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-Then time close_range(1048512, 1048575, 0) in a loop. The table
-stays large even though the range is empty.
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-Median ns/iteration on one Xeon Platinum 8252C, x86-64 KVM:
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-                                  layout 16          layout 32
-                               before    after    before    after
-  Empty range                  7396.2     76.7    3793.6     76.7
-  Same, fd 1048511 kept open     78.9     76.7      79.0     76.7
-  dup3() + close one fd        7533.4    191.4    3920.3    191.4
-  close_range(3, UINT_MAX, 0)  7412.2   7409.1    3799.6   3803.9
-
-The third row includes dup3(1, 1048543, O_CLOEXEC) before each call
-on the same high range. The last row starts in bitmap word zero, so
-there are no earlier words to skip.
-
-Moving _find_last_bit() alone nearly halved the full-range time.
-The two layouts place its entry at offsets 16 and 32 modulo 64.
-Within each pair, its address and code are identical. The padding
-used for this comparison is not part of the patch. Each number is
-the median of eight boot medians, with 11 batches per boot.
-
-Each of the four builds passed 22/22 close_range_test cases and
-480/480 fd state checks. A separate posix_spawn() test with a closefrom
-file action showed no consistent end-to-end improvement.
----
- fs/file.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/fs/file.c b/fs/file.c
-index d1ff832e4..3539cee77 100644
---- a/fs/file.c
-+++ b/fs/file.c
-@@ -869,12 +869,16 @@ static inline unsigned int last_fd_to_close(struct fdtable *fdt, unsigned int n,
- 		unsigned long set = fdt->open_fds[i];
- 
- 		if (!set) {
--			/* Skip the empty stretch at find_last_bit() speed. */
--			unsigned int last = find_last_bit(fdt->open_fds, i * BITS_PER_LONG);
-+			unsigned int nbits = (i - lo) * BITS_PER_LONG;
-+			unsigned int last;
- 
--			if (last >= i * BITS_PER_LONG)
-+			/* Only words [lo, i) can still contain a match. */
-+			if (!nbits)
- 				break;
--			i = last / BITS_PER_LONG + 1;
-+			last = find_last_bit(fdt->open_fds + lo, nbits);
-+			if (last >= nbits)
-+				break;
-+			i = lo + last / BITS_PER_LONG + 1;
- 			continue;
- 		}
- 		/* Hop below the kept window in one step. */
-
----
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-change-id: 20261231-close-range-scan-bfcc79b60829
-
-Best regards,
---  
-Xuan Zhang <zhangxuan@manus.ai>
-
-
+If you want to undo deduplication, reply with:
+#syz undup
