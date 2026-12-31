@@ -1,133 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741698;
-	b=zbpDw9T7wDnRnWgBYHNw+A9//zccHrIyZY8inmSxsxfObwr5KSyRNkBvja7ABmR/pebq
-	 bz3XNX7V8HhTTm0NgClBAq1bB/BVR+1jiRZZ9YwTcwMq6v4y7ZdZhvplamq4Gf4G4FZEO
-	 ME14RL1uXFA6uQA7QMDWNf+73FinHwKmcAQIrcFh+pVsuntdVunz5OW15qyblr8IjhFiz
-	 7OKfbKjwVnyF5+u1/fdxk6neo7kkf2f7lofgAtKTjpkiZz6Ls9P5nz8Z6fZZWtOBD9jr5
-	 Rl9cqw3B3jpvjeH2Tu6r+iAhv9hdP2ZWspai/P/2QV1YLfunXpxMfSAq0rCnctJvBzg==
+	t=1798743629;
+	b=1wPuXvqXbMKeWIW5EhgSBFSh4EE39WOgNjHUUadYhQuDpPHQ+wU71lZtijVj0mLUaXjV
+	 dclCEB6YAxSY3G3WPIhxwyiDlu2BNto+aCTX9GkaZJuZ8frxdUWH6g5IK9JPrOJ0wNDvA
+	 YZ5ZBcdHMOdmp4T95RzSsPUyd4dCiRgdnTZCoaOEFFeVg+rsIBfAt3s+/6+DGBMQPD7Ty
+	 MvlD48U+wWCPkx8zosVHIk8/MQ4LSxqu09qoSBHEWD+/44X/mlG1DEuWZ4ygqpUmEL146
+	 6foRyEuAAoL/mQNyySx0Oco8q3+ksBUwvZubgnOglgOqAu8542eJqq2i5z3OJEojVNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=1tUaVKIXfVQ8zZlcGEo2AvlR4vaD9D1qR8HPS0qw0jw=;
-	b=cD8vggrGya3IA3tUuG6ImyTlNKLGigDy3uZRliFEWr8rhEz88bl0X3vGMgt7GCxxuHjW
-	 ZSkrJvsr6ieNk9tAEkeQrgIvmlWqx4xgBXgaLcAwkq0x+WdXgtmqLZxID6dtItPobSnfa
-	 NWi3Nue8EgBZ67d56NGqsCVAWBwwZRPRT2hn6SINQ/6J46ta6L7HtFmUleTAA5xAQ/eUW
-	 netrRqECJvnKkz5dQrpmfaaI5lir3w8sDxKwmZXwnEnv1uOOOxPkIfwi+BRbE+wV1k5va
-	 zyQRgol0rLYch3zFCuz1//+DOMRU/IyThpApA+KvlvmlRU8aN+qjGtyGEJuG1HqD2AA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lnkjEO1b6dm8AmGYsEejh+hYroMFCNrB9DmCSTtwfP4=;
+	b=LwzOtVuS3gs+/w6v7fa5BIyn2Bjr54PHckKW/HN4kW1dRjqove5BTjwLRORrfElDoos4
+	 W7+tNgSIwBXjSdNFBBG6en7W+SmOGkVqkMD5f63DofXvWf4au8lSGwKwi62rmUEeocu6m
+	 jvjsMwZD7CzyJOoMpS3gheCt6ohO14Gb7gd+zmI+zRbdJ/qJKgLQnCma6iya/eJLp7Wi9
+	 Uqi+cv1JRo+/x4wEBgT2nkfdsKuzxVoRMZCDpTRvw4UIhtHtH/jDEBhrnCAmEQbprUlZY
+	 rCl72WnESe88KkhhrcoXlIi2GDdmhRMIWuExy1f8EehJhJPfmgfHqxJJVuAzkJvpJAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TSEor7sa;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewsS2NgD;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639A5606A31F
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 18:28:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067BC606A31F
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 19:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 067BC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TSEor7sa
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-680956596cbso5455157d50.0
-        for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 10:28:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewsS2NgD
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-7576cea030fso1891528eaf.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 11:00:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798741697; x=1799346497; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1tUaVKIXfVQ8zZlcGEo2AvlR4vaD9D1qR8HPS0qw0jw=;
-        b=TSEor7sayw1sASIiE05EDT6RRbfESJks9xiT7Txm6zUEBtguR/uGQ719wRn7oaBeen
-         fyorNtplPlxhXU7g8583XKp59gnORsLgU/NiQgJh4cFP+idpcyJCdHz8pLNgsf6dl0bu
-         JJ3OtgGAXy9KTrsOchMFYchmW/gh+0HlXftICwQieUI8fGC8i+3ZN9IHQ7enTvqhB3xw
-         GUDGzOQQVgTWjN+ypP2qhRZTGfYGCAoCyF6IiphX9OrFrwtZx0X6J89SGTzsdbzY8gpt
-         dLgDrFaBFTXNPUONcXIlBJIELiaBHtOWs94Spg2NRTDgrAYTurGaFHI3skdxpIUUp8Bw
-         c7gw==
+        d=gmail.com; s=20260707; t=1798743628; x=1799348428; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lnkjEO1b6dm8AmGYsEejh+hYroMFCNrB9DmCSTtwfP4=;
+        b=ewsS2NgDm9Abvcq+0UDzzgHvwiMrrAYQRcaLZeKQH7gQzFDfEX+VHznMVPA77L4d2y
+         PIXa0zzqoBFICL6TCM+cv/2d2JaJOmFDYEvt1UrboeM7GHHe+zd2tGJYk+JU3Y/Wij+y
+         D5nUSCELBQF0kBy7wp6GLAA7jhqny3/8BcUd20DcR+GZnZjZpb1bGnJ1RBja+3on4bqN
+         S3neXLZorlu/pDEMHvKhmaUkkvSFjyBQw90kE+QzMZSMh++AfIdC8ZfK5au8G2kw8bOV
+         oqQkA4GzOdcy0S1sJh9yDe/L6nCWuH4WK32WZigZNtc51w5YFPRJcxhe9nvxWS/YNZTa
+         pa6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798741697; x=1799346497;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1tUaVKIXfVQ8zZlcGEo2AvlR4vaD9D1qR8HPS0qw0jw=;
-        b=imZivZ+wN+JIt2aPVnI0XumKwq8xPWcazwOWHSCrEDwpFJo+kYs7RO/1t9ovoQRUWe
-         AaOaIafDdjn4B4HxG+nZyclKr8ngJlIrjv74B+5LQk3flYfPuNsXVBBCpQprOuVMyZhK
-         pqe0O5TqU30C3iykP695akRksQ+wFBQNk7tTdKXmhsPe9TQ8c5UjTueVAAVYGFgAifi+
-         sVvOsV5AmyQQkN+fMp9lYM5c8mR95nNOb7mERaz8IPleLPc6kZS8RiWMNx2khbj3WaMB
-         3a1yHJT6TjWJuSxVynn3XYt88yYqRQQyarMfCEbTTITxG0zah0bJi7qxs/yoayV3ZgiT
-         B1EQ==
-X-Forwarded-Encrypted: i=1; AL+hErEupSHn11szzQGym2cOpsIUs0NCGRTAlfJZj/KvCB0LujL7fjI7L01ujtODBNIg6Eokys2CXsDp8a1XTIzR@vger.kernel.org
-X-Gm-Message-State: AB4q+uFM2Z9l8MvwgtXO8S6Zm33Uymjne25G1PNB0BFXjLAIpCt4cFs+
-	wYtdRC/rcmMe42sa4ddFs3/T8XJlbjotJsQrSDiGSkOolfHwCASCVjoqLgVDq2He5fs=
-X-Gm-Gg: AZFdTZey2JTnb4/cVfI1HjvlXBoDOCkQgnfiTG0QXFcboJAl/fU6Qs4xUXHbFLYogIc
-	OnHkIinMn7EtTqDqldyEwYoTvFZ6Bx40un+EoG4qZWU6S2H4PkIthRzsyz3aO19UQaSIT9LmKBE
-	d5/WF2HsROf2vEBjRxkvmhPH26xcIMJSnMWYAtK2KtX3XvM4RknUPGlJDldPAH+U+ZCO8itBBDd
-	INyy99MkLXv79OESSxbFjFho56TFBneL0WV/9TsULniexmYNtV7p64+YL+FTtF2wGNEDQY8wk0T
-	31RJ5P8/mae1OY+SRx9QCjTSWAMgcHBa0rX0coBnk158M1NBczoNV7eIr43TIgPvCZMaHJf0SHe
-	h/os09KSCikF1KftY5UZXLIcmBE6wzgI8tReqR0zFOq05ag2EpKSobQVH4mCRzBeoYlrTTTEIRX
-	MSVKdPPCqi5DFhOWpmY3uzu0ouvldc5rYoqv9K5wbv5AldDcUp8BQPovML5YGUb6l+iuDvo0ISb
-	sorC5zAPwZWDw0zyOgFQ/yZ3OA54z+nnAHDz/d4ppe4VjmGsHITPtcIIxdgEozEZsvH94GXEbR0
-	L1+wqCdSZEyJbGExBWsMY/BEvwwjG3huy9/5vTWe/ER1eTRe23JOnD3SOjPPuOyKparmL44VSMA
-	buLptOWn5/U7h/iKOaDxpQIjGL3MipprBMubIuqQlNWHXqs0l4VTKamEPcTupNxlfFbfGk8zc3Q
-	h9lfmXRnaSXqhXH7WURCt+BJ03GQRh1TOKc5wwKw==
-X-Received: by 2002:a05:690e:1248:b0:681:fae8:c927 with SMTP id 956f58d0204a3-6820eb91c02mr10402154d50.87.1798741697190;
-        Thu, 31 Dec 2026 10:28:17 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:79ea:bdc:4c83:d1c3? ([2600:1700:6476:1430:79ea:bdc:4c83:d1c3])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e9f0865fsm15338009d50.11.2026.12.31.10.28.15
+        d=1e100.net; s=20260707; t=1798743628; x=1799348428;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lnkjEO1b6dm8AmGYsEejh+hYroMFCNrB9DmCSTtwfP4=;
+        b=rXMP7VWUEoP5E5UcDbCMzZ1OgXCCtKndLWXGsbivx5wzqQivILrOgo1DAiPtwL/M/a
+         tt737pf3VPqalivX2Y8wBXbtqJojmfOh6Onu3tkzNh65VUspUA8229nllZ4OG5kqId+5
+         pCuI2MHTyIaaFNV1djJpoTDlheRoYiO3dMjknpDeo+ikwbOHfwxNNI0mtt1HCPJXA7yZ
+         nrTRI834m3pK5VJkgrRviIsy1CThIFldnNNTwRRElCSRM6m4ukh8GQKwXxkkldCwds/R
+         aSK59BH/yCBg4rXzP8yer0S1k1q/p0rKLVPXuMchzVrwLLV14y1JrE06XerNPXp/0KKo
+         Afhg==
+X-Forwarded-Encrypted: i=1; AL+hErF9vIryhQSlOQUMEZ6Gwz63l05+AGYNWRa6TB4Fh1N3bG21Dca42o7xr2uH2Zro184XIXbO7z52jdNxSdDt@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuvTyG9IIXw0EuVp6udqVeR+00VccvVSrC2IePV+E7dj1KKFcb
+	+ClKMav8dGZAZOZqkvcVlbKxJstdBkF/F48k4b1sFgx0wV4DuNdAYlZs
+X-Gm-Gg: AZFdTZcQqmfq4p6coZVcK/ujp4W4OsfDkGYCC1n40uBviuure7GWt7cxtSYgRuxMF+1
+	TDpTAyS8Ku/TlIRAIijCmVNfiWxqLn8Qyn6PdjRRhc7dZMR7OGuyGkpsN9sMOQPK00H6JvxJkm0
+	dll9f6oFKauH9HTBZe5d3fECV2PdRL+/TigRgt+vAjIwaA7/1q4kP7PK921eJ41mI1+pU0RWET+
+	lN/a+0ZY3RSiJZ+jG1yL+bk6FeFP63uJMvL9PozcV+mdh+uLob9ADYYPoa7ftWug3LUjP7EEOQr
+	j3Kx5RD3Y0mNQZgkyHgcPSRR5a7jyoYu7PkyvZkJPx+Dv5CpFUyAcpVaR5qQ7LzG+dBGmss8xPd
+	HhgONpWoZMHv3RgGmEP67q+UQMrgolmoX4cZb/lbdgcFfprIiMrGGgHPtjjrjng+7x6waL7IoMG
+	DOFqrmF9AGanvAhbpDmsM4UHtNms89niHyQ+d3e6xIMj3TJmnGJAGMQlqFbA7+vNqsRURl+kJrT
+	Ho6qrTeeR+mz+hx0H4ix8mqeTb9K8oJ9MhT0saw3i6PbE8bMHafwwkNbelheyjUusrL2hoZ+4Bx
+	CiOq+vS42TR8dpkvMuKEMoLOVAh659A/21UmlbPfo0htDQdi7ZhxwnZFZPQOfLCDniACztjAw1R
+	uhMxHGOIdjeZK01hFmIFKOYOzZbM2yppNd5PDTL8=
+X-Received: by 2002:a05:6820:c746:b0:71a:eb63:f39e with SMTP id 006d021491bc7-73ac69620dfmr19248806eaf.62.1798743627901;
+        Thu, 31 Dec 2026 11:00:27 -0800 (PST)
+Received: from archlinux.lan ([136.34.156.120])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm29624629eaf.5.2026.12.31.11.00.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:28:16 -0800 (PST)
-Message-ID: <de0cfc00da2a9e6f3d51baf533679a1fa9b90d82.camel@dubeyko.com>
-Subject: Re: [PATCH] hfs: mount read-only when the next CNID is below the
- first user CNID
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Jay Wang <wanjay@amazon.com>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	linux-fsdevel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 10:28:15 -0800
-In-Reply-To: <20261230225600.27990-1-wanjay@amazon.com>
-References: <20261230225600.27990-1-wanjay@amazon.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        Thu, 31 Dec 2026 11:00:26 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	James Morris <jmorris@namei.org>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	linux-security-module@vger.kernel.org,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: [PATCH v3 0/2] userns: don't ask LSMs for CAP_SETFCAP on creation
+Date: Thu, 31 Dec 2026 13:00:21 -0600
+Message-ID: <20261231190023.147890-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -137,86 +112,37 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-30 at 22:56 +0000, Jay Wang wrote:
-> hfs_mdb_get() copies drNxtCNID from the MDB into sbi->next_id, and
-> is_hfs_cnid_counts_valid() only checks it against the upper limit.
-> A volume whose drNxtCNID is below HFS_FIRSTUSER_CNID (16) is
-> therefore
-> accepted read-write.
+Since commit 2397c70f7645, which is new in 7.5, SELinux and AppArmor
+policies that allow creating user namespaces can still stop them from
+mapping uid 0. In Fedora, the lightdm login screen is gone because of it.
 
-First of all, semantically, the is_hfs_cnid_counts_valid() is
-completely wrong place for likewise check.
+v3:
+- Revert the two commits, as suggested by Paul, instead of skipping the
+  check in SELinux and AppArmor.
+v2: https://lore.kernel.org/all/20261230130025.11225-1-danishkhateeb03@gmail.com/
+v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb03@gmail.com/
 
->=20
-> hfs_new_inode() then gives the next created file or directory
-> i_ino =3D next_id - 1, which is a CNID in the range reserved for the
-> root
-> directory, the extents and catalog B-trees and the other special
-> files. When that inode is written back, hfs_write_inode() takes the
-> reserved-CNID path and hits BUG() in the default case of its switch:
+Mickaël: this means that denying CAP_SETFCAP with Landlock no longer stops
+a task from mapping uid 0 in a namespace it creates.
 
-It is not clear from the explanation what is the root case of the
-issue? How this issues has happened? I cannot review the fix without
-clear understanding of the reason and mechanism of the issue.=20
+2397c70f7645 is marked for stable, but no stable tree has it yet.
 
->=20
-> =C2=A0 kernel BUG at fs/hfs/inode.c:638!
-> =C2=A0 RIP: 0010:hfs_write_inode+0x92b/0x960
-> =C2=A0 Call Trace:
-> =C2=A0=C2=A0 __writeback_single_inode
-> =C2=A0=C2=A0 writeback_sb_inodes
-> =C2=A0=C2=A0 wb_writeback
-> =C2=A0=C2=A0 wb_workfn
->=20
-> Mounting a volume with such an MDB needs privileges, but the result
-> is
-> a kernel crash that fsck.hfs would have flagged, not an error for the
-> caller.
->=20
-> The 16 is not a heuristic. Every CNID below it belongs to a special
-> file, and a valid volume never has a next CNID that low. Reject the
-> value the same way as the other out-of-range counters: warn, mount
-> read-only and mark the volume corrupted. A read-only volume cannot
-> create files, and hfs_remove() already refuses to remove files on a
-> volume that fails this check.
->=20
-> Reported-by: syzbot+f03f7fb4b26088ca7b7c@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Df03f7fb4b26088ca7b7c
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jay Wang <wanjay@amazon.com>
-> ---
-> =C2=A0fs/hfs/mdb.c | 4 ++++
-> =C2=A01 file changed, 4 insertions(+)
->=20
-> diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
-> index d438b9db7eed..e4b24c28055f 100644
-> --- a/fs/hfs/mdb.c
-> +++ b/fs/hfs/mdb.c
-> @@ -73,6 +73,10 @@ bool is_hfs_cnid_counts_valid(struct super_block
-> *sb)
-> =C2=A0		pr_warn("next CNID exceeds limit\n");
-> =C2=A0		corrupted =3D true;
-> =C2=A0	}
-> +	if (unlikely(atomic64_read(&sbi->next_id) <
-> HFS_FIRSTUSER_CNID)) {
-> +		pr_warn("next CNID is below the first user CNID\n");
-> +		corrupted =3D true;
-> +	}
-> =C2=A0	if (unlikely(atomic64_read(&sbi->file_count) > U32_MAX)) {
-> =C2=A0		pr_warn("file count exceeds limit\n");
-> =C2=A0		corrupted =3D true;
->=20
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+Danish Khateeb (2):
+  Revert "userns: security: Inform LSMs of capability check during
+    userns creation"
+  Revert "userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid
+    0"
 
-Please, be aware of this ongoing fix [1]. Are you trying to fix the
-same issue? I cannot make conclusion from the commit message that it is
-the same or different issue.
+ include/linux/security.h       | 2 --
+ include/linux/user_namespace.h | 5 ++---
+ kernel/user_namespace.c        | 9 +--------
+ 3 files changed, 3 insertions(+), 13 deletions(-)
 
-Thanks,
-Slava.
 
-[1]
-https://lore.kernel.org/linux-fsdevel/20261224184921.772709-1-hengyul@cs.un=
-c.edu/
+base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
+-- 
+2.56.1
+
