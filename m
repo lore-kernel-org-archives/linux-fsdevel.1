@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735964;
-	b=h9HD69UM4ntZe/vO71ezeTFaCQebCS8l6y7YTIBABTic4iEUe/XOOg0YSJ3QQ9LWFSBp
-	 yL/igBjUUU5hDeG4QIY1zOd8qWPPZ2aWmmPMaFaAFZp8HkluUHYvAVQ4N5Owicn3NWcJc
-	 9JlhmDD7LcJWAxn0m/C3QjLQz52IjHX8CxkPMattCcK7L5w3rogcH6Hm78JHGi0u+zRl4
-	 ngLhCLbnXJdL4xtZ1KS0LKBWn+4QkCB4ZQL5vIuEeOq6latGJnxcuq6he2ZbOuOECkqjO
-	 +7frgiBdnDV9vwXYkj7ZDegbkZHpGZCTfIZVDMlLaNRYbmEfppVcmG0GFKFn3/mH90Q==
+	t=1798736811;
+	b=D/oAiD9RqqdxVQDMJMtGUEcEa47Fj06YZo9e4KmynitYuzvg+5/LaQRrUAD44lhoh/Q8
+	 WnMu2qBpPrC8cIU/SA53Lnf/epeDfJImMonv/bxxJvL+SSvGRQkKon58OTUbUh/1qYOjE
+	 cu73P1EkBM3Pp+pQnToQ78ttFCYbyhJAaCCYYwv3yjkZ2X2vThkYP+kJpT3bWoZZFi0Bk
+	 labeIL9e6kBJ3VvoKYSBYKYuwSDiEdaBGSPcjlGlXCVta9SwzNgFv8oKVeiNVEA2Ngg16
+	 2TmaSH5jDGNiAwkN7NUW4WNU2l4Y7UkQ0ZGrZAkXP4Y8XO6h8mYd3EvNi15B39esbvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735964;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
-	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
-	bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
-	b=E9TCH/SNbxsBdJWhszJPzyjUDd/zTFb6HMmsKvN87kjAMqW8BHqSSY5hR56UP8rcnSef
-	 TN84OaAjL56h4eF+klU8I57qUXHtVZqxkLAKNppk9d0kZ/FzkZSaV5yQPCVgThpqJ39AY
-	 MbgvYna3xMdXI8GaYgnWM6U3URgxFCZjDSq+4Vcc2X+s9cECaUSXaC+URR2L16GykptmO
-	 BX6frQrCdycEwH69jwvEl/iGsMUI5cd9S7ouEZAIVvKaa5xZG/Z3IL6ATS/GYrp5OXXlF
-	 CDCVrU0LLetmn9I9k35p7La1rz9v66ZVDRHrGeQHTs7RGIL1sqV5DkrCUIlgQZS4R5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736811;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=5bl1Ih0cLF/wMSkZEVsP54v/QHxug8DRsM00NiNrwUU=;
+	b=lJBUWJGSkV67kjXDfn4+x1CVlFpMupXJ5eeHTNwy0R7wiWiA8p6nFdYY4p3FJBwGtPBd
+	 yGBId9xV9DgUVaewBbMwZhLPDJHv7JvyaBG7E1HugcOq653TaEjuvodmj5h68F3Uw1A9L
+	 r9fpxaSnR4SFoArY4QdM4GbC9dw0JukmkeCBM7eoUnnSiSrAhVYe8SlAbTAdZHW1RleGM
+	 9QAwZ2RptXkwZRatVPHZ8uilAmzps+LDg3KEbLEdHsGZ8yOkdBSUGxAoR5zidJY3z5EVa
+	 E+HQ463qsvkS8P3jmGOQ5eAd6X6T2ZbtvCID2syY4WL+CjaBS1XJEfvl3fK4QSqZv3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XupB+yda;
-	arc=none smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRzLq6Hh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994EF606A686
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 16:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 994EF606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C49BD606A31F;
+	Thu, 31 Dec 2026 17:06:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XupB+yda
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-48eee44b908so4472039fac.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 08:52:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1798735962; x=1799340762; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
-        b=XupB+ydaZQBgaZ8u7m9CQSj5duyIhgqnbWxUVNIkKXHpEvFfzUgabJJNtVPZL/jCyl
-         x11/qHyNUvIVoILrK/+YiFCLi3Sr9fglxfNhrX/3xsrZ4pYlxhDcIG21yciRgzewvuO/
-         AnsDvnLMYgx7mZxYyIMjf5GcLwsSYyz2qq9k3FT82ig/tHSzJgFBGySlU6n0Ny/8sVha
-         hQvEU2M5istbH0yoFIYSO5q7BPTlZggghG7PvlqyyrX7rZqn2XqB1KPV2BSEP49VuC2z
-         7Hz3yqQ0xlZqk0rN4MK6I3qBfD5Xl2eIyRk3ldtg2x142AFtQMTJ73EOQWWC+8/1VNdA
-         SAPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798735962; x=1799340762;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
-        b=2tQlUQvzE1qfXet6OeO6gdaFHSbmBEDOWHD2wtDAHcjTacHDOR8N/UyXuXHaJghakh
-         /dddtTeQlS9Rzo3j1bLH+MUHMRsdO91bM0on2Trfq/2TD4Ei8HbhG4efLHWM0s4iFTuL
-         xln+7CbcCbCOACxObh50dEgh9DvznpUfIJLmIp5SXGsCdPnpc3RkFStuk1Sn4qWkhVZs
-         5f4pqSPuW1CeJiiwsrYRq2JYWVoKBvR+IK5eL/NWTJpf/UtGEHLSoz6L8/Mi/ObAk7Mi
-         Q57WRLfwXoHeUlEhcFUEHhEIabJAQmO3iJdD4kp0Xh4IlRPl3omCuq7PlXwEPSc4tITR
-         G9DQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNixOgZMcy0LpHAOSRsaCCbvLuXiz4fjoQ1eigByiqPlY+Rj9pDpbfeJD5xLAfaMtISrC4iJsLc0NBHEb5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR1bdrJcrHdN3YDolcVbuIQV0ezKEUmi+k/lpZrL4oICfv5O7x
-	omSO2Qyx2tIu+7//jeRC/Li/nte/pb8TN3Z5/FRTi2mVSDQ4hUplJ8nnZjSwbPwCRQ==
-X-Gm-Gg: AZFdTZcUdJPKaJiLJeorMOd5WFdE5keQky5F1OZiVdR6K9i2ajJ6dPLIMjjiHff7vXT
-	rPa4QkPRDDZtbR8k/I9uvBMyXDbAq+SiMd2OG3Ggdeyb/BsJp9Ufpjs5YkLh+y0lyV0+y56O1Zs
-	OL6UnfbZQsJjN7Vu+XOrfveQMmfWdcTXiERVubHvgFQU4HYzuYjgCSoP1Qh1YVsomUDNXJh6WKC
-	rP+PcSKaVJSjVn20IFqpAV3nTw9Wx4F6x5E0AQFfw+WXkcNVKvpHBGKWZ0ChM7zJJDeydP92JSY
-	ToYVWzqMa7ZevSKGoDXtjgyF6QOvXheD8uSaws+LslfhknkxVeEYf3WgFDkKHsnIqeCew+vJ5bz
-	rad6deAfjQ4LVJiUazpVWiv5awpc/idOm+3FjfYpewuhRwJeNpmIeWMAGl0E8X30JtX4Rijg2Jg
-	J3Etg07KrZI5oaQ0NVSq1gWffB/QQE3kk13oTl8+rn9GXCuJJ+9xz032952MgNUYpftPcBTKUm9
-	6w9izdrRNqIL5clTss5MMWfbF9tQ0lVFsA+iNH0NsKoj3di5S5X9/9/208RJWicsMDUeU/PqIAq
-	ip2FsRnLTb4dpb+NcTorALgWHr6LOnwHr7iCIUsnejYxCJsnF7oEWua5QK8YR3FgsW/6CvaB8Xs
-	MfJX9
-X-Received: by 2002:a05:6870:174c:b0:494:9254:5b75 with SMTP id 586e51a60fabf-51a7741b88amr24382904fac.27.1798735962538;
-        Thu, 31 Dec 2026 08:52:42 -0800 (PST)
-Received: from smtpclient.apple ([172.58.167.242])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-51b31a3c9acsm23307754fac.3.2026.12.31.08.52.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 08:52:40 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Andy Lutomirski <luto@amacapital.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRzLq6Hh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE3CE1F000C4;
+	Thu, 31 Dec 2026 17:06:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798736811;
+	bh=5bl1Ih0cLF/wMSkZEVsP54v/QHxug8DRsM00NiNrwUU=;
+	h=From:Subject:Date:To:Cc;
+	b=KRzLq6Hh0Evw8cBcOXefcQ0bTePzfGVXn7qINZy3kJWllnQtw+k2srFuzofbNVYsY
+	 ZCrz3VaDr3LwfKCcMlrC6x992G36TOtDv4B/yH/5LO53mHOyGfXAecickvflquWyxd
+	 PiGOB4EbuNB3KxSfbvFlewR/zQjung2N2HEXCGGWeZsf1C6f7w10acV8pTDZROSgdZ
+	 gYriXNM7eDTGydPA6Hstq/+GArzWPgnKNPo8LbgOAbiWbFYhSH1Hh0O51wNj2n5xaX
+	 PblZw5IZp+uMRx1SKH+ODghsabfQ4DoJV/8hNYdMsBD+G4CUukGW6jGKPTTOqYdaDs
+	 KYNqY/WeJG7Xw==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH 0/2] ns: fix KCSAN splats when removing namespaces
+Date: Thu, 31 Dec 2026 18:06:29 +0100
+Message-Id: <20261231-work-nstree-remove_race-v1-0-c1c90ec04116@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,90 +52,62 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-Date: Thu, 31 Dec 2026 10:52:26 -0600
-Message-Id: <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
-References: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
-Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>,
- Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
- Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
- Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
- Sarai Aleksa <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
- =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Eric Dumazet <eric.dumazet@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, Abeni Paolo <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-X-Mailer: iPhone Mail (24B156)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQ6CMBAFr0L220YowQSvYozZ1odUQyG7BU0Id
+ 5fq57y8mZUUEqB0LlYSLEHDGHeoDgX5nuMDJtx3JlvaU2Xr0rxHeZmoSQAjGMYFN2EP0zRtW7o
+ OqC3Tbk+CLnx+5cv1zzq7J3zKufxwrDBOOPo+T/OUozwcB9YEoW37Ajg6pMedAAAA
+X-Change-ID: 20261230-work-nstree-remove_race-55990bfee32a
+To: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, 
+ Yi Wen <shicenci@gmail.com>
+X-Mailer: b4 0.17-dev-106ec
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1091; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=mHrqfYj+aPfB0xrNiz37IZh6gxQVObwoOpJdq5+jJ/w=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrNouakR5IdUWMMPZXpGKzA4GbrLg/SZbDcVZwk
+ vs+YNhB5CaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCazaLmgAKCRCOsFbVPuyx
+ Lf66EADDMmnmg5XaCi7VVHsQ1opQXrKu6pq/vfQPeN8ehkiSqzLSWN4mdKehpnYVl0pK+q4t1OC
+ n78UbjvAQzZAOO8DG65BJvPnz7lW14pcrsHqoHjGLVpABEhoWvuAKsygBdWYdaHEZxU7nX4cF6N
+ GIXmFoFpfV3vyaO9VhhMFhMAIHKv96giVkbUFDj0uEJVBTjRvVql1n+lpgxF4gscmJAU2f1ntj8
+ O7FeDGmCD4zvgtadFbbv077/5yQ+wQ4QGlz7I+Wil6PmutTZAI+VlxJOgscB/9G3UgN+9y7BiYH
+ snMRtMNSs5BtcB3oJ7BOlOoUZSsCtA3wcFKiDv08yatNVhnM/2L95SKtXkZFMK9ccIcV8RUxVU0
+ aa1rlNwegqZ3B3XDUg8aoYahxVPqWa8296WQy9HvTMLz70c/JJ6KN/H6qXWVFnfmoQJD9RFCIJH
+ iTSQLbPzU9u/VBNhjqsXEy3pCihXSiBJRmJCy/9muKRqKYiS/0K9oe8VwkIngD7g5G5OPPnXjPy
+ kUmHlH1PQSXOx7RDpeelGepJ0+FNeP5xeu6XDt1AHBNMPoBMtwZ8V/nGWduFAIT3lyrS0/G2QvO
+ 6SUWCsX8KtPoVqUQhkI/NT1qUC/TveFh3ss1KvNaa0EGkNdka4Qp4vpu78yMYqiyLY1gBReZwF4
+ S6f39dyuG9HnO/Q==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
+Yi Wen reported a data race between the ns_tree_active() check in
+mnt_ns_tree_remove() and the removal of another mount namespace.
 
-> On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley <James.Bottomley@hans=
-enpartnership.com> wrote:
->=20
-> =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
->> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
-te:
-> [...]
->>> - Only the process that opened a file can seal it now, instead of
->>> everybody with the same uid.  Otherwise a child could use it
->>> against its parent (G=C3=BCnther).
->>=20
->> I continue to think that this is problematic.  And I still kind of
->> think the best solution is to make sealing be an open/reopen-time
->> operation instead of something that one does to an existing OFD.
->=20
-> For container managers that's not going to work because a container
-> manager likely wants to do privileged operations on the fd before
-> sealing it and passing it on to the container (say
-> creation/modification of configuration or attestation data and passing
-> it on read only).  If the system only trusts the container manager so
-> far, the latter may only have the bare fd to work with and so might not
-> have enough access to reopen ... unless we add some kind of new
-> O_REOPEN flag to openat that actually does a reopen of the underlying
-> struct file*.
+We do that check without holding ns_tree_lock on purpose and the race is
+benign. So the first patch just annotates it.
 
-That=E2=80=99s more or less what I meant.  Imagine a syscall like reopen_sea=
-led(fd, seals, =E2=80=A6).  It opens a new OFD referring to the same underly=
-ing object but with seals attached.
+While looking at this I noticed that the asserts in __ns_tree_remove()
+have the same problem. That only matters with CONFIG_DEBUG_VFS=y but it
+affects all namespace types. The second patch moves the asserts under
+ns_tree_lock.
 
-Windows has had DuplicateHandle, which does approximately this, since the ea=
-rly days of NT.  I grew up programming on Win32, and this is one of the thin=
-gs that I thought Windows did much better than Linux.
+I can reproduce both splats with the reproducer from the report. They
+don't show up anymore with this series. The namespaces, nsfs, and
+statmount selftests pass as well.
 
-FWIW, Windows has handles that have privilege masks, and multiple differentl=
-y privileged handles can refer to the same opened file (called FILE_OBJECT).=
-  We could do this too - put our =E2=80=9Cseals=E2=80=9D or privilege on the=
- fd, cloexec-style, instead of on the struct file.
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Christian Brauner (2):
+      fs: annotate racy check in mnt_ns_tree_remove()
+      nstree: move asserts under ns_tree_lock
 
-In fact, I like that idea. I think we will also want bits like on on cwd, ro=
-ot, and the results of path-lookup operations that never create a struct fil=
-e (all the syscalls that look up a path and do something like readlink, chmo=
-d, etc).  Having a privilege mask that=E2=80=99s an independent object as op=
-posed to a field in struct file might give a cleaner implementation.
+ fs/namespace.c  | 7 +++++--
+ kernel/nstree.c | 4 ++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-work-nstree-remove_race-55990bfee32a
 
-Sometimes a good way to design something is to find an existing system that a=
-lready did it well :)
-
-=E2=80=94Andy
-
->=20
-> Regards,
->=20
-> James
->=20
