@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736811;
-	b=D/oAiD9RqqdxVQDMJMtGUEcEa47Fj06YZo9e4KmynitYuzvg+5/LaQRrUAD44lhoh/Q8
-	 WnMu2qBpPrC8cIU/SA53Lnf/epeDfJImMonv/bxxJvL+SSvGRQkKon58OTUbUh/1qYOjE
-	 cu73P1EkBM3Pp+pQnToQ78ttFCYbyhJAaCCYYwv3yjkZ2X2vThkYP+kJpT3bWoZZFi0Bk
-	 labeIL9e6kBJ3VvoKYSBYKYuwSDiEdaBGSPcjlGlXCVta9SwzNgFv8oKVeiNVEA2Ngg16
-	 2TmaSH5jDGNiAwkN7NUW4WNU2l4Y7UkQ0ZGrZAkXP4Y8XO6h8mYd3EvNi15B39esbvg==
+	t=1798736813;
+	b=KHSi7LEw1z6hjl25hAxJY+YDQEakLeR2XnCsZirhM4+meCPlXX1+OS5xJgoBkxIGX6Ve
+	 AYrLf1yc1n7Y2aFH9rJuRqoiYyj1vjohTevci6gbqlqu9W52t84cZqW8fch5sgHZks6qF
+	 ZxrbO0gQcjrvb3fd5GiTeoj2fzvlRMEFr6mBu1aJynZwTO2Uf3565aym+1RQItGZ2lIPh
+	 Lt2ANz8WI8CtVtWGXCZupDbBU+vGuekzW9eIRgXqimPuiY5oPk8u8wL5U8iSf9USbGDcq
+	 aeUIfS4FUGBSAFfClHOVnfSHong8++YYZMa5HShBU7mkT//OXcs55dPDW6pqOTPB0Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736811;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5bl1Ih0cLF/wMSkZEVsP54v/QHxug8DRsM00NiNrwUU=;
-	b=lJBUWJGSkV67kjXDfn4+x1CVlFpMupXJ5eeHTNwy0R7wiWiA8p6nFdYY4p3FJBwGtPBd
-	 yGBId9xV9DgUVaewBbMwZhLPDJHv7JvyaBG7E1HugcOq653TaEjuvodmj5h68F3Uw1A9L
-	 r9fpxaSnR4SFoArY4QdM4GbC9dw0JukmkeCBM7eoUnnSiSrAhVYe8SlAbTAdZHW1RleGM
-	 9QAwZ2RptXkwZRatVPHZ8uilAmzps+LDg3KEbLEdHsGZ8yOkdBSUGxAoR5zidJY3z5EVa
-	 E+HQ463qsvkS8P3jmGOQ5eAd6X6T2ZbtvCID2syY4WL+CjaBS1XJEfvl3fK4QSqZv3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736813;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QrgOkPEmOWoARus7ktRRd5sT7MLjxptRMFxuMA3trww=;
+	b=hhTJjuwY3dacYd3kka1va/MMtEubecbRKS0E9tR/YgYVOFHwVdJjY+IS8iqnH3qZZTGy
+	 TOZw8n+1unEKIAAox46vrB/CfF2lT9Sj1lplJppfDz+xD3qg8TIs0BfAbZXjVyS4MtIeO
+	 xLbn4eHbBAx+6AL5N+HqVTs5LggMGi7M7ze/PXpG217ay3TSVXrftU39Iba5RUebpY4Gq
+	 efj1sMWQfKb5UT9YxMCpQ0o97WNw7eL9k/sDiepSlU1CrROl/ozs4bQc1kGLJQ59CcdMU
+	 2h1ojKCzQrkUpKa0FmdEmlLqsKlSGLeRzaQaa59RD925V3cFjHF8J2nwAPpEtTQhyaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRzLq6Hh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7PWuOmZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C49BD606A31F;
-	Thu, 31 Dec 2026 17:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA2E606A685;
+	Thu, 31 Dec 2026 17:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRzLq6Hh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE3CE1F000C4;
-	Thu, 31 Dec 2026 17:06:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7PWuOmZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C133D1F000D0;
+	Thu, 31 Dec 2026 17:06:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798736811;
-	bh=5bl1Ih0cLF/wMSkZEVsP54v/QHxug8DRsM00NiNrwUU=;
-	h=From:Subject:Date:To:Cc;
-	b=KRzLq6Hh0Evw8cBcOXefcQ0bTePzfGVXn7qINZy3kJWllnQtw+k2srFuzofbNVYsY
-	 ZCrz3VaDr3LwfKCcMlrC6x992G36TOtDv4B/yH/5LO53mHOyGfXAecickvflquWyxd
-	 PiGOB4EbuNB3KxSfbvFlewR/zQjung2N2HEXCGGWeZsf1C6f7w10acV8pTDZROSgdZ
-	 gYriXNM7eDTGydPA6Hstq/+GArzWPgnKNPo8LbgOAbiWbFYhSH1Hh0O51wNj2n5xaX
-	 PblZw5IZp+uMRx1SKH+ODghsabfQ4DoJV/8hNYdMsBD+G4CUukGW6jGKPTTOqYdaDs
-	 KYNqY/WeJG7Xw==
+	s=k20260515; t=1798736813;
+	bh=QrgOkPEmOWoARus7ktRRd5sT7MLjxptRMFxuMA3trww=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=f7PWuOmZYEzM9IWTnWLljCzgGDNle4jJHiFgMcvNzDmqdc/CIB6zbzBx5me+GNpUv
+	 mxZSRsICTZXuS90VZjyhqyXr1liOX8EZhJ5OAr8C7E908i9LfUKZFw/oHm85eUI+3x
+	 +YA5qFjZ2iDBn1qDPmjYRlA0kapejTfCsI/5sVfO7qgzEHSQW2SMGub469WdNWOwj1
+	 JGrKWn3PLMTzeZpW/VKTh5PaWpl7rDOoolnpz6rE+U2v/xDdT2Zs0yatKw8g/Kkz+e
+	 RwofPThOEO2QS2G/A9l0I14pCq5Gw6xVXa8aHC/JVNnOJpv4KaRv4xyHkgA4PUzkWc
+	 T1b9ZZwNXw7dg==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/2] ns: fix KCSAN splats when removing namespaces
-Date: Thu, 31 Dec 2026 18:06:29 +0100
-Message-Id: <20261231-work-nstree-remove_race-v1-0-c1c90ec04116@kernel.org>
+Date: Thu, 31 Dec 2026 18:06:30 +0100
+Subject: [PATCH 1/2] fs: annotate racy check in mnt_ns_tree_remove()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQ6CMBAFr0L220YowQSvYozZ1odUQyG7BU0Id
- 5fq57y8mZUUEqB0LlYSLEHDGHeoDgX5nuMDJtx3JlvaU2Xr0rxHeZmoSQAjGMYFN2EP0zRtW7o
- OqC3Tbk+CLnx+5cv1zzq7J3zKufxwrDBOOPo+T/OUozwcB9YEoW37Ajg6pMedAAAA
-X-Change-ID: 20261230-work-nstree-remove_race-55990bfee32a
+Message-Id: <20261231-work-nstree-remove_race-v1-1-c1c90ec04116@kernel.org>
+References: <20261231-work-nstree-remove_race-v1-0-c1c90ec04116@kernel.org>
+In-Reply-To: <20261231-work-nstree-remove_race-v1-0-c1c90ec04116@kernel.org>
 To: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
  Alexander Mikhalitsyn <alexander@mihalicyn.com>
 Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -66,48 +64,80 @@ Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
  "Christian Brauner (Amutable)" <brauner@kernel.org>, 
  Yi Wen <shicenci@gmail.com>
 X-Mailer: b4 0.17-dev-106ec
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1091; i=brauner@kernel.org;
- h=from:subject:message-id; bh=mHrqfYj+aPfB0xrNiz37IZh6gxQVObwoOpJdq5+jJ/w=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrNouakR5IdUWMMPZXpGKzA4GbrLg/SZbDcVZwk
- vs+YNhB5CaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCazaLmgAKCRCOsFbVPuyx
- Lf66EADDMmnmg5XaCi7VVHsQ1opQXrKu6pq/vfQPeN8ehkiSqzLSWN4mdKehpnYVl0pK+q4t1OC
- n78UbjvAQzZAOO8DG65BJvPnz7lW14pcrsHqoHjGLVpABEhoWvuAKsygBdWYdaHEZxU7nX4cF6N
- GIXmFoFpfV3vyaO9VhhMFhMAIHKv96giVkbUFDj0uEJVBTjRvVql1n+lpgxF4gscmJAU2f1ntj8
- O7FeDGmCD4zvgtadFbbv077/5yQ+wQ4QGlz7I+Wil6PmutTZAI+VlxJOgscB/9G3UgN+9y7BiYH
- snMRtMNSs5BtcB3oJ7BOlOoUZSsCtA3wcFKiDv08yatNVhnM/2L95SKtXkZFMK9ccIcV8RUxVU0
- aa1rlNwegqZ3B3XDUg8aoYahxVPqWa8296WQy9HvTMLz70c/JJ6KN/H6qXWVFnfmoQJD9RFCIJH
- iTSQLbPzU9u/VBNhjqsXEy3pCihXSiBJRmJCy/9muKRqKYiS/0K9oe8VwkIngD7g5G5OPPnXjPy
- kUmHlH1PQSXOx7RDpeelGepJ0+FNeP5xeu6XDt1AHBNMPoBMtwZ8V/nGWduFAIT3lyrS0/G2QvO
- 6SUWCsX8KtPoVqUQhkI/NT1qUC/TveFh3ss1KvNaa0EGkNdka4Qp4vpu78yMYqiyLY1gBReZwF4
- S6f39dyuG9HnO/Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2274; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=lgNeNFi2SKeueOfpJuQRlWYBjPxRQrKArvZHw8CNbmE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrNouc4jMoTy/RV5FIPs0minC6B4IsSzKdy7VS+
+ T0GOUDwZKuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCazaLnAAKCRCOsFbVPuyx
+ LcYaD/9ScLpGiI0UgDytYXby2N3pegdEfOZdPgckKh2ZSYPm99IntjFabl4+hktHnerHi3FV/vR
+ WBh8AI2OHF8EPn546IeQVOTbaiVM44JDEIzMdtAd47VLq+NeFrJjb8AkNXxN4Jj+zRlVIg4Q4ti
+ G61ZQYnvqYu/P+3UL0GlG+lzpUripQLvuoqzzLKt8ZKq5/qgrb7PKEKlqP+ImSE1m+Ywgxkr0gQ
+ I4oeCZP9XPX3fGHgmxfTrgpG/bDr4XeG7hh0JvZVZ5WWh0hDH11ZNG71DIOYlsLNoh8dDK5P9GZ
+ pj44d1Tx85ymyliODhIO2MnVl2mhgE/Rs2f2AmOLknLesRdV6YfjiphGvsLy5HDAKkRt65gLma6
+ 7nIowojvDZoDiOO7omsbj9MyWUalftC/wJhyD86e0qoww1CNoDNgEehBcRiDFfFKac49KINkiyw
+ za+a1MNCA1KbRb+RxRWZdQyBCzcZ6lMgOlGsoV4ZJzRWNDt6nnbmQBlOvGtwk/tzv6Wg95AxUX3
+ SnSNsdsBCnBZDw0ICYjU6c3QfP+hy+2M0KK4vWxIxeyz1RnzkvD4kkksQWxwN07qfvn9heYCeDu
+ 1s2/kKF3YAbFVnpg/8Dvd+JInMo8F18+2ve4xFY8m0WUtjLsBL7RiC7Ld6KlREiKRctVkHHnyvB
+ HesJ5LVk6LX+ceQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Yi Wen reported a data race between the ns_tree_active() check in
-mnt_ns_tree_remove() and the removal of another mount namespace.
+KCSAN reports a data race between the ns_tree_active() check in
+mnt_ns_tree_remove() and the removal of another mount namespace:
 
-We do that check without holding ns_tree_lock on purpose and the race is
-benign. So the first patch just annotates it.
+  BUG: KCSAN: data-race in free_mnt_ns / rb_erase
 
-While looking at this I noticed that the asserts in __ns_tree_remove()
-have the same problem. That only matters with CONFIG_DEBUG_VFS=y but it
-affects all namespace types. The second patch moves the asserts under
-ns_tree_lock.
+  read-write to 0xffff88800b6d36a0 of 8 bytes by task 37666 on cpu 1:
+   rb_erase+0x383/0x640
+   __ns_tree_remove+0x88/0x280
+   free_mnt_ns+0x7b/0xa0
+   namespace_unlock+0x36f/0x390
+   put_mnt_ns+0x135/0x170
 
-I can reproduce both splats with the reproducer from the report. They
-don't show up anymore with this series. The namespaces, nsfs, and
-statmount selftests pass as well.
+  read to 0xffff88800b6d36a0 of 8 bytes by task 37664 on cpu 0:
+   free_mnt_ns+0x49/0xa0
+   namespace_unlock+0x36f/0x390
+   put_mnt_ns+0x135/0x170
 
+  value changed: 0x0000000000000001 -> 0xffff88800b74cea1
+
+Anonymous mount namespaces and mount namespaces that we failed to create
+were never added to the namespace tree. So we check whether there's
+anything to remove before acquiring ns_tree_lock. This is racy but it
+avoids pointlessly acquiring the lock.
+
+The race is benign. A node is only empty if its parent pointer points to
+the node itself. If another mount namespace is added or removed our node
+might get a new parent but that's always another node or NULL. And since
+we're freeing our mount namespace nobody else can add or remove our own
+node at this point. IOW, the check is never wrong so simply annotate it.
+
+Fixes: 38f4885088fc ("mnt_ns_tree_remove(): DTRT if mnt_ns had never been added to mnt_ns_list")
+Reported-by: Yi Wen <shicenci@gmail.com>
+Closes: https://lore.kernel.org/all/CAPHJ_V+eodEFqWm-REnYawN_0cji+COvycUbMAxB-OoAMPLxYg@mail.gmail.com/
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (2):
-      fs: annotate racy check in mnt_ns_tree_remove()
-      nstree: move asserts under ns_tree_lock
+ fs/namespace.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
- fs/namespace.c  | 7 +++++--
- kernel/nstree.c | 4 ++--
- 2 files changed, 7 insertions(+), 4 deletions(-)
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261230-work-nstree-remove_race-55990bfee32a
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 24c3751203d7..d226558465cf 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -146,8 +146,11 @@ static void mnt_ns_release_rcu(struct rcu_head *rcu)
+ 
+ static void mnt_ns_tree_remove(struct mnt_namespace *ns)
+ {
+-	/* remove from global mount namespace list */
+-	if (ns_tree_active(ns))
++	/*
++	 * Remove from global mount namespace list. Other namespaces may be
++	 * added or removed concurrently but that never makes our node empty.
++	 */
++	if (data_race(ns_tree_active(ns)))
+ 		ns_tree_remove(ns);
+ 
+ 	call_rcu(&ns->ns.ns_rcu, mnt_ns_release_rcu);
+
+-- 
+2.53.0
 
