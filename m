@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682398;
-	b=VgC42OEAdtWNk1e3EFOAlEZTAKBBt2K+urOxgXQilO7zKQpf/Arxav5yrFaGAaF+3ow0
-	 NKrlZRui2RwWLjX85U2DKSxk+Tp1uXfz2OrAKWL/Ee4pjuslrXmgakPr1donk8RYTa2ji
-	 3WE0i3LxUDLMophtKKdVYjmjIbX8+SOlplP5TytT+b2MnhRdryiBmZCCnWShqXWCX5R8R
-	 /d1Do1nhc/4/Wug1XTARO2p6jxl/gp+1sMXsIop+3pJcgn2MY6NPaDBR64U2BmrpE7J0r
-	 MkE9acJRbU0n3BnMjXrZaJ5pUCFepZH95dDGOor5eCvhKdyRYJHEo3vh0xxOtPO5wVQ==
+	t=1798687017;
+	b=CYSQwgbwBWx7SzbF5g80XzNl5NRUhLmLH3AcO3NSDt1plL7pwPg7jnG1UdPlX8+ZhaY+
+	 8t+yO4wIwUWY9IWOzPmTRehR9TPIN54lh7zjNSCkmHIlN3DHNVJaReLXuF3GboVGWNHnT
+	 gn7b+c1XwsbQA0GvU5VCrW45YBmcycDoYhj5Cc2z3NPdjqphj9xTCFhmPbVVotSRFpE6Y
+	 jHXrAB+xQu9YmIAeFgV60dcG0ThA/CW1DDfTMidNljPERlBwBjpwXuRy4hurkWqbjX8cF
+	 kxhgb8tA4c96SEhJZ8ov2tSHAcsi0OI15t7kyyGsqkRDuDlf0fWRz8L7Cx7DVOTSFfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682398;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=JnTU6LTAoV4iiXIfaJN+DemfRIznvVGu6zFDB7lTbT0=;
-	b=uuEq4gSTuNRNeK6jHSoyY43zw0WtEBI8LoqE57P/MDLa3m6vIXyBXbaaJQAvoGvSRatR
-	 8a3C4GJ4bQpmwqoB0MHaYjJXPHY9lh5raTS5CE3qz3himCgkCf701yCdqTYJqrSZegswu
-	 HE33eRd9TH4fO1YtMAABa9R95fjkmS3gi0gmpW6fC8hiqaxIVmFUvyWV+ZUbrwws2oBdV
-	 0rIP66KW1QeZlj4BpNdQiBfdaywpng5cKdQCcXspphx/iIkUGT35C0S5r9y4AxZ1zky5x
-	 KVHdWxDtuDeZQ7KbD44nJ7z8zxtnYUpm0RVl49gAdc8+dFIse3hF1SbnbAfhCxpPr0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687017;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GkcGGIZ/U924stls5RgQD0I90tY2sAODz2NMG1oK5Es=;
+	b=yTlCgnhrAuapIMhMWBPN9KyP9Q5J2VLep6f4bUiRw5fXVylaHISi9HuV3DbQOuLjUi8X
+	 25gQiiA2HxErtraGzq5D+B7QXmJ4Zf7bTWUqunn7auZ/P9g5Ux2DJwjBdb0sOzZdrGKmW
+	 ClZ4NhUL4R18wABy7bVLJ8Ygb5QMBxIWA4w8CRdAm1LEGSuFTxI1rxfQUSfNtRvcJbACp
+	 wTWRo+/Ryisvq0AN+SBkA24nGFSnpkg96NIL6l4iK6tNAbnxSYm/EcvzkE7QW3ql23REu
+	 7bpxZksXbFA1coLzpsJQhkWImVmndXv7IngILRWyZ279J2lhGTfr3GkOZqFf5gu4AJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wwCH3iyk;
-	arc=none smtp.remote-ip=95.215.58.185
-Received: from out-185.mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMhelOBT;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499B8606A687
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 01:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 499B8606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17290606A683
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 03:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17290606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wwCH3iyk
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FefDsvpkx9g+ZY7sXTyr1Tdm8MXw9KDtcwARtx2/y4Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798682395; v=1; x=1799287195;
- b=wwCH3iyky5FYwQ9GgxMwQs9LNFQcHZc/eQY7NxvRDFx+r2BjTPAVjDJ4z/9e+QGUR9dXcxIM
- DzqEM3ilLjWXVjmWBEyimtF3q1306ZmOtv979uSNqjl2iOR6MhAfl+DPUgu0GWJRMNyiwls8qFC
- ZZDC2P65TH9yU/iI20zrgeNg=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e08fd723a51f7fa4;
-	Thu, 31 Dec 2026 01:59:54 +0000
-X-Mizu-Trace-ID: e08fd723a51f7fa4
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMhelOBT
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a456f1491so4209562eec.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 19:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798687015; x=1799291815; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GkcGGIZ/U924stls5RgQD0I90tY2sAODz2NMG1oK5Es=;
+        b=aMhelOBTbGEhZg/kq/ci1gmC8JrSH/guPkobebOW6KfzfJ6ILj76Kr+NnO+mawKKTe
+         XB4d9/7ADYPa75StIzcCx5+sstzha5n9mjF3SITyFLPeI3i6aIUuKmZwWeH4kazvNVwy
+         RpIw8xAllDa5Zr9PhZjKI09UGsMRHPWIXlKi9squrbdODi/GSR6B/nlIcPiIeGu9MNBj
+         P0+gb0rl/Nv6aHN3510wxtc871Zpzi5J+9YmR4Onbg1RM1V4OP18QswbevOzeSH5i97K
+         w4YMh21ywDDsmNTQlWF2JrF032Gzfl3NOSJtvsfkraUxN0Gzldg7P0AyuVXfoKPfUNi/
+         XKzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798687015; x=1799291815;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GkcGGIZ/U924stls5RgQD0I90tY2sAODz2NMG1oK5Es=;
+        b=0WIEn6UvegoDrjdsict/h3XqNf5vj8wKjmvlPpdMP7YnmqvJQr7VlH4YEfpkdmYEKw
+         cOWPrqf6ai09pTVuzxhjPIMFvLi5UBcDrPTbBsnaW55gaDSX8JJcR/QGdU9vr+KO260E
+         boPYBhh84v+cZ0QRCdIPiLNSj5urK0BKMkZ68AF45iPvqNBCv79vNeM/9XY7+mxpqEtC
+         5u/rhylIH9I0OzJ6JiayYz9h0ltRvH4s8fAXG0pqooOAHd/3twg2flsWzkKaeRyMGplW
+         VFXefRms1OLfAVTTaN1cnPKw+hAq+7xgeFVEkEZcdiLadetOw1T2ahvuhwgd3TDBcysh
+         VVIA==
+X-Forwarded-Encrypted: i=1; AL+hErEgrq1Gb54e0PEShiQS2XWPhTwOHlkDNvbPrSBZ1H54rBR9WOQsXJSKEBtB7SJO52fRdXaRIhWZaR2ErH1R@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeTYBIHEdbbCvrnHC8hoOMLQuCymEttMjSrQY9NIp7cq8tPZXB
+	GLDTeHtFjOOL2VOWslQOsG3FoKD9gkMR9YgXFCCg1J7pbuhqJnc5ZiwAwi/eFMtdJNw=
+X-Gm-Gg: AZFdTZffvMdeYSB2kJIjsU5+yHHoyeZFmf9O2/7k5xaCTWXRDi+oushycbQDi6DXWoV
+	WMQd6JreCsle7QngDTVMoT1gucmvk4qG2QNu7skuY852eyqjgUPct+cj4i8AIGhY5uJA4IDFVzi
+	2wYNamdiv4rpjbR1Lwsb+KK8h7//SGNaFkVsT85ct7BOdbbvHP6xcPISUiodyKuX2Ix8fVOHtud
+	Aws6Vxj7WAYW1fGGCaZJU66x12v9bqaG9XIdy7dtcTqbTMSDV0+pXtWcYZWaZeYF7YWx4RN0Fyz
+	Xhq8YTJD9Ifit92xgWKsjBgpd2c4Idc7AIzQCIiTCwOtuqwjjzG2h4mZ7CEMW01FXerGeAWiH/M
+	eXTR4DsHwI6UHBcq9d+K4Pb0ivBsrmgDe/w5YZAqBdFAGnRi7PTeU49ATKOy7ecyTluy4wiNFG3
+	m7iozcs1CUO0o3otGKhnw4F9fpGWHmJP2RxTkbYsWwOM2yR+KS4FvkpwHkRlOMgxIwgmAHQX3Vv
+	p+IO6HA1aQypbjVe9m0KlTdYjLVoNYIMRtlGlM+y30IIFUBtn8zceIQCVaVpf/So9uoeJNGY+3h
+	PjDUeJRiNkE4+IzIMAHng4hdR3ho/60DmmZV2v9rfSjZOvqvc81kThVkJFjUtsI9Hk19FBHP0bd
+	UCBRYPm0L7u9LLSXt
+X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr20066203eec.6.1798687014957;
+        Wed, 30 Dec 2026 19:16:54 -0800 (PST)
+Received: from localhost.localdomain (144.34.141.108.16clouds.com. [144.34.141.108])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm49179004eec.18.2026.12.30.19.16.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:16:54 -0800 (PST)
+From: Yuanye Ma <yuanye.ma20@gmail.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2dfc4df1c115e487fb87@syzkaller.appspotmail.com
+Subject: [PATCH] fs: refuse FSCONFIG_SET_FD referencing the fscontext file itself
+Date: Thu, 31 Dec 2026 11:16:49 +0800
+Message-ID: <20261231031649.448729-1-yuanye.ma20@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,166 +97,53 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [PATCH 00/39] mm: end-of-year tidy: drop unused exports
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
-Date: Thu, 31 Dec 2026 09:59:35 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Alexander Potapenko <glider@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Gregory Price <gourry@gourry.net>,
- Harry Yoo <harry@kernel.org>,
- Hugh Dickins <hughd@google.com>,
- Jan Kara <jack@suse.cz>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Lorenzo Stoakes <ljs@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Michal Hocko <mhocko@kernel.org>,
- Oscar Salvador <osalvador@suse.de>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Vlastimil Babka <vbabka@kernel.org>,
- Alistair Popple <apopple@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Dmitry Vyukov <dvyukov@google.com>,
- Hao Li <hao.li@linux.dev>,
- John Hubbard <jhubbard@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Marco Elver <elver@google.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Pedro Falcato <pfalcato@suse.de>,
- Rakie Kim <rakie.kim@sk.com>,
- Suren Baghdasaryan <surenb@google.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Zi Yan <ziy@nvidia.com>,
- Christoph Hellwig <hch@lst.de>,
- cgroups@vger.kernel.org,
- kasan-dev@googlegroups.com,
- linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <CF1E2D98-48F8-4913-8C00-BD45DFB7790E@linux.dev>
-References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+Filesystems handle FSCONFIG_SET_FD by taking a reference to the passed
+fd's file and storing it in their fs_context private data, pinning the
+file until the context is freed (erofs extra devices, for example).
+The fs_context in turn is released from the release callback of its own
+fscontext file.  If userspace passes the fscontext fd itself as the fd
+to reference, the file and the context pin each other: closing the fd
+no longer releases the file, put_fs_context() never runs, and the
+fs_context along with all filesystem-private allocations (erofs sb_info
+and dev_context) leak.
 
+Reject fscontext files as FSCONFIG_SET_FD sources with -EINVAL.
 
-> On Dec 31, 2026, at 03:43, Mike Rapoport (Microsoft) <rppt@kernel.org> =
-wrote:
->=20
-> After looking at Paul's patch [1] that restored CONFIG_BPF_SYSCALL =
-guards
-> for copy_remote_vm_str() I asked an LLM to check for exported symbols =
-that
-> are not used by in-tree module.
->=20
-> It found some :)
->=20
-> And while on it, I made several functions private to mm and several =
-other
-> functions static.
->=20
-> [1] =
-https://lore.kernel.org/all/20261230113900.536865-1-pmenzel@molgen.mpg.de
->=20
-> ---
-> Mike Rapoport (Microsoft) (39):
->      mm/page_alloc: don't export __alloc_frozen_pages_noprof() to =
-modules
->      mm/page_alloc: make alloc_contig_frozen_pages() private to mm
->      mm/page_alloc: don't export alloc_contig_frozen_pages_noprof() to =
-modules
->      mm/page_alloc: make alloc_contig_frozen_range() private to mm
->      mm/page_alloc: don't export alloc_contig_frozen_range_noprof() to =
-modules
->      mm/page_alloc: make free_contig_frozen_range() private to mm
->      mm/page_alloc: don't export free_contig_frozen_range() to modules
->      slab: don't export kmem_buckets_create() to modules
->      slab: don't export kmem_cache_charge() to modules
->      slab: don't export kmem_dump_obj() to modules
->      slab: don't export kvfree_atomic() to modules
->      mm/filemap: don't export add_to_page_cache_lru() to modules
->      mm/filemap: don't export kiocb_invalidate_pages() to modules
->      mm/filemap: don't export page_cache_prev_miss() to modules
->      mm/filemap: remove unused replace_page_cache_folio()
->      mm/gup: make fault_in_writeable() static
->      mm/debug: don't export dump_mm() to modules
->      mm/debug: move dump_vmg() to the VMA headers
->      mm/debug: don't export dump_vmg() to modules
->      kmsan: remove unused kmsan_poison_memory()
->      mm/lru: don't export folio_add_lru() to modules
->      mm/memcontrol: don't export get_mem_cgroup_from_mm() to modules
->      mm/memory: don't export vm_insert_pages() to modules
->      mm/memory-tiers: make alloc_memory_type() static
->      mm/memory-tiers: make put_memory_type() static
->      mm/memory_hotplug: don't export try_offline_node() to modules
->      mm/mempolicy: don't export get_task_policy() to modules
->      mm/mempolicy: don't export nearest_node_nodemask() to modules
->      mempool: don't export mempool_free_bulk() to modules
->      mm/memremap: don't export get_dev_pagemap() to modules
->      mm/migrate: don't export folio_mc_copy() to modules
->      mm/migrate: don't export folio_migrate_flags() to modules
->      mm/migrate: don't export folio_migrate_mapping() to modules
->      mm/shmem: don't export shmem_mapping() to modules
->      mm/util: don't export copy_remote_vm_str() to modules
->      mm/vma: move mmap_action_complete() to the VMA header
->      mm/vma: don't export mmap_action_complete() to modules
->      mm/vma: move mmap_action_prepare() to the VMA header
->      mm/vma: don't export mmap_action_prepare() to modules
+Reported-by: syzbot+2dfc4df1c115e487fb87@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2dfc4df1c115e487fb87
+Fixes: 75e90557fc0d ("erofs: accept file descriptors for extra devices")
+Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
+---
+ fs/fsopen.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Nice cleanup. I've reviewed the entire series, and all of the changes =
-are
-very straightforward. Therefore, for the whole series, LGTM.
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
-
->=20
-> include/linux/gfp.h          | 11 ----------
-> include/linux/kmsan-checks.h | 16 --------------
-> include/linux/memory-tiers.h | 14 ------------
-> include/linux/mm.h           |  4 ----
-> include/linux/mmdebug.h      | 12 ----------
-> include/linux/pagemap.h      |  2 --
-> mm/cma.c                     |  1 +
-> mm/debug.c                   |  2 --
-> mm/filemap.c                 | 52 =
---------------------------------------------
-> mm/folio-compat.c            |  1 -
-> mm/folio.c                   |  1 -
-> mm/gup.c                     |  3 +--
-> mm/kmsan/hooks.c             | 21 ++----------------
-> mm/memcontrol.c              |  1 -
-> mm/memory-tiers.c            |  6 ++---
-> mm/memory.c                  |  1 -
-> mm/memory_hotplug.c          |  1 -
-> mm/mempolicy.c               |  2 --
-> mm/mempool.c                 |  1 -
-> mm/memremap.c                |  1 -
-> mm/migrate.c                 |  2 --
-> mm/nommu.c                   |  1 -
-> mm/page_alloc.c              |  4 ----
-> mm/page_alloc.h              | 15 +++++++++++++
-> mm/shmem.c                   |  1 -
-> mm/slab_common.c             |  2 --
-> mm/slub.c                    |  2 --
-> mm/util.c                    |  6 -----
-> mm/vma.h                     |  6 +++++
-> mm/vma_internal.h            | 14 ++++++++++++
-> 30 files changed, 41 insertions(+), 165 deletions(-)
-> ---
-> base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-> change-id: 20261230-mm-drop-unused-exports-7151bfd369ba
->=20
-> --
-> Sincerely yours,
-> Mike.
->=20
+diff --git a/fs/fsopen.c b/fs/fsopen.c
+index c139cec2f1fe..2888b5fe582f 100644
+--- a/fs/fsopen.c
++++ b/fs/fsopen.c
+@@ -457,6 +457,19 @@ SYSCALL_DEFINE5(fsconfig,
+ 		param.file = fget_raw(aux);
+ 		if (!param.file)
+ 			goto out_key;
++		/*
++		 * Filesystems store this file in their fs_context private
++		 * data, pinning it until the context is freed.  Referring to
++		 * the fscontext file itself would create an unkillable cycle:
++		 * the context is only released from the file's release
++		 * callback, so neither could ever be freed.
++		 */
++		if (param.file->f_op == &fscontext_fops) {
++			fput(param.file);
++			param.file = NULL;
++			ret = -EINVAL;
++			goto out_key;
++		}
+ 		param.dirfd = aux;
+ 		break;
+ 	default:
+-- 
+2.98.0
 
