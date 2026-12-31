@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698697;
-	b=QGSZRSehUjaVDsjciKkE9mDrO9AJL4+7hkK+I+g5fslcCtIgU+ornXIbFnTcXxSbdQZs
-	 KCdPnVg2Agaz8LdOEaVlR3PnBG9yTGCGcQ3y+TOMtAQ3xGT8dwlaNPt+IPE7mDAPQYw7D
-	 pYBnrf59WjbEDK54TR02/3TlGjdUuMbLBAMRCFf94r7ENQY1hiFH0GUn5zttB+1Hwhgyi
-	 mc54V8GTq8Q0vjrSHkvS0Tgn08QZsFCBehSOdK5/WN2haepqyjeUacalnhQOvWwGLy1QJ
-	 JQsPTvUelIpTi8TBhVT0oTZIt5X9ezo77q4SQlXe7r17FalgVYFH+lebh38fS7hkqww==
+	t=1798700654;
+	b=PkR1uGCD3r4eTgGgrSKYCUFFhh9Qd+RYwnYxYsE4h5mYY0XxSEZvK+DPimS4WiScvXk6
+	 WC4vR5pPG9J5G8tGrNfc860dQBbD7tKnHRyW1yxtUXVQ1DBp5bsu6WBZ7dtgfeg2eiNH/
+	 9PIiGP9ea3KeCQgg15LvjcfeeVuH0NTswrE0yafN1SrIf2Q9gE+9TR4IrD/Um/15pdKiT
+	 tpnRtmWkPgNIukhvBQdLQ+mGVsH9F+YnT0lY7m6S+mlzdt4aBt3EpyazPRYP7xdOQcZv6
+	 uvWaBCgQ0arZX2z7H93AaZv6mbF2m7IZsto7nfHIMRSf9qSk54fOyC6swr8Ut+j95RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698697;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
-	b=grbHW61+7B0mW3+MYYWVY/YIi273nV7PcFYm7vt8Sf9XbKk/CYiT5dNBgs5k/wKfapHc
-	 DUKU0BA6Y8pbSURDz+K/+f/8QeiT3nMva3swiGSWcZBljZm5h8ugsSlBkdhD7Hi2vrCoN
-	 dNaQYh/+1+beD4b2y1oPVCQy75O/mb8Y4S44gBXJVUk6O2LkDkTncjpeqGFCN+75rRJ85
-	 uDL2Zbs/GcFkjNFFDtrITuQ+mdvE4AItm/S6R2XCBklOpIcHMXIq9bVEBSmNwtAC/t71E
-	 XnwwxuCfz0F/6sam9NyQUnnzGphOr0znhpHFWu1aWL+ezMbWgzxgx/9bVhf6Ub1qpTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700654;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G+Sp0YNlEtBhxBbOGzs8NlYrEPCQfGi1cicDH+rJedg=;
+	b=xZNjtDonjdM1/yaZTd7EFSHQLdbZnTF9Oul8KwcZdPwRJDnk8G7rrVplLRAtMR6rU75m
+	 GRPhwYjxPKBUA62z15/OpujFPdvP5mJBW/ksmMH/lliTy2eh5qKm9wml4bXhiKw1i/lWl
+	 LSd+p5w53LpoZnI91T0XPXT8TfBippOkYcOUNi0a0mm3+pw/JTG/fkhwbyce79M/5tEpO
+	 CZ++SIpPa4/sIjng3PAzEJHZJxj4VV6deZO83JBFHG79/8awhyoDpjl34EfRG/h0zqU5S
+	 k+vXt21JkPoMaXy8wnS7d3U6KpjE5MhqNhpq7zBhsO4k9gs6jdFXAjBEf840qTcWY5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.193
-Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UmAPxgo1;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A2A606A684
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 06:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A2A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so2821384b6e.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B21606A684
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 07:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B21606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UmAPxgo1
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso5368023b3a.2
+        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 23:04:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798700653; x=1799305453; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G+Sp0YNlEtBhxBbOGzs8NlYrEPCQfGi1cicDH+rJedg=;
+        b=UmAPxgo1sZZYaBWXDK2ULyqlvEFzHY4gk2Fv8jzseCuK6fg9eAeLo40GUo/Kbb2PTM
+         xcyHBVIc5CxfVGFoHh2GWspnUqJk5GV+Shy7q1C1Qe6KlopGkAqvhCUCu5qEk/lYeC3U
+         QQdrtzPSa0uukApV5Djbx5TVYxCx5GmDJEN3o8Jviebi7GaN8Hu2ZK5T2xTlVlAicNiA
+         ey24YOxigbIaqfVOweZwZ/eCME56/JANMX82SRHsqW5nN1EF1xMiWyrqr7kXOddn+Uqq
+         LnK0/gjCwhokASrlYQN1LG3t2fG5q+UHp+Ciw2Lhupg2zECz8ELnh27DiFXMIjGhoNG4
+         jT6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698695; x=1799303495;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
-        b=0y4tM1jbsgz6OazehFk7NSZ2H0zMrJhPyn6yotvdkTZwdWfkMG9rnfwLaXNLY7atfY
-         iTdnHbGpKle3PNt8chQYaL35uByLAKT5DrRNhwdl/TuoMmaGoy9zSI/69Etw2K/SNcfo
-         bA4u7H4JrYcDnADpSh1h8O6MTdBidaUspMcY5ICeyx33tAiOMvqNsndR6tbhG0uVcpny
-         qy+GMeDwAs2sZ0UG+fGeRIki4GwX7LmaCuXuGU55H+ZhmTMgcfuuOr2qvsrN/K6MJ3R4
-         QmwhwlkxQmdJbZ6ZxbbjTLyKsndCj8BGK68MT58HWWSuC7e8khw9c/cGbsv0Ihw3x58y
-         X/eA==
-X-Forwarded-Encrypted: i=1; AL+hErFa1zJKHfTXQqm8aVyHd8w6SxLbaIgKhQf2a43nAjWYbOJV1ZaqpW18l+5ChGx3lOvf6SHOJJg/oYQJbDA9@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj/L1aeWzASgh7GDWHP/WrQnUghch6gnKWyYLJLNXucZPZu6rA
-	nb3wXyKt/wJUr3OEXo/qrXE3xLFcxf3vQop3PoAnevzxT6KJK6RDDmJKWTkyWibaOZ+YinuZQpP
-	PyDggc/l1B/T5Hha6ayVTQkhHwQQ5PcHcByMnUDPUafTpUYreIifE6+UnUv8=
+        d=1e100.net; s=20260707; t=1798700653; x=1799305453;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G+Sp0YNlEtBhxBbOGzs8NlYrEPCQfGi1cicDH+rJedg=;
+        b=oMGhnTmwGbqBmXT94Cyl6shpgnkUrEiyFjKUBZ7a+cQI7g/OKKpo5c6djgKW1OOVMN
+         KdOFJwb72flIZ/KNcdeFWa/HhKkq+ZY1umJzn3z22luduwBGLAcOv/bb06q6Nv/+BDqH
+         kHFzSa5QWisTtGAvIfcdt151LabRBU+acKCEnsFtaNiEe+HRNuQwNwGx0Te0dOF9WAo9
+         0knUaPk+gHPc/BpVQ/8cK/tcDQDvRqLdSMNOvoqBwkr4FQ6ji8NwWgzAKEq+/NfPTJwi
+         ak77R5YwvGkj2R5LwdlYaDbreP8Yf6Eaiwxpy/F6dySh2/iVdA2Qy10HywkoxQi0nP5L
+         HOtA==
+X-Forwarded-Encrypted: i=1; AL+hErEqRgIFSrEYn3xLfGwNjrNmJ5WR83KQvk+d/rxjj7EOnB4wUpRFxjOic0843jva5tWiJMqYGpi7Z/SyBTf1@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7BVTICbobwV+KedxFzyLINAFkGO1VR9S4dVK4GYDyyAXajl9t
+	ys+sj3HPJBMPZeZiNnE4EHMCl2t6up7w2XiMov+co27cru3UIZai3VDO
+X-Gm-Gg: AZFdTZe5FYrJg6IZgoPUfHpigBtzAsOtBhStgMLXemWHhHmZ3gkOWRnPvDRFZD10qXt
+	ZwWhmpXRWnfdf0Ef5R7LcUarXQq1GkMFbY8t717+5rg4BUSBmfg+brjrjxOsdEpru6o0/acSLM5
+	KuB4tzq6s0Yu8NEBzSQNeA9MZoKDMOmrW5Rzr/Y9HAzpXm1FmSgVxEMZuNFCqSPDyFxejqVwilq
+	Gj3n0jXCiQPCeBeOyZrcgAQD3UL+/OzqB1Cw9lehJO6hVcoVhWFyHqXc3IvPq+21wMR62r6BsEP
+	WZLU1iAsvFvMdv1eZFYCx792c1uxD0bVBC2kdmeHyHlriCGrDBjvZJ8CSr/TR9sm8OCRL0drYzN
+	IRgMszDePSGZbWXG2MSyD/1OJEgQmTNW73ffnV4Rvzko1xGI4cz4s5gV2WcNjHCSm3StOPuc32P
+	2Ogfr4QjqX1FWRfhDfu7wqX9qCBTzM1ISMSOTwpcGkdelKCfYMWCwlJhnwHl7kiuUSraE8bUozO
+	aK2xT1bN6R2dRWxMx0MIfkfb71NttiFRUejom5TH2x2HZQQqpvAIHPV6rAH+aHwHghMT4Cj2KDP
+	/7nzFJHh+2wtPSjThBtSQtdDAaWfp+tt0mpxX5anE1vRCVGfgqrSth6EjMdD/zu/STM+v1/UKrM
+	Jgl/gjg0ofK/2EDe4insOQe/ZGJS5zh8QijSR43b8Avo/unHfHFL0srKE/PD9E8SZmg7dFtMWm1
+	/rBEf8MhNhTYO7XljI7QnsJw==
+X-Received: by 2002:a05:6a00:4144:b0:899:67fe:3c52 with SMTP id d2e1a72fcca58-8f274c6bb79mr22424550b3a.15.1798700653086;
+        Wed, 30 Dec 2026 23:04:13 -0800 (PST)
+Received: from smallcat ([140.116.191.65])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098215sm26360057b3a.8.2026.12.30.23.04.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:04:12 -0800 (PST)
+From: Chih-Chun Tsai <noiroao@gmail.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Matheus Alves de Almeida <matheus.aalmeida@inf.ufrgs.br>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ufs: refuse a superblock size that cannot hold the superblock
+Date: Thu, 31 Dec 2026 15:04:07 +0800
+Message-ID: <20261231070407.1549962-1-noiroao@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,155 +99,69 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c48:b0:57e:581f:f2df with SMTP id
- 5614622812f47-5899a08c5e1mr24763870b6e.3.1798698695630; Wed, 30 Dec 2026
- 22:31:35 -0800 (PST)
-Date: Wed, 30 Dec 2026 22:31:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
-Subject: [syzbot] [fs?] KMSAN: kernel-infoleak in read_kcore_iter
-From: syzbot <syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com>
-To: linux-debuggers@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, osandov@osandov.com, peterz@infradead.org, 
-	syzkaller-bugs@googlegroups.com, tj@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+ufs_fill_super() reads the superblock again if fs_sbsize or fs_fsize on
+the disk differs from what it started with, and then uses all three parts
+of it.  With an fs_sbsize of 512 or 1024 ubh_bread_uspi() does not read
+the buffers of the last parts, they stay NULL, and mounting such an image
+ends in an oops:
 
-syzbot found the following issue on:
+  BUG: kernel NULL pointer dereference, address: 0000000000000028
+  RIP: 0010:ufs_fill_super (fs/ufs/super.c:973)
+  Call Trace:
+   get_tree_bdev_flags (fs/super.c:2111)
+   vfs_get_tree (fs/super.c:2171)
+   path_mount (fs/namespace.c:4521)
+   __x64_sys_mount (fs/namespace.c:4738)
 
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1768c0ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=a00750b3a4f09c3b8092
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=166ade6b580000
+Check fs_sbsize before it is used, next to the checks of the block and
+fragment sizes.
 
-The issue was bisected by AI to:
+Found with a coverage-guided fuzzer that mounts generated images in a
+virtual machine.  An AI coding assistant (Claude) traced the cause and
+wrote the patch and this text.
 
-commit d329605287020c3d1c3b0dadc63d8208e7251382
-Author: Tejun Heo <tj@kernel.org>
-Date:   Wed Jun 26 01:29:58 2024 +0000
-
-    sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=2daace7e-fa97-49c2-8281-40625d5b7620
-
-AI-generated root cause summary:
-In `set_load_weight()` (`kernel/sched/core.c`), the local stack variable `struct
-load_weight lw` is initialized field-by-field (`lw.weight` and `lw.inv_weight`),
-leaving its 4 bytes of trailing padding (offsets 12-15 of the 16-byte struct on
-64-bit) uninitialized. When `update_load && p->sched_class->reweight_task` is
-false (e.g., via `sched_setscheduler()`), the whole-struct assignment
-`p->se.load = lw;` copies those 4 uninitialized kernel stack bytes into `struct
-task_struct` at offsets 140-143. When `/proc/kcore` is subsequently read,
-`read_kcore_iter()` (`fs/proc/kcore.c`) copies the raw `current` `struct
-task_struct` into an `NT_TASKSTRUCT` ELF note via `append_kcore_note()` and
-copies it to userspace via `copy_to_iter()`, exposing those 4 uninitialized
-bytes at note-segment offsets 672-675.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a00750b3a4f09c3b8092
-
-AI patch candidate, your feedback is welcome:
-sched/core: Avoid copying uninitialized padding in set_load_weight()
-https://lore.kernel.org/all/4e4a3f6c-f530-439e-a3e1-5fb78392643d@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d32960528702 ("sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks")
-
-=====================================================
-BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
-BUG: KMSAN: kernel-infoleak in copy_to_user_iter lib/iov_iter.c:25 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_ubuf include/linux/iov_iter.h:30 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_and_advance include/linux/iov_iter.h:344 [inline]
-BUG: KMSAN: kernel-infoleak in _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
- instrument_copy_to_user include/linux/instrumented.h:131 [inline]
- copy_to_user_iter lib/iov_iter.c:25 [inline]
- iterate_ubuf include/linux/iov_iter.h:30 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
- copy_to_iter include/linux/uio.h:227 [inline]
- read_kcore_iter+0x1727/0x35a0 fs/proc/kcore.c:466
- new_sync_read fs/read_write.c:478 [inline]
- vfs_read+0x8ea/0xf90 fs/read_write.c:559
- ksys_read+0x1da/0x470 fs/read_write.c:701
- __do_sys_read fs/read_write.c:710 [inline]
- __se_sys_read fs/read_write.c:708 [inline]
- __x64_sys_read+0x97/0xf0 fs/read_write.c:708
- x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- append_kcore_note+0x1de/0x350 fs/proc/kcore.c:321
- read_kcore_iter+0x1520/0x35a0 fs/proc/kcore.c:451
- new_sync_read fs/read_write.c:478 [inline]
- vfs_read+0x8ea/0xf90 fs/read_write.c:559
- ksys_read+0x1da/0x470 fs/read_write.c:701
- __do_sys_read fs/read_write.c:710 [inline]
- __se_sys_read fs/read_write.c:708 [inline]
- __x64_sys_read+0x97/0xf0 fs/read_write.c:708
- x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- set_load_weight+0x238/0x2b0 kernel/sched/core.c:1585
- __setscheduler_params kernel/sched/syscalls.c:259 [inline]
- __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
- _sched_setscheduler kernel/sched/syscalls.c:836 [inline]
- sched_setscheduler kernel/sched/syscalls.c:853 [inline]
- do_sched_setscheduler+0x313/0x510 kernel/sched/syscalls.c:958
- __do_sys_sched_setscheduler kernel/sched/syscalls.c:1031 [inline]
- __se_sys_sched_setscheduler kernel/sched/syscalls.c:1026 [inline]
- __x64_sys_sched_setscheduler+0x9c/0x120 kernel/sched/syscalls.c:1026
- x64_sys_call+0x3237/0x3350 arch/x86/include/generated/asm/syscalls_64.h:145
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Local variable lw created at:
- set_load_weight+0x48/0x2b0 kernel/sched/core.c:1568
- __setscheduler_params kernel/sched/syscalls.c:259 [inline]
- __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
-
-Bytes 672-675 of 12292 are uninitialized
-Memory access of size 12292 starts at ffff88811e114000
-Data copied to user address 000055558a249740
-
-CPU: 1 UID: 0 PID: 6124 Comm: syz-executor376 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Chih-Chun Tsai <noiroao@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Seen on mainline ec4bfec84a86; super.c is the same in linux-next as of
+2026-12-29.  It needs no KASAN.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+With the patch the mount fails with "superblock size 1024 is too small".
+Four UFS1 images made by makefs (both byte orders, fs_sbsize 1536, 2048
+and 4096) and a UFS1 and a UFS2 image made by mkfs.ufs still mount, read
+back the same as their source and can be written to as before.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+"ufs: validate block and fragment shifts" [1], which Al commented on in
+November, touches the lines nearby and does not check fs_sbsize.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+[1] https://lore.kernel.org/all/20260925043337.87879-1-matheus.aalmeida@inf.ufrgs.br/
 
-If you want to undo deduplication, reply with:
-#syz undup
+I can send the image to the maintainers privately.
+
+ fs/ufs/super.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/ufs/super.c b/fs/ufs/super.c
+index ecf422e418f8..13d9e3dd06d6 100644
+--- a/fs/ufs/super.c
++++ b/fs/ufs/super.c
+@@ -1061,6 +1061,12 @@ static int ufs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		       __func__, uspi->s_bsize / uspi->s_fsize);
+ 		goto failed;
+ 	}
++	if (uspi->s_sbsize < 2 * UFS_SECTOR_SIZE +
++			     sizeof(struct ufs_super_block_third)) {
++		pr_err("%s(): superblock size %u is too small\n",
++		       __func__, uspi->s_sbsize);
++		goto failed;
++	}
+ 	if (uspi->s_fsize != block_size || uspi->s_sbsize != super_block_size) {
+ 		ubh_brelse_uspi(uspi);
+ 		ubh = NULL;
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.56.1.windows.2
