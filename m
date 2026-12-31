@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798690611;
-	b=W856KOsSarTD6CRuKzEFOyKoDY3O2cvi7Nnwni+SXgnjVpCxiOq+pBJjiVpDfuEIF5kO
-	 ST63aXJDVEFdSD/xqXqGUx5CIyXJIHSaGB1CHopbAvIboH2iW7XrBUN4HE/yUp8QvhCw6
-	 C05w+EMis9T1UNC0ANlz/AzI/nsp0BYCNt444AaC63LoyWXyl2+dnfAdNSNdhaSQn5OQq
-	 9V9vAWrHUogn/6z6WFYOq8n11xnHBh42gUcaRS5gSlXY65UiAZnY9Xfue9hsNGZJcNZkl
-	 qylWVyZ6FHrBQh2hjxQ1tBNd6/dxMemwjFesyw9wAYnbwf8l6IwFm3ZTlTm0v/cm2vQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798690611;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oWGZLYZ4tsEOeZDkG7AuVkvGcZinjeJsKgq76F94cZA=;
-	b=OXctftJ/JNIpEXNhNxcges5Eq4fEfdvuitzs+ogBPvXJkK1ekg/H02mYbuBkpCsC1X8+
-	 bzjw7sn3AImC/CXFaD6iP1nwCoMELEyXReHQLOYfbtBeGccu+M2CONfeF45maIDMH1tp+
-	 r04ldX0e8GWQ+zVOv+6evYkY19LooLUFvnrCTcHZ2RwQYaK0pxlTWuwWubODRQ6AyarBi
-	 GzQVbGyeukU4kjH6D0q5uCd1TONGOXzxrgLjLgm5z/lGMxDHv3EJSPNVdpiikEP1UJdQu
-	 6R95LlqaXdu8I5PrQav+lGQMNqsqsCDG6GvIgUtNc2SakiQKjnww4y1irz0NLKen+zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xG+z2mlb;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798691181;
+	b=Xnsmd5nCMxPK9HihbuYqjRl70oXA56e0b2SgguyuxPyyNAWlQcLTXe0jke1dC8FKxPvs
+	 9Fz6xPFQYDeL+7vGGGr33+4bSX35zvKRRoOPnEApWc3WUZ2eeI1R2/OXFw+AQORqKrNlD
+	 0OdabXjz3Unx6X0Q0HoSvAhTuzYwYRtqJ2BzmenH7hm1CjSK5IoiD3TssPRW7W5Y66kiD
+	 2slQ53CjN8pF4ooiR86oAW8Vk5/Ji86QuflEdajvhrxSnPEZmLtypnFyp/3T41XmTsLuz
+	 rp9mblULsQebglQhZgiacbnRqivCXDgDroJQnFU/Nd2eHsB/TsrGGT6hqKg1p24mbsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798691181;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LPaEKjPQWOOwarHBR+efRwEO6Tiw7mH4rWgNnmpnpNU=;
+	b=VJ9wGeWvZGv/LhojN3CilAgth9WdhJ+MpPbu3SK+NP+pt78rz1Piqw2Y25snAQFZsO0d
+	 evr6XiHPUExKGtIOJsUTt4v+i1Hyk+EPc2osub4grebsB3HUGxHy3bSRrvkVcZPgVm+wD
+	 +8gvs8Yxh7tQMekU12k9ort5x3Yq+L8cVttfX6Roz6EjYCOnIX0ixMRULDzdwbwty/zi3
+	 xXAtxdrdDQoNjxopAABIxDgyEvHK31ex2sVmJqSIk4PjTv1V+qqHFMDSQrNmwcPkkMTOD
+	 8IENBQlItHfQdpzrUKswHgMI0HDmnAheQEDGnqGwmSH/lxgCWjTRu/5Q33duH7c7xzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJMIkiH1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1492606A683
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 04:26:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJMIkiH1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798691181;
+	b=aqEWXzI3UhHx00qEzfztpp4oNpmplL5yNKVd4AQG0JvVxA76wd8ecqTUt/ZVSi3ulzQr
+	 4eSWUSyerVb1KUV9lvm2C7I8/A3xPySU4f6UURpG3mtlkeujjUBxvZ+ZHaJRndYX0T7tx
+	 mAbvSVzOdtEih/V/WYK2hZFejj1neD2Wenu8K/TDCHfPeUSiKTUaCBINCrPHGoa6DM5uE
+	 ofpo3Lq3wY17rkJT5VcuFWrHiqEUzCecNMiKNbGNVUsEAOSNhgMkVOPwozniTxrtiT1Mw
+	 zvn4a9FRv4DouvNazhnjHjzhX3UFLuwt8PGHWCDg/d7E0sfBEMpgae5M5VJ688tEX0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798691181;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LPaEKjPQWOOwarHBR+efRwEO6Tiw7mH4rWgNnmpnpNU=;
+	b=H7b+y8drZRv11SYCIxP8bnnhO4X0xqlNlDMi5OizK9PNttATTljftaYJpmyXHyTrwrZv
+	 aLVusbRW/qbvYEINdYm+mxJQOHXntl9Ea4Z1Nen4gtEL/3arnqc58p0Q4y6L9nOW7+iIH
+	 71xOBeyWE1CXdhgrNn40IczKuKeaImPrl0t2Ma164YMnOt6xSLU8wS0/afHHTVj8A1vss
+	 fSjp6w5KnxIP+LRg0CED5NBViRcyv49a/yAr/qBlwSz7vtB58VnHmPbjjnwCbjrhfAMEa
+	 k3BqF051J/RDZF+/6BUYbNG5jbudEsyIHeM9VZhKHbxRfPcfpx+nOpKywA59Iubs+cg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C34606A683
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 04:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C34606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xG+z2mlb
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso12060808c88.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 20:16:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798690610; x=1799295410; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oWGZLYZ4tsEOeZDkG7AuVkvGcZinjeJsKgq76F94cZA=;
-        b=xG+z2mlb8fdTn4jiMfNxKzRy+gSrL/jyKn1aTTzyBvIXbQCQHi2Fc0JW62b0ueTpFn
-         z4kHWQNKYDxxCXoBfdVrt/Br2G2meU5p0MNahkKFlWKGW8qIuKztOvcFq6tsJHTHsUHs
-         D+j/Eyj2B0R/Wt18v/fGiVnicV9S+18LpVG1zuy0me2tJq3rxldYZskGjWx7KnLHWsQa
-         mCg3xypcbPcI5S2/fexXq7m1EtLC98MsoMCBRXa+kjSMfR+oeSyLmyyuGmsa9wcXypxS
-         u/lIe+yUYtPXCD0H1I3H9KF3ImaoTtBUvURneP8pPpAPblOhArraKmy2lkAQl/mpCxGF
-         6t+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798690610; x=1799295410;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oWGZLYZ4tsEOeZDkG7AuVkvGcZinjeJsKgq76F94cZA=;
-        b=sRZiWR25YwhCH27UaFPBQelpN1ELrZsrmtTVK7Uv/WpOTzsJSsPmUDPmQ+LO5KuoJ3
-         pi3ZmySecDj0mTdx3sJ6ErDwjKFCyfzNQRIAnLBg8wn4siD7oHafzqutnxLR5Vib+fCK
-         PIWh5syn9CqHjfjyLMN+71O6QNQHisvhSC5Rm90I+2TFqaj5AzoMuKZJQRx796QjoI5m
-         UZTdmG+fVLnB+A6qdxXWMeEU8eGtEo8UEOpSgAKWWzggzL/vhCgPNgSs0xFx+fs0KRSB
-         6rtiFZoI74rMASdQ8nLp7ciEyd/hxIsi3qFxTnO8E66YJq8ON74O42min8M0m4Ko5HOl
-         Jpkw==
-X-Forwarded-Encrypted: i=1; AL+hErHsgL/6lGhnsTxikjH2eG/OuN/Hw6QZREpwJhVVVMSQLNTvvwUyQkEeIXdv7zi1RoOGEZioSR9k/+gXkQZQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtunZLWmjrw0XD9Q4k5+5tfsk/TaHWBjvL5i8/yE/lAuIYbPAT
-	Zzs8xm913/6zyFesCeAAO8VN8Q785ahjOQ7TJi95fulX6JKmlAWFXhR7
-X-Gm-Gg: AZFdTZe0wRuTOwRM/WjW7ZtndWDjjCHWdsvmursGBGYvZiZFsMpGrAMb2cUTfbE+wnk
-	Kj+tcN64PvfDTib+MqTHRFEQzNPJklsllcx59DUm+S87ECLVntUou+KEnvtr/muSplbRZlmkjzd
-	Hwx7JdrcpSb3JkEyhUMILiifZM16XT/D9B3S1GTU0KhpXxPGG3P9Rot+PD+vVIFoKhZo7Og/QFV
-	+csijZ0OVRZ2XhQOj8BaG2jrSTM8ilBAlAWF3wqh6XEV1/QpyFJ5YIkbQHOro46+FfrPkLbEOE2
-	mksIHCUnapSxziSV08oaxvIDlP2Z/RNlSHdACr0NVJJtmLC+yfWWy4WQ2yc4eFv0us/Lo2caK+r
-	n220bcu3769aaKgaPyH9PTNmmy/GcGhw30XFEXC/cQAU1zfaE59K7NyYQSQIUa8ZNPHtpm4W86/
-	BcH2dTe6JWa8WPWsIZUCezpZU+dvVe25I/qVzXEHf4aSkWKF2yXZUrsqBDJ1cZdbD+6yuiMW5lI
-	l00wNSGTR+kMAq/hyobFpB1hfJYN/T+uL9ZWbVtG2Yx/P9yau3iyVdYXxM4kraenUyY3XlX+jGR
-	9MZ06nzn96ldf3QcDb0mk49BBGeQvC/8Gm2zxhTEuci7fx4eZRhClnYDRZ31nBgpTNi58Pfjq9i
-	CytDUZmJcl60VNYDPe9smu9mReJPLKsFb2TgLye9rG2hgji0=
-X-Received: by 2002:a05:701a:cb8c:20b0:1b7:78c9:68b6 with SMTP id a92af1059eb24-1c9b8187e34mr27852753c88.12.1798690609729;
-        Wed, 30 Dec 2026 20:16:49 -0800 (PST)
-Received: from DESKTOP-2E8F1OB ([2804:1830:101:301:a8dc:5da:b77:82ec])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm100474818c88.3.2026.12.30.20.16.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 20:16:49 -0800 (PST)
-From: Davy Felipe <davyfelipe34@gmail.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] hfs: release allocated blocks when extending a file fails
-Date: Thu, 31 Dec 2026 01:16:28 -0300
-Message-ID: <20261231041640.566-1-davyfelipe34@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <735f1c87434956eab5bde1fa3ec9d75d3a0b6c66.camel@dubeyko.com>
-References: <735f1c87434956eab5bde1fa3ec9d75d3a0b6c66.camel@dubeyko.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CC4371F000DA;
+	Thu, 31 Dec 2026 04:26:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798691181;
+	bh=LPaEKjPQWOOwarHBR+efRwEO6Tiw7mH4rWgNnmpnpNU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UJMIkiH1HCoS3C+GeVa3yDCmO08oF2UgINY/ixYAV9EehxifYUn7HjSGNSrIMFcfc
+	 vmrfO1FO2+ME/ZeMJOwQcaOUO1GWzaqGsKNc9b66Wj97k5DI9b6wEYUwfaXFYLW/b4
+	 vV1P4PSumH0lT6T9Lbx+unqsrqkJKUigxeAx19gouXDNzETxWAJ8JpnZOMzPwSyE62
+	 8asUf9Z5szKeetluykZe00vff+tREWUh+FcQzeJ01/IFp+0wMz7JnRLXFo6oHYh1jN
+	 zqkbGRTpZ0QgPPHvSjLlcg/khMh+OMTiU1q8+6rv5dPU2QDrg6qIuaEjgkjB1lbELf
+	 bKy051eswdEeQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4788058D49;
+	Thu, 31 Dec 2026 04:26:20 +0000 (UTC)
+From: Xuan Zhang via B4 Relay <devnull+zhangxuan.manus.ai@kernel.org>
+Date: Thu, 31 Dec 2026 04:26:16 +0000
+Subject: [PATCH] fs: bound the reverse bitmap scan in close_range()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,21 +82,125 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-close-range-scan-v1-1-39163867e84f@manus.ai>
+X-B4-Tracking: v=1; b=H4sIAGfZNWsC/yXM3QpAQBCG4VvRHNuyq/zdihzYMRhpaQcpuXeLw
+ 6ev771AyDMJVNEFng4WXlyAjiPAsXUDKe6CwSQm0ybVCudFSPlvEmydsj1iXtosKUwJ4bZ66vn
+ 8knXzW3Y7EW5vB+77AUPK/sV0AAAA
+X-Change-ID: 20261231-close-range-scan-bfcc79b60829
+To: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798691179; l=3864;
+ i=zhangxuan@manus.ai; s=linuxoss20261231; h=from:subject:message-id;
+ bh=RyLQr4///YiW5V1WjKS21E+a4ov1ehlRbpJrfSc1IjU=;
+ b=IbduvsvmzVG0I0Fg/xofY4yr9vAKfVhS/YrcZjtasXvihPt6MENtE+s9BRd2aamPP+Sd18QWh
+ aNqDidBqMpRA7qgmIaitAWcAHFtMtCQ9r+6T2BP49ZxMhMTgxGMWtcr
+X-Developer-Key: i=zhangxuan@manus.ai; a=ed25519;
+ pk=d4Gy1pcMpRwOI4KxEYAy9D9AZ6mbJ9NZn+/M7GTjZIU=
+X-Endpoint-Received: by B4 Relay for zhangxuan@manus.ai/linuxoss20261231
+ with auth_id=2058
+X-Original-From: Xuan Zhang <zhangxuan@manus.ai>
+Reply-To: zhangxuan@manus.ai
+Content-Transfer-Encoding: 7bit
 
-Hi Slava,
+From: Xuan Zhang <zhangxuan@manus.ai>
 
-Thank you very much for the review and for testing v2. I really
-appreciate the time you spent on it and your explanations, they helped
-me a lot.
+last_fd_to_close() walks open_fds backwards as far as word lo. When
+it finds an empty word i, however, it passes all i preceding words
+to find_last_bit(). On a sparse fdtable, closing a range that covers
+just the last word can thus scan the entire bitmap while holding
+files->file_lock.
 
-Yes, I will check whether HFS+ needs the same fix. I won't be able to
-do it today or on January 1st because of the New Year, but I will take
-a look on Saturday or Sunday and let you know what I find.
+Search only words [lo, i) and stop immediately if i == lo. Add lo
+back to the word index derived from the relative bit number before
+resuming the walk. The existing mask still filters out bits below
+range->from in the first word. For FD_RANGE_EXCEPT, lo remains zero
+since descriptors below the kept range may need to be closed.
 
-I have also noted what you found about the hfs_file_truncate() leak.
+On x86-64 KVM with a 1,048,576-slot fdtable and only fds 0-2 open,
+close_range(1048512, 1048575, 0) went from 7396 to 77 ns in one
+code layout and from 3794 to 77 ns in another. Each comparison kept
+_find_last_bit() at the same address. In both layouts the time for
+close_range(3, UINT_MAX, 0) changed by less than 0.2%.
 
-I wish you and your family a very happy New Year!
+Manus (AI) helped identify the scan, write the patch and benchmarks,
+run the tests and draft this changelog.
+
+Signed-off-by: Xuan Zhang <zhangxuan@manus.ai>
+---
+Leaving one fd open immediately below the range makes the old code
+almost as fast as the new code: the backward search stops at that fd
+instead of scanning down to fd 2.
+
+To reproduce the empty case, start with only fds 0-2 open and set
+RLIMIT_NOFILE to 1048576. Grow the table with these two calls:
+
+    dup3(1, 1048575, O_CLOEXEC);
+    close(1048575);
+
+Then time close_range(1048512, 1048575, 0) in a loop. The table
+stays large even though the range is empty.
+
+Median ns/iteration on one Xeon Platinum 8252C, x86-64 KVM:
+
+                                  layout 16          layout 32
+                               before    after    before    after
+  Empty range                  7396.2     76.7    3793.6     76.7
+  Same, fd 1048511 kept open     78.9     76.7      79.0     76.7
+  dup3() + close one fd        7533.4    191.4    3920.3    191.4
+  close_range(3, UINT_MAX, 0)  7412.2   7409.1    3799.6   3803.9
+
+The third row includes dup3(1, 1048543, O_CLOEXEC) before each call
+on the same high range. The last row starts in bitmap word zero, so
+there are no earlier words to skip.
+
+Moving _find_last_bit() alone nearly halved the full-range time.
+The two layouts place its entry at offsets 16 and 32 modulo 64.
+Within each pair, its address and code are identical. The padding
+used for this comparison is not part of the patch. Each number is
+the median of eight boot medians, with 11 batches per boot.
+
+Each of the four builds passed 22/22 close_range_test cases and
+480/480 fd state checks. A separate posix_spawn() test with a closefrom
+file action showed no consistent end-to-end improvement.
+---
+ fs/file.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index d1ff832e4..3539cee77 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -869,12 +869,16 @@ static inline unsigned int last_fd_to_close(struct fdtable *fdt, unsigned int n,
+ 		unsigned long set = fdt->open_fds[i];
+ 
+ 		if (!set) {
+-			/* Skip the empty stretch at find_last_bit() speed. */
+-			unsigned int last = find_last_bit(fdt->open_fds, i * BITS_PER_LONG);
++			unsigned int nbits = (i - lo) * BITS_PER_LONG;
++			unsigned int last;
+ 
+-			if (last >= i * BITS_PER_LONG)
++			/* Only words [lo, i) can still contain a match. */
++			if (!nbits)
+ 				break;
+-			i = last / BITS_PER_LONG + 1;
++			last = find_last_bit(fdt->open_fds + lo, nbits);
++			if (last >= nbits)
++				break;
++			i = lo + last / BITS_PER_LONG + 1;
+ 			continue;
+ 		}
+ 		/* Hop below the kept window in one step. */
+
+---
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+change-id: 20261231-close-range-scan-bfcc79b60829
 
 Best regards,
-Davy
+--  
+Xuan Zhang <zhangxuan@manus.ai>
+
+
