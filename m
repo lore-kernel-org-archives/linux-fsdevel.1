@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679004;
-	b=FptQaluUyevivuE1x8G2SYaLcLKalvHP5yi8iqEbAbZBTm+RgfglKi4A3AT9OOJhxsQF
-	 Jq/W/TGBorLOUj4zhMdkm2l6KOEONN8W955hqzTlh9fmuDcC0WAh/xMU024jIxDJ+9uLu
-	 +3wAMN8Jo2W8pcEZcYMeCzNL6AMErmSYBdkT0oUzv1zpvYLZl00Ls/CaWCkUwR0XWttfJ
-	 Udlw+lfaLuezuKNp10tekzbyehbwPLCXq11HGEhqmd0ZJIhahzDe7JcwSDomoevAenV9M
-	 C9Y7zbkh5i8SHh1juL8r9DvOKyrQN/skcmL2LzNzSqbKC149T9HqosC4dbQwIkCWeMA==
+	t=1798682398;
+	b=VgC42OEAdtWNk1e3EFOAlEZTAKBBt2K+urOxgXQilO7zKQpf/Arxav5yrFaGAaF+3ow0
+	 NKrlZRui2RwWLjX85U2DKSxk+Tp1uXfz2OrAKWL/Ee4pjuslrXmgakPr1donk8RYTa2ji
+	 3WE0i3LxUDLMophtKKdVYjmjIbX8+SOlplP5TytT+b2MnhRdryiBmZCCnWShqXWCX5R8R
+	 /d1Do1nhc/4/Wug1XTARO2p6jxl/gp+1sMXsIop+3pJcgn2MY6NPaDBR64U2BmrpE7J0r
+	 MkE9acJRbU0n3BnMjXrZaJ5pUCFepZH95dDGOor5eCvhKdyRYJHEo3vh0xxOtPO5wVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GZEwbsW29OsJ5HqZbW9MXnUQfWv+xNaW1aWmJl5SJ1c=;
-	b=P5ED+0MwfnZEDqpvqzcxfIbIeSEKnWDvgjes3Wo4fzNl1/wsT1eTv/lPi/W4L1IHB+mc
-	 TuE1UEUv5OKRMZvYt/TAIYU4OpDxfTV+cIDIHGJKQMdKdmMYre0Hs2tu5nV1XVLC/OJIi
-	 THAvaMIgVZzXFRKpCxKzwGDiRsIZbE74U/hG/Xm5OVxYCJJoNgD47Xf3laJrc0KQ3lqHM
-	 lzRdRXIpgZzgiayRm/MuG9NLTY1JM9aI2hO59K/anRmIoqUwjC2Y+EV4wgp6tdzZBuAot
-	 JeRLLqi5wz0fbzG2HIZo/Q/Z4jyl1P+X0pPDhRl1/dP/JIdnmDgq/vcCH8Tl8EEArQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682398;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=JnTU6LTAoV4iiXIfaJN+DemfRIznvVGu6zFDB7lTbT0=;
+	b=uuEq4gSTuNRNeK6jHSoyY43zw0WtEBI8LoqE57P/MDLa3m6vIXyBXbaaJQAvoGvSRatR
+	 8a3C4GJ4bQpmwqoB0MHaYjJXPHY9lh5raTS5CE3qz3himCgkCf701yCdqTYJqrSZegswu
+	 HE33eRd9TH4fO1YtMAABa9R95fjkmS3gi0gmpW6fC8hiqaxIVmFUvyWV+ZUbrwws2oBdV
+	 0rIP66KW1QeZlj4BpNdQiBfdaywpng5cKdQCcXspphx/iIkUGT35C0S5r9y4AxZ1zky5x
+	 KVHdWxDtuDeZQ7KbD44nJ7z8zxtnYUpm0RVl49gAdc8+dFIse3hF1SbnbAfhCxpPr0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zT/yhoZA";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wwCH3iyk;
+	arc=none smtp.remote-ip=95.215.58.185
+Received: from out-185.mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AE4606A683
-	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 01:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34AE4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499B8606A687
+	for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 01:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 499B8606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zT/yhoZA
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f79ad9e321so49359575ad.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 30 Dec 2026 17:03:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798679003; x=1799283803; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GZEwbsW29OsJ5HqZbW9MXnUQfWv+xNaW1aWmJl5SJ1c=;
-        b=zT/yhoZA+x5PYOjS9efdUpHrxr7WWK+L+4JaG+33N/HfpQOw/jIluiHZtsTmSpsnO8
-         WqvuoMs6VyKmuj2PIGQEMJysABLqr9TKMzSAtIDpMZPv+u9Psi8CMBjbwvg6PQQa0FAk
-         vqr/cMNGpjFh8n5SD8KWpg/jTs/YGB/SO4w1WpPJ5u5/D3xm67zZ36WhX3LXGj2/eEsx
-         G0CHvcediFajVdIpHF1MXBlZv5QE04ncPD1t9fvE0l5xr1eXyUy1MfVgHF7nM5rtyS+/
-         sI/azoX5FDaZ7DedrPwwyz7pD96KzuqIcuCigKrWRj/pDurZFsL/VaypPYc10QsY3Cfx
-         zvBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798679003; x=1799283803;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GZEwbsW29OsJ5HqZbW9MXnUQfWv+xNaW1aWmJl5SJ1c=;
-        b=AbueIQq44AHTgF8fM2+TUFQSnObfP3GrSsMhsTDqiAh70TRfHQI2bguYzXbaVNFdOG
-         aEWC+1nVxA1xNNHyKzxfS6XVlteO3LrkFcAixVNvSoillzi1t4MwnDJLqHJ6e5njZCuy
-         vQBssBd4BgJWFObiD6HLV5SJQWFQv0P08VLYPOaSEWrOFYNesm6Z8MqMH8hJVil9VAgl
-         B+ZVIZ/M3vRmOjDkjJiKtzzql88oM1hRM2LFpKMqOfJR1aq0gfezVRbVrbRFV76IR0qg
-         U1OeOKBH3Eb/7PS9kczG9Kszqzo1S3Eq9biQHgyIek5deMvCdZqV1WyjXAzjJ/ZMJuvM
-         w4vA==
-X-Forwarded-Encrypted: i=1; AL+hErEGUPsLKMkSdabOigkJTaLCWGQk3ZoKMWXu2laSPyKV5We6n2KIv1LRKYd3WiQyUHC/qEyHT6LSKBtgGO56@vger.kernel.org
-X-Gm-Message-State: AB4q+uGO5qYOyhfEy9SPuRa0ftGKxPOwSwCBEQTcqWeLh2KCnf+21n+u
-	vAr6zuFbfUdG/lDKjXO4NRcn2/0Z5LJ7pkuvVuPZun3lgj0IPsdu2dS2
-X-Gm-Gg: AZFdTZfgubv/k6UI79SVE4OBMkwPdRFRFmHfXQ9WLI9dvhy1jQOMmQ2mAv9NUB2rYe2
-	tx1ZS4ryLkLnhPy2STw54uiKn9xk4mUa0QbUwbLGqKng9XTsZEwSAy5mYDsTn5vg2l34u0ExgNC
-	e8xdufeqKKrzRtGIxk7OA0og6tEsbDX1iQJ+kMfV5V9lbZGofFz8y+aP9kKZvFM0tUAt3Da7yj+
-	sG6d/3k4irvnmlmmyLfD9rWyudRRqCEbn4/Xvz1LL05Aiu+gotZlkOzCmI1sYbUCM7ltXPWAXAt
-	s5gUEjyc+p8DykUIKeJxdTqaprM+TAmobdunUIfTQKUapV9VwR6LfiO6wK8MHXxSlb8hn/7wF8P
-	b4mBvboOmIC5UFmjDtNLV+a0BUqC3H1recpHCqNNdUHYSkFGXeOM1bUJTzo9CV+AtL5HY3FiKtt
-	8sTkhJL6ZOQId4rM2qoRRYzORh3DQyG041nYuri98CBGDmEUOW93dWstVUwfdrY9MHUkLPyXBtQ
-	qHWBHH+IO9VdL10X9ekvhLhBTHuJWpy02nFp1AHIXRemwnLnBfIl9+fDwultp+OY3WYgSifrPBC
-	vmXWMOuj7kBcrqfV7PtioIQGje3CMeMgsGUPU/LrRa73g9r0b6NwbKLsUN7SlMLH
-X-Received: by 2002:a17:902:cec3:b0:2f7:5d3d:43b8 with SMTP id d9443c01a7336-2f772127291mr217544515ad.28.1798679003350;
-        Wed, 30 Dec 2026 17:03:23 -0800 (PST)
-Received: from localhost.localdomain ([112.10.199.210])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm26107793b3a.38.2026.12.30.17.03.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 17:03:23 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: linkinjeon@kernel.org,
-	sj1557.seo@samsung.com
-Cc: yuezhang.mo@sony.com,
-	exfat@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	hch@lst.de,
-	preichl@redhat.com
-Subject: [PATCH] exfat: support FIEMAP for regular files
-Date: Thu, 31 Dec 2026 01:03:18 +0000
-Message-ID: <20261231010318.257832-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wwCH3iyk
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FefDsvpkx9g+ZY7sXTyr1Tdm8MXw9KDtcwARtx2/y4Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798682395; v=1; x=1799287195;
+ b=wwCH3iyky5FYwQ9GgxMwQs9LNFQcHZc/eQY7NxvRDFx+r2BjTPAVjDJ4z/9e+QGUR9dXcxIM
+ DzqEM3ilLjWXVjmWBEyimtF3q1306ZmOtv979uSNqjl2iOR6MhAfl+DPUgu0GWJRMNyiwls8qFC
+ ZZDC2P65TH9yU/iI20zrgeNg=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e08fd723a51f7fa4;
+	Thu, 31 Dec 2026 01:59:54 +0000
+X-Mizu-Trace-ID: e08fd723a51f7fa4
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -97,105 +57,166 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH 00/39] mm: end-of-year tidy: drop unused exports
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+Date: Thu, 31 Dec 2026 09:59:35 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Alexander Potapenko <glider@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>,
+ Gregory Price <gourry@gourry.net>,
+ Harry Yoo <harry@kernel.org>,
+ Hugh Dickins <hughd@google.com>,
+ Jan Kara <jack@suse.cz>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Alistair Popple <apopple@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Dmitry Vyukov <dvyukov@google.com>,
+ Hao Li <hao.li@linux.dev>,
+ John Hubbard <jhubbard@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Marco Elver <elver@google.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Zi Yan <ziy@nvidia.com>,
+ Christoph Hellwig <hch@lst.de>,
+ cgroups@vger.kernel.org,
+ kasan-dev@googlegroups.com,
+ linux-cxl@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <CF1E2D98-48F8-4913-8C00-BD45DFB7790E@linux.dev>
+References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
 
-Allow tools such as filefrag to query the physical layout of exFAT
-files with FS_IOC_FIEMAP. Use iomap_fiemap() as suggested in the
-discussion of the earlier generic_block_fiemap() proposal.
 
-The seek mapping reports a hole at the exact valid data length, even
-when the rest of the file is allocated. FIEMAP would skip that space.
-Clear IOMAP_REPORT for the lookup, as swap activation does, so that
-fully unwritten blocks are reported as FIEMAP_EXTENT_UNWRITTEN.
 
-Round the lookup out to filesystem block boundaries since exFAT can
-return mappings trimmed to the requested byte range. Take the inode
-lock shared for each lookup and drop it before copying extents to
-userspace.
+> On Dec 31, 2026, at 03:43, Mike Rapoport (Microsoft) <rppt@kernel.org> =
+wrote:
+>=20
+> After looking at Paul's patch [1] that restored CONFIG_BPF_SYSCALL =
+guards
+> for copy_remote_vm_str() I asked an LLM to check for exported symbols =
+that
+> are not used by in-tree module.
+>=20
+> It found some :)
+>=20
+> And while on it, I made several functions private to mm and several =
+other
+> functions static.
+>=20
+> [1] =
+https://lore.kernel.org/all/20261230113900.536865-1-pmenzel@molgen.mpg.de
+>=20
+> ---
+> Mike Rapoport (Microsoft) (39):
+>      mm/page_alloc: don't export __alloc_frozen_pages_noprof() to =
+modules
+>      mm/page_alloc: make alloc_contig_frozen_pages() private to mm
+>      mm/page_alloc: don't export alloc_contig_frozen_pages_noprof() to =
+modules
+>      mm/page_alloc: make alloc_contig_frozen_range() private to mm
+>      mm/page_alloc: don't export alloc_contig_frozen_range_noprof() to =
+modules
+>      mm/page_alloc: make free_contig_frozen_range() private to mm
+>      mm/page_alloc: don't export free_contig_frozen_range() to modules
+>      slab: don't export kmem_buckets_create() to modules
+>      slab: don't export kmem_cache_charge() to modules
+>      slab: don't export kmem_dump_obj() to modules
+>      slab: don't export kvfree_atomic() to modules
+>      mm/filemap: don't export add_to_page_cache_lru() to modules
+>      mm/filemap: don't export kiocb_invalidate_pages() to modules
+>      mm/filemap: don't export page_cache_prev_miss() to modules
+>      mm/filemap: remove unused replace_page_cache_folio()
+>      mm/gup: make fault_in_writeable() static
+>      mm/debug: don't export dump_mm() to modules
+>      mm/debug: move dump_vmg() to the VMA headers
+>      mm/debug: don't export dump_vmg() to modules
+>      kmsan: remove unused kmsan_poison_memory()
+>      mm/lru: don't export folio_add_lru() to modules
+>      mm/memcontrol: don't export get_mem_cgroup_from_mm() to modules
+>      mm/memory: don't export vm_insert_pages() to modules
+>      mm/memory-tiers: make alloc_memory_type() static
+>      mm/memory-tiers: make put_memory_type() static
+>      mm/memory_hotplug: don't export try_offline_node() to modules
+>      mm/mempolicy: don't export get_task_policy() to modules
+>      mm/mempolicy: don't export nearest_node_nodemask() to modules
+>      mempool: don't export mempool_free_bulk() to modules
+>      mm/memremap: don't export get_dev_pagemap() to modules
+>      mm/migrate: don't export folio_mc_copy() to modules
+>      mm/migrate: don't export folio_migrate_flags() to modules
+>      mm/migrate: don't export folio_migrate_mapping() to modules
+>      mm/shmem: don't export shmem_mapping() to modules
+>      mm/util: don't export copy_remote_vm_str() to modules
+>      mm/vma: move mmap_action_complete() to the VMA header
+>      mm/vma: don't export mmap_action_complete() to modules
+>      mm/vma: move mmap_action_prepare() to the VMA header
+>      mm/vma: don't export mmap_action_prepare() to modules
 
-Made with an AI coding assistant, reviewed by the submitter.
+Nice cleanup. I've reviewed the entire series, and all of the changes =
+are
+very straightforward. Therefore, for the whole series, LGTM.
 
-Link: https://lore.kernel.org/r/YPao+CL6Cm1ZetBs@infradead.org
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
-Based on the exfat dev branch. Tested under x86-64 QEMU with lockdep
-on six sector/cluster size combinations. Checked filefrag output and
-compared the reported physical offsets of a fragmented file against
-the unmounted image. Also checked unaligned requests, preallocated
-tails, SEEK_DATA/SEEK_HOLE, concurrent truncation and swap activation.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
- fs/exfat/file.c  |  1 +
- fs/exfat/iomap.c | 29 +++++++++++++++++++++++++++++
- fs/exfat/iomap.h |  2 ++
- 3 files changed, 32 insertions(+)
+Thanks.
 
-diff --git a/fs/exfat/file.c b/fs/exfat/file.c
-index 302e404ba..4ef5bde10 100644
---- a/fs/exfat/file.c
-+++ b/fs/exfat/file.c
-@@ -1381,5 +1381,6 @@ const struct file_operations exfat_file_operations = {
- const struct inode_operations exfat_file_inode_operations = {
- 	.setattr	= exfat_setattr,
- 	.getattr	= exfat_getattr,
-+	.fiemap		= exfat_fiemap,
- 	.fileattr_get	= exfat_fileattr_get,
- };
-diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
-index 2479840c6..191761400 100644
---- a/fs/exfat/iomap.c
-+++ b/fs/exfat/iomap.c
-@@ -192,6 +192,35 @@ static int exfat_write_iomap_begin(struct inode *inode, loff_t offset, loff_t le
- 	return ret;
- }
- 
-+static int exfat_fiemap_begin(struct inode *inode, loff_t offset,
-+			      loff_t length, unsigned int flags,
-+			      struct iomap *iomap, struct iomap *srcmap)
-+{
-+	unsigned int blocksize = i_blocksize(inode);
-+	loff_t start = round_down(offset, blocksize);
-+	loff_t end = round_up(offset + length, blocksize);
-+	int ret;
-+
-+	/*
-+	 * Unlike SEEK_HOLE, FIEMAP needs whole blocks and must report
-+	 * allocated blocks beyond the valid data length as unwritten.
-+	 */
-+	inode_lock_shared(inode);
-+	ret = __exfat_iomap_begin(inode, start, end - start,
-+				  flags & ~IOMAP_REPORT, iomap, false,
-+				  exfat_get_valid_size(EXFAT_I(inode)));
-+	inode_unlock_shared(inode);
-+	return ret;
-+}
-+
-+static DEFINE_IOMAP_ITER_NEXT(exfat_fiemap_next, exfat_fiemap_begin);
-+
-+int exfat_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
-+		 u64 start, u64 len)
-+{
-+	return iomap_fiemap(inode, fieinfo, start, len, exfat_fiemap_next);
-+}
-+
- #ifdef CONFIG_SWAP
- static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
- 		loff_t length, unsigned int flags, struct iomap *iomap,
-diff --git a/fs/exfat/iomap.h b/fs/exfat/iomap.h
-index 4b3cadf40..cae9e521f 100644
---- a/fs/exfat/iomap.h
-+++ b/fs/exfat/iomap.h
-@@ -22,6 +22,8 @@ extern const struct iomap_write_ops exfat_dio_gap_write_ops;
- extern const struct iomap_writeback_ops exfat_writeback_ops;
- extern const struct iomap_read_ops exfat_iomap_bio_read_ops;
- 
-+int exfat_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
-+		 u64 start, u64 len);
- int exfat_iomap_swap_activate(struct swap_info_struct *sis,
- 			       struct file *file, sector_t *span);
- 
-
-base-commit: 5dc3ce679ee3f4328953a3c9cb9ecdb6220adddb
--- 
-2.47.3
+>=20
+> include/linux/gfp.h          | 11 ----------
+> include/linux/kmsan-checks.h | 16 --------------
+> include/linux/memory-tiers.h | 14 ------------
+> include/linux/mm.h           |  4 ----
+> include/linux/mmdebug.h      | 12 ----------
+> include/linux/pagemap.h      |  2 --
+> mm/cma.c                     |  1 +
+> mm/debug.c                   |  2 --
+> mm/filemap.c                 | 52 =
+--------------------------------------------
+> mm/folio-compat.c            |  1 -
+> mm/folio.c                   |  1 -
+> mm/gup.c                     |  3 +--
+> mm/kmsan/hooks.c             | 21 ++----------------
+> mm/memcontrol.c              |  1 -
+> mm/memory-tiers.c            |  6 ++---
+> mm/memory.c                  |  1 -
+> mm/memory_hotplug.c          |  1 -
+> mm/mempolicy.c               |  2 --
+> mm/mempool.c                 |  1 -
+> mm/memremap.c                |  1 -
+> mm/migrate.c                 |  2 --
+> mm/nommu.c                   |  1 -
+> mm/page_alloc.c              |  4 ----
+> mm/page_alloc.h              | 15 +++++++++++++
+> mm/shmem.c                   |  1 -
+> mm/slab_common.c             |  2 --
+> mm/slub.c                    |  2 --
+> mm/util.c                    |  6 -----
+> mm/vma.h                     |  6 +++++
+> mm/vma_internal.h            | 14 ++++++++++++
+> 30 files changed, 41 insertions(+), 165 deletions(-)
+> ---
+> base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+> change-id: 20261230-mm-drop-unused-exports-7151bfd369ba
+>=20
+> --
+> Sincerely yours,
+> Mike.
+>=20
 
