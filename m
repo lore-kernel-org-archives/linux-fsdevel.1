@@ -1,72 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763493;
-	b=XLxvAb/sW121zZcRSkqiq9M1/pTHwRs84NCD6ShVM6Q7HpuYGo2nkSG2krUwrqD/th0C
-	 9JZl/kAS9Mpq1CzA3mJBkucQOjUyYTUu9sfT1JmRU31n2OCYGPQr0PohQsAuj+DkgdmKh
-	 uF5GyEkUt5pcKVpsg/s7Cz+lIhZZ5QnCQKQ5ua1XclPRoYikERNC5A2m3KfnDedPbqjkJ
-	 3j+RmvDVskPbof/wLLYfGZpen73erLDtYe8MMEo9OPzfMTi0sDC9ReRFujDT4oHX7rCO2
-	 KFHDR8KCAmQCVpPXoUNhb4aWCmYUw+703FmP1sbsV7XrluS/iIQys7pI4kULdBJl99g==
+	t=1798781329;
+	b=P7uJCUEc6D7epQICKFmgMc7t9SlbJkMGOIOjyVmcOxmeMtZw8Ck0uRzIfIjVeKxMm+Bd
+	 Gi6uVPfIdHovFqkvxFqQdwn030O2O1QhNUeEUTyU7lz6v1dxB5dUchVlK+jKbQWlHhx8f
+	 EgOGkrqsW7lTpdIc5LRiOV0xN20fs8MmonH6Grvurj+uNorc8oZilbHfizaTq8U4PSy/o
+	 PWQ/l4QyuX98PWG6LPiiBCxOSGeNpYB681WYYC1x6FYdc5F/ixW4ONFz6GSF5an41vBhZ
+	 XQ48ZFc78i1xVKkAO8ZjKn5tZgLkTMusBLYqkxngS4sDIc4bu1jvkJhJSXiqxRvR+Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763493;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
-	bh=Hck9RnsPaW3FobllPWhZ7x0L1mbbgwU0rgHKql3juSk=;
-	b=4nY6NLgihz7pIrzh2f1tqbRQKzClcbiLiJa5UXGPLeskMReouYQ2lwpCqwWv5XoKkG+7
-	 kDuk8UgDTK3owAu+J1jA5wG/pvK1lSTDRXgdlILy5CUy8Y/K5/SvAElFaFAtaS90Cl0Hp
-	 BGg8KvgCdYN2UAyc3YjkLE8rSqh0FmC6unMep2RKMAJKMdW1GV7e/NIGxq8mn5n1LJZhr
-	 0Vy81HbBzJPG6470eTC3Bvnmeb87DJq8X9SxHlcrVQLQgBmRyTe48WI15QtJ8WejPAmHO
-	 0LJDuD/GRWQfwmMM7IomWdlarw8UvqE4qTprRB6a9678DPO257GbwZWPG62ChRdi4FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798781329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date:In-Reply-To:
+	 References;
+	bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
+	b=4VRjK/MBeQkSeSJ/IdOYtFEBw7UsRByVkonzvKEhyse7ZXUcfIvU0DN/7fblP/hXFUmE
+	 yo7bpqPkzrxUlo3j9vHpQ3jtgfB9PztlSz6XU6WF5DQYfaqmSeJA19Tsd6N3k4UOE/5Sv
+	 pbVzqb6NxLnQWJkMDTTAHmL5nrkOvPwBlpSa9qUhUsfcG0jXG0uIrVcK/PBPRAiP8kKLp
+	 s77cfdj6SfILIiWe/l5u8HHUH/Yl2akwgnXG2mKbsk0KVPC/cQP/RHnkkQuUdVFM+vX0c
+	 5P7OiqxbqxITCC4GFiDGpAcOpTVsWdmpdAi0df4Czt60x+8/RProUGxnLSzCbVfMR5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=treblig.org;
-	spf=pass smtp.mailfrom=treblig.org;
-	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=WD2M5bmr;
-	arc=none smtp.remote-ip=46.235.229.95
-Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFAO461z;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F25606A31F;
-	Fri,  1 Jan 2027 00:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F25606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA38606A683
+	for <linux-fsdevel@vger.kernel.org>; Fri,  1 Jan 2027 05:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA38606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=WD2M5bmr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
-	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
-	:Subject; bh=Hck9RnsPaW3FobllPWhZ7x0L1mbbgwU0rgHKql3juSk=; b=WD2M5bmrgJLzzkQ1
-	RalAKq8YkwcOMQRfWLKeQZx7ZtC8p4qPUZuXWLrD1eACGlABrh1ngzpO2qlAX1R3MBNcnavQAdwDE
-	2OlLDHw2VwQAcbVXcuSqNoO502+gjz4Aa2a4Ac44MVf/tjKUZmCjSJ41ew5sDLHmkirAPVDVnZ0Ut
-	J6l0hRXuCiHTaLsKrAv3J2K1AYKqGLb2Gw0sD5GkoGhA7wRWplEJ1rr8xdntL6OmK4ZsoIWRG7FpN
-	z0jwi7jchX0Xln+KM8Tio+ECCfYwpgItZ8sB4Zit7dNj2oI2FajulSR+rNFMP5egmKHods15CnKQP
-	rytDpq/GQ7hK2Nb9EA==;
-Received: from dg by mx.treblig.org with local (Exim 4.98.2)
-	(envelope-from <dg@treblig.org>)
-	id 1xjQYC-00000000J7q-3KiY;
-	Fri, 01 Jan 2027 00:31:20 +0000
-Date: Fri, 1 Jan 2027 00:31:20 +0000
-From: "Dr. David Alan Gilbert" <linux@treblig.org>
-To: John Johansen <john.johansen@canonical.com>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <serge@hallyn.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	James Morris <jmorris@namei.org>,
-	Adam Williamson <adamwill@fedoraproject.org>,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP
- snapshot for mapping uid 0"
-Message-ID: <azbz2NP8DM9r5wCs@gallifrey>
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
- <20261231190023.147890-3-danishkhateeb03@gmail.com>
- <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFAO461z
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so6524950a12.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 31 Dec 2026 21:28:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798781328; x=1799386128; darn=vger.kernel.org;
+        h=references:in-reply-to:date:subject:to:from:mime-version
+         :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
+        b=fFAO461zN6igq9/Rslr5aXFJbaVHn8tZkflu6aFRjWdVixxZWBxm8jlemYvxmhgMaI
+         RMEHUuMO79CQxbqg2fCrr637pTsMD8vyuBW21g9w0DilURqtLPq5pIXUgOkfJ0UcF8ED
+         uRwLO6vP+K2IO07GFh0oD9aPjPs/1k+22L2ufj8alGJiQfoD73B9gahmkbEwHS1Gro65
+         Xr0ubvDBxhnH/BMAbEY0QJgZuLmSyArVaAnw76D+fKZfU0xU7GZfyCK4VvBjpRUzqGz2
+         bYw9oX7gm8KHjKMcmda7aq9E+ykXtshal5/LNngjd/5rRU+U36rO/EQXd+CYNck09S06
+         Yb4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798781328; x=1799386128;
+        h=references:in-reply-to:date:subject:to:from:mime-version
+         :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OvRPv3rV0AJDXUQC6PmuEswTAP62qx+FigxCso6k0HU=;
+        b=0BXdZKTiaJDAWwsmSSLw/qFqwHUneIY404lIpdYZgX3JjyyFsfKL1DFnMPRRtuiBXr
+         rLJbDFC4N/S+ea2064OurjpG7HRDS1rl139qtYiYZiUcMfhHr4Z5SOieEF7cic+NtBME
+         ogIybKzxbUTcoQfF0TcytoxEhbjxDJ6rr3YvnR7zjDbTnkLTUA1q9jh2UUYLRvRdEGCF
+         UiEJRmmXjposqUdbGmEi06wpYFXmWmHDJgG8Eyb5x+1TmLh4xHed3+LqxdGsdFLmQYrm
+         YTkZ/SCXlpMRbacfTruJew613nNEo+vV+qN+MeW24RSSl08rv0QDJrErGzdvu7bLOXnU
+         rjSA==
+X-Forwarded-Encrypted: i=1; AL+hErEOv7O+N2EjhWXZAR1wwbRG6t9O3Yc+x14V6QrP9ArHYvHCB9C2TBkFpoK580HGDEP7bfqZZSYeGrG6SyQS@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRemRGEcshsDK/gHydY4fDrUf7urONpq20ueAsvyjpOddAiABY
+	ffrQdY7/1AenxODI8wiCfM0HEKqWcVJySWdkLJ94cI5iEEOOge0OB18E
+X-Gm-Gg: AZFdTZfNrFfqLASrz581erOKroUZfcdq+hdvWTEB1abaT5ZrzIcwF2l8qg8AOKy+yAm
+	4qqwDpCB/LEr5TfWwRybZe3rm/LVDE9yU+lqXoZYksY2V56gJck3oefKZv5VA5bHFHs72d0z2qh
+	cdmz1JKwRNQd9/Xl5im21NrERD6WJ0rpeBDuWrnbtWJq64SczWEXsiB0eT/MyjaXv4DwoRtHCQj
+	CUXZgPcHbf7PLb1PBRuOA5SEKNQ42h6btiXH5biJtpZXhy8EJbpWScvh1LRH1osEppKbjmkcLFj
+	rrmWg9sbNRGmw5ajc5OZvgtduQACLSNHpXbpDFBCj97CVi+KqakWaz0ICOd+edj+HX+/fffHPde
+	1AEKZXxO2RkL0X7znlbGh2vnTuCpeOX59AFe+PJy3Yp+0FbgXvZUxGF2k17GJwL1V7nTTThcEFN
+	0OxrZ38QG6cVBZf+4hngCv+1Pnf+nN7EvKWX0955wq2gCapeqEcIKxP23h33gK1iwL641Ru/h3d
+	cz5/EvePBYsu47DEL/2SBsUoqVhNuAT1pIfAAZ2HvUqo95P/zoIoQAW2YxZAjTnP3iKQ9SU4MUC
+	+5rnKnEaEEX6gfTMn9TDxRnjVN5TXGdnBpuviIZs5SO390SVyQjjyD5zOmg1QI8SxJvr/lz7x/Y
+	aMHMRHQ==
+X-Received: by 2002:a17:90b:570e:b0:3bb:9909:b837 with SMTP id 98e67ed59e1d1-3bbbb7c6c97mr23767563a91.40.1798781328104;
+        Thu, 31 Dec 2026 21:28:48 -0800 (PST)
+Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm44185108a91.2.2026.12.31.21.28.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 21:28:47 -0800 (PST)
+Message-ID: <6b37398f.2d239900.2fb1b2.70a0@mx.google.com>
+Content-Type: multipart/mixed; boundary="===============0088240200640885209=="
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,122 +90,118 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
-X-Chocolate: 70 percent or better cocoa solids preferably
-X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
-X-Uptime: 00:29:13 up 1 day,  6:05,  3 users,  load average: 0.02, 0.01, 0.00
-User-Agent: Mutt/2.2.13 (2024-03-09)
+From: dontbalabala@gmail.com
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+ ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ntfs: refuse to change REPARSE_POINT via
+ system.ntfs_attrib
+Date: Fri, 01 Jan 2027 13:28:44 +0800
+In-Reply-To: <6b366992.afee3263.5784d.7508@mx.google.com>
+References: <6b366992.afee3263.5784d.7508@mx.google.com>
 
-* John Johansen (john.johansen@canonical.com) wrote:
-> On 12/31/26 11:00, Danish Khateeb wrote:
-> > This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
-> > 
-> > That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
-> > created, and if they deny it, the namespace can't map uid 0. Existing
-> > policies never had to allow that. In Fedora, xdm_t can create user
-> > namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
-> > two of them, fails there:
-> > 
-> >    bwrap: setting up uid map: Operation not permitted
-> > 
-> > GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
-> > there is no login screen.
-> > 
-> > This reopens the gap that the commit closed. As in v7.4, a task can map
-> > uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
-> > Fixing that needs a way that doesn't break existing policies.
-> > 
-> 
-> 1. There are valid reasons to deny it. Mapping uid 0 is a security sensitive
->    operation, and it should be controlled.
-> 2. LSMs don't have to deny it. It is determined by the policy.
-> 
-> So why shouldn't this be done at the LSM policy level, which is possible,
-> instead of taking away the ability for the LSM to mediate the usage.
-> 
-> The argument for the revert could be applied to almost every LSM hook.
+--===============0088240200640885209==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
 
-I think the argument for the revert is it's broken existing userspace
-and it takes some thinking to figure out a clean fix.
+bnRmc19zZXR4YXR0cigpIGNvcGllcyBldmVyeSBiaXQgb2YgdGhlIDQtYnl0ZSBzeXN0ZW0ubnRm
+c19hdHRyaWIgdmFsdWUKaW50byBuaS0+ZmxhZ3MuICBUaGUgb25seSBndWFyZCwgbnRmc192YWxp
+ZGF0ZV9mYXR0cigpLCBwcm90ZWN0cyB0aGUKU1BBUlNFX0ZJTEUgYW5kIFJFUEFSU0VfUE9JTlQg
+Yml0cyBvZiBXT0YtY29tcHJlc3NlZCBmaWxlczsgZm9yIGV2ZXJ5Cm90aGVyIGlub2RlIGFueSB2
+YWx1ZSBpcyBhY2NlcHRlZCwgd2hldGhlciBvciBub3QgdGhlIGRyaXZlciBjYW4gaG9ub3VyCml0
+LgoKRklMRV9BVFRSSUJVVEVfUkVQQVJTRV9QT0lOVCBpcyB0aGUgb25lIGJpdCB0aGF0IG1ha2Vz
+IHRoZSBpbm9kZQp1bnVzYWJsZSBpbiBib3RoIGRpcmVjdGlvbnMuICBUaGUgeGF0dHIgY2Fubm90
+IGNyZWF0ZSBhICRSRVBBUlNFX1BPSU5UCmF0dHJpYnV0ZSwgc28gb25jZSB0aGUgYml0IGlzIHNl
+dCB3aXRob3V0IG9uZSwgbnRmc19yZWFkX2xvY2tlZF9pbm9kZSgpCmNhbGxzIG50ZnNfcGFyc2Vf
+cmVwYXJzZSgpLCB3aGljaCBmYWlscyB3aXRoIC1FTk9FTlQsIGFuZCB0aGUgaW5vZGUgaXMKbWFy
+a2VkIGJhZCBvbiBldmVyeSBsYXRlciBtb3VudCAoZG1lc2csIHByZWZpeGVzIGRyb3BwZWQpOgoK
+ICAgIG50ZnNfcGFyc2VfcmVwYXJzZSgpOiBGYWlsZWQgdG8gcmVhZCByZXBhcnNlIHBvaW50OiAt
+Mi4KICAgIG50ZnNfcmVhZF9sb2NrZWRfaW5vZGUoKTogRmFpbGVkIHdpdGggZXJyb3IgY29kZSAt
+Mi4gIE1hcmtpbmcgY29ycnVwdCBpbm9kZSAweDI0IGFzIGJhZC4gIFJ1biBjaGtkc2suCiAgICBu
+dGZzX2xvb2t1cCgpOiBudGZzX2lnZXQoMHgyNCkgZmFpbGVkIHdpdGggZXJyb3IgY29kZSAtMi4K
+ClRoZSBpbm9kZSBpcyB0aGVuIGdvbmUgZnJvbSB0aGUgbmFtZXNwYWNlIGZvciBldmVyeWJvZHks
+IGluY2x1ZGluZyBpdHMKb3duZXIsIHdobyB3b3VsZCBuZWVkIGEgcGF0aCBsb29rdXAgdG8gY2xl
+YXIgdGhlIGZsYWcgYWdhaW4uICBOb3RoaW5nCmVsc2UgaXMgd3Jvbmcgd2l0aCB0aGUgaW1hZ2Us
+IGFuZCB0aGUgdm9sdW1lIGlzIGxlZnQgbWFya2VkIGRpcnR5CmJlY2F1c2UgdGhlIGZhaWxlZCBs
+b29rdXBzIHN0aWxsIHdyaXRlIHRvIGl0LiAgQXBwbGllZCB0byBhIGRpcmVjdG9yeSwKdGhlIHdo
+b2xlIHN1YnRyZWUgZGlzYXBwZWFycy4KCkNsZWFyaW5nIHRoZSBiaXQgb24gYW4gaW5vZGUgdGhh
+dCByZWFsbHkgaXMgYSByZXBhcnNlIHBvaW50IGlzIGp1c3QgYXMKYmFkIGluIHRoZSBvdGhlciBk
+aXJlY3Rpb246IHRoZSAkUkVQQVJTRV9QT0lOVCBhdHRyaWJ1dGUgYW5kIGl0cwokRXh0ZW5kLyRS
+ZXBhcnNlIGluZGV4IGVudHJ5IHN0YXkgYmVoaW5kIC0tIG50ZnNfZGVsZXRlX3JlcGFyc2VfaW5k
+ZXgoKQpyZXR1cm5zIGVhcmx5IG9uY2UgdGhlIGZsYWcgaXMgZ29uZSAtLSBhbmQgbnRmc19yZWFk
+X2xvY2tlZF9pbm9kZSgpCnRoZW4gY2xhc3NpZmllcyB0aGUgaW5vZGUgYXMgYSBwbGFpbiBmaWxl
+IG9yIGRpcmVjdG9yeSB3aXRoIGlfbW9kZQp0YWtlbiBmcm9tIHRob3NlIGxlZnRvdmVyczsgYSBX
+U0wgRklGTywgZm9yIGV4YW1wbGUsIHJlYXBwZWFycyBhZnRlcgpyZW1vdW50IGFzIG1vZGUgMDEx
+MDY0NC4KClNldHRpbmcgdGhlIGZsYWcgbmVlZHMgbm8gcHJpdmlsZWdlIGJleW9uZCBiZWluZyBh
+bGxvd2VkIHRvIHNldCBhbiB4YXR0cgpvbiB0aGUgaW5vZGU6IHRoZSB3cml0ZSByZXR1cm5zIHN1
+Y2Nlc3MgYW5kIGhhcyBubyB2aXNpYmxlIGVmZmVjdCB1bnRpbAp0aGUgbmV4dCBtb3VudCwgc28g
+dGhlIG93bmVyIG9mIGEgZmlsZSBvciBkaXJlY3RvcnkgY2FuIGRvIHRoaXMgYnkKYWNjaWRlbnQg
+YXMgd2VsbCBhcyBvbiBwdXJwb3NlLiAgU2luY2UgY29tbWl0IDNkZjZhY2UwYmZlMCAoIm50ZnM6
+CnJlcXVpcmUgb3duZXJzaGlwIGZvciBzeXN0ZW0geGF0dHIgY2hhbmdlcyIpIG9ubHkgdGhlIG93
+bmVyIGNhbiByZWFjaAp0aGUgaGFuZGxlcjsgYmVmb3JlIHRoYXQgY29tbWl0IGFueSB1c2VyIGNv
+dWxkIGRvIHRoaXMgdG8gYW55IGlub2RlIG9mCnRoZSB2b2x1bWUuCgpSZWZ1c2UgYm90aCBkaXJl
+Y3Rpb25zIGluc3RlYWQ6IGFueSBjaGFuZ2Ugb2YgRklMRV9BVFRSSUJVVEVfUkVQQVJTRV9QT0lO
+VAp2aWEgc3lzdGVtLm50ZnNfYXR0cmliIGZhaWxzIHdpdGggLUVJTlZBTCB1bmxlc3MgdGhlIGJp
+dCBhbHJlYWR5IG1hdGNoZXMuCgpSZXByb2R1Y2VyICh2Ny40LXJjNywgdW5wcml2aWxlZ2VkIHVz
+ZXIgMTAwMCBvbiBpdHMgb3duIGZpbGVzOwpudGZzX3NldHhhdHRyKCkncyBoYW5kbGluZyBvZiBz
+eXN0ZW0ubnRmc19hdHRyaWIgaXMgdW5jaGFuZ2VkIG9uIHRvZGF5J3MKbWFpbmxpbmUgYW5kIG50
+ZnMtbmV4dCBhcGFydCBmcm9tIHRoZSBvd25lcnNoaXAgY2hlY2spOgoKICAjIG1rZGlyIEQ7IGNo
+b3duIDEwMDAgRCAgICAodGhlbiBhcyB1c2VyIDEwMDApCiAgbWtkaXIgRC9zdWI7IGVjaG8gaGVs
+bG8gPiBEL2cKICAjIGxpdHRsZS1lbmRpYW4gdmFsdWVzOiAweDEwIERJUkVDVE9SWSwgMHgyMCBB
+UkNISVZFLCAweDQwMCBSRVBBUlNFX1BPSU5UCiAgc2V0ZmF0dHIgLW4gc3lzdGVtLm50ZnNfYXR0
+cmliIC12IDB4MTAwNDAwMDAgRC9zdWIKICBzZXRmYXR0ciAtbiBzeXN0ZW0ubnRmc19hdHRyaWIg
+LXYgMHgyMDA0MDAwMCBEL2cKICBscyBEL3N1YiBEL2cgICAgICAgICAgICAgICAgIyBzdGlsbCB0
+aGVyZQogICMgdW1vdW50IGFuZCBtb3VudCBhZ2FpbjogYm90aCBnb25lLCBkbWVzZyBhcyBxdW90
+ZWQgYWJvdmUKCkFJIGFzc2lzdGFuY2U6IHRoaXMgYnVnIHdhcyBmb3VuZCBieSBhbiBBSSBjb2Rp
+bmcgYXNzaXN0YW50IChHTE0gNS40IG1vZGVsKQphdWRpdGluZyBmcy9udGZzL2VhLmM7IHYyIHdh
+cyBidWlsdCBhbmQgdGVzdGVkIGJ5IHRoZSBzYW1lIHRvb2xzLgoKVGVzdGluZyAodjcuNC1yYzcs
+IGdjYyAxMi4yLjAsIENPTkZJR19OVEZTX0ZTPXksIEtBU0FOIG91dGxpbmUsClBST1ZFX0xPQ0tJ
+TkcvTE9DS0RFUC9ERUJVR19MSVNUL1NMVUJfREVCVUcsIG5vIHdhcm5pbmdzOyBmcy9udGZzIGFs
+c28KYnVpbGRzIGNsZWFubHkgb24gbWFpbmxpbmUgYTc5NTQzYzEwYjIsIG5vdCBib290ZWQgdGhl
+cmUpOgoKLSBUaGUgbWFpbGVkIHBhdGNoIGFwcGxpZWQgdG8gdjcuNC1yYzcgZnMvbnRmcy9lYS5j
+IGJ5dGUtZm9yLWJ5dGUuICBBcwogIHVpZCAxMDAwLCBzZXR0aW5nIEZJTEVfQVRUUklCVVRFX1JF
+UEFSU0VfUE9JTlQgdmlhIHN5c3RlbS5udGZzX2F0dHJpYgogICh2YWx1ZXMgMHgxMDA0MDAwMCBh
+bmQgMHgyMDA0MDAwMCkgb24gb3duIGZpbGVzIGFuZCBkaXJlY3RvcmllcyBub3cKICBmYWlscyB3
+aXRoIC1FSU5WQUw7IG9uIHRoZSB1bnBhdGNoZWQga2VybmVsIHRoZSBzYW1lIHdyaXRlcyBzdWNj
+ZWVkCiAgYW5kIHRoZSBpbm9kZXMgYXJlIG1hcmtlZCBjb3JydXB0IG9uIHJlbW91bnQgKCJudGZz
+X3BhcnNlX3JlcGFyc2UoKToKICBGYWlsZWQgdG8gcmVhZCByZXBhcnNlIHBvaW50OiAtMiIsIGxv
+b2t1cHMgZmFpbCB3aXRoIC1FTk9FTlQpLgotIENsZWFyIGRpcmVjdGlvbjogb24gYSByZWFsIHN5
+bWxpbmsgcmVwYXJzZSBwb2ludCBpbiB0aGUgdGVzdCBpbWFnZQogICgkUkVQQVJTRV9QT0lOVCBh
+dHRyaWJ1dGUsIHRhZyBJT19SRVBBUlNFX1RBR19TWU1MSU5LKSwgY2xlYXJpbmcgdGhlCiAgYml0
+IHdpdGggbHNldHhhdHRyICh2YWx1ZXMgMHgyMCBhbmQgMHgwKSBub3cgZmFpbHMgd2l0aCAtRUlO
+VkFMIGFuZAogIHRoZSBzeW1saW5rIHN1cnZpdmVzIHJlbW91bnQ7IG9uIHRoZSB1bnBhdGNoZWQg
+a2VybmVsIHRoZSBjbGVhcgogIHN1Y2NlZWRzIGFuZCB0aGUgaW5vZGUgY29tZXMgYmFjayBhcyBh
+IHplcm8tc2l6ZSByZWd1bGFyIGZpbGUgKG1vZGUKICAxMDA1NTUpIHdpdGggdGhlIGF0dHJpYnV0
+ZSBzdGlsbCBvbiBkaXNrLiAgbHNldHhhdHRyIHdhcyB1c2VkIGJlY2F1c2UKICBzZXRmYXR0ciBm
+b2xsb3dzIHN5bWxpbmtzIG9udG8gdGhlaXIgdGFyZ2V0cy4KLSBObyByZWdyZXNzaW9uOiB3cml0
+aW5nIG90aGVyIGF0dHJpYnV0ZSBiaXRzIG9uIGEgcGxhaW4gZmlsZSBzdWNjZWVkcywKICBhbmQg
+d3JpdGluZyBhIHJlcGFyc2UgcG9pbnQgd2l0aCB0aGUgUkVQQVJTRSBiaXQgdW5jaGFuZ2VkIHN1
+Y2NlZWRzLgotIFdPRi1jb21wcmVzc2VkIGZpbGVzIHdlcmUgbm90IHRlc3RlZCAoYnVpbGQgdmFs
+aWRhdGlvbiBvbmx5KS4KClRoZSBjb2RlIHBhdGhzIGFyZSB1bmNoYW5nZWQgb24gY3VycmVudCBt
+YWlubGluZSBhbmQgbnRmcy1uZXh0IGFwYXJ0CmZyb20gdGhlIG93bmVyc2hpcCBjaGVjay4KCkZp
+eGVzOiBmYzA1M2YwNWNhMjggKCJudGZzOiBhZGQgcmVwYXJzZSBhbmQgZWEgb3BlcmF0aW9ucyIp
+ClNpZ25lZC1vZmYtYnk6IE1pbmdodWkuUWkgPGRvbnRiYWxhYmFsYUBnbWFpbC5jb20+Ci0tLQpD
+aGFuZ2VzIGluIHYyOgotIEFsc28gcmVmdXNlIGNsZWFyaW5nIEZJTEVfQVRUUklCVVRFX1JFUEFS
+U0VfUE9JTlQgb24gYW4gaW5vZGUgdGhhdAogIHJlYWxseSBpcyBhIHJlcGFyc2UgcG9pbnQsIGFz
+IHN1Z2dlc3RlZCBpbiByZXZpZXc7IHYxIG9ubHkgcmVmdXNlZAogIHNldHRpbmcgdGhlIGJpdC4K
+CiBmcy9udGZzL2VhLmMgfCAxMyArKysrKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMTMgaW5z
+ZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2ZzL250ZnMvZWEuYyBiL2ZzL250ZnMvZWEuYwppbmRl
+eCBjMzA2Njk0Li4wN2EwNjk0IDEwMDY0NAotLS0gYS9mcy9udGZzL2VhLmMKKysrIGIvZnMvbnRm
+cy9lYS5jCkBAIC05MDAsNiArOTAwLDE5IEBAIHN0YXRpYyBpbnQgbnRmc192YWxpZGF0ZV9mYXR0
+cihzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIF9fbGUzMiBmYXR0cikKIAlpZiAoTklub1dvZkNvbXBy
+ZXNzZWQobmkpICYmICgobmktPmZsYWdzIF4gZmF0dHIpICYgd29mX2ZsYWdzKSkKIAkJcmV0dXJu
+IC1FUEVSTTsKIAorCS8qCisJICogVGhlIGRyaXZlciBjYW5ub3QgY3JlYXRlIG9yIGRlc3Ryb3kg
+YSAkUkVQQVJTRV9QT0lOVCBhdHRyaWJ1dGUsCisJICogc28gdGhlIGZsYWcgbWF5IG9ubHkgYmUg
+c2V0IG9uIGFuIGlub2RlIHRoYXQgYWxyZWFkeSBpcyBhCisJICogcmVwYXJzZSBwb2ludCBhbmQg
+bWF5IG5vdCBiZSBjbGVhcmVkIG9uIG9uZSB0aGF0IGlzLiAgU2V0dGluZyBpdAorCSAqIHdpdGhv
+dXQgdGhlIGF0dHJpYnV0ZSBtYWtlcyBudGZzX3JlYWRfbG9ja2VkX2lub2RlKCkgdHJlYXQgdGhl
+CisJICogaW5vZGUgYXMgY29ycnVwdCBmcm9tIHRoZSBuZXh0IG1vdW50IG9uOyBjbGVhcmluZyBp
+dCBvbiBhIHJlYWwKKwkgKiByZXBhcnNlIHBvaW50IGxlYXZlcyB0aGUgYXR0cmlidXRlIGFuZCBp
+dHMgaW5kZXggZW50cnkgYmVoaW5kLAorCSAqIGFuZCB0aGUgaW5vZGUgaXMgdGhlbiBjbGFzc2lm
+aWVkIGFzIGEgcGxhaW4gZmlsZSBvciBkaXJlY3RvcnkKKwkgKiB3aXRoIGlfbW9kZSB0YWtlbiBm
+cm9tIHRob3NlIGxlZnRvdmVycy4KKwkgKi8KKwlpZiAoKG5pLT5mbGFncyBeIGZhdHRyKSAmIEZJ
+TEVfQVRUUl9SRVBBUlNFX1BPSU5UKQorCQlyZXR1cm4gLUVJTlZBTDsKKwogCXJldHVybiAwOwog
+fQogCi0tIApNaW5naHVpLlFpCgo=
 
-> Now if the argument is lets not conflate CAP_SETFCAP, and add a new LSM
-> hook for this instead. That is something I can agree with.
-
-I don't know the LSM detail; but generally if you're adding a new check
-you can't break existing (sane) userspace. This is of course a pain,
-especially with multiple LSMs which interact in random ways.
-
-Dave
-
-> 
-> > Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
-> > Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
-> > Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
-> > Suggested-by: Paul Moore <paul@paul-moore.com>
-> > Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> > ---
-> > 
-> > Notes:
-> >      Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
-> >                                            before    after
-> >        Fedora 45, SELinux enforcing:
-> >          lightdm login screen              missing   shown
-> >          in xdm_t, as user lightdm:
-> >            bwrap --unshare-all --dev       EPERM     ok
-> >            unshare -r unshare -r           EPERM     ok
-> >          in xdm_t, as root:
-> >            unshare -r                      EPERM     ok
-> >        AppArmor, profile without setfcap:
-> >          bwrap --unshare-all --dev         EPERM     ok
-> >          unshare -r unshare -r             EPERM     ok
-> >        Landlock without CAP_SETFCAP:
-> >          mapping uid 0                     EPERM     ok
-> >      The root and Landlock lines are the gap that this reopens. The namespaces
-> >      setfcap_test selftest passes, and the results of Landlock's cap_test are
-> >      the same before and after.
-> >      An LLM was used to help with this patch.
-> > 
-> >   include/linux/user_namespace.h | 5 ++---
-> >   kernel/user_namespace.c        | 8 +-------
-> >   2 files changed, 3 insertions(+), 10 deletions(-)
-> > 
-> > diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-> > index 370961fde45f..91232053775d 100644
-> > --- a/include/linux/user_namespace.h
-> > +++ b/include/linux/user_namespace.h
-> > @@ -86,9 +86,8 @@ struct user_namespace {
-> >   	kgid_t			group;
-> >   	struct ns_common	ns;
-> >   	unsigned long		flags;
-> > -	/* parent_could_setfcap: true if the creator of this ns could use
-> > -	 * CAP_SETFCAP in the parent ns at the child ns creation time.
-> > -	 */
-> > +	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
-> > +	 * in its effective capability set at the child ns creation time. */
-> >   	bool			parent_could_setfcap;
-> >   #ifdef CONFIG_KEYS
-> > diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> > index 46e0ea2bcad0..7491dc4c05b2 100644
-> > --- a/kernel/user_namespace.c
-> > +++ b/kernel/user_namespace.c
-> > @@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
-> >   	if (!ns)
-> >   		goto fail_dec;
-> > -	/*
-> > -	 * verify_root_map() relies on this once the creator only has
-> > -	 * capabilities in the new namespace.  Let LSMs deny it, but do not
-> > -	 * audit: the creator may never map uid 0.
-> > -	 */
-> > -	ns->parent_could_setfcap =
-> > -		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-> > +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
-> >   	ret = ns_common_init(ns);
-> >   	if (ret)
-> 
--- 
- -----Open up your eyes, open up your mind, open up your code -------   
-/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-\        dave @ treblig.org |                               | In Hex /
- \ _________________________|_____ http://www.treblig.org   |_______/
+--===============0088240200640885209==--
