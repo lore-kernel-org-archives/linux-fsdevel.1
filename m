@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798861403;
-	b=slynOmeicnIA99CXn2AZ24SPJwNiOKaWj+bcWmTsoSLIWUtUJU8FjA0P5xhvBcl+E1yD
-	 gDZnv9wkLN/uMLFpaj2FYWRoNqS/eAkMe9PRe2kSBKfbhC2JNl1lC8OA9ME2003eOCXWf
-	 Qk4ZP+QDLupU7gjOMPKpD0Px+oNhPYSYrjWAFn0OusOckLjFPaDqzgojURPXOsuFPXnOC
-	 RJPE4sf0csPFDD2DpPlpl2z4jLdLprU2QtvVcBfn6TzvTOUwIM97JYRllghGpy1PgLs39
-	 86rRfUP4WV6fGNaCKMtJ8rlstr1nWX3tFIpQgJJBCZy5AYe6aF8HuPgyUGGn0nnhHTQ==
+	t=1798864930;
+	b=xD9OYQDKhxg0B5ZdEaWGqOlOYZjb95M7EZKUsr5yXQgFiZV651dKKChHskce7zNJyX8y
+	 p2qciByGpRceZ3IbXp9u3j652cAZnlaE5A2bbhRJPmbWOzBsF7rdEpUxBbAxjgjKyikIU
+	 zNfFx9YMK6cceROdqzXPHKyOBsgpVbVj3hOj2W+jtjNvJqOhrPW7x22z0gfhmlPNa178S
+	 4yYyLX335nDTASa73sKiYuCgF4NE0Pq3HUrJ/AUE83K4WPeQCzKxJNoaPzrhJF249DwCK
+	 X8k7siKRmo1hj/5lB0hOt1+J2Zs90yP4WCvNasCANiw7YfRdtU1mh8yCKNq4YHUe9yg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798861403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
-	b=qXV+fuc0+Ad4o6Ly5xv5Xaj8X3F+YNBiclwGb57xuuTBO3mb+zOoiVWDUVHsSAYcPLZ/
-	 f+Bbrm5LAWbh65XCh1+1PAitay1FRrZmMfQ7clIJcXHETrprfLDKEWIeCTb9nQUluIO6G
-	 xwWQMY6flQoQVi6iKaT8XvFlOf6vK4PVtfs2yrLyPt6MPdkAI+m0vzk32iWz1IxFNBCLz
-	 HC0SHhxPmhOw7jUlBjstnc1NobQGHPuBTrFY0UYLy4Q2xxB4NQS18dUfDomDh3m8pdqdX
-	 bXMW3wNguiTx6znK2XrosYpbpyHDBRQ27An8+RNO1MDbDbu4pF4w1L2PJESvWUVI+9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864930;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bYxYoZex0q2EqICmLFFtRL87mXVeiQpHy0DpF2KSuYw=;
+	b=CRbRuFOXRMJlw23TpbjHQwzWyDj9vfOUcDLF+Kts4toH53keUIYG1sOM7uJUxAgw3zcq
+	 qtNa6gLQOBqWkE28t6TEIbo/Kasv5xGjRph/jtptZfTFMylI0oBYRDnlQsz6IXVXm8RVn
+	 P3WqH+1isvmbu7DFmp0zzgcQzzvtHK4bT2oDfPUHA+Oi1V+F6xvNTSeKvCFoTGgY3BE7g
+	 twYZdyPy+MRHcrxmNppQieu/vqA6YQ9ZeD93gRv//KFksc1FEF2THiNPkixf8IYLBmRO0
+	 9SlDOYaiLN177L79liYS9usJZkUxhk3ARu1Dfobp5YEdOKpMGcXP9pcenrQyx1+dfKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYT5quO1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.180
-Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4ecTxIr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74741606A689;
+	Sat,  2 Jan 2027 04:42:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4ecTxIr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798864930;
+	b=bx/b5rPtZZ0J23ftxhsd5CoxTS9C2XJNpdRCPlBDNR5CohMnue5IG2Jvh4qz0NKCQVaZ
+	 P81r2fX7j26lLRVUx789I4gFd4VE3L6JylOjw3FbHl54bZ9aH4HyVHMCDPw5HlxiARKf0
+	 eoBqg1XMCYcppnK3gVZ1/6pFN2P496hByn5Sx5t1XNYf4wZJXNvXScLKuiVt07YhNadb5
+	 JwYIk0+BwmrBQd965CL/nPD6PnAbbInkd9O45ZCUNgf2beN34YzNDjaqdUz8FvV6OjTaw
+	 S5Q30tIAztMgfiP485B8FCYYOu35LdCh/C30KSFJzED97gq9TCpAY/doxm3NwlpdYYA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798864930;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=bYxYoZex0q2EqICmLFFtRL87mXVeiQpHy0DpF2KSuYw=;
+	b=spLIWXKhGTYgAqplxCsdGgiCrHkb4cXY+2UrLFj67hWGmNr2Floam1/BI4kQLrJ0aQcP
+	 0KwXw+AUksEVfN2KOvwUhaL6byGP07i91t0I0seSv3JVqt9qIBY/3VrCebMW2qSNBev9j
+	 jV9XU6kKdNfSz2e7LeKMmlQ2MnW1S6j46FDbTd+ZV5BkFQZ9a9n58eN5/DmoI1VmFq92x
+	 5+/2yZVHBmtG3jPzgowplKnwZ4Kq7mLpL5hM8eshvsuBtkHxEtFncCRxAu1CdssjrN7dJ
+	 Og1eAZmQJTs8xDAUSFPi9HrYKrm0dWCDu6L4dDRW3HLjqCzOSsGG1V9mp9YuNWQQdMg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B3B606A683
-	for <linux-fsdevel@vger.kernel.org>; Sat,  2 Jan 2027 03:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B3B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYT5quO1
-Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f1c795bc47so3926566e0c.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 01 Jan 2027 19:43:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798861402; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h2si8XQCIkUhSTkCU6FobGAtfpxTs8EYun7+jFmTT8yc0CdE5//pd8b/uZEbRqcKAs
-         WLfyRubapYZlOv1oPqSrx/j/LXLFgLHds415o9QolJZ4C5oNc207AYngppkATF0Rzk9f
-         bmg6fz9WaUvjqVoiY/IArmKoNq5de2AGjTrTrDfEGwvvPQsPl0GLHr0R2nbB2a+z7rdL
-         WVPZ3Vw7vp/+H7TTQaIxAIoCtUEi7mfOGxMoqy4aQoymRxTrIalLExbGJ/xvvFWY3XWu
-         ZYyOhcEWpOrq7BTI7z4xbQ+6eQOWhMQ0xkxos5T4gOeoOtdYCLREo4HTKsEQPbc+z6O8
-         /0YQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
-        fh=SiZ7gUMxuuB0AGXoLwtpBUPryDQi5GtaBLSQOxkPtMQ=;
-        b=hv980LjljGF0n97l8yv/9ZxS+iF/tPr+F5WHBYYUT6OKU7+Xw22fR872yG6MlLZ0sv
-         NhVsQgdwI9a9BIMCg96eo69YJ3gM8GEXC1FjwShWDDkwaP1ITRjBmkG9cVVmxogP8GWL
-         PYm1/cMufqtxEP8GE4CPLa/+CY/b4oCYoKUHpWU4nafPKnMAtAwCQjh+/mE4AfELGkV6
-         g7tqe5U6rCk3JuxdtPCMqEdmX/AlZGcHpCyvGClthwqsx+BOn+UvijR9SvaJC6UaM01x
-         od/IBvJ7G36vVqofbr3bj5lrpnsVUMlLJwWsbUACGbvzZlnZB85fYjBsEMVMd9gSsJnS
-         VHLQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798861402; x=1799466202; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
-        b=YYT5quO1XQvjxzteiVdyrt3rea3tyU9i0K0IgUAvnrAWVf1u9TuKTRwHT23ZVuxq33
-         Sp7BWsle6vd1RXtMnEFumUH4cwLmMxIYfu4xmMEhfjdbKa/Z/thPD7aWkNVwPSyaeZtz
-         k5wWJ+cImsTJem5XVaiT3hNgQI1eFJ2WRrFmouo5g7Pxy+KecGzzKEMDXIgtwsMK7p+R
-         RrVpIJfHkotKYr0HYQgj72vJ08FSp1yEg/t3ROMG4dzl93JY1Prk/Opp5jcSUsX7IRvj
-         sxsrr7R1gcRYI3BgGCdcgPc5VoyiipYepgcRJjsiw7iXuySCbTqx3EGWuQIqIWwoTNtW
-         zJnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798861402; x=1799466202;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1zeD4pjOL7qQVf0Tk/Hrqb9INXOuGjEbdHr4dah8f1g=;
-        b=x3u/sF+IGhphpw+Cog/VKEiTzWJj9I90ZiHewcaDyTckhqeYdmgZnoAEduxPeR+7D+
-         YHHb8tnlROXFIsWeBmbeMtq+rFeUuuLL9y8NBGPb67V35BqecGKqKuFokqlSwKRoHLqc
-         t2w3LOIvgx7qMQBkL6agJ4RI3YdoZivQTKDpxF8Bf6gndEVmwkXvdgdrrUd3nFwwPpsg
-         8Wa93cuQBMVnA8P2aD8vl2doymDpnKHzewHCO7lKUfNqUefxi12OADLJZLlDAIQC3YQA
-         RgWlDx5HKJeb1fFtLrydr4Lpgsqz5Yoiwibamky0b/0cHEN+xrO2DyJUVb6qonWoFwJ0
-         emBA==
-X-Gm-Message-State: AB4q+uEPIC56y/vlMReqALIlpHBnEyYQ00wdGF6Mbl6bS/U+QHHhSHWp
-	Ihc7vYAP2clqOhbzmQnf9EqSDYhFIQ4VfvdSaLjc11Tpwf3k5p8wKNrg+Ixp1mQl4eawxhdhADb
-	Rg6njqcbyhxdfkXbvm3cr8mco6a7BrHw=
-X-Gm-Gg: AZFdTZcDboxRUB8WctkF8nEVn5OcFf7so8Qr8qPdzmIER4vpol9Shfwx+/SxM3X6kSG
-	/tDMQUcN6fiiQUEKSCMBZeo+LUVVu4/BOwe2iszD8yY15jCzDZpyPIQ1Z89i+vkEzAD5z30dnrk
-	nCkuSo5QxvJYeyI50F9lPJWuQjF7SNo3TOHhAF+FcJG+1ZT2xx8c0mfujXWed0OVG8IXLawsEJ9
-	G+kLfvPxOBXpUxT6LqMZN4XcZh0PwSzTJNu2AmUarvBs69hzlHeIXwQCB8xK0OlcS5D1i8ZIxI8
-	PhCBuXoh5bj0y7SPhPw++EMxQ40cshyzhgqxTyVDiBzuKm6kYKmZXdP5LXWyXoOaxqnoMyZqOPe
-	iMMDaoic7llpwwYhO33BB8p/BhQ1eybC7FNGIZzwcWUvX5qSqJ493lpzDuQ==
-X-Received: by 2002:a05:6122:6603:b0:5f3:5bf8:74f4 with SMTP id
- 71dfb90a1353d-5f35bf8760cmr1684394e0c.23.1798861401950; Fri, 01 Jan 2027
- 19:43:21 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 19:43:20 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 452141F000CA;
+	Sat,  2 Jan 2027 04:42:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798864930;
+	bh=bYxYoZex0q2EqICmLFFtRL87mXVeiQpHy0DpF2KSuYw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=G4ecTxIrN+ATec+bMKA8Jqt0qOd/jF7xwtwTFAgfVjaYhG5uM5YJsZL7YwStFOi6E
+	 ToYeVb8Ol6qo5ZREcX02tCiPod45rC7ywYGCAWwvyU3rFYTBgMeyx2rtWYd5kfMajv
+	 t7iQojfsaGsie6vpBkFHbgvilGngXdv3QVjgbOJZGMOmZmryiKGUAIyVxiNdze5wu4
+	 EuRJDz1tdPA77W8ipsRd6iCT9S5hslewwa72ug5NrK6c0mEan0SbqVMnSn4IcQ4F04
+	 VBGmfEJif4MZof/QnvYHgilnaQBq8bdiPN14tMVbhEKEFLExsRi27gRByX5pezsJM1
+	 Pkh/ter89iw4w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C7DA159463;
+	Sat,  2 Jan 2027 04:42:08 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 22:42:09 -0600
+Subject: [PATCH v2] fanotify: replace access_waitq with
+ wait_var_event_state and hash access_list
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,15 +83,26 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Lorem CDMX <ftruncev@gmail.com>
-Date: Fri, 1 Jan 2027 19:43:20 -0800
-X-Gm-Features: Aa3M54r0A0er8WWnOssmT-lTppbRHxFU-TL0nEmtRPxX53aREoJAarxe7QMDxZQ
-Message-ID: <CAMNKhA60w1ofYAyXJyYRS9JMyOaT-L=Vae+H=9XL0rLGDQDLqQ@mail.gmail.com>
-Subject: [PATCH] fanotify: replace access_waitq with wait_var_event_state and
- hash access_list
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-fanotify-perm-scale-v2-1-9bd268cb6cca@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACCAOGsC/x3MTQqAIBBA4avErBtQK/q5SrQQG2ugNDSikO6et
+ PwW7yWIFJgiDEWCQBdH9i5DlQWYVbuFkOdsUEK1QgqJVjt/sn3woLBjNHojrLXsbFO1ppcKcnk
+ Esnz/13F63w+ynRcLZQAAAA==
 To: jack@suse.cz, amir73il@gmail.com
 Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864928; l=13712;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=yhvUJ/0r4t+13TvYf5dHBnw7LoOPS7l7U9NTyRa6NeQ=;
+ b=F/UR46OW4Ho6zgNPxFdLJib9ax9SGW4iYAN78SZpdPNNo9VQq2H6CEfKiPYCIIMeqP4lA8YyZ
+ 1sBxgW0wvIaAYzDXiQF83x4TYJpDg9R46luYEbPatgkAq+EXc2Fnli9
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
 From: Fedor Truntsev <ftruncev@gmail.com>
 
@@ -123,8 +116,8 @@ FAN_PRE_ACCESS workloads:
    blocked threads on every response (N*(N-1)/2 spurious wakeups).
 2. process_access_response() linearly walks
    group->fanotify_data.access_list under group->notification_lock to
-   match event->fd, degrading to O(N^2)
-   when multi-threaded responders answer out of order.
+   match event->fd, degrading to O(N^2) when multi-threaded responders
+   answer out of order.
 
 Replace access_waitq with per-event wait_var_event_state() /
 wake_up_var(&event->state) using smp_load_acquire() paired with
@@ -152,14 +145,17 @@ FAN_OPEN_PERM opens (1,024 total) answered in LIFO batches:
 
 Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
- fs/notify/fanotify/fanotify.c      | 19 ++++--
- fs/notify/fanotify/fanotify.h      | 16 ++++-
- fs/notify/fanotify/fanotify_user.c | 94 ++++++++++++++++++++++--------
+Changes since v1:
+- Resend via b4 to prevent Gmail line-wrapping of diff hunk headers.
+---
+ fs/notify/fanotify/fanotify.c      | 19 ++++++--
+ fs/notify/fanotify/fanotify.h      | 16 ++++++-
+ fs/notify/fanotify/fanotify_user.c | 94 ++++++++++++++++++++++++++++----------
  include/linux/fsnotify_backend.h   |  3 +-
  4 files changed, 102 insertions(+), 30 deletions(-)
 
 diff --git a/fs/notify/fanotify/fanotify.c b/fs/notify/fanotify/fanotify.c
-index 5cff942..2b473ff 100644
+index 5cff9423a..2b473fff2 100644
 --- a/fs/notify/fanotify/fanotify.c
 +++ b/fs/notify/fanotify/fanotify.c
 @@ -10,6 +10,7 @@
@@ -173,7 +169,7 @@ index 5cff942..2b473ff 100644
 @@ -212,6 +213,15 @@ static int fanotify_merge(struct fsnotify_group *group,
  	return 0;
  }
-
+ 
 +static bool fanotify_perm_event_answered(struct fanotify_perm_event *event)
 +{
 +	/*
@@ -186,22 +182,20 @@ index 5cff942..2b473ff 100644
  /*
   * Wait for response to permission event. The function also takes care of
   * freeing the permission event (or offloads that in case the wait is canceled
-@@ -227,9 +237,9 @@ static int fanotify_get_response(struct
-fsnotify_group *group,
-
+@@ -227,9 +237,9 @@ static int fanotify_get_response(struct fsnotify_group *group,
+ 
  	pr_debug("%s: group=%p event=%p\n", __func__, group, event);
-
+ 
 -	ret = wait_event_state(group->fanotify_data.access_waitq,
 -				  event->state == FAN_EVENT_ANSWERED,
 -				  (TASK_KILLABLE|TASK_FREEZABLE));
 +	ret = wait_var_event_state(&event->state,
 +				   fanotify_perm_event_answered(event),
 +				   (TASK_KILLABLE | TASK_FREEZABLE));
-
+ 
  	/* Signal pending? */
  	if (ret < 0) {
-@@ -237,7 +247,7 @@ static int fanotify_get_response(struct
-fsnotify_group *group,
+@@ -237,7 +247,7 @@ static int fanotify_get_response(struct fsnotify_group *group,
  		/* Event reported to userspace and no answer yet? */
  		if (event->state == FAN_EVENT_REPORTED) {
  			/* Event will get freed once userspace answers to it */
@@ -210,8 +204,7 @@ fsnotify_group *group,
  			spin_unlock(&group->notification_lock);
  			return ret;
  		}
-@@ -1026,6 +1036,7 @@ static void fanotify_free_group_priv(struct
-fsnotify_group *group)
+@@ -1026,6 +1036,7 @@ static void fanotify_free_group_priv(struct fsnotify_group *group)
  {
  	put_user_ns(group->user_ns);
  	kfree(group->fanotify_data.merge_hash);
@@ -220,11 +213,11 @@ fsnotify_group *group)
  		dec_ucount(group->fanotify_data.ucounts,
  			   UCOUNT_FANOTIFY_GROUPS);
 diff --git a/fs/notify/fanotify/fanotify.h b/fs/notify/fanotify/fanotify.h
-index d817a8b..bc96c21 100644
+index d817a8bf6..bc96c214f 100644
 --- a/fs/notify/fanotify/fanotify.h
 +++ b/fs/notify/fanotify/fanotify.h
 @@ -267,7 +267,7 @@ enum fanotify_event_type {
-
+ 
  struct fanotify_event {
  	struct fsnotify_event fse;
 -	struct hlist_node merge_list;	/* List for hashed merge */
@@ -232,11 +225,10 @@ index d817a8b..bc96c21 100644
  	u32 mask;
  	struct {
  		unsigned int type : FANOTIFY_EVENT_TYPE_BITS;
-@@ -516,6 +516,20 @@ static inline const struct path
-*fanotify_event_path(struct fanotify_event *even
+@@ -516,6 +516,20 @@ static inline const struct path *fanotify_event_path(struct fanotify_event *even
  #define FANOTIFY_HTABLE_SIZE	(1 << FANOTIFY_HTABLE_BITS)
  #define FANOTIFY_HTABLE_MASK	(FANOTIFY_HTABLE_SIZE - 1)
-
+ 
 +/*
 + * Use 256 size hash table to speed up permission response lookup by fd.
 + */
@@ -254,9 +246,8 @@ index d817a8b..bc96c21 100644
  /*
   * Permission events and overflow event do not get merged - don't hash them.
   */
-diff --git a/fs/notify/fanotify/fanotify_user.c
-b/fs/notify/fanotify/fanotify_user.c
-index 50ad849..ab96869 100644
+diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+index 50ad8490c..ab968697e 100644
 --- a/fs/notify/fanotify/fanotify_user.c
 +++ b/fs/notify/fanotify/fanotify_user.c
 @@ -13,6 +13,7 @@
@@ -267,8 +258,7 @@ index 50ad849..ab96869 100644
  #include <linux/uaccess.h>
  #include <linux/uio.h>
  #include <linux/compat.h>
-@@ -346,7 +347,7 @@ static struct fanotify_event *get_one_event(struct
-fsnotify_group *group,
+@@ -346,7 +347,7 @@ static struct fanotify_event *get_one_event(struct fsnotify_group *group,
  	 */
  	fsnotify_remove_first_event(group);
  	if (fanotify_is_perm_event(event->mask))
@@ -277,10 +267,9 @@ fsnotify_group *group,
  	if (fanotify_is_hashed_event(event->mask))
  		fanotify_unhash_event(group, event);
  out:
-@@ -401,8 +402,8 @@ static int process_access_response_info(struct
-iov_iter *from,
+@@ -401,8 +402,8 @@ static int process_access_response_info(struct iov_iter *from,
  }
-
+ 
  /*
 - * Finish processing of permission event by setting it to ANSWERED state and
 - * drop group->notification_lock.
@@ -289,11 +278,10 @@ iov_iter *from,
   */
  static void finish_permission_event(struct fsnotify_group *group,
  				    struct fanotify_perm_event *event, u32 response,
-@@ -416,13 +417,25 @@ static void finish_permission_event(struct
-fsnotify_group *group,
+@@ -416,13 +417,25 @@ static void finish_permission_event(struct fsnotify_group *group,
  	if (response & FAN_INFO)
  		memcpy(&event->audit_rule, friar, sizeof(*friar));
-
+ 
 -	if (event->state == FAN_EVENT_CANCELED)
 +	if (event->state == FAN_EVENT_CANCELED) {
  		destroy = true;
@@ -318,10 +306,9 @@ fsnotify_group *group,
 +		wake_up_var(&event->state);
 +	}
  }
-
+ 
  static int process_access_response(struct fsnotify_group *group,
-@@ -430,7 +443,7 @@ static int process_access_response(struct
-fsnotify_group *group,
+@@ -430,7 +443,7 @@ static int process_access_response(struct fsnotify_group *group,
  				   struct iov_iter *info,
  				   size_t info_len)
  {
@@ -330,11 +317,10 @@ fsnotify_group *group,
  	int fd = response_struct->fd;
  	u32 response = response_struct->response;
  	int errno = fanotify_get_response_errno(response);
-@@ -495,15 +508,23 @@ static int process_access_response(struct
-fsnotify_group *group,
+@@ -495,15 +508,23 @@ static int process_access_response(struct fsnotify_group *group,
  	if (fd < 0)
  		return -EINVAL;
-
+ 
 -	spin_lock(&group->notification_lock);
 -	list_for_each_entry(event, &group->fanotify_data.access_list,
 -			    fae.fse.list) {
@@ -342,7 +328,7 @@ fsnotify_group *group,
 -			continue;
 +	if (!group->fanotify_data.access_hash)
 +		return -ENOENT;
-
+ 
 +	spin_lock(&group->notification_lock);
 +	/*
 +	 * Pick the tail-most matching entry to preserve FIFO order if
@@ -361,8 +347,7 @@ fsnotify_group *group,
  		return ret;
  	}
  	spin_unlock(&group->notification_lock);
-@@ -1006,16 +1027,23 @@ static ssize_t fanotify_read(struct kiocb
-*iocb, struct iov_iter *to)
+@@ -1006,16 +1027,23 @@ static ssize_t fanotify_read(struct kiocb *iocb, struct iov_iter *to)
  		if (!fanotify_is_perm_event(event->mask)) {
  			fsnotify_destroy_event(group, &event->fse);
  		} else {
@@ -392,30 +377,28 @@ fsnotify_group *group,
  				spin_unlock(&group->notification_lock);
  			}
  		}
-@@ -1086,6 +1114,7 @@ static int fanotify_release(struct inode
-*ignored, struct file *file)
-
+@@ -1086,6 +1114,7 @@ static int fanotify_release(struct inode *ignored, struct file *file)
+ 
  		event = list_first_entry(&group->fanotify_data.access_list,
  				struct fanotify_perm_event, fae.fse.list);
 +		hlist_del_init(&event->fae.merge_list);
  		list_del_init(&event->fae.fse.list);
  		finish_permission_event(group, event, FAN_ALLOW, NULL);
  		spin_lock(&group->notification_lock);
-@@ -1110,9 +1139,6 @@ static int fanotify_release(struct inode
-*ignored, struct file *file)
+@@ -1110,9 +1139,6 @@ static int fanotify_release(struct inode *ignored, struct file *file)
  	}
  	spin_unlock(&group->notification_lock);
-
+ 
 -	/* Response for all permission events it set, wakeup waiters */
 -	wake_up(&group->fanotify_data.access_waitq);
 -
  	/* matches the fanotify_init->fsnotify_alloc_group */
  	fsnotify_destroy_group(group);
-
+ 
 @@ -1563,6 +1589,20 @@ static struct hlist_head *fanotify_alloc_merge_hash(void)
  	return hash;
  }
-
+ 
 +static struct hlist_head *fanotify_alloc_access_hash(void)
 +{
 +	struct hlist_head *hash;
@@ -433,8 +416,7 @@ fsnotify_group *group,
  DEFINE_CLASS(fsnotify_group,
  	     struct fsnotify_group *,
  	     if (!IS_ERR_OR_NULL(_T)) fsnotify_destroy_group(_T),
-@@ -1680,7 +1720,6 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int,
-flags, unsigned int, event_f_flags)
+@@ -1680,7 +1720,6 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
  	if (force_o_largefile())
  		event_f_flags |= O_LARGEFILE;
  	group->fanotify_data.f_flags = event_f_flags;
@@ -442,11 +424,10 @@ flags, unsigned int, event_f_flags)
  	INIT_LIST_HEAD(&group->fanotify_data.access_list);
  	INIT_LIST_HEAD(&group->fanotify_data.perm_grp_list);
  	switch (class) {
-@@ -1697,6 +1736,13 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int,
-flags, unsigned int, event_f_flags)
+@@ -1697,6 +1736,13 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
  		return -EINVAL;
  	}
-
+ 
 +	if (IS_ENABLED(CONFIG_FANOTIFY_ACCESS_PERMISSIONS) &&
 +	    group->priority != FSNOTIFY_PRIO_NORMAL) {
 +		group->fanotify_data.access_hash = fanotify_alloc_access_hash();
@@ -458,7 +439,7 @@ flags, unsigned int, event_f_flags)
  	if (flags & FAN_UNLIMITED_QUEUE) {
  		group->max_events = UINT_MAX;
 diff --git a/include/linux/fsnotify_backend.h b/include/linux/fsnotify_backend.h
-index 329c64e..38f08dc 100644
+index 329c64ea3..38f08dc32 100644
 --- a/include/linux/fsnotify_backend.h
 +++ b/include/linux/fsnotify_backend.h
 @@ -266,9 +266,10 @@ struct fsnotify_group {
@@ -473,5 +454,13 @@ index 329c64e..38f08dc 100644
  			int flags;           /* flags from fanotify_init() */
  			int f_flags; /* event_f_flags from fanotify_init() */
  			struct ucounts *ucounts;
+
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-fanotify-perm-scale-4a18f537c912
+
+Best regards,
 -- 
-2.54.0 (Apple Git-157)
+Fedor Truntsev <ftruncev@gmail.com>
+
+
