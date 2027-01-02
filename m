@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798903843;
-	b=I4dYKWGZA2R8B//rm85EGoVMwUXpMbeyU4GGnpX29Z6A5pSeh0pUpwtpBPKLHN2qVKF1
-	 lRC9+aoz/NXJMNJ/X3Nw8rH13UEzEZbIuYU7y7KSHPKpUYB8w/1+RZnW7XXGWwKepF+sW
-	 OurJpGgHBs3ckpWiEVA407S8gf+7mOkY3/SK5dgWmxDgUW89tTN0qMX/g5w5b2EAx/EX1
-	 /jGWItRm0nKc8XIbMjDmjFp+73UvTr1NW08UmBOKFJ0RTIYjSbdSHKqD3WDZdi6RpQRFH
-	 8K2ycTdxLWfc9tZ4Jo6W8WLH1TwhrHgLk5llBlk/17sdCtL33pwxCzKLs0sYXD59p/w==
+	b=NbDELKV9+tu+QbVoEkyqOEeVB4kcsRD6vdbXLRva7QZraShbf1YeFHFQlek/L05sYJky
+	 XSguigtBzkGpe6YBhityY891jGoycvNsZP0gVSnU8OUPfVBN/TNjCKLt7Xw2wkwDoMxB8
+	 gcXYXJ78EIKHROwvVofFIDxzOe0TDynNSAaLHprwRMAdXZB97y2qM4jOkThylcjCvpgs0
+	 5HFsqP4Sfl/36m10hfKp2F2Q7VDgshAptOsaTEnhTiKzUbi+lel6pSW0S9/jtgFEsKhDI
+	 Nr3IZjhRVilwwArPBqUv1zpoyqT6/s29XEn4nQfNtjIQTf0PEFHTHfXyfHuTZLeCy5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798903843;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=v+YWOWbeR1ZJCzYbWh69Y/9qPcDuZpRP3eLBBhIVZvc=;
-	b=3Y9Q4D3GKSlTvk33jIh9A9bkn/roJqaXAGK+5aoPp4QtUmEuOZgDrmuWzHVr5ASTXSbE
-	 HXb1d6MLBGv5++c5vBwnBw8wY6A7u6Yg/xDr+syqpqqjxN4JI9qUxq9ieLg3oP9+AByxy
-	 schPYFSd/AF271GI2EYVAREFaNaQvOewI0C0hYWOm8cQZEH8Rz2L2zd0A3wQOVXhRRvgS
-	 qauKgq8IS1a+WxxeBeNW34fHJYCADg2mIjHtDl1Qs7jh+3D0T4erVK+wrmtwTJZvUzAm9
-	 v2vQXDwyTtbNMQSD+NzduXMtP7v2jbtcSlSCBIhs0+ZsmZ5E0fB0EFFJ4Vx5Io84kGQ==
+	bh=4d9CuO2OUQs7+AJNvPjASGFfJysM8tDRU5Tf8sSImeQ=;
+	b=Eq4RDCZIeD0YeLOJTWzTwiWFdzlMZ6QxmYJyNsr7eGZFVt248SG/r0bKBHoZh6yJOGJE
+	 DM5Bub4A0aERz1ZIoBgaufw64Op3+cYLyLmcOYYaAWAsHv4JB9sL8H00s4Rz/ox3/ws6I
+	 cA4WRePKXYXhyChhQXhuZxCWXnYnCruDht2kWsknG7ZZEt6ZVWEKBfI8xeKirPqYdBBpm
+	 MMAn3b9Db82OmXKOoU8crQj++m5WbRtwP94Up4SC4TEF97sghcPqkW5QdBB6/3FU2axRz
+	 lLY5+Afv+URzvYfIHLADLr9wH1IqQurlevXrRXyhDc9+dRvOM7w0VFgbPZGPu4Xv7sg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVZz2OnM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTpogXK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C4A606A69C;
-	Sat,  2 Jan 2027 15:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA2D606A6B2;
+	Sat,  2 Jan 2027 15:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVZz2OnM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTpogXK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798903842;
-	b=uggt6wvU9VTutNN7UN1cu/Qo1jCVoezTFHSWKczDGRbYzVTa4dkxj6fzBbFiIzZmERxm
-	 4prxFtgdymQm+1ye1y9rHJN1n0LZWbReTi5I2F3Y6nSCzVX3K5B9J8vJP3tbYGYo6CGOf
-	 HFZ/io1o09seuCSx5/JUQd0lEXoEm7H6UNTz77OoQdZIgatfHl/rcKc6mpPHibmBkuUco
-	 WD9ntOHmJQ9bi31/2YKodm8NjowzYQSEwc8jh0yqCVCv1cCpTcAF7+6cfs6Z8HX/pcgr9
-	 fWqJbTUd+nlVg8whyhKiGU075v/mB5jWq/Klcs8McFBP0yL3yAkRe7uhID3sMQQTRiw==
+	t=1798903843;
+	b=D8UOPiuHpOfeClNMLPP8NT1iCvNzU/iBKKCZRLLT6UDuoTjgZEKDHv4cBkYpFa5R697W
+	 gVe6FcFGsO8C4JfO8ZxNPJ9imX4yb1863kLcnLwlPZVfNYxEnvUQkg+0ydIJBrpZrlpPZ
+	 qJXZ2D47ka6/VP52V689E8rEL5R7WusUJeUF4VIlRdatR5YrgWCIT4kePgW7R7Hmi7fvq
+	 RxkemfTKt9M02gOV551f1y/dBb/hW7X/S8uBiIhmmhaCBk7r1jkSlD6QQxxArk1tj/pCz
+	 nIU2KZF9ESvwgyS5ILagU5GY/WXiJUVVl3JY39aKQCmvq5FngBkz00p4QCzNrKenUDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798903842;
+	c=relaxed/relaxed; t=1798903843;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=v+YWOWbeR1ZJCzYbWh69Y/9qPcDuZpRP3eLBBhIVZvc=;
-	b=xvk6oSV738EGjsgz4WkRWqtyldmt99QfmI6VMsh66Ec7iro85fL6aQr+/R+eh0uL+zLN
-	 9F0O4AboeYWJ/j9fg0U9SvrtT+ulqhNeAzJE4PxTvzUNCjkjislGHmg7WuLLQYmwyF45Y
-	 OQZ+hS83LWWCrn7ztZKDjlG1oWiNXSR7ZK3rwq8OPxPVTJB6/w93H6jx7vnh6mx7zmO3Z
-	 8oAjrYQetf97AsFbzeRDS6vqLOfMQYyofb06TOhT9LtBkApiorVjqKRhZ412CFDptYVVo
-	 1mYyFBsf1/vZM6s4LFj0aq1TesqBgrHttQTvP4fqQ5ZH86Q0/fELkmSlx/CYWcMUrcg==
+	bh=4d9CuO2OUQs7+AJNvPjASGFfJysM8tDRU5Tf8sSImeQ=;
+	b=ZJyQmg/Cj45OehkIOkCnTdRZZslqRvCfpBK923KwKZ/z15hf+ObKRAnPmMTxTJ0NKxMB
+	 Vt+jdDQ9SYy9l+q9qJ41ksBQQvRDp3ffyXms2f0mziy0z/qpbmpggBo+hb9pAfJIuZFLi
+	 zi3Fy+WLoxgWplv4ezUhmobXfWCjJQd/JJ7wouwHd0AXOcxm2XJuiJ0Xi5gquCIhYr3uC
+	 PIilfv4TwmPAC0+nuP3xebkEuaIh/qZ0UXnnqWJpD2JzXTOntQzFVHbkNzEhXIeSQd0+l
+	 tV9gqNvHK+Y1cXpwmEuJtOO1LjgLfrPnL52e0DgZdZklzfWWA4Q816aERHU2igfaqVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B33051F000E1;
-	Sat,  2 Jan 2027 15:30:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 48A621F000E6;
+	Sat,  2 Jan 2027 15:30:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798903842;
-	bh=v+YWOWbeR1ZJCzYbWh69Y/9qPcDuZpRP3eLBBhIVZvc=;
+	s=k20260515; t=1798903843;
+	bh=4d9CuO2OUQs7+AJNvPjASGFfJysM8tDRU5Tf8sSImeQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PVZz2OnM9hIAWubIxIGl1ba6oFfSxPza76SwdDmQauFJLHwg8kY5X/SPV+WBBk0yJ
-	 jRWT8fYT7TbReczxoOzt7f43GhDzJttTsmNvZRkgFVXt3yvOuVHF+0O0ZWhnncgYuK
-	 mkJCJWAP0feO1uuYqwHrse06Ls6gtbyBU9e5vKmJgWzfdP6ZlBLynXSqXtoa27UQsE
-	 /zjTAt824UG+Gs4NcRaVrtWn+sjE/RK0w7ac7WuSd5XoO/r8/RIDBcGSC5ziKoiQUU
-	 QMjATCM3OT7e3gzWWsHJpiQLtItfPkMBQI2TyiBxxMkuhjxiHMwGZePYbVZ2MT3mME
-	 dbcLPEqmgM7ZA==
+	b=WSTpogXKC28CNa823PKHZEkVpy5rN2F7Bd+3Zry5/UDfmUt1E9FqC0F08bYFkJo6U
+	 Ftx0dnsIjCj1iihCX10/heXS+c6keSY86Yp6RSdwdJgaV6CvniKLYALrLN+uXDFu0K
+	 6x7ytq2tT7LpXkxE+JM/LwYB66Pq14tpaQdeVvgn54FxPqs9ieU4X/MBcBfKcoxbYZ
+	 4nbYVvcFc4Nwa7KfVy9ZVMcg09juxJSeW0Flcb5v1EOqmdn0TQvup7a4WnPe/6T91P
+	 JrJwgD86AvObAJhgVfNtZu3V8+JElUVaOAoFNLDV0GB8LrRhuW0r0/Amh7ckJ2m3Wd
+	 UIvWVNoG/QswQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3ACF159604;
+	by lkml.kernel.org (Postfix) with ESMTP id C27605960C;
 	Sat,  2 Jan 2027 15:30:41 +0000 (UTC)
 From: Artur Serhieiev via B4 Relay <devnull+as211303.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 15:27:01 +0000
-Subject: [PATCH 7.4.y 03/10] iomap: export
- iomap_bio_read_folio_range_sync()
+Date: Sat, 02 Jan 2027 15:27:03 +0000
+Subject: [PATCH 7.4.y 05/10] exfat: fix iomap mapping when writeback races
+ with truncate
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-exfat-data-loss-7-4-y-v1-3-baf50db3c0d7@gmail.com>
+Message-Id: <20270102-exfat-data-loss-7-4-y-v1-5-baf50db3c0d7@gmail.com>
 References: <20270102-exfat-data-loss-7-4-y-v1-0-baf50db3c0d7@gmail.com>
 In-Reply-To: <20270102-exfat-data-loss-7-4-y-v1-0-baf50db3c0d7@gmail.com>
 To: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -96,14 +96,13 @@ Cc: Chi Zhiling <chizhiling@kylinos.cn>,
  Christian Brauner <brauner@kernel.org>, 
  "Darrick J. Wong" <djwong@kernel.org>, exfat@lists.linux.dev, 
  linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
- Artur Serhieiev <as211303@gmail.com>
+ linux-kernel@vger.kernel.org, Artur Serhieiev <as211303@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903838; l=3226;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903838; l=1945;
  i=as211303@gmail.com; s=20261221; h=from:subject:message-id;
- bh=DbGhibUyHfrp+XRGzfy4YosbnX0RfX24zdk2vNP/9Yk=;
- b=hBGl6PGDgKR8yg+Exa6TwGEJIgK0TP7w7YFKxZASTtZf75xMXTkDc+grKCan6yLXTOgh9BPwc
- WdfL8AmwY4KBw3VuqpItt2HYdfqPn7xpe6GtSNxeOkBh91YLEz7b3ID
+ bh=6Ez8jA6q4rly8bPvroFOcFF9zwhj7l3f0aqzSoi+lJ0=;
+ b=0t2tz5v1flw8msV1DvPzRichvFxJz6Rvyxl9vhz1XLc/JoPxolfMK8Gpn2D35y0jbsCuObsOX
+ eGrUPmsksDtBZy7tE7SOom4dOaF8Fz+DQgLS3aJQpTC2V2vC6Hd9Okv
 X-Developer-Key: i=as211303@gmail.com; a=ed25519;
  pk=oseO+TYUSXnekPutnatxoBBHJQJtL3v6MiPDrEoNTVc=
 X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
@@ -111,90 +110,58 @@ X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
 X-Original-From: Artur Serhieiev <as211303@gmail.com>
 Reply-To: as211303@gmail.com
 
-From: Chi Zhiling <chizhiling@kylinos.cn>
+From: Youling Tang <tangyouling@kylinos.cn>
 
-commit f9966914f69aa7ac14dd953a71b2b58ebc3b34f3 upstream.
+commit 420dddfcd466fadef632380459f8b1710d221ba9 upstream.
 
-Filesystems that provide a buffered write ->read_folio_range handler
-need to perform the same synchronous bio read as the default handler.
-Move the declaration of iomap_bio_read_folio_range_sync() from the
-internal header to <linux/iomap.h>, together with the !CONFIG_BLOCK
-fallback, and export it so that modular filesystems can call it.
+__exfat_iomap_begin() reads i_size twice: once to detect a range that
+starts beyond EOF, and once to clamp the mapping to EOF.  A concurrent
+truncate can shrink i_size between the two reads, so the clamp can
+produce a negative length.  The unsigned cluster index subtraction then
+underflows, making exfat_map_cluster() believe it has to allocate a huge
+number of clusters and report a hole.
 
-exfat will call it from its own ->read_folio_range handler to zero
-the stale bytes between valid_size and the end of the block under
-the folio lock during buffered writes.
+Fix this by reading i_size once for both the EOF check and the
+block-aligned clamp.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
+Fixes: 82a81a7352bc ("exfat: add iomap buffered I/O support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
+Signed-off-by: Youling Tang <tangyouling@kylinos.cn>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-Link: https://patch.msgid.link/20261116085752.3908082-2-chizhiling@163.com
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Artur Serhieiev <as211303@gmail.com>
 ---
- fs/iomap/bio.c        |  1 +
- fs/iomap/internal.h   | 12 ------------
- include/linux/iomap.h |  9 +++++++++
- 3 files changed, 10 insertions(+), 12 deletions(-)
+ fs/exfat/iomap.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/fs/iomap/bio.c b/fs/iomap/bio.c
-index 256564ebe..659697406 100644
---- a/fs/iomap/bio.c
-+++ b/fs/iomap/bio.c
-@@ -147,3 +147,4 @@ int iomap_bio_read_folio_range_sync(const struct iomap_iter *iter,
- 	bio_uninit(&bio);
- 	return error;
- }
-+EXPORT_SYMBOL_GPL(iomap_bio_read_folio_range_sync);
-diff --git a/fs/iomap/internal.h b/fs/iomap/internal.h
-index e69b3ac02..4c9a720e8 100644
---- a/fs/iomap/internal.h
-+++ b/fs/iomap/internal.h
-@@ -29,16 +29,4 @@ static inline bool iomap_bio_has_room(const struct iomap *iomap,
- u32 iomap_finish_ioend_buffered_read(struct iomap_ioend *ioend);
- u32 iomap_finish_ioend_direct(struct iomap_ioend *ioend);
+diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+index 72184ba22..e1447967f 100644
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@ -51,8 +51,10 @@ static int __exfat_iomap_begin(struct inode *inode, loff_t offset, loff_t length
+ 	bool balloc = false;
  
--#ifdef CONFIG_BLOCK
--int iomap_bio_read_folio_range_sync(const struct iomap_iter *iter,
--		struct folio *folio, loff_t pos, size_t len);
--#else
--static inline int iomap_bio_read_folio_range_sync(const struct iomap_iter *iter,
--		struct folio *folio, loff_t pos, size_t len)
--{
--	WARN_ON_ONCE(1);
--	return -EIO;
--}
--#endif /* CONFIG_BLOCK */
--
- #endif /* _IOMAP_INTERNAL_H */
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603..066128c88 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -802,6 +802,8 @@ extern struct bio_set iomap_ioend_bioset;
- #ifdef CONFIG_BLOCK
- int iomap_bio_read_folio_range(const struct iomap_iter *iter,
- 		struct iomap_read_folio_ctx *ctx, size_t plen);
-+int iomap_bio_read_folio_range_sync(const struct iomap_iter *iter,
-+		struct folio *folio, loff_t pos, size_t len);
- void iomap_bio_submit_read_endio(const struct iomap_iter *iter,
- 		struct iomap_read_folio_ctx *ctx, bio_end_io_t end_io);
+ 	if (!may_alloc) {
++		loff_t isize = i_size_read(inode);
++
+ 		/* Completely beyond EOF. Treat as hole */
+-		if (i_size_read(inode) <= offset) {
++		if (offset >= isize) {
+ 			iomap->type = IOMAP_HOLE;
+ 			iomap->addr = IOMAP_NULL_ADDR;
+ 			iomap->offset = offset;
+@@ -61,9 +63,8 @@ static int __exfat_iomap_begin(struct inode *inode, loff_t offset, loff_t length
+ 		}
  
-@@ -828,6 +830,13 @@ static inline void iomap_bio_readahead(struct readahead_control *rac,
+ 		/* Clamp length if the requested range goes beyond i_size */
+-		if (offset + length > i_size_read(inode))
+-			length = round_up(i_size_read(inode),
+-					  i_blocksize(inode)) - offset;
++		if (offset + length > isize)
++			length = round_up(isize, i_blocksize(inode)) - offset;
+ 	}
  
- 	iomap_readahead(next, &ctx, NULL);
- }
-+#else /* !CONFIG_BLOCK */
-+static inline int iomap_bio_read_folio_range_sync(const struct iomap_iter *iter,
-+		struct folio *folio, loff_t pos, size_t len)
-+{
-+	WARN_ON_ONCE(1);
-+	return -EIO;
-+}
- #endif /* CONFIG_BLOCK */
- 
- #endif /* LINUX_IOMAP_H */
+ 	num_clusters = exfat_bytes_to_cluster_round_up(sbi,
 
 -- 
 2.98.0
