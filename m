@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798895923;
-	b=rVZFNa4jz8s4V3+8lLWTzbOY4qA1z/nXy40uzRyA50RV52MmF0d6wclKxSImZqB0IhS1
-	 y6agl7i2eOPHSEs3q0RcVPm1HX5qRb3UwHgK1wU7Tstsi+VomhDNETp6ptak6oYCZtXh4
-	 MaH8s5NWaR/0MMcHoJVEI6KAv5AVmi2SluiXLbrANiOw5sY4cm26vNOjpI4h/L8B9p/ZQ
-	 g35uUHFpzHZJfLRhkgLL++dZEaJkqDhGeWjGFDp8zJ7S/zn3tS6w7iQ6aRsJpVXzQOFQm
-	 koiz4yP4PFlJCBLkQX9wncdHCl7xJJfP8Qop028mPhMOAHMxV2vi1RghGbU9wdlsntA==
+	t=1798895924;
+	b=rX3b7w04KEnI7EmMEU4xgXebgVc3VzdRNnc2gA8hJnBx7MYQpM4DXuZtY+emNZR1FJ8G
+	 2Sd0J133Tp3wApXgJf6E5CfQOSoZS7yqWKibJ0fIEFmOZUhWnp4TWKtR0cXDmJOqliftb
+	 Em2LEvFDZVHncoM2jkVk93BgrITYW4bQJVoTKI+Xxhz+d/JAaVdm+h/VeAjIRXRpiLzR5
+	 o37hk3VYv5w+Rz5UgbXGbCKfE6116qiNTqxshQQGmQ57XvEhv5N4R3YHVDAri8dILKdoC
+	 h4fIK5I3Zg4wwb1S/ih7PTSA4hEH1SAUzpv615ZqtxB//tg4DBTy+G/jeC3a9d+NMeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895924;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E47RuwrPAsZPl5cSm3xvT7v1ieHKvhUdZAgqw7Z0br4=;
-	b=REUwT9ZrwAmYw4g9ryIM4GZUP6OL0iBjTthO82t6x0UyjUFXolATjXitvHSU0yKtPfzM
-	 DARlnkpDJ6toGUAV9bHWuZcdQBdDuI8ipWS4wHqgxJJGPOQD/tPEzLYM+QOpyHHiI6mP2
-	 FfIUkvXFufLVKcwVOD3/I0jICmE+LMwphAYCPMEYfoyQe0/WQuDJcJLBWX+/i5m4XFIka
-	 CqMN8A6x2uCXiBWDlXD27xzGfkNEOIAyYRyKOfcOBxFDP3Fq6OK6xGWZe2gnM6QyXFgNE
-	 bvTa9YSrbRavHZfW1+e3XX+AaLw2i0G+k/xLggiHxwpE6R/Ab0scH0VBuvbkwrij9wA==
+	bh=y7T020u4h074JDqGQ5RBtkVYF+MgxH8HcahYDtyKgKo=;
+	b=ZOlX8U4x2KanQR/rPJO1RO+EBVbq6gnJpHQuJFHbMI5cwqqQv/XjJcGqbV26XrSapcGU
+	 CDzAlG+nPrOHaPwPFh4E0tNoDa4N/X/jd0j0YrHcKvnQj8VBJ+mDsjpJm2HwNfImb+kUT
+	 mXqvtdy1CbIBlatmzkOH+F+23Eg3TLBI8+yNj5PdbudaYpHzZ+n4s5qKTc+zmwh98S0WT
+	 r/CrzxsCONcKn/ffy2PHlOT9GTDdcIpDGy91TU0qtLY8jrSPcB9U1RwPzqLL8IdaZOcyK
+	 HMPF/vX5WvKrNV8ezpvK/XLu5h4rvhV5lpB4YGN/I0KhOGu72dy+k/pNEyx1KmBiqOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWl8ArRC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKSuadrp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C91C606A685;
-	Sat,  2 Jan 2027 13:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2206F606A696;
+	Sat,  2 Jan 2027 13:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWl8ArRC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKSuadrp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798895923;
-	b=ukV9tlB1nEyR3ntna5K8A7ebE5EFcSI0FtPErjzQcbbdM4Gl+1SlC9EQo1A8C4hizVta
-	 tuu0axryAAgwrbcckWEoHVSUlbKJdfAi4z7LRgRtTqJmsQwJJCLln1WbbJeoPKVn1TIXv
-	 2CGX093ue3rpYf2qHXqJ4lGUImG9kL4TaJgLwoaOK3CS/Ps8zBVvX0sVzwSzBRvr2ue/s
-	 1wTQL0QEwHzPwRP0IB456ysSdtdKKRRgOx+Bit7DM8TXUIrd3W6avAzhvjdiy6GGK7ay6
-	 Q9kx0soAX4Tyl/8eklW72KAUsCY6qlsMYN5ndUYoCgwh6P0S0sRUFQHXilC9mE4gf8w==
+	t=1798895924;
+	b=fluep2sawzQD9I97cEWnG6Z7uZaHh3HptxctsO04hVOa4vu3dXpF7UbRX4IQC0CjJlY8
+	 yFzIEMED8HDCUVNvxM8frZW0q+YnKKRUlXVRaFRHWYIe/9VQ7+phFilQAfBwAbzm5yZC9
+	 XvttcmvLn15DCHuMRTL5zQMCtaOU7Nd9aKSgFFRyAePRRrLspQgJcdtEHtaspr70K2F0g
+	 Iuy/lKL3mMW7znctlBRgv3rAachTKnc+szdlU2mgB1/9dNsJ887mJIrFZv+I4HkMy9Mxt
+	 gTWAspr26/QC+9NvCTc0aqmoZuSiASA305RL/5zPIsxv0tQK+hYjT76z8yVWKUpaQjw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798895923;
+	c=relaxed/relaxed; t=1798895924;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E47RuwrPAsZPl5cSm3xvT7v1ieHKvhUdZAgqw7Z0br4=;
-	b=ODBMUK6G1sJ7F5DRHBXJX/PvhbYuUruBhiyq27+Une7Gm122H8j1Bi/Ep7jhNNzOwmyH
-	 LG2qJgtjMchnMjqQ0ZcbELHf31xE6Unvkeg0vbOds/rZ55icDcMWkQUPiZAZFtE2OWb3i
-	 dxmJQRiIQjt7hrmBxYu7LT3SRN8gtS0Xs4vSpSUc/LbJ5W8bdEk5AArrBJy9zVuTszRba
-	 9RyX//BCuujPsiOqRvyizntXJxvp0225FXBeKJQk9qZQI/DZKvCOVND8K8MVegWtREvnR
-	 sRMZed1ibT7zzb3iRfKU7+gRoIIz9KqHRw2pCB2faB7gtJIFTldq4HlWD1eCp9nQAJA==
+	bh=y7T020u4h074JDqGQ5RBtkVYF+MgxH8HcahYDtyKgKo=;
+	b=0rpFrLBRqibcPcCTwUiCuR2JKHm6/eJnKvavPXLrazqQXiJ2YlboAMJR2+55D9EuIMoo
+	 ueWCY07uHGBPUf5BPVKZrujFlSkt7JrQ9p1mrHT6JhMc69j6bzDYUzTWUxS5pyFlbnZKM
+	 hLJ4qBGeFCNHGWXv3ry3tuPC3DKH1CrGegE9cvBrWagvoMmblv4heIKqEfn/O8AWOaX3e
+	 LNI8vzN1yBcDvecRBvwgzNaCfYRYXivKtFxKUzPvJGMjHx2alWMyUaSLEDJiWJ1bFPcfp
+	 AMBCvXMcBcB/mkeX3jpzS5Tsn6upYTv48loyu0w0G+ljQj+NehdGlorP5HUY6NekCiw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7EA191F000EE;
-	Sat,  2 Jan 2027 13:18:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 105691F00A01;
+	Sat,  2 Jan 2027 13:18:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798895923;
-	bh=E47RuwrPAsZPl5cSm3xvT7v1ieHKvhUdZAgqw7Z0br4=;
+	bh=y7T020u4h074JDqGQ5RBtkVYF+MgxH8HcahYDtyKgKo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JWl8ArRCwr/Rb6rQJAn0K7QdcBjbiDhzOuQUbqqUo5dy6/hHd9T72UNJmTWSNFb9g
-	 eKkf7aDUeWoYqZ+DskHPCCH8ApqueswK8O0OVv3bmhKMLgIVUhGC0qu34lNZtrUM6r
-	 5Soh0lFGZ+N78CI8hPWXxogsJ2VsSWB+V8hzxRN8+8EViwb5oOWBhjYmT2AfpPTe9d
-	 1lAHq7W9nAX5aQumkSHUV9TCTxAsTGsEGBzDLQfM1TzYEt5H3SYctdpnophX9WmqEo
-	 6KEp/32GoKBZ+qiwT9pJcx62nAjlzSIDRlH74UcMIkrGhXYMEycUa4OEtJtX9+K8jL
-	 8KbPEGOc9kFqQ==
+	b=KKSuadrp1HWU6fZmSXVtAh/eK+FXRdSgHSg/1KXes6dsC0MueCwvMYBr9e+nPEv/h
+	 j/CLpb5YIydc0YjSDpxpCGXtnavF76rhewWan/L0m3/erOdQ4ZDZpqLuv9Ryb/u9/M
+	 ZQkPgYZ6IzcrSsq+JaNELGhH0PHPx1+50g3ARdrbm7cw1kLCK6M5fGHm17JxSSuNXd
+	 g11mBlkg+hsve7MuYoZ3SqncGeSttnQYkBgGEs+QehontsqiZYRq7zzWS7eRZI5jp5
+	 B/ZXov97l/fsB0VqjzTmFMtC+bt+0cwNmro+6Bwff9Ug6YNiyZHHSYenOmAnm+P9A0
+	 ndK/FWHEPf+1w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F26C595BE;
+	by lkml.kernel.org (Postfix) with ESMTP id 95887595C5;
 	Sat,  2 Jan 2027 13:18:42 +0000 (UTC)
 From: Thomas Meng via B4 Relay <devnull+txm20.cantab.ac.uk@kernel.org>
-Date: Sat, 02 Jan 2027 13:18:39 +0000
-Subject: [PATCH 7/9] xfs: wait for page cache reads before CoW replaces
- their blocks
+Date: Sat, 02 Jan 2027 13:18:41 +0000
+Subject: [PATCH 9/9] xfs: don't cancel CoW extents that direct I/O might be
+ writing to
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-xfs-cow-freed-blocks-v1-7-19cd3a306c5c@cantab.ac.uk>
+Message-Id: <20270102-xfs-cow-freed-blocks-v1-9-19cd3a306c5c@cantab.ac.uk>
 References: <20270102-xfs-cow-freed-blocks-v1-0-19cd3a306c5c@cantab.ac.uk>
 In-Reply-To: <20270102-xfs-cow-freed-blocks-v1-0-19cd3a306c5c@cantab.ac.uk>
 To: Carlos Maiolino <cem@kernel.org>
@@ -93,11 +93,11 @@ Cc: "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  Willy Tarreau <w@1wt.eu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798895918; l=4045;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798895918; l=1876;
  i=txm20@cantab.ac.uk; s=xfs-series; h=from:subject:message-id;
- bh=Ddm2hQ7oeK4t3lHkweasU253NxDnQY5fFmdrYQoop/E=;
- b=WqBnai6I6i9fHWxVZUb4evhYrOxkGYlvJ3kiRfp10kkszdLBpoR9xqROIP0lAuVNtb0HiPCxY
- GiqVmRfEID5AgkZZhOUtir8h3H/fXV2HInC2iUnayF96XbePKmCrdzX
+ bh=5U0uqUDylRGUsLnNLJ0XlFTDQDL/4Ynrpsz3bR6/hls=;
+ b=hILDdtn0wILHiru8uKOOisopOtUoiHEt19qoCHiueRcIZHsNUjraDWHAnr4XXYaR2GJAXxHeV
+ CK1gis4Gj+1BNYwWrfvWOuYt89uNbvhgSQWqoNyY5P+e3N1hm7PmuqQ
 X-Developer-Key: i=txm20@cantab.ac.uk; a=ed25519;
  pk=o3aPPy28tuG4WyITSANXyCc/wwDcWQ5hSlgPJwdntVk=
 X-Endpoint-Received: by B4 Relay for txm20@cantab.ac.uk/xfs-series with
@@ -108,127 +108,48 @@ Content-Transfer-Encoding: 7bit
 
 From: Thomas Meng <txm20@cantab.ac.uk>
 
-Reads into the page cache have the same problem as direct reads, if it is
-a direct write that does the CoW. A direct write waits for the reads that
-are already in flight when it invalidates the page cache. But reads that
-start after that, while the direct write is in flight, still go to the old
-blocks.
+If writeback to the CoW fork fails, xfs_end_ioend_write() removes the
+staging extents in its range and frees their blocks. But a direct write to
+the same range uses the same staging extents, and can still be in flight.
+It then writes to blocks that don't belong to the file any more.
 
-The same is true for the read that fills the rest of a block when a
-buffered write only covers a part of it.
+So only cancel staging extents that have been converted to written if there
+is no direct I/O in flight. Direct I/O is counted in i_dio_count before it
+looks up its blocks under the ILOCK, so it is enough to check that with the
+ILOCK held. All other callers that cancel such extents have waited for
+direct I/O before, or there can't be any.
 
-Keep track of these reads, too. The blocks are always looked up in the
-data fork. That is right for the rest of a block as well, because it is
-zeroed instead of read if the block only exists in the CoW fork, see "xfs:
-zero the rest of blocks that only exist in the CoW fork".
+Extents that stay are like those that a failed direct write leaves behind:
+the next write to the range uses them, or they are freed with the inode.
 
-Fixes: 43caeb187deb ("xfs: move mappings from cow fork to data fork after copy-write")
-Cc: <stable@vger.kernel.org> # v4.9
+Fixes: 787eb485509f ("xfs: fix and streamline error handling in xfs_end_io")
+Cc: <stable@vger.kernel.org> # v4.11
 Signed-off-by: Thomas Meng <txm20@cantab.ac.uk>
 ---
- fs/xfs/xfs_aops.c  |  3 ++-
- fs/xfs/xfs_ioend.c | 40 ++++++++++++++++++++++++++++++++++++++++
- fs/xfs/xfs_ioend.h |  2 ++
- fs/xfs/xfs_iomap.c |  2 ++
- 4 files changed, 46 insertions(+), 1 deletion(-)
+ fs/xfs/xfs_reflink.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 856ab6f01..68b1692d7 100644
---- a/fs/xfs/xfs_aops.c
-+++ b/fs/xfs/xfs_aops.c
-@@ -615,7 +615,8 @@ xfs_get_iomap_read_ops(
- {
- 	struct xfs_inode		*ip = XFS_I(mapping->host);
+diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
+index 7c922e065..74ea807b0 100644
+--- a/fs/xfs/xfs_reflink.c
++++ b/fs/xfs/xfs_reflink.c
+@@ -873,6 +873,16 @@ xfs_reflink_cancel_cow_range(
+ 	xfs_ilock(ip, XFS_ILOCK_EXCL);
+ 	xfs_trans_ijoin(tp, ip, 0);
  
--	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev))
-+	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev) ||
-+	    xfs_reflink_tracks_reads(ip))
- 		return &xfs_iomap_read_ops;
- 	return &iomap_bio_read_ops;
- }
-diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
-index 392bb2c3c..709d34faf 100644
---- a/fs/xfs/xfs_ioend.c
-+++ b/fs/xfs/xfs_ioend.c
-@@ -376,6 +376,46 @@ xfs_ioend_submit_read(
- 		xfs_ioend_submit_read_bio(ioend);
- }
- 
-+/*
-+ * Read the part of a block that a buffered write doesn't overwrite.
-+ */
-+int
-+xfs_ioend_read_folio_range(
-+	const struct iomap_iter	*iter,
-+	struct folio		*folio,
-+	loff_t			pos,
-+	size_t			len)
-+{
-+	const struct iomap	*srcmap = iomap_iter_srcmap(iter);
-+	struct xfs_inode	*ip = XFS_I(iter->inode);
-+	struct iomap_ioend	ioend = {
-+		.io_list	= LIST_HEAD_INIT(ioend.io_list),
-+		.io_flags	= iomap_ioend_flags(srcmap),
-+		.io_inode	= iter->inode,
-+		.io_offset	= pos,
-+		.io_size	= len,
-+	};
-+	struct bio_vec		bvec;
-+	unsigned int		nofs_flag;
-+	int			error;
++	/*
++	 * Direct writes that are in flight can be writing to extents that have
++	 * been converted already, so keep these.  All direct I/O is counted
++	 * before it looks up its blocks under the ILOCK.  This only happens
++	 * when writeback has failed: all other callers that cancel real extents
++	 * have waited for direct I/O before.
++	 */
++	if (atomic_read(&VFS_I(ip)->i_dio_count))
++		cancel_real = false;
 +
-+	if (!xfs_reflink_tracks_reads(ip))
-+		return iomap_bio_read_folio_range_sync(iter, folio, pos, len);
-+
-+	bio_init(&ioend.io_bio, srcmap->bdev, &bvec, 1, REQ_OP_READ);
-+	bio_add_folio_nofail(&ioend.io_bio, folio, len,
-+			offset_in_folio(folio, pos));
-+
-+	xfs_reflink_read_start(ip, &ioend, false);
-+	nofs_flag = memalloc_nofs_save();
-+	error = xfs_ioend_read_extents(&ioend);
-+	memalloc_nofs_restore(nofs_flag);
-+	xfs_reflink_read_done(ip, &ioend);
-+
-+	bio_uninit(&ioend.io_bio);
-+	return error;
-+}
-+
- static void
- xfs_end_ioend_write_zoned(
- 	struct iomap_ioend	*ioend)
-diff --git a/fs/xfs/xfs_ioend.h b/fs/xfs/xfs_ioend.h
-index df2675d12..fbdb5eb6c 100644
---- a/fs/xfs/xfs_ioend.h
-+++ b/fs/xfs/xfs_ioend.h
-@@ -13,5 +13,7 @@ static inline bool xfs_ioend_is_append(struct iomap_ioend *ioend)
- 
- void xfs_end_bio(struct bio *bio);
- void xfs_ioend_submit_read(const struct iomap_iter *iter, struct bio *bio);
-+int xfs_ioend_read_folio_range(const struct iomap_iter *iter,
-+		struct folio *folio, loff_t pos, size_t len);
- 
- #endif /* __XFS_IOEND_H */
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 74eacabb6..451004032 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -32,6 +32,7 @@
- #include "xfs_rtbitmap.h"
- #include "xfs_icache.h"
- #include "xfs_zone_alloc.h"
-+#include "xfs_ioend.h"
- 
- #define XFS_ALLOC_ALIGN(mp, off) \
- 	(((off) >> mp->m_allocsize_log) << mp->m_allocsize_log)
-@@ -94,6 +95,7 @@ xfs_iomap_valid(
- 
- const struct iomap_write_ops xfs_iomap_write_ops = {
- 	.iomap_valid		= xfs_iomap_valid,
-+	.read_folio_range	= xfs_ioend_read_folio_range,
- };
- 
- int
+ 	/* Scrape out the old CoW reservations */
+ 	error = xfs_reflink_cancel_cow_blocks(ip, &tp, offset_fsb, end_fsb,
+ 			cancel_real);
 
 -- 
 2.51.0
