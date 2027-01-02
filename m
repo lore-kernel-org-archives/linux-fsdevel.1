@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798895922;
-	b=tiimomVujgZWSQmx6YDOwGe98pWaCQ+SeaPrHmlPtbuIU5arjIZibrIYdJdsPOs4W3p3
-	 V2n7tlqVMmskMoCD5avTsEYNMDB4MsJkviM1KMu2CMiel4zsK2pRPxlEn5Kp+nx3hym7/
-	 GybAHwIBkOIfnS+G4YVhZKr92ys7YAOl7dj7Jr9oZWhobZQlmmBdkrQqvr46w3D7Cu9kX
-	 4BgChKD3XNbobqLcbjc0ovkSZL3xLtLXRU0ilUO4DggvPA3qMz0uA9cVXF5dWsY72hrE1
-	 8RSnM00vIvBEn3C1h/kcrCegzidls8MKXLjPgsDlfmtfcawHqg+rUO8faOaeNmoQ/Ig==
+	t=1798895923;
+	b=rVZFNa4jz8s4V3+8lLWTzbOY4qA1z/nXy40uzRyA50RV52MmF0d6wclKxSImZqB0IhS1
+	 y6agl7i2eOPHSEs3q0RcVPm1HX5qRb3UwHgK1wU7Tstsi+VomhDNETp6ptak6oYCZtXh4
+	 MaH8s5NWaR/0MMcHoJVEI6KAv5AVmi2SluiXLbrANiOw5sY4cm26vNOjpI4h/L8B9p/ZQ
+	 g35uUHFpzHZJfLRhkgLL++dZEaJkqDhGeWjGFDp8zJ7S/zn3tS6w7iQ6aRsJpVXzQOFQm
+	 koiz4yP4PFlJCBLkQX9wncdHCl7xJJfP8Qop028mPhMOAHMxV2vi1RghGbU9wdlsntA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895923;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDUIIrfHpa+wudRHmnDBl+8p5J2opdKjaZ0QREjtxJM=;
-	b=QisMw+5fXS0lHtqqgImQ5lnRgc24//7NzkW77epD3Pt8QVurOvYpHDBCyssE3akKlGNI
-	 OrPrSSdRK3aHcNRl3fm8VsbJ42zNAaQTI2CT/b1qUC2V9g/kc0ka6mRBbD7l4SECruowY
-	 otGqS0WTUuPwnnwRI5iU12usLsaa797dy4mHAwQZMgcaUzp/bwV3IxSi0+XMpXNz6GCOi
-	 2A+ukh4caSVDJ1/POzSurQOlEqnbDStCk8A51tmHVgedEw0w1O+mSSBsdv4jsSUAq39MB
-	 M8aNMc/x9QvvKd9F3T/cWmncNEX7yQjrrJPSsHv3RpPAV8HbEFU9wHqM+dgbhWj45KA==
+	bh=E47RuwrPAsZPl5cSm3xvT7v1ieHKvhUdZAgqw7Z0br4=;
+	b=REUwT9ZrwAmYw4g9ryIM4GZUP6OL0iBjTthO82t6x0UyjUFXolATjXitvHSU0yKtPfzM
+	 DARlnkpDJ6toGUAV9bHWuZcdQBdDuI8ipWS4wHqgxJJGPOQD/tPEzLYM+QOpyHHiI6mP2
+	 FfIUkvXFufLVKcwVOD3/I0jICmE+LMwphAYCPMEYfoyQe0/WQuDJcJLBWX+/i5m4XFIka
+	 CqMN8A6x2uCXiBWDlXD27xzGfkNEOIAyYRyKOfcOBxFDP3Fq6OK6xGWZe2gnM6QyXFgNE
+	 bvTa9YSrbRavHZfW1+e3XX+AaLw2i0G+k/xLggiHxwpE6R/Ab0scH0VBuvbkwrij9wA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQtccR8u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWl8ArRC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A7A606A699;
-	Sat,  2 Jan 2027 13:18:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C91C606A685;
+	Sat,  2 Jan 2027 13:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQtccR8u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWl8ArRC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798895922;
-	b=dvsXI00YkbRSR4e3I9dN9brPXmcRyGk1ruxR5arwTnUD5WpjfR7c25itxUo8dfZFIwcg
-	 u2l/X7gBjNq8xcEwo3ogJzsKEDOOGZRWbEWVVM85lmgbdQ2++QsAJitl4q/fZyj18tzts
-	 1k7N53RpN2TOcOFFNx28I3to7Lfxnndgo0OobZbuK1kntjZWcwf5qBhYcTzS8JNUDsTWG
-	 +XD8hNemW2WouvcoFWrypID0SgvALq+u06M4uRR9U4/DjUG901XefdiEYpgAbXlqpUGSC
-	 yXACA7E5Pya8VEl55AeJW6JWFA26EyyL0EAvR7ix33faBZGVnNBp/vTOeVL78mdrmNg==
+	t=1798895923;
+	b=ukV9tlB1nEyR3ntna5K8A7ebE5EFcSI0FtPErjzQcbbdM4Gl+1SlC9EQo1A8C4hizVta
+	 tuu0axryAAgwrbcckWEoHVSUlbKJdfAi4z7LRgRtTqJmsQwJJCLln1WbbJeoPKVn1TIXv
+	 2CGX093ue3rpYf2qHXqJ4lGUImG9kL4TaJgLwoaOK3CS/Ps8zBVvX0sVzwSzBRvr2ue/s
+	 1wTQL0QEwHzPwRP0IB456ysSdtdKKRRgOx+Bit7DM8TXUIrd3W6avAzhvjdiy6GGK7ay6
+	 Q9kx0soAX4Tyl/8eklW72KAUsCY6qlsMYN5ndUYoCgwh6P0S0sRUFQHXilC9mE4gf8w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798895922;
+	c=relaxed/relaxed; t=1798895923;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDUIIrfHpa+wudRHmnDBl+8p5J2opdKjaZ0QREjtxJM=;
-	b=AldlAE8n+CAR+xSUJGdyf78Fzq/pcWMJK0GnsLRBnFk5jECqZnIZKqfvL1KOQPbxaMBI
-	 EberYmnyk/GULVi3V80xA2kz+OAjarr7k5rUzBg6Tj6vWt923DidXujvJ2desZhbFOfu5
-	 lRMy0FvXbh1tqZ9PtxeV7SSi5bExtB8q/uYrSyBrzB5zVZ7PWd2R9BqGQNssBBJivdPIy
-	 9EkURyYZKCMnE7Bvx1p6qsJIXJoMT3mqubHKXkjdDa4lVdGQ8F8U/XYtOKcsJ5S2epnZJ
-	 1x4UUj17MEyOim9TTqlD+XiQk61YYXH75CKzw8a/YAg8fcyQ81nAc9E7Ahxx0MVzvHg==
+	bh=E47RuwrPAsZPl5cSm3xvT7v1ieHKvhUdZAgqw7Z0br4=;
+	b=ODBMUK6G1sJ7F5DRHBXJX/PvhbYuUruBhiyq27+Une7Gm122H8j1Bi/Ep7jhNNzOwmyH
+	 LG2qJgtjMchnMjqQ0ZcbELHf31xE6Unvkeg0vbOds/rZ55icDcMWkQUPiZAZFtE2OWb3i
+	 dxmJQRiIQjt7hrmBxYu7LT3SRN8gtS0Xs4vSpSUc/LbJ5W8bdEk5AArrBJy9zVuTszRba
+	 9RyX//BCuujPsiOqRvyizntXJxvp0225FXBeKJQk9qZQI/DZKvCOVND8K8MVegWtREvnR
+	 sRMZed1ibT7zzb3iRfKU7+gRoIIz9KqHRw2pCB2faB7gtJIFTldq4HlWD1eCp9nQAJA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64CF51F000D0;
-	Sat,  2 Jan 2027 13:18:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7EA191F000EE;
+	Sat,  2 Jan 2027 13:18:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798895922;
-	bh=CDUIIrfHpa+wudRHmnDBl+8p5J2opdKjaZ0QREjtxJM=;
+	s=k20260515; t=1798895923;
+	bh=E47RuwrPAsZPl5cSm3xvT7v1ieHKvhUdZAgqw7Z0br4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nQtccR8u8eO9vllm8G7r7oxaOQuDGEbkiVacqoTWW+06ehBEQUz5h4HXJT4moNcx7
-	 Bj20198NbtuSkCB8O1BEyWkK6DoAAi7ZC2B1kIEDD9tg5kzKf5FN3KkXJS5RnZdf3L
-	 d+8pYpZBLQwFR3aezkRk3tFTIPYwIWB4sezPsxhT+wZetdGjmFyCyxgRxXbY7wes4k
-	 5peNEfKrA0zN+TQE5Cuxq6EnmpbWoJVx7JzzDoK5kTNl8GVHSlfb4nUALbR8BOqXxP
-	 idNea6in7+be7DJagLGa80IjEPm9Hc9/XnL4Zz7jgqx1dHLM8jG2lW6pNfooluV400
-	 6204+xh3OOT/A==
+	b=JWl8ArRCwr/Rb6rQJAn0K7QdcBjbiDhzOuQUbqqUo5dy6/hHd9T72UNJmTWSNFb9g
+	 eKkf7aDUeWoYqZ+DskHPCCH8ApqueswK8O0OVv3bmhKMLgIVUhGC0qu34lNZtrUM6r
+	 5Soh0lFGZ+N78CI8hPWXxogsJ2VsSWB+V8hzxRN8+8EViwb5oOWBhjYmT2AfpPTe9d
+	 1lAHq7W9nAX5aQumkSHUV9TCTxAsTGsEGBzDLQfM1TzYEt5H3SYctdpnophX9WmqEo
+	 6KEp/32GoKBZ+qiwT9pJcx62nAjlzSIDRlH74UcMIkrGhXYMEycUa4OEtJtX9+K8jL
+	 8KbPEGOc9kFqQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E0AB3595AF;
-	Sat,  2 Jan 2027 13:18:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0F26C595BE;
+	Sat,  2 Jan 2027 13:18:42 +0000 (UTC)
 From: Thomas Meng via B4 Relay <devnull+txm20.cantab.ac.uk@kernel.org>
-Date: Sat, 02 Jan 2027 13:18:35 +0000
-Subject: [PATCH 3/9] xfs: don't preallocate CoW blocks over blocks that
- direct I/O writes to
+Date: Sat, 02 Jan 2027 13:18:39 +0000
+Subject: [PATCH 7/9] xfs: wait for page cache reads before CoW replaces
+ their blocks
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-xfs-cow-freed-blocks-v1-3-19cd3a306c5c@cantab.ac.uk>
+Message-Id: <20270102-xfs-cow-freed-blocks-v1-7-19cd3a306c5c@cantab.ac.uk>
 References: <20270102-xfs-cow-freed-blocks-v1-0-19cd3a306c5c@cantab.ac.uk>
 In-Reply-To: <20270102-xfs-cow-freed-blocks-v1-0-19cd3a306c5c@cantab.ac.uk>
 To: Carlos Maiolino <cem@kernel.org>
@@ -93,11 +93,11 @@ Cc: "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  Willy Tarreau <w@1wt.eu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798895917; l=12337;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798895918; l=4045;
  i=txm20@cantab.ac.uk; s=xfs-series; h=from:subject:message-id;
- bh=dpXGGXbLEpQ2sIftL/tR59JEPMqmSFLnHHEt4SROiIM=;
- b=2ZWdgJV88bi6g092m9a8Sz3Rvyna8AC0MxsRtGR6HpjR+2aPfz+WmbucTVnnoiYbFQVxyWeut
- kAHySVyiH3rAto+Z5aeJOEi6C+SPSs+65fAMYqEXkTrreqZx16MQ4Kr
+ bh=Ddm2hQ7oeK4t3lHkweasU253NxDnQY5fFmdrYQoop/E=;
+ b=WqBnai6I6i9fHWxVZUb4evhYrOxkGYlvJ3kiRfp10kkszdLBpoR9xqROIP0lAuVNtb0HiPCxY
+ GiqVmRfEID5AgkZZhOUtir8h3H/fXV2HInC2iUnayF96XbePKmCrdzX
 X-Developer-Key: i=txm20@cantab.ac.uk; a=ed25519;
  pk=o3aPPy28tuG4WyITSANXyCc/wwDcWQ5hSlgPJwdntVk=
 X-Endpoint-Received: by B4 Relay for txm20@cantab.ac.uk/xfs-series with
@@ -108,327 +108,127 @@ Content-Transfer-Encoding: 7bit
 
 From: Thomas Meng <txm20@cantab.ac.uk>
 
-When a CoW ends, xfs_reflink_end_cow() remaps every block of the range
-that has a written staging extent in the CoW fork. It drops the reference
-to the old block, which frees it unless it is shared. It doesn't wait for
-other direct I/O to these blocks, and it can't: it can be called from the
-completion of direct I/O, or from writeback that direct I/O waits for.
+Reads into the page cache have the same problem as direct reads, if it is
+a direct write that does the CoW. A direct write waits for the reads that
+are already in flight when it invalidates the page cache. But reads that
+start after that, while the direct write is in flight, still go to the old
+blocks.
 
-For shared blocks that is fine, because nobody writes to them in place.
-But because of the CoW extent size hint, staging extents can also cover
-neighbours that aren't shared. A direct write that has already looked up
-its blocks can be about to write to these in place. If they are freed in
-the meantime, it writes to blocks that don't belong to the file any more.
+The same is true for the read that fills the rest of a block when a
+buffered write only covers a part of it.
 
-There is a second problem with these staging extents. Since
-commit 5eda43000064 ("xfs: mark speculative prealloc CoW fork extents
-unwritten"), the end of a CoW skips preallocated blocks that nobody has
-used yet, because they are still unwritten. But they are converted before
-the data is submitted, and nothing undoes that if a direct write fails. If
-such blocks are in the range of another direct write that went to the old
-blocks, they are remapped without ever having been written to.
-
-So don't create staging extents over blocks that aren't shared while there
-is other direct I/O in flight. Direct I/O is counted in i_dio_count before
-it looks up its blocks, and direct writes that do so later find the
-staging extents and use them. Blocks can't become shared while there are
-direct writes in flight, as remapping waits for these.
-
-Buffered writes ignore the CoW extent size hint if i_dio_count isn't zero.
-A direct write is counted there itself, and an earlier part of it might
-have gone to neighbouring blocks, so what it preallocates always stays
-within the shared blocks of the extent.
-
-Writeback can also be overwriting a block in place, if a page was dirtied
-again after the direct write has flushed the page cache, but before the
-staging extent was there. So when a direct write finds a staging extent,
-wait for writeback, and then look again, because writeback can also have
-used the staging extent itself.
+Keep track of these reads, too. The blocks are always looked up in the
+data fork. That is right for the rest of a block as well, because it is
+zeroed instead of read if the block only exists in the CoW fork, see "xfs:
+zero the rest of blocks that only exist in the CoW fork".
 
 Fixes: 43caeb187deb ("xfs: move mappings from cow fork to data fork after copy-write")
 Cc: <stable@vger.kernel.org> # v4.9
 Signed-off-by: Thomas Meng <txm20@cantab.ac.uk>
 ---
- fs/xfs/libxfs/xfs_bmap.c |   4 +-
- fs/xfs/libxfs/xfs_bmap.h |   6 ++-
- fs/xfs/xfs_iomap.c       |  36 +++++++++++++++--
- fs/xfs/xfs_reflink.c     | 100 +++++++++++++++++++++++++++++++++++++++++++++--
- fs/xfs/xfs_rtalloc.c     |   2 +-
- 5 files changed, 139 insertions(+), 9 deletions(-)
+ fs/xfs/xfs_aops.c  |  3 ++-
+ fs/xfs/xfs_ioend.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ fs/xfs/xfs_ioend.h |  2 ++
+ fs/xfs/xfs_iomap.c |  2 ++
+ 4 files changed, 46 insertions(+), 1 deletion(-)
 
-diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index f2627ec2d..d9c644704 100644
---- a/fs/xfs/libxfs/xfs_bmap.c
-+++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -3233,7 +3233,9 @@ xfs_bmap_compute_alignments(
- 	else if (mp->m_dalign)
- 		stripe_align = mp->m_dalign;
+diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
+index 856ab6f01..68b1692d7 100644
+--- a/fs/xfs/xfs_aops.c
++++ b/fs/xfs/xfs_aops.c
+@@ -615,7 +615,8 @@ xfs_get_iomap_read_ops(
+ {
+ 	struct xfs_inode		*ip = XFS_I(mapping->host);
  
--	if (ap->flags & XFS_BMAPI_COWFORK)
-+	if (ap->flags & XFS_BMAPI_NOEXTSZ)
-+		align = 0;
-+	else if (ap->flags & XFS_BMAPI_COWFORK)
- 		align = xfs_get_cowextsz_hint(ap->ip);
- 	else if (ap->datatype & XFS_ALLOC_USERDATA)
- 		align = xfs_get_extsz_hint(ap->ip);
-diff --git a/fs/xfs/libxfs/xfs_bmap.h b/fs/xfs/libxfs/xfs_bmap.h
-index fb7481e81..2448df865 100644
---- a/fs/xfs/libxfs/xfs_bmap.h
-+++ b/fs/xfs/libxfs/xfs_bmap.h
-@@ -97,6 +97,9 @@ struct xfs_bmalloca {
-  */
- #define XFS_BMAPI_CONVERT_ONLY	(1u << 12)
- 
-+/* Allocate only the given range, don't widen it to the extent size hints */
-+#define XFS_BMAPI_NOEXTSZ	(1u << 13)
-+
- #define XFS_BMAPI_FLAGS \
- 	{ XFS_BMAPI_ENTIRE,	"ENTIRE" }, \
- 	{ XFS_BMAPI_METADATA,	"METADATA" }, \
-@@ -110,7 +113,8 @@ struct xfs_bmalloca {
- 	{ XFS_BMAPI_NODISCARD,	"NODISCARD" }, \
- 	{ XFS_BMAPI_NORMAP,	"NORMAP" },\
- 	{ XFS_BMAPI_EXTSZALIGN,	"EXTSZALIGN" }, \
--	{ XFS_BMAPI_CONVERT_ONLY,	"CONVERT_ONLY" }
-+	{ XFS_BMAPI_CONVERT_ONLY,	"CONVERT_ONLY" }, \
-+	{ XFS_BMAPI_NOEXTSZ,	"NOEXTSZ" }
- 
- 
- static inline int xfs_bmapi_aflag(int w)
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 07f8ff0ba..74eacabb6 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -902,7 +902,7 @@ xfs_direct_write_iomap_begin(
- 	int			nimaps = 1, error = 0;
- 	bool			shared = false;
- 	u16			iomap_flags = 0;
--	bool			needs_alloc;
-+	bool			needs_alloc, waited = false;
- 	unsigned int		lockmode;
- 	u64			seq;
- 
-@@ -1067,6 +1067,22 @@ xfs_direct_write_iomap_begin(
- 				 iomap_flags | IOMAP_F_NEW, seq);
- 
- out_found_cow:
-+	/*
-+	 * Once the write is done, the blocks that it replaces can be freed.  If
-+	 * a page was dirtied after the page cache was flushed for the write and
-+	 * before the COW fork extent was added, writeback might still be
-+	 * overwriting them in place, so wait for that.  If writeback has used
-+	 * the COW fork extent instead, it isn't there anymore after that, so
-+	 * look again.
-+	 */
-+	if ((flags & IOMAP_DIRECT) && !waited && inode->i_mapping->nrpages) {
-+		xfs_iunlock(ip, lockmode);
-+		filemap_fdatawait_range_keep_errors(inode->i_mapping, offset,
-+				XFS_FSB_TO_B(mp, end_fsb) - 1);
-+		waited = true;
-+		goto relock;
-+	}
-+
- 	length = XFS_FSB_TO_B(mp, cmap.br_startoff + cmap.br_blockcount);
- 	trace_xfs_iomap_found(ip, offset, length - offset, XFS_COW_FORK, &cmap);
- 	if (imap.br_startblock != HOLESTARTBLOCK) {
-@@ -1518,6 +1534,19 @@ xfs_bmapi_reserve_delalloc(
- 	bool			use_cowextszhint =
- 					whichfork == XFS_COW_FORK && !prealloc;
- 
-+	/*
-+	 * Preallocation in the COW fork can cover blocks that aren't shared.
-+	 * They are freed when the COW operation completes, so don't do that
-+	 * while direct writes might be overwriting them in place.  All direct
-+	 * I/O is counted before it looks up its blocks under the ILOCK, and
-+	 * writes use the COW fork for everything that we reserve here.
-+	 */
-+	if (whichfork == XFS_COW_FORK &&
-+	    atomic_read(&VFS_I(ip)->i_dio_count)) {
-+		use_cowextszhint = false;
-+		prealloc = 0;
-+	}
-+
- retry:
- 	/*
- 	 * Cap the alloc length. Keep track of prealloc so we know whether to
-@@ -1901,8 +1930,9 @@ xfs_buffered_write_iomap_begin(
- 	 * fork extent. This serves two purposes: first this implements the
- 	 * speculative preallocation using cowextsize, so that we also unshare
- 	 * block adjacent to shared blocks instead of just the shared blocks
--	 * themselves. Second the lookup in the extent list is generally faster
--	 * than going out to the shared extent tree.
-+	 * themselves (unless there is direct I/O in flight). Second the lookup
-+	 * in the extent list is generally faster than going out to the shared
-+	 * extent tree.
- 	 */
- 	eof = !xfs_iext_lookup_extent(ip, &ip->i_df, offset_fsb, &icur, &imap);
- 	if (eof)
-diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-index 466415a2f..f842d4eb2 100644
---- a/fs/xfs/xfs_reflink.c
-+++ b/fs/xfs/xfs_reflink.c
-@@ -70,6 +70,14 @@
-  * D: --RRRRRRSSSRRRRRRRR--- (data fork)
-  * C: ------DDDDDDD--------- (CoW fork)
-  *
-+ * The extra pieces can cover blocks that aren't shared, and these are freed
-+ * once the new blocks have replaced them (see below).  That must not happen to
-+ * a block that a direct write is overwriting in place.  Writes to reflink files
-+ * go to the CoW fork wherever it has an extent, whether the block is shared or
-+ * not, so it is enough to leave out blocks that aren't shared as long as there
-+ * is direct I/O in flight.  Writeback that is overwriting such a block is
-+ * waited for by the direct writes that use the CoW fork.
-+ *
-  * When dirty pages are being written out (typically in writepage), the
-  * delalloc reservations are converted into unwritten mappings by
-  * allocating blocks and replacing the delalloc mapping with real ones.
-@@ -433,6 +441,73 @@ xfs_reflink_convert_unwritten(
- 	return error;
+-	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev))
++	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev) ||
++	    xfs_reflink_tracks_reads(ip))
+ 		return &xfs_iomap_read_ops;
+ 	return &iomap_bio_read_ops;
+ }
+diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
+index 392bb2c3c..709d34faf 100644
+--- a/fs/xfs/xfs_ioend.c
++++ b/fs/xfs/xfs_ioend.c
+@@ -376,6 +376,46 @@ xfs_ioend_submit_read(
+ 		xfs_ioend_submit_read_bio(ioend);
  }
  
 +/*
-+ * Widen a range that is about to be allocated in the CoW fork to the CoW extent
-+ * size hint, but leave out blocks that aren't shared: direct writes might be
-+ * overwriting them in place, including the one that we are called for.  Blocks
-+ * can't become shared while there are direct writes in flight.
-+ *
-+ * Don't look beyond the data fork extent we are in.  That keeps this cheap, and
-+ * holes have to be left out as well: a direct write that has found a hole drops
-+ * the ILOCK before it allocates blocks for it, and doesn't look at the CoW fork
-+ * again.
++ * Read the part of a block that a buffered write doesn't overwrite.
 + */
-+static int
-+xfs_reflink_align_cow(
-+	struct xfs_inode	*ip,
-+	const struct xfs_bmbt_irec *imap,
-+	struct xfs_bmbt_irec	*range)
++int
++xfs_ioend_read_folio_range(
++	const struct iomap_iter	*iter,
++	struct folio		*folio,
++	loff_t			pos,
++	size_t			len)
 +{
-+	struct xfs_iext_cursor	icur;
-+	struct xfs_bmbt_irec	got, prev;
-+	xfs_fileoff_t		off = imap->br_startoff;
-+	xfs_extlen_t		len = imap->br_blockcount;
-+	int			nimaps = 1;
++	const struct iomap	*srcmap = iomap_iter_srcmap(iter);
++	struct xfs_inode	*ip = XFS_I(iter->inode);
++	struct iomap_ioend	ioend = {
++		.io_list	= LIST_HEAD_INIT(ioend.io_list),
++		.io_flags	= iomap_ioend_flags(srcmap),
++		.io_inode	= iter->inode,
++		.io_offset	= pos,
++		.io_size	= len,
++	};
++	struct bio_vec		bvec;
++	unsigned int		nofs_flag;
 +	int			error;
-+	bool			eof, shared;
 +
-+	/* Fit the aligned range into the hole in the CoW fork. */
-+	eof = !xfs_iext_lookup_extent(ip, ip->i_cowfp, off, &icur, &got);
-+	if (!xfs_iext_peek_prev_extent(ip->i_cowfp, &icur, &prev))
-+		prev.br_startoff = NULLFILEOFF;
-+	error = xfs_bmap_extsize_align(ip->i_mount, &got, &prev,
-+			xfs_get_cowextsz_hint(ip), 0, eof, 0, 0, &off, &len);
-+	if (error)
-+		return error;
++	if (!xfs_reflink_tracks_reads(ip))
++		return iomap_bio_read_folio_range_sync(iter, folio, pos, len);
 +
-+	/* Fit it into the data fork extent. */
-+	error = xfs_bmapi_read(ip, imap->br_startoff, imap->br_blockcount, &got,
-+			&nimaps, XFS_BMAPI_ENTIRE);
-+	if (error)
-+		return error;
-+	xfs_trim_extent(&got, off, len);
++	bio_init(&ioend.io_bio, srcmap->bdev, &bvec, 1, REQ_OP_READ);
++	bio_add_folio_nofail(&ioend.io_bio, folio, len,
++			offset_in_folio(folio, pos));
 +
-+	/*
-+	 * Fit it into the shared blocks.  If there are others in front of imap,
-+	 * don't widen the range in that direction.
-+	 */
-+	*range = got;
-+	error = xfs_bmap_trim_cow(ip, range, &shared);
-+	if (error)
-+		return error;
-+	if (shared &&
-+	    range->br_startoff + range->br_blockcount > imap->br_startoff)
-+		return 0;
++	xfs_reflink_read_start(ip, &ioend, false);
++	nofs_flag = memalloc_nofs_save();
++	error = xfs_ioend_read_extents(&ioend);
++	memalloc_nofs_restore(nofs_flag);
++	xfs_reflink_read_done(ip, &ioend);
 +
-+	xfs_trim_extent(&got, imap->br_startoff, len);
-+	*range = got;
-+	error = xfs_bmap_trim_cow(ip, range, &shared);
-+
-+	/*
-+	 * The other owner can give up its reference at any time, so the blocks
-+	 * might not be shared anymore.  Our caller has seen that those in imap
-+	 * were since it took the ILOCK, so nobody is overwriting them in place.
-+	 */
-+	if (!error && !shared)
-+		*range = *imap;
++	bio_uninit(&ioend.io_bio);
 +	return error;
 +}
 +
- static int
- xfs_reflink_fill_cow_hole(
- 	struct xfs_inode	*ip,
-@@ -444,11 +519,13 @@ xfs_reflink_fill_cow_hole(
- {
- 	struct xfs_mount	*mp = ip->i_mount;
- 	struct xfs_trans	*tp;
-+	struct xfs_bmbt_irec	range;
- 	xfs_filblks_t		resaligned;
- 	unsigned int		seq_before = READ_ONCE(ip->i_df.if_seq);
- 	unsigned int		dblocks = 0, rblocks = 0;
- 	int			nimaps;
- 	int			error;
-+	bool			align = true;
- 	bool			found;
+ static void
+ xfs_end_ioend_write_zoned(
+ 	struct iomap_ioend	*ioend)
+diff --git a/fs/xfs/xfs_ioend.h b/fs/xfs/xfs_ioend.h
+index df2675d12..fbdb5eb6c 100644
+--- a/fs/xfs/xfs_ioend.h
++++ b/fs/xfs/xfs_ioend.h
+@@ -13,5 +13,7 @@ static inline bool xfs_ioend_is_append(struct iomap_ioend *ioend)
  
- 	resaligned = xfs_aligned_fsb_count(imap->br_startoff,
-@@ -461,6 +538,7 @@ xfs_reflink_fill_cow_hole(
- 		rblocks = 0;
- 	}
+ void xfs_end_bio(struct bio *bio);
+ void xfs_ioend_submit_read(const struct iomap_iter *iter, struct bio *bio);
++int xfs_ioend_read_folio_range(const struct iomap_iter *iter,
++		struct folio *folio, loff_t pos, size_t len);
  
-+retry:
- 	xfs_iunlock(ip, *lockmode);
- 	*lockmode = 0;
+ #endif /* __XFS_IOEND_H */
+diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
+index 74eacabb6..451004032 100644
+--- a/fs/xfs/xfs_iomap.c
++++ b/fs/xfs/xfs_iomap.c
+@@ -32,6 +32,7 @@
+ #include "xfs_rtbitmap.h"
+ #include "xfs_icache.h"
+ #include "xfs_zone_alloc.h"
++#include "xfs_ioend.h"
  
-@@ -496,11 +574,18 @@ xfs_reflink_fill_cow_hole(
- 		goto convert;
- 	}
+ #define XFS_ALLOC_ALIGN(mp, off) \
+ 	(((off) >> mp->m_allocsize_log) << mp->m_allocsize_log)
+@@ -94,6 +95,7 @@ xfs_iomap_valid(
  
-+	range = *imap;
-+	if (align) {
-+		error = xfs_reflink_align_cow(ip, imap, &range);
-+		if (error)
-+			goto out_trans_cancel;
-+	}
-+
- 	/* Allocate the entire reservation as unwritten blocks. */
- 	nimaps = 1;
--	error = xfs_bmapi_write(tp, ip, imap->br_startoff, imap->br_blockcount,
--			XFS_BMAPI_COWFORK | XFS_BMAPI_PREALLOC, 0, cmap,
--			&nimaps);
-+	error = xfs_bmapi_write(tp, ip, range.br_startoff, range.br_blockcount,
-+			XFS_BMAPI_COWFORK | XFS_BMAPI_PREALLOC |
-+			XFS_BMAPI_NOEXTSZ, 0, cmap, &nimaps);
- 	if (error)
- 		goto out_trans_cancel;
+ const struct iomap_write_ops xfs_iomap_write_ops = {
+ 	.iomap_valid		= xfs_iomap_valid,
++	.read_folio_range	= xfs_ioend_read_folio_range,
+ };
  
-@@ -509,6 +594,15 @@ xfs_reflink_fill_cow_hole(
- 	if (error)
- 		return error;
- 
-+	/*
-+	 * If free space is too fragmented for the hint, we might not have
-+	 * reached the range that we need.  Allocate just that.
-+	 */
-+	if (cmap->br_startoff + cmap->br_blockcount <= imap->br_startoff) {
-+		align = false;
-+		goto retry;
-+	}
-+
- convert:
- 	return xfs_reflink_convert_unwritten(ip, imap, cmap, convert_now);
- 
-diff --git a/fs/xfs/xfs_rtalloc.c b/fs/xfs/xfs_rtalloc.c
-index 31d90828b..bd1b14f38 100644
---- a/fs/xfs/xfs_rtalloc.c
-+++ b/fs/xfs/xfs_rtalloc.c
-@@ -2175,7 +2175,7 @@ xfs_bmap_rtalloc(
- 	xfs_extlen_t		orig_length = ap->length;
- 	xfs_rtxlen_t		raminlen;
- 	bool			rtlocked = false;
--	bool			noalign = false;
-+	bool			noalign = ap->flags & XFS_BMAPI_NOEXTSZ;
- 	bool			initial_user_data =
- 		ap->datatype & XFS_ALLOC_INITIAL_USER_DATA;
- 	int			error;
+ int
 
 -- 
 2.51.0
