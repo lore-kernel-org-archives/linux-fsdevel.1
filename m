@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798905851;
-	b=hMFECKrTuGTpbVAcfXlIxZ3hNSxXGCrsnpbY1skYEyl7ya9MTldyNnFbQKNlw/znQtdQ
-	 ud0CGOVGc+Yig+jjbnx3N6mbMjKcr9LNW+2WxUs8+P+mKlkb4qIyCfV/gMjX86ihu1Set
-	 HZy2lORAvPQcbUnpSzmRfHAdX/7cDZleaFgogE4hHiRMT/kGoi1gU8QUlPfl9I2fP+WTD
-	 UIs+Cl3LCwlYmurJNsYm0MvQ/adqW6y+4nJnCkaFgDMYfRjBSypIMFbpNmjF8iYrLyRkH
-	 9oivWrgQFJo7Si3ddGQqVIixGmoh5lI725onhgwW9JEAoHObDEl7SmP9c6Ln3cuNBYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798905851;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=rhHQUPbHvCFmyxBKqzzU4TND9S3oytTmykIAaGkoBrw=;
-	b=c5sPSDRhZ+vIbTaBPfkTsinetY76Q7xon6tvrcGjrC4L6uE6A0OtHEQXhp4DK2tRnHD/
-	 ZuG06cd10K6BN+Kc6KVg/pz7eXfDgkCVHezj9AfggKOnBGrtO3VKxV5D/GKd/CbYM85+g
-	 8UPeEYIYvwBNYXWQBjiKBd5U8SgPtLwoqZgEEZaSgOp0bHWJ9qj0vfHBxKTKu7f2sHQlf
-	 U+WfgI+/uz6kGIyy5GfJYRkZghWA3xN7wlKgNw55BCqfQgRJrIgvU7mWCi3y8IyiwQUBS
-	 J60XXkhYjKLaLd9uHAbbATeJwvuqZ+sNvHjT2FCRnPe7iPHyBxVLBONATMJYZmHceXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJO1ASGS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798906520;
+	b=0dBiHcSt0yW6vVfxo5MJUE1FBa6YsQBBsk/vgkF3hpVNO2rnnIF7FZ3wZD4kDHJuj0NN
+	 SzY+lfnxD9+5mn6BCv2iRY3UMYbV1P38n4DegwuemAhKiDgJ4gOJxvs2dCMR0KKcUIjNH
+	 85r2hErQudIP3bMxaxxxltlEcApUviH5MgGkHCkNT3X7JY6l9xENNybNqWrJdyYsd34Bf
+	 RIlSwdIPRO/0Ryjw0IpSrj6xNQHXFeuqncb1JSR0NB9+zesXysST0k8tbJYrj0NCAk3cx
+	 LiDb55VOAU8bvGcUYm5qCya0+idZpanmQhhmwCspBYjx7gy4bzMAxZOSRmWtmyWY99g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798906520;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=uXwfDLF7Trkst5Q91yOCf7bBgen0ruIt7c9Y3JS8pZk=;
+	b=H/dWosoFhvJyDx1LKDsLueoKlxBbc2yxLmRRo846S2e1YC+fWRTRPOwVFlJ0gp45Jc7a
+	 7a9ZbctQYwq64hiZGUMF6hL3wy/JmGaYkzSpIO2DKkCighIngpETClq+fVzl+dB1d2Lzw
+	 aX+qGubg0YYhQk8V1S55GuEhVlLFjCQsVdi/7GPNDOgeWewwpFuKfpvaddXgTsnkjlnt8
+	 9StCh5rfIFRRDaMNaG7B+ZxOamOlq3O53PtkMmpCQLbtuZbU0q6xvT5DwOw0V0TOtjgdt
+	 bXQzodWdVHhhA/J83fh4bUgQWJWAIDd4/I/29Pr8ZjvFfSb3kmMpAO5jiW72Uwznmrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kia0Kl47;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDA7606A31F
-	for <linux-fsdevel@vger.kernel.org>; Sat,  2 Jan 2027 16:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EDA7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B22606A31F;
+	Sat,  2 Jan 2027 16:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B22606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJO1ASGS
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86653b3fa1aso3451607a34.2
-        for <linux-fsdevel@vger.kernel.org>; Sat, 02 Jan 2027 08:04:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798905850; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E+0bCywfVYvw+0Ca2f+VaKu7N5tsER4T61eOC3BFmT5YVXzraasq8q+s+TPoTxy1XG
-         WLRfpdWknv7WGQrTUovPg4q19GmwL5vFxiduSuvEhO5WtkF7sg7CH4Llkf57T8Sua1tL
-         PqljeMfD6yLPlfRLmOv7ihDDdSM9I91OXnnJSBTGnoVbFxCCAioeFxHhYUe4t7VLsIlN
-         cTN+YtUp/Lh4/zLCFesHGQ7sVptRaoA4vlyflcvqTDbYTskor9o5S0+aLPxInzKsTj7o
-         9/YL21OM0n0HnVskT1s3yJgM3aInYx7ewui8VFK1CKQq3xTswOF+69oZ+aGBHUGJ7QSk
-         edGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=rhHQUPbHvCFmyxBKqzzU4TND9S3oytTmykIAaGkoBrw=;
-        fh=Kc5rbmq79ffi/HhIcXveWBndoYYqBTgVj4l4L6F6cqM=;
-        b=qSB4k4H9vj9nTa1t6zFIuQiIXgIQdhE8lWMFMXZ8w93EvTp+TTUf3fn4QRSTcuBdFp
-         5JlSE0KspAf3ZZDORnakdCc/C9qhf9JzdJyJAfq3RQVcb4EwUJ03j3p75uMRyhK852gU
-         8/Tq4wpLsQFzaFzm5cWGTWSaUDZ+STmeJglV//HBHtA2z69+m+WRkz4oCWZqPMJ3LeDl
-         JBfCrAFd8KFNiEQvOZrxzbWGMP3YaxT8GkI/NSORpcyJZXwe7mYjzv++PEjJWAPx42LY
-         X88bbbJCXY/jqBbs17MbABYctU+YkEKoVusWJW83XSjMMdW7HQVz8OLbNEtMFaxbDJX6
-         QKcw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798905850; x=1799510650; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rhHQUPbHvCFmyxBKqzzU4TND9S3oytTmykIAaGkoBrw=;
-        b=gJO1ASGS2XDE8Ui3iAQl1weqL6JnyXEl7QjkgLikbeNMUfJQ2e1yo4sbEvBSIAnj0i
-         5pruuAjczSuZZZqVYi4u/7f9932ckqdC9F/kePbBm7NkiANZwJIZc64UMfie8BK3NQUt
-         uM6r/qqjiQFj1oAAbjaAWxCaHzv8TR82kVPm4H98SqgefrutGowCr+brjrWboINtjIUm
-         KK3vXHnlx51I6cIqs/+AddD5AsZWQrD6cJiA7ut0zNIvDLuHY0P2ExgADcig2Ex1A02l
-         RQAgXgveOqvD5BWLhCiVz/ntyKg0UQnnC202bJW1T+L60uqsmEVRtnC8ZZ2PWvSBNO5V
-         Tu2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798905850; x=1799510650;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rhHQUPbHvCFmyxBKqzzU4TND9S3oytTmykIAaGkoBrw=;
-        b=ULzRREJW6x10XLOMqrhtD8DfQQJnDhIAwTPZfeNXVzTqfm/4PkVs9VfANBZ685tjAE
-         70G4PdJcPNPTsLLSoL3qH/gGp75NC8yBqNnL4swmnlzxAKKfXL5G0n0QE4dk6UqYp0M1
-         e8QruHRe41xi+6S0igI0BPnJ7VIV4msU5sKidemjPYk6H1UckPJAgHIE6Mk033gpQ8gU
-         0OI4xMqHdQYHu7zhGgdR8S3xWLqr28/OlbOlox4KK6hDdTXSBs1dsqSimIMeZMWudpJb
-         5TFfG4GLlCePa0oYDWmlZIhYDWY5Wm42govnbxGZjkwWBMj1XtcvwRqHPcRd7WqaEbx7
-         sDUw==
-X-Forwarded-Encrypted: i=1; AL+hErFUNAUXEHvsgTtitIjedoEEwk5DEfl/Vqi7rdcsRuVfJCeSBSgklak49T0pQZy+d8wGiyFxclviDbPZH4rF@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvADt9B79VcDNO5g/Dwtarm79ITTEjajZm9kYXR7WyjGGrrSQp
-	c8UKgEIPPNM9RMu26MytX/5YVLWpls1DKIzjm3FtgYZBwUlKia2COU8KlsqZ6qci1Eo8BLVqCZn
-	u4LxkwMQMBYmboD+KPXBXHbXhw/TJKsekoi0LW+YDew==
-X-Gm-Gg: AZFdTZfUGcLC1XWDu91vKje52RrOXoyY0ktWpNRx30cY4wFrKrDuQr7joKZsEobQbyl
-	J+7U+37PUMuskR3glGsnADfe3bUudL+Sk8v86HGVQIf7Cwel9Dz2rqbsHapH2TnMqwlLjbFYRxR
-	19a2L+RanBH90dpmyVcQCCDVJVUPBtIUojkh0w1vd+EFmnAoLehq3fZ53SuVHXaFAGDIQRcL5p2
-	5HJotV9VMS8wQfYtI3mQDMXQhbvcJUildhwYKEyU6wL62ZkA6CiqnAYtc4fOwgXPssdbJuLke6R
-	htDet/wP79RzskyWHZ7f2jmoIpA7KSQhFyFVb2jlWPfZS2Z9vEo78ZOgOL+VWzu/7/jUwgDLIOC
-	d442OasaDWXYoXafONt+grr45P3snkUKJgY6fBBCCSsH4bpX0N70s3i2MRx6TGEtsChtPv00pFE
-	svqw==
-X-Received: by 2002:a05:6808:14c4:b0:571:ceaa:3e29 with SMTP id
- 5614622812f47-589988aaf60mr27492274b6e.0.1798905849983; Sat, 02 Jan 2027
- 08:04:09 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kia0Kl47
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
+	Content-Type; bh=uXwfDLF7Trkst5Q91yOCf7bBgen0ruIt7c9Y3JS8pZk=;
+	b=Kia0Kl47lNSEvvdOkdQ73UFihEc6fKZpakLh9GPkJLoIr5mELNiH8HR5w9qVvh
+	zPnDPrbDTs/33gUSK7EXCQW7Vnub/JaBy+eVmMNSV363OfHQyD/pvUVqG0JWqiOA
+	rMcihEKWw0GGY91UnQK9nNPujnUGNcKh+tXuDTRruC9zY=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX386BIjlreqsfSw--.28329S2;
+	Sun, 03 Jan 2027 00:14:58 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: fstests@vger.kernel.org
+Cc: ebiggers@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev
+Subject: [PATCH v4] generic/574: test mixed sparse-hole fs-verity reads
+Date: Sat,  2 Jan 2027 16:14:57 +0000
+Message-Id: <20261231052805.9a2dd85d02264084@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230190137.GD2498@sol>
+References: <20261225103910.2552752-1-shawnq1@163.com> <20261230190137.GD2498@sol>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,35 +64,158 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270102052739.343755-1-ejsusalla@gmail.com> <CALavJQEp45ste58kO133uiGTwzF4TNWqSJr7fQT6M4DMgBgCJw@mail.gmail.com>
- <CALavJQG0X2d7sbRYrdWOX3nB=YR5nadVBjiNPanfxB5adEsgPw@mail.gmail.com> <B5979E3D-2A3A-4587-B46C-6DA760C10E53@cantab.ac.uk>
-In-Reply-To: <B5979E3D-2A3A-4587-B46C-6DA760C10E53@cantab.ac.uk>
-From: Eddie Susalla <ejsusalla@gmail.com>
-Date: Sat, 2 Jan 2027 11:03:58 -0500
-X-Gm-Features: Aa3M54qbis_DrgXsNNwO8hBG1VHK6-l9pdJmTRt7ToZjzts4ighK8bfxKouvj2w
-Message-ID: <CALavJQE5Fd8_ToQZMSa5rz5JzAjLQ_OhgsNXCmnHD2GVbf0MAQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] xfs: protect direct-I/O mappings during CoW
-To: Thomas Xuan Meng <txm20@cantab.ac.uk>
-Cc: "cem@kernel.org" <cem@kernel.org>, "brauner@kernel.org" <brauner@kernel.org>, 
-	"linux-xfs@vger.kernel.org" <linux-xfs@vger.kernel.org>, 
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAX386BIjlreqsfSw--.28329S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WryfKryfXFWfuryUKw4rXwb_yoW7CF1Upa
+	sak3s5Cr97GFy2va9xAF1xJr13Ww4kAF1jgr93Z345JrZ8JFs293ZrKFyrWFWqgrn7Xrs0
+	v34kG34xGw1DZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ui0eLUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0ALR32s5IoJmZQAA3t
 
-On Sat, Jan 2, 2027 at 10:44 AM Thomas Xuan Meng <txm20@cantab.ac.uk> wrote:
-> You found this problem independently, and the cover letter of the next
-> version will say so.
+When a folio contains both mapped blocks and holes, such as with filesystem
+blocks smaller than PAGE_SIZE or with large folios, the filesystem must
+verify the hole blocks as well as the mapped range.
 
-Thanks, Thomas. I appreciate that.
+Test nonzero data with a leading hole and with a mapped prefix followed by
+a tail hole. Verify buffered, direct-I/O, and mmap reads from offset zero,
+then corrupt the selected hole's Merkle leaf hash and require the read to
+fail.
 
-> So it would help a lot if you could run your tests on that version, too.
-> I'll cc you when I post it.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Changes in v4:
+- Add valid-read checks for buffered I/O, direct I/O, and mmap before
+corrupting the hole hash.
+- Cover both a leading hole and a mapped-prefix/tail-hole layout.
+- Use SHA-256's fixed 32-byte digest size and call the test only when leaf
+hashes fit in one Merkle tree block.
 
-I'd be happy to run my tests on v2. I'll reply there with the results
-once you've posted it.
+Tested: xfstests generic/574 passed on ext4 in x86_64 QEMU (1 test).
 
-I've also run a delayed buffered-read test. It reproduces the bug on the
-unpatched kernel and passes with your v1. These tests don't cover your
-atomic-write changes. Claude Code assisted with the testing.
+ tests/generic/574 | 104 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
 
-Best,
-Eddie
+diff --git a/tests/generic/574 b/tests/generic/574
+index ebe081e80c07bca52fdfb331a5ba85bc27977ab7..c406f36f93ec1f86ea4184004fa95198c7c98f37 100755
+--- a/tests/generic/574
++++ b/tests/generic/574
+@@ -152,6 +152,101 @@ corrupt_eof_block_test()
+ 	grep -q 'Bus error' $tmp.err || diff $tmp.out $tmp.zeroes_out
+ }
+ 
++mixed_sparse_hole_test()
++{
++	local verity_block_size=$1
++	local fs_block_size=$2
++	local file_len=$((fs_block_size * 4))
++	local hash_size=32 # SHA-256
++	local leaf_hashes=$(((file_len + verity_block_size - 1) / \
++			     verity_block_size))
++	local hashes_per_tree_block=$((verity_block_size / hash_size))
++	local hash_offset hole_block block first_data_block last_data_block
++	local layout
++
++	# The leaf hashes must fit in one Merkle tree block.  Then the leaf
++	# level starts at offset zero in the Merkle tree.
++	if (( leaf_hashes > hashes_per_tree_block )); then
++		return
++	fi
++
++	for layout in leading tail; do
++		rm -rf "${SCRATCH_MNT:?}"/*
++		truncate -s "$file_len" "$fsv_orig_file"
++		if [ "$layout" = leading ]; then
++			hole_block=0
++			first_data_block=1
++			last_data_block=3
++		else
++			hole_block=2
++			first_data_block=0
++			last_data_block=1
++		fi
++		for ((block = first_data_block; block <= last_data_block; block++)); do
++			printf 'X' | dd of="$fsv_orig_file" bs=1 \
++				seek=$((block * fs_block_size)) conv=notrunc status=none
++		done
++		cp --sparse=always "$fsv_orig_file" "$fsv_file"
++		_fsv_enable "$fsv_file" --hash-alg=sha256 \
++			--block-size=$verity_block_size
++
++		# Check the non-zero data and sparse hole on an uncorrupted file.
++		_scratch_cycle_mount
++		cat "$fsv_file" > "$tmp.mixed.expected"
++		if ! cmp "$fsv_orig_file" "$tmp.mixed.expected"; then
++			echo "Uncorrupted $layout-hole file read incorrectly"
++		fi
++
++		_scratch_cycle_mount
++		if ! dd if="$fsv_file" bs=$fs_block_size iflag=direct status=none \
++				of="$tmp.mixed.dio.expected"; then
++			echo "Could not read uncorrupted $layout-hole file with DIO"
++		elif ! cmp "$fsv_orig_file" "$tmp.mixed.dio.expected"; then
++			echo "Uncorrupted $layout-hole file DIO read incorrectly"
++		fi
++
++		_mread "$fsv_orig_file" 0 "$file_len" > "$tmp.mixed.mmap.expected"
++		_mread "$fsv_file" 0 "$file_len" > "$tmp.mixed.mmap.out" \
++			2>"$tmp.mixed.mmap.err"
++		if grep -q 'Bus error' "$tmp.mixed.mmap.err" ||
++		   ! cmp "$tmp.mixed.mmap.expected" "$tmp.mixed.mmap.out"; then
++			echo "Uncorrupted $layout-hole file mmap read incorrectly"
++		fi
++
++		# The leaf level starts at offset zero when its hashes fit in one
++		# Merkle tree block.
++		hash_offset=$((hole_block * fs_block_size / verity_block_size *
++				hash_size))
++		printf XXXXX | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
++			"$hash_offset"
++
++		# Each read starts at offset zero and must verify the selected hole.
++		_scratch_cycle_mount
++		if cat "$fsv_file" >/dev/null 2>"$tmp.mixed.read.err"; then
++			echo "Unexpectedly read a $layout-hole file with a corrupted hash"
++		elif ! grep -q 'Input/output error' "$tmp.mixed.read.err"; then
++			echo "Wrong error reading a corrupted $layout-hole hash"
++			cat "$tmp.mixed.read.err"
++		fi
++
++		_scratch_cycle_mount
++		if dd if="$fsv_file" bs=$fs_block_size iflag=direct status=none \
++			of=/dev/null 2>"$tmp.mixed.dio.err"; then
++			echo "Unexpectedly read a corrupted $layout-hole hash with DIO"
++		elif ! grep -q 'Input/output error' "$tmp.mixed.dio.err"; then
++			echo "Wrong DIO error for a corrupted $layout-hole hash"
++			cat "$tmp.mixed.dio.err"
++		fi
++
++		_mread "$fsv_file" 0 "$file_len" >/dev/null \
++			2>"$tmp.mixed.mmap.err"
++		if ! grep -q 'Bus error' "$tmp.mixed.mmap.err"; then
++			echo "Mmap did not report SIGBUS for a corrupted $layout-hole hash"
++			cat "$tmp.mixed.mmap.err"
++		fi
++	done
++}
++
+ test_block_size()
+ {
+ 	local block_size=$1
+@@ -189,6 +284,15 @@ test_block_size()
+ 	# Sparse file.  Corrupting the Merkle tree should still cause reads to
+ 	# fail, i.e. the filesystem must verify holes.
+ 	corruption_test $block_size 200000 100 10 true true
++
++	# Mixed mapped and hole ranges must verify the hole blocks too.
++	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
++	local mixed_file_len=$((fs_block_size * 4))
++	local hashes_per_tree_block=$((block_size / 32))
++	if (( block_size <= fs_block_size &&
++	      mixed_file_len / block_size <= hashes_per_tree_block )); then
++		mixed_sparse_hole_test "$block_size" "$fs_block_size"
++	fi
+ }
+ 
+ # Always test FSV_BLOCK_SIZE.  Also test some other block sizes if they happen
+
