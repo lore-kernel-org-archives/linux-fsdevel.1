@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798888989;
-	b=YRAiKZqHfb3qnRT9+bwArEtilQ/l1K5gfQx9r6BdIhQZRNgaX8UvySOQOT7Qgy4UOWGq
-	 lSdbZUZzKu3QM84zH3HGSnjrUhKJHUVb4KnRuxj93M8qQ6wNHKMMj6me+ltewB9iSg6l7
-	 fPBdJznj3opFhEhdfSpuFEm5Ombnx3Wq521FGBzn1ICiSSB5T/0pCRCRdNyoZMgD2yAlt
-	 pARyhXFF1RqIKmgh0i38L8HRDQICnjHWU2djm1PlmXtHeIJAlcSgNJMQGBHDDxFNOslc6
-	 iicM8uvpBuz668sHycHQMxlakp1EdzrHR5zXVzhnSlR+6rYiLHTIYB3foBi4lads8Cg==
+	t=1798895920;
+	b=rCDCLBOHVlHLWj+iBoxQC34xQ2ja54MwKzQoBmBLkUn9u1iBob+UrnPF09JhhlPFRQfU
+	 b5PblITf3RzONPLAVtMhEbb+dhd1vkTBklj5P97V0qmROXeDfxIWPgCvc4wrmGGky+p4A
+	 HHDX3+ulRnGG9eZGp1Y8i2KhE/+QW/1BuwVFmI98jAXEJu2DoELT7qVYJynLXj3HDd3lt
+	 g+I52ctB9P3cV3PU3xEMPQyU5Akc6PVyRhli538Pi4yWXyKC1f+9Uh6lTp2fUTbdg7bfp
+	 rjh/yQ0xsuKxqnEeBADDMvW7oZCSXmClGq+IQt/uqBR5V3NMUqJgbFJiDuZHtM6HghA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798888989;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ar4+72He0CN9tZ7JoA7mBvSKI+Y39MunbjW2Bs1YMrk=;
-	b=WtO4QZVuJO9/3U6fruPsiWCd0Ri2bcOF7/v5mmnqC8uy/TmTW93bTZC4sxy42/5QILXc
-	 nd4twdQ/zibXaPKZALfNZ9HWRVupzeUstmgVyHKKoEdkwZ+qaloDZtlYXNs2+SuwvGqZ3
-	 JjByLadv8NX8D/Co79Zs+mhy6CLUtVfn/+n7bCvjNLM9WnN2/QhIqcMNcu9cQtTOdtZ5V
-	 i8PO+Ue9OHVHsM+yFwUde+Pqacr/FrIjaeNNQwmADfUXqpxdk3+OK7T409vFHudOtz8qf
-	 ylbPTWQo9lAs2ZyLlV4On7GMStTQlEglbN59E6BoCWvDdPg+v54yb9ZaEcoA1/Rp76w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895920;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=rnzzXTuSYGAxus8Tcii4nW0PdncDVOlbTiXxsENpwso=;
+	b=tMOLAtMCw1h9P8J6zWUa8tvMxhLmxpkzRCWfZgPfEHc1tNOAYmFtC9bxCZS4O5BS1QRT
+	 tHqT4oiy0o3R12JAY8uYHfH6+lp0rQWhjbKaFA9OEi+3owEnHtyQxpw5+2/KDmD7MUhq7
+	 K7wk80c6k1oDRVMqGPLiTkW4wNYgz2d8i+hsjD5mCPnL/bQFDqqtUgpcW2M0RuzXQM6r2
+	 tKIua6eRtR/g7WZf5Djq0/QgOB3XtRb9vQJB/CwawOjPry2UimQfMRpZKjBSvE6/38b6a
+	 zedKYjTdPo2CtOSHLoSsuP6eTGH52F9LKcQe0/8/jz0mxAy+3XwmRT09Q15p302Gd1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8YmVVXB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gciimrc3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E912C606A31F;
-	Sat,  2 Jan 2027 11:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D904E606A31F;
+	Sat,  2 Jan 2027 13:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8YmVVXB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gciimrc3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798888988;
-	b=paJHf8O3oVGIIzAXJy5aq6TC+5fC0nM5pmRCS/b57w1mGjXZYC6aKt/M7MhNAw2yo+JU
-	 g2JiEx/Vgf/M1Vz6SyRGFzVPlCZV2aSPHvBtG0/JP/jNmL9/UdcQioExjIqpcJOQ4eEvr
-	 3pAYsBy1MNgfIxUm11Zheix7YusfI075RHICncnwKPj73Bw3kxhKQD/L9A9rMOdD80LaC
-	 UAww0QppW0oM2wkuz1DtHUE0A/2616O2wmW33fIbPqlreypwbpO5NTlDebQtSDJwnP6K/
-	 8430ZSttQBv1ATyr7wDtNdcZEtyPAGhYzY3xhsug8fTC4yg+8gwZfY9FoMxE/x1B2iQ==
+	t=1798895920;
+	b=2BMru6CRwvDpHCMTS8kPjc2FdAk1Xjvol05YaK8+EtagTgy2/3S0ODD8/C0HoEbKDmIt
+	 qw4Bdpo7iTNuxRPsQugcCa8fzro6Zl42m0pBalA6HN40pvq4a2ZGRY4jui2GX56ZrBOQJ
+	 oPvvteSN3UmuE4HRc5daH/SUXSb7TmpOo25XyacKzDXJV3E5+8510X+xA235qzr3dhkTW
+	 vEd/e0TCMXXcaBW2gTgP1hdvEe09yoMun84AxoMM0DP4GQsl7x/jsHNN05xB9I4zVeUgz
+	 3oybIos3nIV9dU5NDdZBr4yTRbNflJyW+/d691wQrTuizMlmPgZbJlnaf6ZoBf1XqUw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798888988;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=Ar4+72He0CN9tZ7JoA7mBvSKI+Y39MunbjW2Bs1YMrk=;
-	b=U4FII6/rWVx+7CGGjCRhAJM3Mf2Ur6nNRN/NX/V79gFHgIcadgp4/IIfDzxazm2biVWv
-	 N18YlS9bMdaNwoGThh81bJwPCpx3Zqc8Zpejmm6Ilnd30s8QbqjuGIWlr+pBez4jPLm63
-	 929kGU5u5IZrjpp8xEatdTMKspjU1Ca7hZc/FJ1SPIxs2tjWbZPr/nzjkKxMfIIHlX56K
-	 Noj44HoHheSC7PijuQbAf7qd0h0FQk0AyHQSh0nc67NQdlhjyNFzOs++vMKI5zvGmFhg4
-	 1XB0Eb3NacgC0LzansWm6HzZMVFo3UGajUmv4lX9hyPFN0oL//0UyZmMh0UgjhYAStg==
+	c=relaxed/relaxed; t=1798895920;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rnzzXTuSYGAxus8Tcii4nW0PdncDVOlbTiXxsENpwso=;
+	b=MKoYOLPd2ni3tpJ7+Vg0jTNpLrVDpcDinDieL0WV7uMktc8Px4RKIisZvTyGz251EuJS
+	 PNnUroToqBIR5Zjpe6j24/nIkYJ4NiOfUaTjrWNni2BZwfdhNVVxWfB3WKI+LDlvIqtCw
+	 iB7XBPELh7BCbh3eTWV837VX/+fuwTrKJSDe82urx8R3WyuhTzPscEgFe+9Q4pG4hgyTw
+	 IPy9G9/Jq5YBLc4r4T8Yflke0FA8sSmVVP5hceeNCAaqegeAsF1n9jjfie3Hk1xLJ9ZJZ
+	 uxQTfIE+1CtQ4QbQtkAnfrmGsk8LWYm+k4iLo3CvBpr3sgybIeMWl6pGSov/rho8Flg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A4CE11F000C4;
-	Sat,  2 Jan 2027 11:23:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B05891F000C4;
+	Sat,  2 Jan 2027 13:18:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798888988;
-	bh=Ar4+72He0CN9tZ7JoA7mBvSKI+Y39MunbjW2Bs1YMrk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=W8YmVVXBD+MHfEIpKL/K0G4Edm+rgndJ7tKDd1bMXl/ud2XebPRRldeeR7vRzmcol
-	 7kJztX/fdC1RG5RJxnQ8Lm/MsF5yL8v+XwYVUbfvpsMhJHVCNUeLTpg/CBRMlXpSbS
-	 htz/kz/bie7VonIdkKXnp6xlNZRAnXxWe3i4nOjne2urSec3t9QsPIMfqep355Wp0L
-	 SReuGTRhNTWYU7xXNS57gK/N+4dTGDVA6/j8zK6mZU2ymSEcmw7ZmTp2jB4ZWXYVd0
-	 pogiBVQmX2ae3bprcdadZaNZzfh8NA6W4VzLkCZojidZ+U74aInzooR5mLkDtO+wPN
-	 N9dqZDFRDc3EQ==
+	s=k20260515; t=1798895920;
+	bh=rnzzXTuSYGAxus8Tcii4nW0PdncDVOlbTiXxsENpwso=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Gciimrc348xkmHNrz5yj5DldQUuzGybz/KAecsvHBJOnYmBIGdmiNwrg9a1mHBY2R
+	 jkluG+q+Y8xM6iPd/xMHyz5kbJRXaMzq5VDC61nZ26yJZRnKG0e/JcyCgH6PNBoy8i
+	 xwqRhyvl8pY6CACEEVgf0fKmbe3wOczlsUyUTUl/Kbo8dNPaz3UqueIRHXjSQFStp5
+	 USQAlc39dUrPgQZ6a8G6GlJnM4W/vFefsbzuD1+vHMrt8KmSdo0y1X6iwKcDxCMO+V
+	 rFLC/UuBE1cL/jfYF1RRTl6X/8diN+IeNorR+gUNGdI1CgcVqnuyigKiysHo9yGNCs
+	 1NE87SRXDQSqg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EE9635954B;
-	Sat,  2 Jan 2027 11:23:06 +0000 (UTC)
-From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 05:23:07 -0600
-Subject: [PATCH v3] fanotify: replace access_waitq with
- wait_var_event_state and hash access_list
+	by lkml.kernel.org (Postfix) with ESMTP id 2B9A4595A8;
+	Sat,  2 Jan 2027 13:18:39 +0000 (UTC)
+From: Thomas Meng via B4 Relay <devnull+txm20.cantab.ac.uk@kernel.org>
+Subject: [PATCH 0/9] xfs: don't let I/O use the old blocks of a CoW after
+ they are freed
+Date: Sat, 02 Jan 2027 13:18:32 +0000
+Message-Id: <20270102-xfs-cow-freed-blocks-v1-0-19cd3a306c5c@cantab.ac.uk>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,395 +85,210 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-fanotify-perm-scale-v3-1-618a41eb1709@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABreOGsC/32NTQqDMBBGryKz7hQTW/9WvUdxEceJDqiRRKQi3
- r2pB+jyPfjed0BgLxygTg7wvEkQN0fIbgnQYOaeUbrIoFNdpCpVaM3sVrE7LuwnDGRGxodRpX1
- mBVVKQ1wunq18ruq7iTxIWJ3fr5NN/+z/3qZRYdV2Oi+pzYnMq5+MjHdyEzTneX4BsNZtaLYAA
- AA=
-To: jack@suse.cz, amir73il@gmail.com
-Cc: linux-fsdevel@vger.kernel.org, lkp@intel.com, 
- linux-kernel@vger.kernel.org, matt@bobrowski.net, 
- Fedor Truntsev <ftruncev@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798888986; l=14042;
- i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
- bh=TNAxvS3UeoFVM73cfhm8COEzKkMMoSuCG60kZYRyOvo=;
- b=5XivrVkfB9avegox+Aqrl6MW5eYrysmoWyMZOl5+Zw2ZA7HNCOA/B+j5uYV/W1pET5t8bCPFk
- Tvz4fTgmWF9DnnTX6KQVI8V7HJqubVirgZUbpy+9u+2LzrbTLgMofnn
-X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
- pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
-X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
- auth_id=2089
-X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
-Reply-To: ftruncev@gmail.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACn5OGsC/yXMQQrCQAxG4auUrA1MR9TiVcSFmf7RqHRkUrVQe
+ ndHXX6L92ZyFIPTvpmp4GVueahoVw2ly2k4g62vphjiLrQh8qTOKb9ZC9Cz3HO6Oeu2U1lLB9k
+ I1fRRoDb9tofj3/6UK9L4fdGyfAA85hpieAAAAA==
+X-Change-ID: 20270102-xfs-cow-freed-blocks-f68fb3b8eb5b
+To: Carlos Maiolino <cem@kernel.org>
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ John Garry <john.garry@linux.dev>, Eddie Susalla <ejsusalla@gmail.com>, 
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Willy Tarreau <w@1wt.eu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798895917; l=9682;
+ i=txm20@cantab.ac.uk; s=xfs-series; h=from:subject:message-id;
+ bh=BqVTKU4Bc2CiWlK/VM8rxVpGw3HzYbV2B8BhIy3t458=;
+ b=Y1zrny5nolXN5X45hej8FZCB0b6cqtmU+UMWM4K77kvOLk3PNbwp7boXNsPVVRsEH51Ar1dSn
+ 6qNo/ORpFNzDBWJc/8gveLvZAUuX7aYdqZkvctA+MvJsGGQKJlp8ZtW
+X-Developer-Key: i=txm20@cantab.ac.uk; a=ed25519;
+ pk=o3aPPy28tuG4WyITSANXyCc/wwDcWQ5hSlgPJwdntVk=
+X-Endpoint-Received: by B4 Relay for txm20@cantab.ac.uk/xfs-series with
+ auth_id=2094
+X-Original-From: Thomas Meng <txm20@cantab.ac.uk>
+Reply-To: txm20@cantab.ac.uk
 
-From: Fedor Truntsev <ftruncev@gmail.com>
+I/O looks up its blocks under the ILOCK, but uses them after it has
+dropped the lock. That is why truncate, fallocate, reflink and
+exchange-range keep everybody out and wait for i_dio_count before they
+take blocks away from a file.
 
-Fanotify permission event handling currently has two O(N^2) bottlenecks
-under concurrent FAN_OPEN_PERM / FAN_OPEN_EXEC_PERM / FAN_ACCESS_PERM /
-FAN_PRE_ACCESS workloads:
+The end of a CoW doesn't. xfs_reflink_end_cow() remaps the new blocks and
+drops the reference to the old ones. If there is no other reference, they
+are freed, even if I/O that has looked them up is still in flight. By the
+time it gets to the disk, the blocks can belong to another file.
 
-1. Every waiting task sleeps non-exclusively on
-   group->fanotify_data.access_waitq, and every single response in
-   finish_permission_event() calls wake_up(&access_waitq), waking all N
-   blocked threads on every response (N*(N-1)/2 spurious wakeups).
-2. process_access_response() linearly walks
-   group->fanotify_data.access_list under group->notification_lock to
-   match event->fd, degrading to O(N^2) when multi-threaded responders
-   answer out of order.
+xfs_reflink_end_cow() can't just wait for i_dio_count, because it runs in
+the completion of direct I/O, and in writeback that direct I/O can wait
+for. So this is what the series does:
 
-Replace access_waitq with per-event wait_var_event_state() /
-wake_up_var(&event->state) using smp_load_acquire() paired with
-smp_store_release() + smp_mb(). Because wake_up_var() hashes only the
-address without dereferencing it, waking after dropping
-notification_lock is UAF-safe even if the waiter immediately frees the
-event. Convert unlocked-read state stores (FAN_EVENT_REPORTED /
-FAN_EVENT_CANCELED) to WRITE_ONCE() for KCSAN hygiene.
+Patch 1 is for a separate bug that turned up on the way: a buffered write
+can bring back what was in a CoW block before it was allocated.
 
-For O(1) fd lookup, add a 256-bucket access_hash allocated only for
-FSNOTIFY_PRIO_CONTENT / FSNOTIFY_PRIO_PRE_CONTENT groups when
-CONFIG_FANOTIFY_ACCESS_PERMISSIONS is enabled (zero overhead for normal
-groups), reusing the already-existing unused event->fae.merge_list node
-(zero bytes added to struct fanotify_perm_event). Keep access_list for
-perm_group_watchdog() and fanotify_release(), and pick the tail-most
-matching entry in the hash bucket to preserve FIFO ordering if userspace
-reuses an fd before responding.
+Patches 2 and 3 are about direct writes to reflink files. They only write
+in place if the block isn't shared and the CoW fork has no extent for it.
+So it is enough if nobody adds a staging extent over a block that isn't
+shared while other direct I/O is in flight. Such staging extents come from
+the CoW extent size hint (patch 3). Patch 2 fixes a case in which a direct
+write goes past a staging extent without noticing it.
 
-Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 4 vCPU, LOCKDEP=y,
-0 lockdep warnings) with 256 concurrent threads each performing 4
-FAN_OPEN_PERM opens (1,024 total) answered in LIFO batches:
+Patches 4 and 5 are about CoW-based atomic writes. They replace blocks even
+if these aren't shared, and also in files without the reflink flag, where
+other direct writes never look at the CoW fork. Now they keep out all
+other I/O until they are done (patch 4), and writeback doesn't use what
+they leave in the CoW fork of such files (patch 5).
 
-  Before: 656.92 ms
-  After:   66.90 ms (9.82x faster)
+Patches 6 and 7 are about reads of reflink files, direct ones and those for
+the page cache. They also use shared blocks, and after a CoW the other
+owner can free these or overwrite them in place at any time. So a CoW now
+waits for the reads of its range that have been submitted, and the others
+look up their blocks again.
 
-Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
----
-Changes in v3:
-- Move fanotify_access_hash_bucket() and FANOTIFY_ACCESS_HTABLE_* macros
-  from fanotify.h into fanotify_user.c to fix CONFIG_FANOTIFY=n build
-  errors via fs/notify/fdinfo.c (Reported-by: kernel test robot
-  <lkp@intel.com>).
-- Compile-verified W=1 across CONFIG_FANOTIFY=y/n and
-  CONFIG_FANOTIFY_ACCESS_PERMISSIONS=y/n.
-- Link to v2: https://lore.kernel.org/r/20270101-fanotify-perm-scale-v2-1-9bd268cb6cca@gmail.com
+Patch 8 is about CoW-based atomic writes again, but not about freed blocks.
+If a page of their range is dirtied through a mapping in the meantime,
+writeback can use some of the new blocks, and then only a part of the write
+is done. So far, the next fsync() has noticed many of these cases. After
+patch 4 it wouldn't any more, so now such a write is done again.
 
-Changes in v2:
-- Resend via b4 to prevent Gmail line-wrapping of diff hunk headers.
----
- fs/notify/fanotify/fanotify.c      |  19 +++++--
- fs/notify/fanotify/fanotify.h      |   2 +-
- fs/notify/fanotify/fanotify_user.c | 108 ++++++++++++++++++++++++++++---------
- include/linux/fsnotify_backend.h   |   3 +-
- 4 files changed, 102 insertions(+), 30 deletions(-)
+Patch 9 is about failed writeback. It frees the staging extents that it
+used, even if a direct write is still writing to them.
 
-diff --git a/fs/notify/fanotify/fanotify.c b/fs/notify/fanotify/fanotify.c
-index 5cff9423a..2b473fff2 100644
---- a/fs/notify/fanotify/fanotify.c
-+++ b/fs/notify/fanotify/fanotify.c
-@@ -10,6 +10,7 @@
- #include <linux/sched/signal.h>
- #include <linux/types.h>
- #include <linux/wait.h>
-+#include <linux/wait_bit.h>
- #include <linux/audit.h>
- #include <linux/sched/mm.h>
- #include <linux/statfs.h>
-@@ -212,6 +213,15 @@ static int fanotify_merge(struct fsnotify_group *group,
- 	return 0;
- }
- 
-+static bool fanotify_perm_event_answered(struct fanotify_perm_event *event)
-+{
-+	/*
-+	 * Pairs with smp_store_release() in finish_permission_event() to
-+	 * ensure event->response and event->audit_rule are visible.
-+	 */
-+	return smp_load_acquire(&event->state) == FAN_EVENT_ANSWERED;
-+}
-+
- /*
-  * Wait for response to permission event. The function also takes care of
-  * freeing the permission event (or offloads that in case the wait is canceled
-@@ -227,9 +237,9 @@ static int fanotify_get_response(struct fsnotify_group *group,
- 
- 	pr_debug("%s: group=%p event=%p\n", __func__, group, event);
- 
--	ret = wait_event_state(group->fanotify_data.access_waitq,
--				  event->state == FAN_EVENT_ANSWERED,
--				  (TASK_KILLABLE|TASK_FREEZABLE));
-+	ret = wait_var_event_state(&event->state,
-+				   fanotify_perm_event_answered(event),
-+				   (TASK_KILLABLE | TASK_FREEZABLE));
- 
- 	/* Signal pending? */
- 	if (ret < 0) {
-@@ -237,7 +247,7 @@ static int fanotify_get_response(struct fsnotify_group *group,
- 		/* Event reported to userspace and no answer yet? */
- 		if (event->state == FAN_EVENT_REPORTED) {
- 			/* Event will get freed once userspace answers to it */
--			event->state = FAN_EVENT_CANCELED;
-+			WRITE_ONCE(event->state, FAN_EVENT_CANCELED);
- 			spin_unlock(&group->notification_lock);
- 			return ret;
- 		}
-@@ -1026,6 +1036,7 @@ static void fanotify_free_group_priv(struct fsnotify_group *group)
- {
- 	put_user_ns(group->user_ns);
- 	kfree(group->fanotify_data.merge_hash);
-+	kfree(group->fanotify_data.access_hash);
- 	if (group->fanotify_data.ucounts)
- 		dec_ucount(group->fanotify_data.ucounts,
- 			   UCOUNT_FANOTIFY_GROUPS);
-diff --git a/fs/notify/fanotify/fanotify.h b/fs/notify/fanotify/fanotify.h
-index d817a8bf6..a1809c4bd 100644
---- a/fs/notify/fanotify/fanotify.h
-+++ b/fs/notify/fanotify/fanotify.h
-@@ -267,7 +267,7 @@ enum fanotify_event_type {
- 
- struct fanotify_event {
- 	struct fsnotify_event fse;
--	struct hlist_node merge_list;	/* List for hashed merge */
-+	struct hlist_node merge_list;	/* List for hashed merge or access_hash */
- 	u32 mask;
- 	struct {
- 		unsigned int type : FANOTIFY_EVENT_TYPE_BITS;
-diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
-index 50ad8490c..68d995b77 100644
---- a/fs/notify/fanotify/fanotify_user.c
-+++ b/fs/notify/fanotify/fanotify_user.c
-@@ -13,6 +13,7 @@
- #include <linux/syscalls.h>
- #include <linux/slab.h>
- #include <linux/types.h>
-+#include <linux/wait_bit.h>
- #include <linux/uaccess.h>
- #include <linux/uio.h>
- #include <linux/compat.h>
-@@ -28,6 +29,20 @@
- #include "../fdinfo.h"
- #include "fanotify.h"
- 
-+/*
-+ * Use 256 size hash table to speed up permission response lookup by fd.
-+ */
-+#define FANOTIFY_ACCESS_HTABLE_BITS	(8)
-+#define FANOTIFY_ACCESS_HTABLE_SIZE	BIT(FANOTIFY_ACCESS_HTABLE_BITS)
-+#define FANOTIFY_ACCESS_HTABLE_MASK	(FANOTIFY_ACCESS_HTABLE_SIZE - 1)
-+
-+static inline struct hlist_head *
-+fanotify_access_hash_bucket(struct fsnotify_group *group, int fd)
-+{
-+	return &group->fanotify_data.access_hash[fd &
-+						 FANOTIFY_ACCESS_HTABLE_MASK];
-+}
-+
- #define FANOTIFY_DEFAULT_MAX_EVENTS	16384
- #define FANOTIFY_OLD_DEFAULT_MAX_MARKS	8192
- #define FANOTIFY_DEFAULT_MAX_GROUPS	128
-@@ -346,7 +361,7 @@ static struct fanotify_event *get_one_event(struct fsnotify_group *group,
- 	 */
- 	fsnotify_remove_first_event(group);
- 	if (fanotify_is_perm_event(event->mask))
--		FANOTIFY_PERM(event)->state = FAN_EVENT_REPORTED;
-+		WRITE_ONCE(FANOTIFY_PERM(event)->state, FAN_EVENT_REPORTED);
- 	if (fanotify_is_hashed_event(event->mask))
- 		fanotify_unhash_event(group, event);
- out:
-@@ -401,8 +416,8 @@ static int process_access_response_info(struct iov_iter *from,
- }
- 
- /*
-- * Finish processing of permission event by setting it to ANSWERED state and
-- * drop group->notification_lock.
-+ * Finish processing of permission event by setting it to ANSWERED state,
-+ * dropping group->notification_lock, and waking the waiting task.
-  */
- static void finish_permission_event(struct fsnotify_group *group,
- 				    struct fanotify_perm_event *event, u32 response,
-@@ -416,13 +431,25 @@ static void finish_permission_event(struct fsnotify_group *group,
- 	if (response & FAN_INFO)
- 		memcpy(&event->audit_rule, friar, sizeof(*friar));
- 
--	if (event->state == FAN_EVENT_CANCELED)
-+	if (event->state == FAN_EVENT_CANCELED) {
- 		destroy = true;
--	else
--		event->state = FAN_EVENT_ANSWERED;
-+	} else {
-+		/* Pairs with smp_load_acquire() in fanotify_get_response(). */
-+		smp_store_release(&event->state, FAN_EVENT_ANSWERED);
-+	}
- 	spin_unlock(&group->notification_lock);
--	if (destroy)
-+	if (destroy) {
- 		fsnotify_destroy_event(group, &event->fae.fse);
-+	} else {
-+		/*
-+		 * Pairs with prepare_to_wait_event() + smp_load_acquire() in
-+		 * fanotify_get_response(). wake_up_var() hashes &event->state
-+		 * without dereferencing it, so it is safe even if the waiter
-+		 * observes FAN_EVENT_ANSWERED and frees @event concurrently.
-+		 */
-+		smp_mb();
-+		wake_up_var(&event->state);
-+	}
- }
- 
- static int process_access_response(struct fsnotify_group *group,
-@@ -430,7 +457,7 @@ static int process_access_response(struct fsnotify_group *group,
- 				   struct iov_iter *info,
- 				   size_t info_len)
- {
--	struct fanotify_perm_event *event;
-+	struct fanotify_perm_event *event = NULL, *pos;
- 	int fd = response_struct->fd;
- 	u32 response = response_struct->response;
- 	int errno = fanotify_get_response_errno(response);
-@@ -495,15 +522,23 @@ static int process_access_response(struct fsnotify_group *group,
- 	if (fd < 0)
- 		return -EINVAL;
- 
--	spin_lock(&group->notification_lock);
--	list_for_each_entry(event, &group->fanotify_data.access_list,
--			    fae.fse.list) {
--		if (event->fd != fd)
--			continue;
-+	if (!group->fanotify_data.access_hash)
-+		return -ENOENT;
- 
-+	spin_lock(&group->notification_lock);
-+	/*
-+	 * Pick the tail-most matching entry to preserve FIFO order if
-+	 * userspace closed and reused an fd before responding.
-+	 */
-+	hlist_for_each_entry(pos, fanotify_access_hash_bucket(group, fd),
-+			     fae.merge_list) {
-+		if (pos->fd == fd)
-+			event = pos;
-+	}
-+	if (event) {
-+		hlist_del_init(&event->fae.merge_list);
- 		list_del_init(&event->fae.fse.list);
- 		finish_permission_event(group, event, response, &friar);
--		wake_up(&group->fanotify_data.access_waitq);
- 		return ret;
- 	}
- 	spin_unlock(&group->notification_lock);
-@@ -1006,16 +1041,23 @@ static ssize_t fanotify_read(struct kiocb *iocb, struct iov_iter *to)
- 		if (!fanotify_is_perm_event(event->mask)) {
- 			fsnotify_destroy_event(group, &event->fse);
- 		} else {
--			if (ret <= 0 || FANOTIFY_PERM(event)->fd < 0) {
-+			struct fanotify_perm_event *pevent =
-+				FANOTIFY_PERM(event);
-+
-+			if (ret <= 0 || pevent->fd < 0) {
- 				spin_lock(&group->notification_lock);
--				finish_permission_event(group,
--					FANOTIFY_PERM(event), FAN_DENY, NULL);
--				wake_up(&group->fanotify_data.access_waitq);
-+				finish_permission_event(group, pevent,
-+							FAN_DENY, NULL);
- 			} else {
-+				struct hlist_head *bucket =
-+					fanotify_access_hash_bucket(group,
-+								    pevent->fd);
-+
- 				spin_lock(&group->notification_lock);
- 				list_add_tail(&event->fse.list,
--					&group->fanotify_data.access_list);
--				FANOTIFY_PERM(event)->recv_pid = current->pid;
-+					      &group->fanotify_data.access_list);
-+				hlist_add_head(&event->merge_list, bucket);
-+				pevent->recv_pid = current->pid;
- 				spin_unlock(&group->notification_lock);
- 			}
- 		}
-@@ -1086,6 +1128,7 @@ static int fanotify_release(struct inode *ignored, struct file *file)
- 
- 		event = list_first_entry(&group->fanotify_data.access_list,
- 				struct fanotify_perm_event, fae.fse.list);
-+		hlist_del_init(&event->fae.merge_list);
- 		list_del_init(&event->fae.fse.list);
- 		finish_permission_event(group, event, FAN_ALLOW, NULL);
- 		spin_lock(&group->notification_lock);
-@@ -1110,9 +1153,6 @@ static int fanotify_release(struct inode *ignored, struct file *file)
- 	}
- 	spin_unlock(&group->notification_lock);
- 
--	/* Response for all permission events it set, wakeup waiters */
--	wake_up(&group->fanotify_data.access_waitq);
--
- 	/* matches the fanotify_init->fsnotify_alloc_group */
- 	fsnotify_destroy_group(group);
- 
-@@ -1563,6 +1603,20 @@ static struct hlist_head *fanotify_alloc_merge_hash(void)
- 	return hash;
- }
- 
-+static struct hlist_head *fanotify_alloc_access_hash(void)
-+{
-+	struct hlist_head *hash;
-+
-+	hash = kmalloc_array(FANOTIFY_ACCESS_HTABLE_SIZE,
-+			     sizeof(struct hlist_head), GFP_KERNEL_ACCOUNT);
-+	if (!hash)
-+		return NULL;
-+
-+	__hash_init(hash, FANOTIFY_ACCESS_HTABLE_SIZE);
-+
-+	return hash;
-+}
-+
- DEFINE_CLASS(fsnotify_group,
- 	     struct fsnotify_group *,
- 	     if (!IS_ERR_OR_NULL(_T)) fsnotify_destroy_group(_T),
-@@ -1680,7 +1734,6 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
- 	if (force_o_largefile())
- 		event_f_flags |= O_LARGEFILE;
- 	group->fanotify_data.f_flags = event_f_flags;
--	init_waitqueue_head(&group->fanotify_data.access_waitq);
- 	INIT_LIST_HEAD(&group->fanotify_data.access_list);
- 	INIT_LIST_HEAD(&group->fanotify_data.perm_grp_list);
- 	switch (class) {
-@@ -1697,6 +1750,13 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
- 		return -EINVAL;
- 	}
- 
-+	if (IS_ENABLED(CONFIG_FANOTIFY_ACCESS_PERMISSIONS) &&
-+	    group->priority != FSNOTIFY_PRIO_NORMAL) {
-+		group->fanotify_data.access_hash = fanotify_alloc_access_hash();
-+		if (!group->fanotify_data.access_hash)
-+			return -ENOMEM;
-+	}
-+
- 	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_QUEUE));
- 	if (flags & FAN_UNLIMITED_QUEUE) {
- 		group->max_events = UINT_MAX;
-diff --git a/include/linux/fsnotify_backend.h b/include/linux/fsnotify_backend.h
-index 329c64ea3..38f08dc32 100644
---- a/include/linux/fsnotify_backend.h
-+++ b/include/linux/fsnotify_backend.h
-@@ -266,9 +266,10 @@ struct fsnotify_group {
- 		struct fanotify_group_private_data {
- 			/* Hash table of events for merge */
- 			struct hlist_head *merge_hash;
-+			/* Hash table of pending permission events by fd */
-+			struct hlist_head *access_hash;
- 			/* allows a group to block waiting for a userspace response */
- 			struct list_head access_list;
--			wait_queue_head_t access_waitq;
- 			int flags;           /* flags from fanotify_init() */
- 			int f_flags; /* event_f_flags from fanotify_init() */
- 			struct ucounts *ucounts;
+Other patches on the list:
+
+  - "xfs: protect direct-I/O mappings during CoW" by Eddie Susalla [1] is
+    about the same problem with direct I/O. We found it independently. I
+    had reported it to the maintainers in private on 1 January. Eddie's
+    series makes the end of a CoW wait for all direct I/O to the file, on
+    every file system with reflink=1. Apart from atomic writes, this one
+    only waits for reads of the same range, and only in reflink files. It
+    also covers reads for the page cache.
+  - "xfs: fix stale data and lost mmap writes after a direct write beyond
+    EOF" by Karim Al Houssam al Jobeily [2] conflicts with patch 4 in
+    xfs_file.c. Be careful when merging the two: both take the MMAPLOCK in
+    the completion of a direct write, so a CoW-based atomic write beyond
+    EOF would take it twice.
+  - "xfs: bounce direct reads up front if XFS can't verify the data" by
+    James Sawyer conflicts with patch 6. It relies on direct reads only
+    using ioends if the device needs stable pages, which isn't true any
+    more after patch 6. The check would have to move to
+    xfs_ioend_submit_read_bio().
+  - "xfs: revalidate COW mappings before writing back the next folio" by
+    Fedor Korotkov and Kyle Zeng is about writeback that uses a CoW mapping
+    for too long. This series doesn't fix that, so both are needed. They
+    apply together, and the tests that I ran with both of them pass.
+
+I can rebase if any of these goes in first.
+
+Costs. The numbers are I/Os per second in an emulated VM with one CPU and
+a disk that takes 100 us for each request and can't do atomic writes by
+itself. So please only look at the differences:
+
+                                                      before   after
+  File that was never cloned:
+    16 KB writes, 16 in flight                         40594   40600
+    atomic 16 KB writes, one at a time                  2656    2650
+      16 in flight                                      3672    2686
+      8 threads                                         3074    2382
+      one at a time, next to 4 KB reads                 1532    1309
+        these reads, 16 in flight                      43080   27482
+      one at a time, next to other 16 KB writes         1558    1872
+        these other writes, 16 in flight               22318    3231
+  Clone that shares its blocks:
+    4 KB writes, 16 in flight                           2699    2624
+    4 KB reads, one at a time                           8835    8743
+      16 in flight                                     78510   70108
+      io_uring, in batches of 16                       91106   78730
+    1 MB reads, 16 in flight                            1250    1249
+
+  - CoW-based atomic writes now run one at a time, and all other reads and
+    writes of the same file wait for them. Atomic writes that the disk can
+    do by itself (stx_atomic_write_unit_max_opt) can still run in parallel.
+  - Reads of reflink files take i_ioend_lock twice, don't use the fast path
+    for small reads, and aren't plugged or polled.
+  - A CoW has to wait for reads of the same range that are in flight.
+  - The CoW extent size hint doesn't cover holes and blocks that aren't
+    shared any more while there is direct I/O in flight, so some files end
+    up with more extents. The worst case I measured is a 32 MB clone in
+    which every second 64 KB is a hole. After rewriting it in random 4 KB
+    steps with direct I/O it has 4401 extents instead of 860. If all of it
+    is shared, there is no difference.
+
+Not covered:
+
+  - Zoned devices and DAX. They need their own solution.
+  - Atomic writes that the disk can do by itself can still be torn in the
+    way that patch 8 is about, if the blocks are shared.
+  - Stable kernels that don't use ioends for reads yet need a different
+    version of patches 6 and 7. I can prepare one if this is the right
+    direction.
+
+The series is based on mainline f69035c81d74. fs/xfs and fs/iomap are still
+the same in 4282ca8931bb. The for-next branch of XFS doesn't have the iomap
+changes yet that patches 6 and 7 build on.
+
+Testing, all in emulated x86-64 VMs:
+
+  - The problem that each patch is about was reproduced on f69035c81d74,
+    and is gone with the series. The maintainers have a reproducer. I also
+    have two tests for fstests, which I'll post when fixed kernels are out.
+  - Each patch builds without warnings.
+
+Patch 9 is the newest one. These tests were done before it was added, so
+only with patches 1 to 8:
+
+  - The same reproducers with XFS_DEBUG, KASAN and lockdep, which report
+    nothing.
+  - fstests with XFS_DEBUG: 166 tests for CoW, direct and asynchronous I/O
+    and atomic writes. 161 pass, and 5 can't run in these VMs. The atomic
+    write tests ran on a normal virtual disk and on a simulated SCSI disk
+    that does atomic writes by itself.
+  - Power cut under load: no synced data is lost, no atomic write is torn,
+    and xfs_repair finds nothing.
+  - Builds with W=1, as a module, and for 32-bit x86.
+
+Not tested: real hardware. Zoned devices and DAX only with a stress test,
+realtime devices only with that and some of the reproducers.
+
+AI assistance: A Claude model (Anthropic) wrote the patches, the tests and
+this text, with human assistance. It was asked to produce the patches, to
+reproduce the problems in VMs, and to run the tests. Separate sessions of
+it reviewed the patches. I have read the patches and this text, and I ran
+the reproducer on a kernel without the fix and on one with it.
+
+[1] https://lore.kernel.org/linux-xfs/20270102052739.343755-1-ejsusalla@gmail.com/
+[2] https://lore.kernel.org/linux-xfs/20270102101244.533969-1-karimjobeily@gmail.com/
 
 ---
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270101-fanotify-perm-scale-4a18f537c912
+Thomas Meng (9):
+      xfs: zero the rest of blocks that only exist in the CoW fork
+      xfs: don't write over CoW fork extents in place beyond EOF
+      xfs: don't preallocate CoW blocks over blocks that direct I/O writes to
+      xfs: keep out other direct I/O during a CoW-based atomic write
+      xfs: don't use the CoW fork for writeback to non-reflink files
+      xfs: wait for direct reads before CoW replaces their blocks
+      xfs: wait for page cache reads before CoW replaces their blocks
+      xfs: redo CoW-based atomic writes if writeback has used their blocks
+      xfs: don't cancel CoW extents that direct I/O might be writing to
+
+ fs/xfs/libxfs/xfs_bmap.c |   4 +-
+ fs/xfs/libxfs/xfs_bmap.h |   6 +-
+ fs/xfs/xfs_aops.c        |  24 +++-
+ fs/xfs/xfs_file.c        | 103 ++++++++++++----
+ fs/xfs/xfs_icache.c      |   2 +
+ fs/xfs/xfs_inode.h       |   7 ++
+ fs/xfs/xfs_ioend.c       | 286 +++++++++++++++++++++++++++++++++++++++++++-
+ fs/xfs/xfs_ioend.h       |   4 +-
+ fs/xfs/xfs_iomap.c       |  65 +++++++++-
+ fs/xfs/xfs_reflink.c     | 300 ++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/xfs/xfs_reflink.h     |  21 ++++
+ fs/xfs/xfs_rtalloc.c     |   2 +-
+ 12 files changed, 781 insertions(+), 43 deletions(-)
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20270102-xfs-cow-freed-blocks-f68fb3b8eb5b
 
 Best regards,
--- 
-Fedor Truntsev <ftruncev@gmail.com>
+--  
+Thomas Meng <txm20@cantab.ac.uk>
 
 
