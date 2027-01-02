@@ -1,65 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836828;
-	b=wrQcQ0z82bz1nBlxNKVPsdR9FIiBUVi49JpIT76hwIpB6Y2h/8zC6LUCiA8ql2z2qA5d
-	 QxR8FJy2Z1AiBBlDn4mppZzn1ok9YLT1WA9pRN9Xpk45UXZCSVaKnmpiLCdpWLmzo+gNo
-	 bLCDgZCrJSZ/hprErP/+DybBLvd+F0paXXwfyBKhB5SQZAMO91+pYQrdn02OpobKSTP3V
-	 tY/pzCrsxg9sYde14BqlGcw58jxnUbS7BO0SoFsSkYqbKkHTQA1jbijymVQsKs6CvNjwd
-	 IwGlSrY72xYx2pew+rKJewoWZjlWWRKfHAHv5P/5+xSbbtMAOpc3djrRQa+z0v6TK/A==
+	t=1798851940;
+	b=wzVF1yoazPoICuChkDc4+Kv3uFjWEkWm0ZSGKhxEJJ8bJdex6nenEVb6dpapjxyc03i+
+	 KRk4W6olHkNDhM8tnXhMHJXVgwmB2/GNqVrgkh59mYv/Bub1P8Dw3jHd5RO0bMYT+16Is
+	 UTJWYghQmmGbRdjDXM+YdeVI6D8EWtGrGf4TGoiYCjW6fDU79ZsYV/67USry9rh9rGNH8
+	 m8Lbqh7yXWhN0K5VPhfScll1oyVny2KDbcQuN60Tuhl/KeDnjFuaiWfL+J7K6Prri1cRc
+	 rCgZ3iIVfYBnfK9c2XowDYQToo7yXuB2G2hzxRisQ7j0AvI4c2qt8p6lAAehnsOhMqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836828;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-Envelope-From;
-	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
-	b=5k5pJ7v+Mpap7bcYE08MRfpM1tCdAwwymMA9nthUw7aaoZB6RO/v+Dkgmz2LK4d4g0go
-	 lUxKtKbTIGCqy56Np0bVELnq/52cKfg8hlj1MVi+Aq0XDt8W6AwWIem+4WAkvr4leECrK
-	 wD1D6v1uxVo6tyomol0foGxy4BRBWknghGu6i9A3ty/6RBQJtahEkM7bGjsy6SX64zW5O
-	 UIam1/DbMB/UQaoP0E1iCWlLc7nh6ef2CugTBJ256HwLQo2wUv73vBPVg++qOEVyQQ7Fm
-	 UAGqZ8EPRnLN0j5PvsDjfoEtigrwBQ1HSA2XK7VdPfZqvVTFOyVvV36gJPO7UZjCKUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9EilvCFTbSztlJD3wieRXPsKfesbzWbGzae+3nE1xEY=;
+	b=zBhCYjLgS6eHQnZXoO1BXzW7ZhsxPgzaK7toKzzHNuV39u2TseeykIjArXgNX3xnM80q
+	 7mFEa1A3LHtyYLmNRC2P4s5z3I0hrYnanoKtxQwLocQTB6KmvznbeiDv1CsaXdDrN35RP
+	 K/d8Rn2Y0pHRl+VrNbFQkv2PuJhsTE9VUogJIkMQxGDqQ1SX2qlELKhxyLOjM6BXLkxze
+	 jGyYPJZFXPkAcrN0QRh47U7V53zPlvFjrJBh7s0dF8kFlYbElgZRH12k+A0zxW3WafHLX
+	 TvX6+2eGJB7ye3i6VwFxw9lhZcXQODA4OPoyEiqhNYscqmWtYVhIvDcQVEYr3B6QT5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k;
-	arc=none smtp.remote-ip=198.54.127.128
-Received: from out-2z4y-a128.jellyfish.systems (out-2z4y-a128.jellyfish.systems [198.54.127.128])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVYtwewM;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1721606A31F
-	for <linux-fsdevel@vger.kernel.org>; Fri,  1 Jan 2027 20:53:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1721606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5746606A683
+	for <linux-fsdevel@vger.kernel.org>; Sat,  2 Jan 2027 01:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5746606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k
-Received: from tychen.cc (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k1GHY4T1Wz6tkL;
-	Fri, 01 Jan 2027 20:53:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1798836811;
-	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=KwXhkd0kyvp0ZOsyNYVz4pIHe/Eo2spqcikz9Az4pg+tedRdXqFrklLaZGPRTKOcG
-	 +STHE6joalO8c95MC2aFBnTV+X6X5OJAF7O3mZn/i847I4TZd69nxxci8K1ckjuGK2
-	 0CgmpHCT6f10h0TVhh/qEwx8XQBD9ymemGoUfq0qu+NBfaCIy6uEJmOdbmh/dK3Ovq
-	 bGbHtD96uWj3jOutachAz+iXQiEbVh2ZiCxm3h3QLBkNU1Na5+O52r7HH2RRFjgcbY
-	 lYoopm6ThVB5eZr00u4Ppckv62QRfMV+t1NxfKj5zsXxW+S0TZy/Hkcsi98p5Ch3qz
-	 SVLm4vIVbJ7TQ==
-From: Tianyi Chen <hi@tychen.cc>
-To: Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>,
-    Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>, Liz Fong-Jones <lizf@honeycomb.io>,
- linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org,
- Tianyi Chen <hi@tychen.cc>
-Subject: writeback: retry cleanup when an offline wb drains?
-Date: Sat, 02 Jan 2027 05:53:26 +0900
-Message-ID: <179883680690.428300.17801155548879805005@tychen.cc>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVYtwewM
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1aefd1bf74aso8662923c88.1
+        for <linux-fsdevel@vger.kernel.org>; Fri, 01 Jan 2027 17:05:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798851939; x=1799456739; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9EilvCFTbSztlJD3wieRXPsKfesbzWbGzae+3nE1xEY=;
+        b=hVYtwewM1LX9AGh5XXr7ZH60qiY0ahvKbntGtnQiv9IJYMzTwkTFWExNyWb2QQcfRb
+         CBba07qxEVmn/nWlacgWPHlJ2hXyEaszzEfH/3cjksWChIW5G4SWUiMBnktSXxSm0X/3
+         hZqxuxsuwJkgIhduwN6i05x/YyYfI+n4Na4010vDnYKjLsPNjRpHaTgGZJHMB4zFHRyi
+         hZNEAiwfDRFZ5xTpvuHEtUhQ14jYJ0JyXANMO3A+w8liG5RHlwXLqihGryc5vSn8NyhU
+         3dBrFu8sydKN5wzd5Tuak8t0KtitxF7D0tGGvpZlXHQ2GODovwdbDsxX1RUGgKjvnFW9
+         ojPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798851939; x=1799456739;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9EilvCFTbSztlJD3wieRXPsKfesbzWbGzae+3nE1xEY=;
+        b=gIxAJm07QlPWjXzrF+1+Jjyma36t2oa9/mdvhMEUGGLxVKbQsWlrrfA4u58FT7cPjh
+         CzATo5l13etHkwfPzhID58ZiiOG6Xf53SHttzs8LWTGfaRqhfwYdkJU0WB66AhYISgJY
+         qt1stxEnligFwtSIHzkDortZ0c7mQjskMH1X5WFz902IbuTgtAdYxZQxWnQuI5Srz8mI
+         uhAUcSl+elRcfP6ZlX4K1KfDH32GRcG7nWwKuV16SRPJ6NbeKDVu6qPAq5CrO6mvpGXc
+         YbJi+KnzWVIGVmeVtqnC9klcp9nuLRg4HST7uit3f/1Q/F6IaE80dWO76PCe0KlLtxpz
+         HCqg==
+X-Forwarded-Encrypted: i=1; AL+hErH7E5gVLiElsfhW0JOtTfqJRWxVExVWaGqoHrUwH7ipOhh6lmoAlUXmo/AOTeVVjWv517yyH/fvgR5slIEr@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3iFsvuCXhdmtKhRSVh8nh83xLS8Jjq/U27XYIqgYfxX/ZOiL5
+	zKOSx59UEkxDgE8DPi0Xqj1uZ0qp2Wfy9GmU0iuVeRGjIAevdLKih8Rq
+X-Gm-Gg: AZFdTZdv6QNsL86va2zoA1BZnMWdkDbBWKkscEUNKcY6cBWk6p5qSfJe6UwIC7Ednb8
+	ok2G5UM9fHG8F9l6HGARpBIzMvLeI4BHK5BTatGUqoVv6iWI3FyKkdhqZMG1+zmG8iICLyR+K1a
+	ECjBiasozV9tgkBqXW+WfbY6YlbqODNsbDyOm9q0sPzkCGZ8j5esQxnYz/G8HKEvOT2uwEoLfoM
+	CYjLfbOufAHRjCPkhcUoPPf+2coM6b6cvyOchNr4ygfE4m914N7P7yDz5XTPI7dHPdyn4XnSVHB
+	7o26yR0TThB3FB+xVa0qnPTFYrzUZSID3R5OtC2pQGzvR87hRT3sfa5jC9RkDpAXCUIroQKtO0f
+	g3ggSBPTr8B9sq+onZN09sf2EliOMPGkw2wocLK+r67cK/fV2dTfHXDx3hBkVo710a+RcgOqoOd
+	AX8KpQJLoKI2E2Yq98rbmJLFjSVvvXUsu5K57IM2S4V2okUL9Rz/F/QM1Sk4trgkQOzSVTavSsA
+	eRm0YVL0NqVHAZn6yG/k++XzUNhMiTizZuoJb7balaxoJnb8jltpkmsXkbmWoFbPrcykSNSyiV6
+	bnPO9tNmYIPYWR/uj10ua4nhRYriAlv/XJyAfrzqBhOmGrgU/PDJU7qW9UqVFgr+iPQPB64XkqV
+	E3AJM9WyvUS7G6f1wnFXebRfTl0ZzxQ9mcoObWM9pCkOWV+DbY1WxvFe6GWxOxrMya2XpsL5BBe
+	UCxYH+xgIGyLK7wSDWgArHJ7B53TUFtguqZ4EqYTF9Nl9fvhRpYbQ1JMGM6+f6IktNqDk8XEU6H
+	rJ7oQtbmPRErkSQtKcKF0n9sC/kEpfqNK81pxOKXo3Mct9bAE4d+fbOAuNorCUswA5OVjLMMIcj
+	Zt/xqhW3agTOtpkYPSSLsKN66w==
+X-Received: by 2002:a05:7022:b149:20b0:1c2:a14d:7ea6 with SMTP id a92af1059eb24-1c8b5f01f37mr35213208c88.6.1798851938775;
+        Fri, 01 Jan 2027 17:05:38 -0800 (PST)
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm118108199c88.13.2027.01.01.17.05.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 17:05:38 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	brauner@kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/coredump: add settings file with a longer timeout
+Date: Fri,  1 Jan 2027 17:05:36 -0800
+Message-ID: <20270102010536.3919683-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -69,137 +102,39 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Envelope-From: hi@tychen.cc
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+The coredump selftests have no settings file, so the kselftest runner
+stops each of them after its default of 45 seconds. That is plenty on an
+idle machine, but coredump_socket_test and coredump_socket_protocol_test
+stream the core of a process with 128 threads several times, and are
+stopped while they still make progress when CPU time is scarce:
 
-I can cut the fsync() time for a 4 KiB append on XFS from 256.5 ms
-to 4.0 ms just by removing an unrelated empty cgroup beforehand.
-Those are medians of three KVM boots each on 4282ca8931bb.
+  not ok 1 selftests: coredump: coredump_socket_protocol_test # TIMEOUT 45 seconds
 
-The original writer was capped at 16 KiB/s. After it fsynced the
-file and exited, I removed its cgroup and ran syncfs(). The append
-came from a sibling cgroup with a 1 GiB/s limit.
+Run times in a 4 CPU x86_64 KVM guest, with busy loops on the host
+competing for the same CPUs:
 
-In a separate trace on ec4bfec84a86 with both writers capped at
-16 KiB/s, the new bio queued in the old group for 252 ms even though
-syncfs() had emptied the wb's dirty lists. Removing the empty group
-triggered another scan [1] and the inode moved to the parent.
+  busy loops per CPU    socket_test    socket_protocol_test
+                   0             3s                      8s
+                   2             9s                     31s
+                   8            28s                    102s
+                  16            49s                    181s
 
-Once the wb drains, should cleanup retry on its own or wait for
-another cgroup to go offline?
+All test cases pass when they are given enough time. Raise the timeout
+to 300 seconds.
 
-The reproducer is below (idle vs. drop).
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ tools/testing/selftests/coredump/settings | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 tools/testing/selftests/coredump/settings
 
-Thanks,
-Tianyi
-
-[1] https://lore.kernel.org/all/20261015-wb-dying-cgwb-flush-v7-0-9278d9ebaf5d@honeycomb.io/
-
---- repro.py ---
-#!/usr/bin/env python3
-"""Run once per fresh VM as root. syncfs covers the whole scratch filesystem.
-Use a directly mounted XFS virtio disk and a cgroup v2 parent with io and
-memory enabled in cgroup.subtree_control. No other cgroup churn during a run.
-
-    python3 repro.py /mnt/xfs /sys/fs/cgroup idle   # also try drop, pre
-"""
-import argparse
-import ctypes
-import os
-import tempfile
-import time
-import traceback
-from contextlib import ExitStack
-from pathlib import Path
-
-now = time.monotonic
-syncfs = ctypes.CDLL(None, use_errno=True).syncfs
-
-
-def until(deadline):
-    time.sleep(max(0, deadline - now()))
-
-
-def writer(group, path, epoch=None):
-    pid = os.fork()
-    if pid:
-        if os.waitpid(pid, 0)[1]:
-            raise SystemExit("writer failed")
-        return
-    try:
-        (group / "cgroup.procs").write_text("0")
-        old = epoch is None
-        with path.open("xb" if old else "ab", buffering=0) as f:
-            if not old:
-                until(epoch + 1.5)
-            start = now()
-            if f.write((b"H" if old else b"C") * 4096) != 4096:
-                raise IOError("short write")
-            t = now()
-            os.fsync(f.fileno())
-            end = now()
-            ino = os.fstat(f.fileno()).st_ino
-        when = "H" if old else f"C write +{1000*(start-epoch):.3f} ms"
-        print(f"{when} ino={ino} fsync={1000*(end-t):.3f} ms", flush=True)
-    except BaseException:
-        traceback.print_exc()
-        os._exit(1)
-    os._exit(0)
-
-
-def run(mount, parent, mode):
-    if not mount.is_mount() or mount.stat().st_dev == Path("/").stat().st_dev:
-        raise SystemExit("use a separate scratch mount")
-    dev = mount.stat().st_dev
-    disk = f"{os.major(dev)}:{os.minor(dev)}"
-    subtree = (parent / "cgroup.subtree_control").read_text().split()
-    if not {"memory", "io"} <= set(subtree):
-        raise SystemExit("parent needs +memory +io")
-
-    with tempfile.TemporaryDirectory(dir=mount) as tmp, ExitStack() as cleanup:
-        path = Path(tmp) / "data"
-
-        def group(base, name, wbps=None):
-            p = Path(tempfile.mkdtemp(prefix=name, dir=base))
-            cleanup.callback(lambda: p.exists() and p.rmdir())
-            if wbps:
-                (p / "io.max").write_text(f"{disk} wbps={wbps}")
-            return p
-
-        m = group(parent, "M", 1 << 30)
-        (m / "cgroup.subtree_control").write_text("+memory +io")
-        h = group(m, "H", 16384)
-        c = group(m, "C", 1 << 30)
-        u = group(parent, "U")
-
-        writer(h, path)
-        with path.open("rb") as f:
-            if mode == "pre" and syncfs(f.fileno()):
-                raise OSError(ctypes.get_errno(), "pre syncfs")
-        h.rmdir()
-        zero = now()
-        until(zero + .2)
-        with path.open("rb") as f:
-            start = now()
-            if syncfs(f.fileno()):
-                raise OSError(ctypes.get_errno(), "post syncfs")
-            end = now()
-        until(zero + 1.1)
-        action = now()
-        if mode == "drop":
-            u.rmdir()
-        print(f"{mode} syncfs +{1000*(start-zero):.3f}..{1000*(end-zero):.3f} ms"
-              f" action +{1000*(action-zero):.3f} ms", flush=True)
-        writer(c, path, zero)
-        if path.read_bytes() != b"H"*4096 + b"C"*4096:
-            raise IOError("unexpected contents")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mount", type=Path)
-    parser.add_argument("parent", type=Path)
-    parser.add_argument("mode", choices=["idle", "drop", "pre"])
-    args = parser.parse_args()
-    run(args.mount, args.parent, args.mode)
+diff --git a/tools/testing/selftests/coredump/settings b/tools/testing/selftests/coredump/settings
+new file mode 100644
+index 0000000..694d707
+--- /dev/null
++++ b/tools/testing/selftests/coredump/settings
+@@ -0,0 +1 @@
++timeout=300
