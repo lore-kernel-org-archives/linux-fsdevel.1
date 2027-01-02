@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798903854;
-	b=tAyLCZjXvdXsCK51RqKmlpNqesvH6+2trrsNG2f9aNMuYzGwx7QZ22wPY3XNvYWUgpFo
-	 2E8aNaaLhb1HMA6G25Piy6QI4qIRuEEKni0pSqBBtVOQJZZEXDSAhLwLHHlhKQX4w1AqL
-	 tkJqvMcg3V/FOuRRyAFuVL9aR1TXzCHFC0A8V4Z0iaRQ0w3M+pSebHQS9wg4a6dizlarB
-	 M36jcjpmwbnnYCvlT0jiRYZCA4hrKvUnRLh6vo+NUo5GxfCEzZcCeaijUP4OQktKDAcHH
-	 3EkjWn3Ri/+V0RKSqDx3yQf/nTVjOZxb2w98FpqG5ZfXkTg8XyD94lVzjcTVSxgDA7Q==
+	t=1798903855;
+	b=qGCiKjcK6XiDki/zhp88ZgGaJAFtLBQg0Izq/8Jp5zhKPGsF/rdYxlJskA6KQ3BFY7DE
+	 txZzKe4Icuse5uLn0FkDBUT8iTm2P2lNvaSbBXeL/xEXvg2t3x4e+YJxJJF1Vh+JTNNWU
+	 SbFLJ4JZf8iZsgE6sPvGJLz5ImwzQiAXVUYNTj6soFb9eul+1gwwy1CmL9dvW2XtcJmtU
+	 LhTdXKWAJPlYutAlti+dMBIYVi9SfAY1sxU++u/lR5uXpx1oJyce1dUFdbif1vUfbAMv3
+	 Lw4lPDr4vqbCdQqxibh67lYKF2qFl9rUh71KJoqkdy+NGPIG8J9q8KfNaOKyG11yUcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798903854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798903855;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=dFSEwbGERysG1wrdLxTMinJMXj4yqOefRDCT4n3QAIk=;
-	b=Q5fgUIbFhzW13lDBq2f1MH3aYrP8sB9trIkkR7Csl+wx7b3V2Q8E242HIpnktIoNl8DS
-	 8R8GATyRk1uOLGwoLlbciwMLN7vMH7MQ/UsFfCKT9FSJi3t+h22NqO4adtkzOUHVbw3U0
-	 C5hBBNAYxaobDD92G7x6xBhEmfHvAcjoUQmd5esPrzaCX09rhcceVzU7C1vlRpQMj6hsk
-	 sdSS+1JibFraRYFxjF8wEnD7Lo1QBA3LvkGdd+3/2I0WRhU0em3S5tieovA6dBe+Mv2wg
-	 CbOUwAUanakHhYLp4SGJMtuBpvUPQDwNq5I0ncSWJafi+b0Il7B+eI54mRwZFSTil/g==
+	bh=5NGd7l4mTD/8cso4susK2aovRscTHnCZ0UOkW6+1OIk=;
+	b=eyio0aB1VwpVO+8zf7usoB+/PRvEhqEFanCYP9JqeQNw/9oKiW9L9sblAz59GzjkZtA3
+	 CsCavEG5/rNTSP8fpd3A7ETVWvO72zTcxY3BgMAp7sxs+SFde6vo4OGFHsLWUQbWV1ZFR
+	 QXRIR7pk5VeD8IQoYPalpXmKegrDHfdWtaPCSkfZ5KRQ1ii4J4q3Klc/kbzDUjynD4tyL
+	 7NO9Vy+unMjHeePAgdHV0FpsV2kXtDQRNV6VCNymQ0EjvMWzPt5TvZxjTsvOXs06TAsmO
+	 e4IkBxCt0DGz/3NrsfixvkIoVJrlNtIPrd/hyJ/CCZ+8e2EjuWHksrEenF724dK2Ncw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvb4iLls;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aswBwb2W;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EF8606A69A;
-	Sat,  2 Jan 2027 15:30:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0D460A6F79;
+	Sat,  2 Jan 2027 15:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qvb4iLls
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aswBwb2W
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798903854;
-	b=nQLb/4W89Z+0Bl7WNhekH3NcRkieIB8ga9vF79uj8M18UiFnGShh20jtWkZUxj0s0CeV
-	 anWXfKR/Wdm/ZhHmxQLla2Uait0tIo1+CnvHq5geQXr5cWDs0G3Ej1p9djJ1c6E1h5/aR
-	 qHxDvnDjIYq97OYTKQxXSrBkCssRvBPsC+i4HBQJTbTcH/i7pGKBkdtdJpTZ1SwnIPfNy
-	 UiFK0swlIGtb0cSrHv9Y9TSCy3zWrqukT4LOSP6KGXGLKy8WM9yonXRuVOO1It3DWOaIT
-	 i9Db/9n9vj2wi15OQIhbz47gylOB6zz+Pyf2c+dsF5lcCj8l5e9xHE8MJZE8K4FSTvA==
+	t=1798903855;
+	b=ynXQNSKRz3qJ6UDP5bKSEjxF4EOSwm0InG39DfclTfo4qtaAMsRu5kSaq+m0nmImBmgz
+	 T6scZs/03mNWHmWhYfLSeMW69NY/AfzxwYG6+PVOWswxDzNn4pZStzM+mTxedfHMCqPvJ
+	 TxeVuUBZI8KUCkbu54gJkF4A2d1cigDt5FxCCic0300j0DQBpVBWXA5OvGgBfREE020H+
+	 MTWR23Jvmk6uBv3fkMAadUAzDHDav5ENhgugI1hylXNx1jBxzue8x6nLG6OQvH4GZdiu8
+	 xaqsacEDryjJHW7I/ywwnlULD2C8zK8CPRMH/jFwPPOvGb4XvHfyWuXEkjUX0EgecQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798903854;
+	c=relaxed/relaxed; t=1798903855;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=dFSEwbGERysG1wrdLxTMinJMXj4yqOefRDCT4n3QAIk=;
-	b=tWMFDb8bYq6S7pBIwfKOGKROHb7GtjSrv/FZG9ZHxHIFgYId5VHe+sj5Nr2gFgphO8VB
-	 f+MEneLkRRVYLVo5O0GLSj/epXjOMUAB3+S0zk2aAL1Cw446AkC92twlV4VHbiWFkQWjn
-	 np2cqiQt1uvWS1AUvtrsl4FemhsLN5J73wjHNrN+Z8QxifPs3PNPnpyhPEgkS/402s4Xw
-	 IpUsKdNJlyDqywT1KmG18Bl5K9mZFcrP/q/cu/0sEHpMLjy7Z274zmV0Q4YskwcbUeLSO
-	 FSIFH7HuHTPDIDkVRQjbdUU1cuwdgeufW1NZ9K7shhNqWW4Ga/Sr8NixD+i3ydXXj4Q==
+	bh=5NGd7l4mTD/8cso4susK2aovRscTHnCZ0UOkW6+1OIk=;
+	b=mqYUketa26J2ntOYg9YbkArKzUFOch5qxQpCygreJGP0swwNe6NJGYQVHTjWR4z/KNmz
+	 /J9D9mpYoe8tewiUBuiEsyqODTiR+9J2gyIsA3mN5hTCIjgf4VG3UnwozAIMnp2OXi6yu
+	 38brDAF5SaqAWKGpFOfNJUDB3RpPqDPgmGvsuRfcxlsauS67DmBp6VRyQeQiVjDZAmFJ8
+	 cJmS+BM/CoqAHxyM4hpRxWmq/pzctWrFhvdM+d3iSTyWMx+O4SEY0FKD/hZ3i6E9csSrA
+	 dvDrJtOjVAIqM6o/3IVSgU5in9u1WdxADAkSw9HB0LWwAAkkJlzIIkTbvfeu4KP4CSw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A74631F031E9;
-	Sat,  2 Jan 2027 15:30:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5CFF91F000EC;
+	Sat,  2 Jan 2027 15:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798903854;
-	bh=dFSEwbGERysG1wrdLxTMinJMXj4yqOefRDCT4n3QAIk=;
+	s=k20260515; t=1798903855;
+	bh=5NGd7l4mTD/8cso4susK2aovRscTHnCZ0UOkW6+1OIk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qvb4iLls+JI0GXSzncbQNaPELmuFL9gXM4B0lQ5cyzylOxFpTAyZyy9/m2krzVOqL
-	 18WP5/9HtIpE6JGJowS4257pHZF758nK+XLrS3eof/cjGdxbrFHUB8NcKpR6wcKaoh
-	 kKgm37e6mvvlbzLQV8RNCcqJ2o+r579/a+gUBfl34t7M9jqsWU9wmmbFk1KGxaU7LF
-	 +tSVfvOaq+nZDZJIVWkAaOTXZfiS6dL7vGsAwEPhQfK+wNjuxHHnCrxA6NepSIBQ0/
-	 dQd01f4R806kV0btHwPDH+bj0dEfjOywVFTAJJf5FlWkex7E0GlFnny8pVkndbozWb
-	 YsJL0alpI7xGg==
+	b=aswBwb2WzPFPqbvDxu9xZv4nd9bxv789xBzXu9BjhKMKDYYZzjdrbVk2QTn1xNs4e
+	 pQZ5f3+omlr6YquIK1MXqYk8V5IstokgzZXZMFe6GSCUHDIzNKheZaKfyeiyBxGJBz
+	 nHKklsX85lOhCHO5XKSFSVWpfS37YiKW68STr+7MTh6r7MAy3xktiFFg2W+YsJexQZ
+	 DGf2/2USyvFEBcw4GcKgLl9XL83m7aoOdSz8E3G971hA+srR/fGmHi4p+YZ1C1S8Up
+	 zzusFgLuG0T01x4NCozQDaG1CuSgQS+6yWFsJ0cwsw9SInDsQMuG0UkEig/RJbFxqH
+	 lKInlEyop0lvA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 162325961E;
-	Sat,  2 Jan 2027 15:30:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DBDB759638;
+	Sat,  2 Jan 2027 15:30:51 +0000 (UTC)
 From: Artur Serhieiev via B4 Relay <devnull+as211303.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 15:30:47 +0000
-Subject: [PATCH 7.3.y 02/11] exfat: keep the current mount options on
- remount
+Date: Sat, 02 Jan 2027 15:30:53 +0000
+Subject: [PATCH 7.3.y 08/11] exfat: increase VDL before unlocking
+ initialized folios
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-exfat-data-loss-7-3-y-v1-2-8acfe1496b50@gmail.com>
+Message-Id: <20270102-exfat-data-loss-7-3-y-v1-8-8acfe1496b50@gmail.com>
 References: <20270102-exfat-data-loss-7-3-y-v1-0-8acfe1496b50@gmail.com>
 In-Reply-To: <20270102-exfat-data-loss-7-3-y-v1-0-8acfe1496b50@gmail.com>
 To: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -98,11 +98,11 @@ Cc: Chi Zhiling <chizhiling@kylinos.cn>,
  linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Artur Serhieiev <as211303@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903848; l=4188;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903848; l=9943;
  i=as211303@gmail.com; s=20261221; h=from:subject:message-id;
- bh=6qY4oI1EJRq+zMOng+iV9dwim767pC+VslFg5yiBo2Y=;
- b=+0khUWi2jRphYOGDYMYvb3UYvd78rwZ0yhQgkvaFMp8iLUF0LmZT/y29soAW4bXhvSE2D7bCj
- E7nVNrOkxmaBm77cmCp+uGFZRo9W7M9JdRFT/BhUta0zPq3HrHsCbN8
+ bh=Ok9DGoATc4hDmjIwIZboWzBDy6H8z3KiO83W62et+f4=;
+ b=ofHcxVChI5ux7VunkBRnwYNopVg4ilwQR5AH/1kMUQKKzBpu4H94pfb/6c1Rtf/vhi75hC2E1
+ WlfiK4kHPP1BMSE3CimwoYVNxZi2kT9r0nH2Txnq4dKYVo3Gc8EfaAS
 X-Developer-Key: i=as211303@gmail.com; a=ed25519;
  pk=oseO+TYUSXnekPutnatxoBBHJQJtL3v6MiPDrEoNTVc=
 X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
@@ -110,112 +110,281 @@ X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
 X-Original-From: Artur Serhieiev <as211303@gmail.com>
 Reply-To: as211303@gmail.com
 
-From: Christian Brauner <brauner@kernel.org>
+From: Chi Zhiling <chizhiling@kylinos.cn>
 
-commit 13ee61357f311e1761b3d89ad7d784976708f92d upstream.
+commit 8247b1392048c8f45d705ac5b0e82e78a753006c upstream.
 
-exfat_init_fs_context() only inherits uid, gid, fmask and dmask for a
-reconfigure. But exfat_reconfigure() refuses to change iocharset,
-keep_last_dots, sys_tz, time_offset and allow_utime. So every remount
-that doesn't repeat a non-default value for one of them fails with
-EINVAL, including emergency remount (sysrq u) which passes no options at
-all. And an option-less remount silently resets errors=, zero_size_dir
-and discard.
+Buffered writes and gap initialization can unlock initialized folios
+before increasing valid_size. Racing read can then treat their data
+as unwritten and cache zeroes instead.
 
-So start a reconfigure from the current options like gfs2 does. The
-iocharset string stays NULL in the new context because
-->init_fs_context() runs without s_umount for mount(2) and a concurrent
-remount could free it. It's only compared if the remount names one. A
-shutdown turns discard off for good so exfat_reconfigure() keeps it off.
+Increase VDL and dirty the inode before unlocking each initialized folio.
+Use put_folio for ordinary buffered writes and direct-I/O buffered
+fallback, and increase VDL after initializing each gap folio.
 
-The next patch stops exfat from setting SB_RDONLY after errors. An
-errored exfat then stays read-write and emergency remount would run into
-this as well.
+Recheck the gap boundary after taking invalidate_lock and preserve the
+previous file size and completed initialization if a later folio fails.
+Increase VDL for the faulting folio only after iomap_page_mkwrite succeeds,
+using the current file size.
 
-Fixes: e6fd5d3a4317 ("exfat: support modifying mount options via remount")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261113-work-fs-sb_rdonly-v3-10-0be92bb73709@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: 82a81a7352bc ("exfat: add iomap buffered I/O support")
+Fixes: 90f4264e8b01 ("exfat: dirty all new pages when extending valid_size")
+Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
+Co-developed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ Adapted to struct iomap_ops, 7.3.y does not have 9e8fc16dc6b4 ]
 Signed-off-by: Artur Serhieiev <as211303@gmail.com>
 ---
- fs/exfat/super.c | 31 ++++++++++++++++++-------------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+ fs/exfat/file.c  | 109 +++++++++++++++++++++++++++++++------------------------
+ fs/exfat/iomap.c |  18 +++++++++
+ fs/exfat/iomap.h |   1 +
+ 3 files changed, 80 insertions(+), 48 deletions(-)
 
-diff --git a/fs/exfat/super.c b/fs/exfat/super.c
-index a9ea36ba2..0d913ac72 100644
---- a/fs/exfat/super.c
-+++ b/fs/exfat/super.c
-@@ -779,14 +779,12 @@ static int exfat_reconfigure(struct fs_context *fc)
- 	exfat_clear_volume_dirty(sb);
- 	mutex_unlock(&sbi->s_lock);
+diff --git a/fs/exfat/file.c b/fs/exfat/file.c
+index 929680605..6bf7ee70e 100644
+--- a/fs/exfat/file.c
++++ b/fs/exfat/file.c
+@@ -739,12 +739,14 @@ int exfat_file_fsync(struct file *filp, loff_t start, loff_t end, int datasync)
+  * beyond the current valid_size and skips uptodate blocks.
+  * Mark entire folios dirty so the newly valid range is written back.
+  *
+- * Call before advancing valid_size.
++ * Increase valid_size for each newly initialized range before unlocking
++ * its folio.
+  */
+ static int exfat_prepare_valid_range(struct inode *inode, loff_t start,
+ 				    loff_t end)
+ {
+ 	struct address_space *mapping = inode->i_mapping;
++	struct exfat_inode_info *ei = EXFAT_I(inode);
+ 	loff_t next, pos = start;
+ 	struct folio *folio;
+ 	pgoff_t index;
+@@ -754,8 +756,6 @@ static int exfat_prepare_valid_range(struct inode *inode, loff_t start,
  
--	if (new_opts->allow_utime == (unsigned short)-1)
--		new_opts->allow_utime = ~new_opts->fs_dmask & 0022;
+ 	while (pos < end) {
+ 		index = pos >> PAGE_SHIFT;
+-		next = min(((loff_t)index + 1) << PAGE_SHIFT, end);
 -
- 	/*
- 	 * Since the old settings of these mount options are cached in
- 	 * inodes or dentries, they cannot be modified dynamically.
- 	 */
--	if (strcmp(new_opts->iocharset, cur_opts->iocharset) ||
-+	if ((new_opts->iocharset &&
-+	     strcmp(new_opts->iocharset, cur_opts->iocharset)) ||
- 	    new_opts->keep_last_dots != cur_opts->keep_last_dots ||
- 	    new_opts->sys_tz != cur_opts->sys_tz ||
- 	    new_opts->time_offset != cur_opts->time_offset ||
-@@ -797,6 +795,10 @@ static int exfat_reconfigure(struct fs_context *fc)
- 	    new_opts->allow_utime != cur_opts->allow_utime)
- 		return -EINVAL;
+ 		balance_dirty_pages_ratelimited(mapping);
  
-+	/* A shutdown turned discard off for good. */
-+	if (exfat_forced_shutdown(sb))
-+		new_opts->discard = 0;
+ 		folio = read_mapping_folio(mapping, index, NULL);
+@@ -764,7 +764,14 @@ static int exfat_prepare_valid_range(struct inode *inode, loff_t start,
+ 
+ 		folio_lock(folio);
+ 		if (folio->mapping == mapping) {
+-			folio_mark_dirty(folio);
++			next = min(folio_next_pos(folio), end);
++			if (next > exfat_get_valid_size(ei)) {
++				folio_mark_dirty(folio);
++				if (exfat_advance_valid_size(ei, next))
++					mark_inode_dirty(inode);
++			}
++			exfat_advance_zeroed_size(ei,
++						  round_up(next, i_blocksize(inode)));
+ 			pos = next;
+ 		}
+ 		folio_unlock(folio);
+@@ -778,13 +785,12 @@ static int exfat_extend_valid_size(struct inode *inode, loff_t new_valid_size)
+ {
+ 	struct exfat_inode_info *ei = EXFAT_I(inode);
+ 	loff_t old_valid_size = exfat_get_valid_size(ei);
++	loff_t old_size, gap_start;
+ 	int ret = 0;
+ 
+ 	if (old_valid_size < new_valid_size) {
+ 		inode_dio_wait(inode);
+-
+-		/* Do not re-zero blocks already covered by zeroed_size. */
+-		loff_t gap_start = max(old_valid_size, exfat_get_zeroed_size(ei));
++		old_size = i_size_read(inode);
+ 
+ 		if (i_size_read(inode) < new_valid_size) {
+ 			/*
+@@ -803,23 +809,31 @@ static int exfat_extend_valid_size(struct inode *inode, loff_t new_valid_size)
+ 		 * is updated.
+ 		 */
+ 		filemap_invalidate_lock(inode->i_mapping);
++		/* Fault may have initialized more of the gap while we waited. */
++		gap_start = max(exfat_get_valid_size(ei),
++				exfat_get_zeroed_size(ei));
+ 		if (gap_start < new_valid_size)
+ 			unmap_mapping_range(inode->i_mapping, gap_start,
+ 					new_valid_size - gap_start, 0);
+ 		ret = exfat_prepare_valid_range(inode, gap_start, new_valid_size);
+-		filemap_invalidate_unlock(inode->i_mapping);
+ 		if (ret) {
+-			filemap_invalidate_lock(inode->i_mapping);
+-			truncate_setsize(inode, old_valid_size);
+-			exfat_truncate(inode);
++			/* Preserve initialized data, including stores through mmap. */
++			loff_t size = max(old_size, exfat_get_valid_size(ei));
 +
- 	if (new_opts->discard != cur_opts->discard &&
- 	    new_opts->discard &&
- 	    !bdev_max_discard_sectors(sb->s_bdev)) {
-@@ -805,6 +807,8 @@ static int exfat_reconfigure(struct fs_context *fc)
++			if (size < i_size_read(inode)) {
++				truncate_setsize(inode, size);
++				exfat_truncate(inode);
++			}
+ 			filemap_invalidate_unlock(inode->i_mapping);
+ 			return ret;
+ 		}
+ 
+-		exfat_set_valid_size(ei, new_valid_size);
++		/* The requested gap can already be covered by zeroed_size. */
++		if (exfat_advance_valid_size(ei, new_valid_size))
++			mark_inode_dirty(inode);
+ 		exfat_advance_zeroed_size(ei,
+ 				round_up(new_valid_size, i_blocksize(inode)));
+-		mark_inode_dirty(inode);
++		filemap_invalidate_unlock(inode->i_mapping);
  	}
  
- 	swap(*cur_opts, *new_opts);
-+	/* The iocharset can't change, keep the current string. */
-+	swap(cur_opts->iocharset, new_opts->iocharset);
+ 	return ret;
+@@ -850,7 +864,7 @@ static ssize_t exfat_fallback_buffered_write(struct kiocb *iocb,
+ 	inode_dio_wait(file_inode(iocb->ki_filp));
  
- 	return 0;
- }
-@@ -831,23 +835,24 @@ static int exfat_init_fs_context(struct fs_context *fc)
+ 	written = iomap_file_buffered_write(iocb, from, &exfat_write_iomap_ops,
+-			NULL, NULL);
++			&exfat_iomap_write_ops, NULL);
+ 	if (written < 0)
+ 		return written;
  
- 	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE && fc->root) {
- 		struct super_block *sb = fc->root->d_sb;
--		struct exfat_mount_options *cur_opts = &EXFAT_SB(sb)->options;
- 
--		sbi->options.fs_uid = cur_opts->fs_uid;
--		sbi->options.fs_gid = cur_opts->fs_gid;
--		sbi->options.fs_fmask = cur_opts->fs_fmask;
--		sbi->options.fs_dmask = cur_opts->fs_dmask;
-+		/*
-+		 * Start from the current options so a remount only changes
-+		 * what it specifies. The iocharset string stays with the
-+		 * superblock, see exfat_reconfigure().
-+		 */
-+		sbi->options = EXFAT_SB(sb)->options;
-+		sbi->options.iocharset = NULL;
- 	} else {
- 		sbi->options.fs_uid = current_uid();
- 		sbi->options.fs_gid = current_gid();
- 		sbi->options.fs_fmask = current->fs->umask;
- 		sbi->options.fs_dmask = current->fs->umask;
-+		sbi->options.allow_utime = -1;
-+		sbi->options.errors = EXFAT_ERRORS_RO;
-+		exfat_set_iocharset(&sbi->options, exfat_default_iocharset);
+@@ -943,7 +957,8 @@ static ssize_t exfat_file_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+ 		 */
+ 		inode_dio_wait(inode);
+ 		ret = iomap_file_buffered_write(iocb, iter,
+-				&exfat_write_iomap_ops, NULL, NULL);
++				&exfat_write_iomap_ops, &exfat_iomap_write_ops,
++				NULL);
  	}
+ 	if (ret != -EIOCBQUEUED && end > i_size_read(inode))
+ 		exfat_write_failed(inode);
+@@ -993,9 +1008,12 @@ static ssize_t exfat_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+ static vm_fault_t exfat_page_mkwrite(struct vm_fault *vmf)
+ {
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
++	struct address_space *mapping = inode->i_mapping;
+ 	struct exfat_inode_info *ei = EXFAT_I(inode);
++	struct folio *folio = page_folio(vmf->page);
++	loff_t fault_start = folio_pos(folio);
++	loff_t new_valid_size, gap_start;
+ 	vm_fault_t ret;
+-	loff_t new_valid_size, mmap_valid_size, fault_page_start;
+ 	int err;
  
--	sbi->options.allow_utime = -1;
--	sbi->options.errors = EXFAT_ERRORS_RO;
--	exfat_set_iocharset(&sbi->options, exfat_default_iocharset);
+ 	err = exfat_emergency_state(inode->i_sb);
+@@ -1005,44 +1023,39 @@ static vm_fault_t exfat_page_mkwrite(struct vm_fault *vmf)
+ 	if (!inode_trylock(inode))
+ 		return VM_FAULT_RETRY;
+ 
+-	mmap_valid_size = ((loff_t)vmf->pgoff + 1) << PAGE_SHIFT;
+-	fault_page_start = ((loff_t)vmf->pgoff) << PAGE_SHIFT;
+-	new_valid_size = min(mmap_valid_size, i_size_read(inode));
++	sb_start_pagefault(inode->i_sb);
++	err = file_update_time(vmf->vma->vm_file);
++	if (err) {
++		ret = vmf_fs_error(err);
++		goto out_pagefault;
++	}
++	filemap_invalidate_lock_shared(mapping);
+ 
+-	if (exfat_get_valid_size(ei) < new_valid_size) {
+-		loff_t zeroed_size = exfat_get_zeroed_size(ei);
++	if (folio->mapping != mapping || fault_start >= i_size_read(inode)) {
++		ret = VM_FAULT_NOPAGE;
++		goto out_unlock;
++	}
+ 
+-		if (zeroed_size < fault_page_start) {
+-			/*
+-			 * Zero only the gap below the faulting page. The read
+-			 * fault populated its folio and iomap_page_mkwrite()
+-			 * will dirty it.
+-			 */
+-			err = exfat_prepare_valid_range(inode, zeroed_size,
+-					fault_page_start);
+-			if (err < 0) {
+-				inode_unlock(inode);
+-				return vmf_fs_error(err);
+-			}
+-		}
++	/* The faulting folio is already populated; initialize only its gap. */
++	gap_start = max(exfat_get_valid_size(ei), exfat_get_zeroed_size(ei));
++	err = exfat_prepare_valid_range(inode, gap_start, fault_start);
++	if (err) {
++		ret = vmf_fs_error(err);
++		goto out_unlock;
++	}
+ 
+-		/*
+-		 * Track zeroed_size by block, not page, because writeback stops
+-		 * at i_size recording blocks wholly beyond it could skip a
+-		 * later required zeroing.
+-		 */
++	ret = iomap_page_mkwrite(vmf, &exfat_iomap_ops, NULL);
++	if (ret == VM_FAULT_LOCKED) {
++		/* Buffered write may have grown EOF before we locked the folio. */
++		new_valid_size = min(folio_next_pos(folio), i_size_read(inode));
+ 		exfat_advance_zeroed_size(ei,
+ 				round_up(new_valid_size, i_blocksize(inode)));
+-		exfat_set_valid_size(ei, new_valid_size);
+-		mark_inode_dirty(inode);
++		if (exfat_advance_valid_size(ei, new_valid_size))
++			mark_inode_dirty(inode);
+ 	}
 -
- 	fc->s_fs_info = sbi;
- 	fc->ops = &exfat_context_ops;
- 	return 0;
+-	sb_start_pagefault(inode->i_sb);
+-	file_update_time(vmf->vma->vm_file);
+-
+-	filemap_invalidate_lock_shared(inode->i_mapping);
+-	ret = iomap_page_mkwrite(vmf, &exfat_iomap_ops, NULL);
+-	filemap_invalidate_unlock_shared(inode->i_mapping);
++out_unlock:
++	filemap_invalidate_unlock_shared(mapping);
++out_pagefault:
+ 	sb_end_pagefault(inode->i_sb);
+ 	inode_unlock(inode);
+ 
+diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+index 66c9d89eb..eaee91e6c 100644
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@ -265,6 +265,24 @@ const struct iomap_ops exfat_write_iomap_ops = {
+ 	.iomap_next	= exfat_write_iomap_next,
+ };
+ 
++static void exfat_iomap_put_folio(struct inode *inode, loff_t pos,
++				  unsigned int copied, struct folio *folio)
++{
++	if (copied) {
++		struct exfat_inode_info *ei = EXFAT_I(inode);
++
++		if (exfat_advance_valid_size(ei, pos + copied))
++			mark_inode_dirty(inode);
++	}
++
++	folio_unlock(folio);
++	folio_put(folio);
++}
++
++const struct iomap_write_ops exfat_iomap_write_ops = {
++	.put_folio	= exfat_iomap_put_folio,
++};
++
+ /*
+  * exfat_writeback_range - Map folio during writeback
+  *
+diff --git a/fs/exfat/iomap.h b/fs/exfat/iomap.h
+index fd8a913f7..39c93f8cd 100644
+--- a/fs/exfat/iomap.h
++++ b/fs/exfat/iomap.h
+@@ -9,6 +9,7 @@
+ extern const struct iomap_dio_ops exfat_write_dio_ops;
+ extern const struct iomap_ops exfat_iomap_ops;
+ extern const struct iomap_ops exfat_write_iomap_ops;
++extern const struct iomap_write_ops exfat_iomap_write_ops;
+ extern const struct iomap_writeback_ops exfat_writeback_ops;
+ extern const struct iomap_read_ops exfat_iomap_bio_read_ops;
+ 
 
 -- 
 2.98.0
